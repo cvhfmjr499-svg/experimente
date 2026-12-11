@@ -1,2 +1,3 @@
 Photos in assets/loc and hf/assets/broll/*_full|*_half.jpg: Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division (public domain).
 Portraits: official U.S. government portraits via Wikimedia Commons (public domain).
+Hi-res portraits in assets/hires: official U.S. government portraits via Wikimedia Commons (public domain).

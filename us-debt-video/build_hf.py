@@ -26,6 +26,9 @@ HALF = {}  # half-frame photos switched off (not wanted)
 ADD_PERSON = {5: "clinton"}  # a person behind a key word, like FAILLITE / CRISE in the reference
 BROLL_IMG = {2: "treasury_red.jpg", 39: "treasury_red.jpg"}
 # person framing measured from the reference: head ~400 px wide, head top ~190 px at the base zoom
+# eye close-up strips (newer t4ctix videos): one strip slams in on every beat until the frame is covered
+EYES = {8: ("reagan", "h"), 14: ("clinton", "h"), 17: ("bush", "h"), 20: ("obama", "v"),
+        26: ("mullen", "h"), 34: ("biden", "v"), 41: ("trump", "h")}
 FRAMES = [(0.84, 60), (0.86, 50), (0.83, 70), (0.87, 40), (0.85, 55)]  # person reframes: scale, x
 
 
@@ -119,6 +122,28 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
             tweens.append(f'tl.set("#{pid}-lit",{{opacity:{1 if k % 2 == 0 else 0}}},{fn(beat_time(k)):.4f});')
             k += 1
 
+    # ---- eye strips over the person shot
+    if i in EYES:
+        who_e, mode = EYES[i]
+        order = [1, 2, 0, 3] if mode == "h" else [2, 3, 1, 0]
+        k = beat_index(s) + (3 if dur > 2.5 else 2 if dur > 1.8 else 1)
+        for j, slot in enumerate(order):
+            t0 = fn(beat_time(k + j))
+            if t0 > e - 3 / FPS:
+                break
+            bid = f"{sid}-eye{j}"
+            if mode == "h":
+                box = f"left:0;top:{slot * 270}px;width:1920px;height:270px"
+                img = f"assets/eyes/{who_e}_h{slot}.jpg"
+            else:
+                box = f"left:{slot * 480}px;top:0;width:480px;height:1080px"
+                img = f"assets/eyes/{who_e}_v{slot}.jpg"
+            clips.append(f'''      <div id="{bid}" class="clip eyeband" data-start="{t0}" data-duration="{round(e - t0, 4)}" data-track-index="4" data-track-kind="graphics" style="z-index:7;{box}">
+        <img id="{bid}-i" src="{img}" alt="" />
+      </div>''')
+            d = 1 if j % 2 == 0 else -1
+            tweens.append(f'tl.fromTo("#{bid}-i",{{scale:1.06,x:{-24 * d}}},{{scale:1.1,x:{24 * d},duration:{e - t0:.4f},ease:"none"}},{t0});')
+
     # ---- b-roll with source card
     if kind == "broll":
         src, head = text.split("|")
@@ -171,9 +196,9 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     lines = []
     for li, line in enumerate(text.split("\n")):
         chars = "".join(f'<span class="ch" data-layout-allow-occlusion>{"&nbsp;" if c == " " else esc(c)}</span>' for c in line)
-        sh = f'<span class="shine" id="{sid}-sh{li}" aria-hidden="true">{esc(line)}</span>' if shine else ""
+        sh = f'<span class="shine" id="{sid}-sh{li}" aria-hidden="true" data-layout-allow-occlusion>{esc(line)}</span>' if shine else ""
         lines.append(f'<div class="ln" id="{sid}-l{li}"><span class="ink">{chars}</span>{sh}</div>')
-    cap_html = f'<div class="cap">{esc(caption)}</div>' if caption else ""
+    cap_html = f'<div class="cap" data-layout-allow-occlusion>{esc(caption)}</div>' if caption else ""
     clips.append(f'''      <div id="{sid}" class="clip stage" data-start="{s}" data-duration="{dur}" data-track-index="3" data-track-kind="graphics" style="z-index:5">
         <div class="block {cls}" id="{sid}-b" style="font-size:{fs}px">{"".join(lines)}{cap_html}</div>
       </div>''')
@@ -234,6 +259,8 @@ doc = f'''<!doctype html>
         font-family: "Bebas Neue", sans-serif; color: {INK}; line-height: 0.86; transform-origin: 50% 45%; }}
       .block .ln {{ position: relative; white-space: nowrap; }}
       .block .ch {{ display: inline-block; }}
+      .eyeband {{ overflow: hidden; background: #0a0003; }}
+      .eyeband img {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }}
       .block {{ font-kerning: none; }}
       .block .shine {{ position: absolute; left: 0; top: -0.15em; right: 0; padding-top: 0.15em; padding-bottom: 0.1em; color: transparent;
         background-image: linear-gradient(100deg, rgba(255,240,242,0) 42%, rgba(255,240,242,0.97) 50%, rgba(255,240,242,0) 58%);
