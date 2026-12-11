@@ -301,7 +301,7 @@ def main():
         "ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
         "-i", "-", "-i", voice, "-i", music,
         "-filter_complex", "[1:a]apad[v];[v][2:a]amix=inputs=2:duration=longest:weights=1 1:normalize=0[a]",
-        "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+        "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "192k", "-t", str(END), "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     with Pool(4, initializer=init) as p:
         for i, buf in enumerate(p.imap(render, frames, chunksize=8)):
