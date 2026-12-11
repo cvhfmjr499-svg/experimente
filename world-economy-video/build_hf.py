@@ -1,0 +1,343 @@
+"""Generate hf/index.html for the 30 s world-economy video from scenes.py (same motion grammar as us-debt-video).
+
+Motion grammar measured frame by frame from the reference (24 fps):
+- hard cuts between beats; nothing fades out
+- a word lands whole: first frame ~24 px blur and ~1.2x wide, sharp after 4 frames,
+  settled after ~7 frames, then dead still
+- key words get a white light sweep through the glyphs ~5 frames after landing (~2 frames a glyph)
+- a person is reframed on every new line (hard cut), creeps in slowly, and flips between
+  lit and shadow in a single frame
+- source cards land oversized, translucent and blurred in ~4 frames, then a diagonal glare crosses them
+
+Run: python3 build_hf.py   then   cd hf && npx hyperframes render --fps 24
+"""
+import html, math, os, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from scenes import SCENES, CHANNEL  # (start, kind, text, caption, person)
+
+FPS = 24
+VOICE = 34.04
+END = math.floor((VOICE + 0.6) * FPS) / FPS
+INK = "#14000a"
+SHINE = {"WORLD ECONOMY", "TARIFFS", "A WALL", "26%", "17%"}
+ZOOM = [1.0, 1.045, 1.09, 1.13]  # per-beat punch levels inside a bar
+# more pictures, as in the reference: photo on the left half with the line on the right
+HALF = {}  # half-frame photos switched off (not wanted)
+ADD_PERSON = {}  # a person behind a key word, like FAILLITE / CRISE in the reference
+BROLL_IMG = {2: "treasury_red.jpg", 39: "treasury_red.jpg"}
+# person framing measured from the reference: head ~400 px wide, head top ~190 px at the base zoom
+# eye close-up strips (newer t4ctix videos): one strip slams in on every beat until the frame is covered
+# only on the longer person shots, so the full frame of eyes is held for a while before the cut
+# placed where the voice names the person: "January 1989. Reagan ...", "January 2001. Clinton ...":
+# strips start on the first beat after the spoken date ends and hold through the name card, up to the number.
+# (person, mode, end of the spoken date in the voice track, scene index of the number that follows)
+EYES = [("xi", "v", 22.96, 13), ("trump", "h", 24.00, 14)]  # "between them": Xi, then Trump ("a wall")
+# each person gets a different photo in each of their scenes (cycled per appearance)
+VARIANTS = {"trump": ["trump", "trump2"], "xi": ["xi"]}
+FRAMES = [(0.84, 60), (0.86, 50), (0.83, 70), (0.87, 40), (0.85, 55)]  # person reframes: scale, x
+
+
+# beat grid of the music (Matryoshka II, measured with librosa: 145.0 BPM, first beat 0.3388 s)
+BEAT_P, BEAT_0 = 60 / 145.0, 0.3388
+
+
+def beat_index(t):
+    return math.floor((t - BEAT_0) / BEAT_P + 1e-6)
+
+
+def beat_time(k):
+    return BEAT_0 + k * BEAT_P
+
+
+def snap_beat(t, tol=2.2 / 24):
+    """Snap a cut to the nearest beat when it is within ~2 frames (keeps the voice in sync)."""
+    k = round((t - BEAT_0) / BEAT_P)
+    b = beat_time(k)
+    return b if abs(b - t) <= tol else t
+
+
+def fn(t):  # nearest frame (for beat-locked events)
+    return round(t * FPS) / FPS
+
+
+def fr(t):  # snap to the frame grid (round down: a rounded-up time lands a frame late)
+    return math.floor(t * FPS + 1e-6) / FPS
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def scene_start(i):
+    return 0.0 if i == 0 else fn(snap_beat(SCENES[i][0]))
+
+
+def scene_end(i):
+    return scene_start(i + 1) if i + 1 < len(SCENES) else END
+
+
+def font_size(kind, text, has_person, half=False):
+    # Bebas + stroke: ~0.37 em per glyph; caps ~0.72 em (reference: 300-390 px caps next to a person, ~350 alone)
+    longest = max(len(l) for l in text.split("\n"))
+    if kind == "name":
+        return min(205, int(820 / (longest * 0.37)))
+    area = 800 if half else (1080 if has_person else 1460)
+    cap = 520 if has_person else 490
+    return min(cap, int(area / (longest * 0.37)))
+
+
+def lcg(seed):
+    x = seed
+    while True:
+        x = (x * 1103515245 + 12345) & 0x7FFFFFFF
+        yield x / 0x7FFFFFFF
+
+
+clips, tweens = [], []
+shot_no = 0
+seen = {}
+
+for i, (s0, kind, text, caption, who) in enumerate(SCENES):
+    s, e = scene_start(i), scene_end(i)
+    dur = round(e - s, 4)
+    sid = f"s{i:02d}"
+    who = who or ADD_PERSON.get(i)
+
+    # ---- intro / watermark card (reference: "TAC [head] TIX" for ~1 s, person lit, no flicker, slow push-in)
+    if kind == "intro":
+        clips.append(f'''      <div id="{sid}" class="clip intro" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="icam" id="{sid}-cam">
+          <div class="iw l">{esc(CHANNEL[0])}</div><div class="iw r">{esc(CHANNEL[1])}</div>
+          <img class="iperson" src="assets/people/trump2_lit.png" alt="" />
+        </div>
+      </div>''')
+        tweens.append(f'tl.fromTo("#{sid}-cam",{{scale:1}},{{scale:1.045,duration:{dur},ease:"none"}},{s});')
+        continue
+
+    # ---- person: its own clip per line, reframed each time (hard cut), slow creep, 1-frame lit flips
+    if who:
+        sc, dx = FRAMES[shot_no % len(FRAMES)]
+        shot_no += 1
+        n = seen.get(who, 0)
+        seen[who] = n + 1
+        vs = VARIANTS.get(who, [who])
+        who = vs[n % len(vs)]
+        pid = f"{sid}-p"
+        clips.append(f'''      <div id="{pid}" class="clip person" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="cam" id="{pid}-cam"><img class="plate" src="assets/people/{who}_dark.png" alt="" /><img class="plate" id="{pid}-lit" src="assets/people/{who}_lit.png" alt="" /></div>
+      </div>''')
+        # camera punches in one hard step on every beat (1.0, 1.045, 1.084, 1.13), resets each bar,
+        # and creeps ~1% inside every beat; anchored at the person's feet (measured from the reference)
+        k, t0 = beat_index(s), s
+        while t0 < e - 0.5 / FPS:
+            t1 = min(e, fn(beat_time(k + 1)))
+            z = sc * ZOOM[k % 4]
+            ir = "" if t0 == s else ",immediateRender:false"
+            tweens.append(f'tl.fromTo("#{pid}-cam",{{scale:{z:.4f},x:{dx}}},{{scale:{z * 1.01:.4f},x:{dx},duration:{t1 - t0:.4f},ease:"none"{ir}}},{t0:.4f});')
+            k, t0 = k + 1, t1
+        # light flips exactly on every beat of the music, with one global parity across cuts
+        k = beat_index(s)
+        tweens.append(f'tl.set("#{pid}-lit",{{opacity:{1 if k % 2 == 0 else 0}}},{s});')
+        k += 1
+        while beat_time(k) < e - 0.5 / FPS:
+            tweens.append(f'tl.set("#{pid}-lit",{{opacity:{1 if k % 2 == 0 else 0}}},{fn(beat_time(k)):.4f});')
+            k += 1
+
+    # ---- b-roll with source card
+    if kind == "broll":
+        src, head = text.split("|")
+        cut = fn(beat_time(beat_index(s + min(1.0, dur * 0.45)) + 1))
+        if cut >= e - 0.2:
+            cut = fr(s + min(1.0, dur * 0.45))
+        clips.append(f'''      <div id="{sid}" class="clip broll" data-start="{s}" data-duration="{dur}" data-track-index="0" data-track-kind="graphics" style="z-index:1">
+        <div class="kb" id="{sid}-kb"><img src="assets/broll/{BROLL_IMG.get(i, "treasury_red.jpg")}" alt="" /></div>
+        <div class="card" id="{sid}-card"><div class="src">{esc(src)}</div><div class="head">{esc(head)}</div><div class="glare" id="{sid}-glare"></div></div>
+      </div>''')
+        tweens.append(f'tl.fromTo("#{sid}-kb",{{scale:1.06,x:0,y:0}},{{scale:1.09,x:-20,duration:{cut - s:.4f},ease:"none"}},{s});')
+        # intra-shot cut to a tighter, lower framing
+        tweens.append(f'tl.fromTo("#{sid}-kb",{{scale:1.32,x:120,y:-90}},{{scale:1.36,x:100,y:-90,duration:{e - cut:.4f},ease:"none",immediateRender:false}},{cut});')
+        c0 = fr(s + 2 / FPS)
+        tweens.append(f'tl.fromTo("#{sid}-card",{{opacity:0.45,scale:1.18,rotation:-2.5,filter:"blur(6px)"}},{{opacity:1,scale:1,rotation:0,filter:"blur(0px)",duration:0.2,ease:"expo.out"}},{c0});')
+        # the picture jumps ~20 px up/down on every beat
+        k = beat_index(s) + 1
+        while beat_time(k) < e - 0.5 / FPS:
+            tweens.append(f'tl.set("#{sid}-kb img",{{y:{20 if k % 2 else 0}}},{fn(beat_time(k)):.4f});')
+            k += 1
+        tweens.append(f'tl.fromTo("#{sid}-glare",{{xPercent:-160}},{{xPercent:260,duration:0.38,ease:"power1.inOut"}},{fr(s + 0.45):.4f});')
+        continue
+
+    # ---- live counter
+    if kind == "counter":
+        clips.append(f'''      <div id="{sid}" class="clip stage" data-start="{s}" data-duration="{dur}" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block center" id="{sid}-b"><div class="ln" style="font-size:150px"><span id="counter">$338,417,630,552,000</span></div><div class="cap">{esc(caption)}</div></div>
+      </div>''')
+        tweens.append(f'tl.fromTo("#{sid}-b",{{scaleX:1.25,scaleY:1.15,filter:"blur(24px)"}},{{scaleX:1,scaleY:1,filter:"blur(0px)",duration:0.3,ease:"expo.out"}},{s});')
+        tweens.append(f'''(function(){{var o={{v:338417630552000}};tl.to(o,{{v:338417630552000+{dur:.2f}*1300000,duration:{dur:.3f},ease:"none",onUpdate:function(){{document.getElementById("counter").textContent="$"+Math.round(o.v).toLocaleString("en-US");}}}},{s});}})();''')
+        continue
+
+    # ---- photo on the left half (hard cut in, slow creep, jumps on the beat)
+    half = HALF.get(i)
+    if half:
+        clips.append(f'''      <div id="{sid}-ph" class="clip halfph" data-start="{s}" data-duration="{dur}" data-track-index="0" data-track-kind="graphics" style="z-index:1">
+        <div class="kb" id="{sid}-ph-kb"><img src="assets/broll/{half}_half.jpg" alt="" /></div>
+      </div>''')
+        tweens.append(f'tl.fromTo("#{sid}-ph-kb",{{scale:1.08,x:0}},{{scale:1.13,x:-14,duration:{dur},ease:"none"}},{s});')
+        k = beat_index(s) + 1
+        while beat_time(k) < e - 0.5 / FPS:
+            tweens.append(f'tl.set("#{sid}-ph-kb img",{{y:{20 if k % 2 else 0}}},{fn(beat_time(k)):.4f});')
+            k += 1
+
+    # ---- a line of type
+    has_p = who is not None
+    fs = font_size(kind, text, has_p, bool(half))
+    cls = "name" if kind == "name" else ("half" if half else ("right" if has_p else "center"))
+    shine = text.startswith("$") or text in SHINE
+    lines = []
+    for li, line in enumerate(text.split("\n")):
+        chars = "".join(f'<span class="ch" data-layout-allow-occlusion>{"&nbsp;" if c == " " else esc(c)}</span>' for c in line)
+        sh = f'<span class="shine" id="{sid}-sh{li}" aria-hidden="true" data-layout-allow-occlusion>{esc(line)}</span>' if shine else ""
+        lines.append(f'<div class="ln" id="{sid}-l{li}"><span class="ink">{chars}</span>{sh}</div>')
+    cap_html = f'<div class="cap" data-layout-allow-occlusion>{esc(caption)}</div>' if caption else ""
+    clips.append(f'''      <div id="{sid}" class="clip stage" data-start="{s}" data-duration="{dur}" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block {cls}" id="{sid}-b" style="font-size:{fs}px">{"".join(lines)}{cap_html}</div>
+      </div>''')
+    # lands whole: wide + heavily blurred on frame 1, sharp in 4 frames, settled in ~7, then still
+    # reference (frame by frame): only the big line moves. Frame 1 is ~23 % wider but only ~4.5 % taller:
+    # the letters stand apart and track in over ~8 frames (expo out); blur for 2-3 frames; caption is static.
+    nmax = max(len(l) for l in text.split("\n"))
+    ls0 = 0.061 * nmax / (nmax - 1) if nmax > 1 else 0
+    tweens.append(f'tl.fromTo("#{sid}-b .ln",{{scale:1.045}},{{scale:1,duration:0.75,ease:"expo.out"}},{s});')
+    if ls0:
+        d = ls0 * fs  # px between neighbouring glyphs on frame 1
+        for li, line in enumerate(text.split("\n")):
+            n = len(line)
+            c = 0 if kind == "name" else (n - 1) / 2
+            for part in ("ink",):  # the sweep starts once the letters have (almost) settled
+                tweens.append(f'tl.fromTo("#{sid}-l{li} .{part} .ch",{{x:function(i){{return (i-{c})*{d:.2f};}}}},{{x:0,duration:0.75,ease:"expo.out"}},{s});')
+    tweens.append(f'tl.fromTo("#{sid}-b .ln",{{filter:"blur(18px)"}},{{filter:"blur(0px)",duration:0.13,ease:"power1.out"}},{s});')
+    if not has_p and not half and kind != "name":
+        # text-only shots: the line steps ~21 px on every beat and back on the next
+        d = 21 if i % 2 else -21
+        k = beat_index(s) + 1
+        while beat_time(k) < e - 0.5 / FPS:
+            if beat_time(k) - s > 0.25:
+                tweens.append(f'tl.set("#{sid}-b",{{y:{d if k % 2 else 0}}},{fn(beat_time(k)):.4f});')
+            k += 1
+    if shine:
+        n = max(len(l) for l in text.split("\n"))
+        sweep = min(0.9, max(0.3, n * 2 / FPS))
+        if dur > 0.45:
+            tweens.append(f'tl.fromTo("#{sid} .shine",{{backgroundPosition:"108% 0"}},{{backgroundPosition:"-8% 0",duration:{sweep:.3f},ease:"none"}},{fr(s + 5 / FPS):.4f});')
+
+# ---- eye strips (after the scene loop: they span scene cuts)
+for ei, (who_e, mode, after, nxt) in enumerate(EYES):
+    # strips land on the half-beat grid (8th notes), so all three are in quickly and the full face holds
+    half = BEAT_P / 2
+    if after is None:  # over the scene's own length (Mullen's name card)
+        s, e = scene_start(nxt), scene_end(nxt)
+        t_first = s + 0.35
+    else:
+        s, e = after, scene_start(nxt)
+        t_first = after + 1 / FPS
+    k = math.ceil((t_first - BEAT_0) / half - 1e-6)
+    dur = e - s
+    order = [1, 0, 2] if mode == "h" else [0, 1, 2]  # columns: one face, left side first, then middle, then right
+    for j, slot in enumerate(order):
+        t0 = fn(BEAT_0 + (k + j) * half)
+        if t0 > e - 3 / FPS:
+            break
+        bid = f"eye{ei}-{j}"
+        if mode == "h":
+            box = f"left:0;top:{slot * 360}px;width:1920px;height:360px"
+            img = f"assets/eyes/{who_e}_h{slot}.jpg"
+        else:
+            box = f"left:{slot * 640}px;top:0;width:640px;height:1080px"
+            img = f"assets/eyes/{who_e}_v{slot}.jpg"
+        clips.append(f'''      <div id="{bid}" class="clip eyeband" data-start="{t0}" data-duration="{round(e - t0, 4)}" data-track-index="4" data-track-kind="graphics" style="z-index:7;{box}">
+        <img id="{bid}-i" src="{img}" alt="" />
+      </div>''')
+        if mode == "h":
+            d = 1 if j % 2 == 0 else -1
+            tweens.append(f'tl.fromTo("#{bid}-i",{{scale:1.03,x:{-18 * d}}},{{scale:1.06,x:{18 * d},duration:{e - t0:.4f},ease:"none"}},{t0});')
+        else:  # columns drift together on one clock, so the face stays joined at the seams
+            x0 = -14 + 28 * (t0 - s) / dur
+            tweens.append(f'tl.fromTo("#{bid}-i",{{x:{x0:.2f}}},{{x:14,duration:{e - t0:.4f},ease:"none"}},{t0});')
+
+doc = f'''<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {{ font-family: "Bebas Neue"; src: url("assets/fonts/BebasNeue.ttf"); }}
+      * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+      html, body {{ width: 1920px; height: 1080px; overflow: hidden; background: #e2001f; }}
+      #bg {{ position: absolute; inset: 0; z-index: 0;
+        background: radial-gradient(ellipse 80% 75% at 50% 40%, #ec0a2b 0%, #dc0022 55%, #b20019 100%); }}
+      .clip {{ position: absolute; inset: 0; }}
+      .person .cam {{ position: absolute; inset: 0; transform-origin: 20% 100%; }}
+      .plate {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }}
+      .broll {{ overflow: hidden; }}
+      .broll .kb {{ position: absolute; inset: 0; }}
+      .broll .kb img {{ width: 100%; height: 100%; object-fit: cover; }}
+      .card {{ position: absolute; left: 650px; top: 360px; width: 620px; padding: 22px 26px 26px; overflow: hidden;
+        background: rgba(242, 84, 104, 0.88); border: 1px solid rgba(255, 190, 200, 0.55);
+        color: {INK}; font-family: Inter, sans-serif; }}
+      .card .src {{ font-size: 20px; letter-spacing: 0.04em; opacity: 0.65; margin-bottom: 10px; }}
+      .card .head {{ font-size: 30px; font-weight: 700; line-height: 1.22; }}
+      .card .glare {{ position: absolute; top: -40%; left: 0; width: 38%; height: 180%; transform: rotate(18deg);
+        background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,235,240,0.45) 50%, rgba(255,255,255,0) 100%); }}
+      .block {{ position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center;
+        font-family: "Bebas Neue", sans-serif; color: {INK}; line-height: 0.86; transform-origin: 50% 45%; }}
+      .block .ln {{ position: relative; white-space: nowrap; }}
+      .block .ch {{ display: inline-block; }}
+      .eyeband {{ overflow: hidden; background: #0a0003; }}
+      .eyeband img {{ position: absolute; left: -16px; top: 0; width: calc(100% + 32px); height: 100%; object-fit: cover; }}
+      .block {{ font-kerning: none; }}
+      .block .shine {{ position: absolute; left: 0; top: -0.15em; right: 0; padding-top: 0.15em; padding-bottom: 0.1em; color: transparent;
+        background-image: linear-gradient(100deg, rgba(255,240,242,0) 42%, rgba(255,240,242,0.97) 50%, rgba(255,240,242,0) 58%);
+        background-size: 260% 100%; background-repeat: no-repeat; background-position: 130% 0;
+        -webkit-background-clip: text; background-clip: text; -webkit-text-stroke: 0; }}
+      .block.center {{ left: 0; right: 0; text-align: center; padding-bottom: 10px; }}
+      .block.right {{ left: 740px; right: 50px; text-align: center; padding-bottom: 170px; }}
+      .halfph {{ overflow: hidden; }}
+      .halfph .kb {{ position: absolute; left: 0; top: 0; width: 960px; height: 1080px; overflow: hidden; }}
+      .halfph .kb img {{ position: absolute; left: 0; top: -20px; width: 960px; height: 1120px; object-fit: cover; }}
+      .block.half {{ left: 980px; right: 60px; text-align: center; }}
+      .block.half .shine {{ text-align: center; }}
+      .block.name .ln {{ transform-origin: 0% 50%; }}
+      .block.name {{ left: 1010px; right: 60px; text-align: left; padding-bottom: 130px; transform-origin: 0% 45%; }}
+      .block.center .shine, .block.right .shine {{ text-align: center; }}
+      .intro .icam {{ position: absolute; inset: 0; transform-origin: 50% 60%; }}
+      .intro .iw {{ position: absolute; top: 205px; font-family: "Bebas Neue", sans-serif; font-size: 400px; line-height: 1; color: {INK}; }}
+      .intro .iw.l {{ right: 1150px; text-align: right; }}
+      .intro .iw.r {{ left: 1150px; }}
+      .intro .iperson {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 470px 1080px;
+        transform: translate(490px, 0px) scale(0.84);
+        -webkit-mask-image: linear-gradient(90deg, transparent 40px, #000 150px, #000 790px, transparent 900px);
+        mask-image: linear-gradient(90deg, transparent 40px, #000 150px, #000 790px, transparent 900px); }}
+      .cap {{ font-family: Inter, sans-serif; font-weight: 600; font-size: 34px; line-height: 1.25; color: #1e0006;
+        -webkit-text-stroke: 0; margin-top: 70px; }}
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{END}" data-width="1920" data-height="1080" data-fps="{FPS}">
+      <div id="bg"></div>
+{chr(10).join(clips)}
+      <audio id="voice" src="voice_lola.mp3" data-start="0" data-duration="{VOICE}" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {{}};
+      const tl = gsap.timeline({{ paused: true }});
+      {(chr(10) + "      ").join(tweens)}
+      tl.set({{}}, {{}}, {END});
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
+'''
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hf", "index.html"), "w") as f:
+    f.write(doc)
+print(f"{len(clips)} clips, {len(tweens)} tweens, end {END}")

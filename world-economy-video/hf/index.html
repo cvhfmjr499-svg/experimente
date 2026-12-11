@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Bebas Neue"; src: url("assets/fonts/BebasNeue.ttf"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #e2001f; }
+      #bg { position: absolute; inset: 0; z-index: 0;
+        background: radial-gradient(ellipse 80% 75% at 50% 40%, #ec0a2b 0%, #dc0022 55%, #b20019 100%); }
+      .clip { position: absolute; inset: 0; }
+      .person .cam { position: absolute; inset: 0; transform-origin: 20% 100%; }
+      .plate { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      .broll { overflow: hidden; }
+      .broll .kb { position: absolute; inset: 0; }
+      .broll .kb img { width: 100%; height: 100%; object-fit: cover; }
+      .card { position: absolute; left: 650px; top: 360px; width: 620px; padding: 22px 26px 26px; overflow: hidden;
+        background: rgba(242, 84, 104, 0.88); border: 1px solid rgba(255, 190, 200, 0.55);
+        color: #14000a; font-family: Inter, sans-serif; }
+      .card .src { font-size: 20px; letter-spacing: 0.04em; opacity: 0.65; margin-bottom: 10px; }
+      .card .head { font-size: 30px; font-weight: 700; line-height: 1.22; }
+      .card .glare { position: absolute; top: -40%; left: 0; width: 38%; height: 180%; transform: rotate(18deg);
+        background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,235,240,0.45) 50%, rgba(255,255,255,0) 100%); }
+      .block { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center;
+        font-family: "Bebas Neue", sans-serif; color: #14000a; line-height: 0.86; transform-origin: 50% 45%; }
+      .block .ln { position: relative; white-space: nowrap; }
+      .block .ch { display: inline-block; }
+      .eyeband { overflow: hidden; background: #0a0003; }
+      .eyeband img { position: absolute; left: -16px; top: 0; width: calc(100% + 32px); height: 100%; object-fit: cover; }
+      .block { font-kerning: none; }
+      .block .shine { position: absolute; left: 0; top: -0.15em; right: 0; padding-top: 0.15em; padding-bottom: 0.1em; color: transparent;
+        background-image: linear-gradient(100deg, rgba(255,240,242,0) 42%, rgba(255,240,242,0.97) 50%, rgba(255,240,242,0) 58%);
+        background-size: 260% 100%; background-repeat: no-repeat; background-position: 130% 0;
+        -webkit-background-clip: text; background-clip: text; -webkit-text-stroke: 0; }
+      .block.center { left: 0; right: 0; text-align: center; padding-bottom: 10px; }
+      .block.right { left: 740px; right: 50px; text-align: center; padding-bottom: 170px; }
+      .halfph { overflow: hidden; }
+      .halfph .kb { position: absolute; left: 0; top: 0; width: 960px; height: 1080px; overflow: hidden; }
+      .halfph .kb img { position: absolute; left: 0; top: -20px; width: 960px; height: 1120px; object-fit: cover; }
+      .block.half { left: 980px; right: 60px; text-align: center; }
+      .block.half .shine { text-align: center; }
+      .block.name .ln { transform-origin: 0% 50%; }
+      .block.name { left: 1010px; right: 60px; text-align: left; padding-bottom: 130px; transform-origin: 0% 45%; }
+      .block.center .shine, .block.right .shine { text-align: center; }
+      .intro .icam { position: absolute; inset: 0; transform-origin: 50% 60%; }
+      .intro .iw { position: absolute; top: 205px; font-family: "Bebas Neue", sans-serif; font-size: 400px; line-height: 1; color: #14000a; }
+      .intro .iw.l { right: 1150px; text-align: right; }
+      .intro .iw.r { left: 1150px; }
+      .intro .iperson { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 470px 1080px;
+        transform: translate(490px, 0px) scale(0.84);
+        -webkit-mask-image: linear-gradient(90deg, transparent 40px, #000 150px, #000 790px, transparent 900px);
+        mask-image: linear-gradient(90deg, transparent 40px, #000 150px, #000 790px, transparent 900px); }
+      .cap { font-family: Inter, sans-serif; font-weight: 600; font-size: 34px; line-height: 1.25; color: #1e0006;
+        -webkit-text-stroke: 0; margin-top: 70px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="34.625" data-width="1920" data-height="1080" data-fps="24">
+      <div id="bg"></div>
+      <div id="s00" class="clip intro" data-start="0.0" data-duration="1.1667" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="icam" id="s00-cam">
+          <div class="iw l">YOUR</div><div class="iw r">NAME</div>
+          <img class="iperson" src="assets/people/trump2_lit.png" alt="" />
+        </div>
+      </div>
+      <div id="s01" class="clip stage" data-start="1.1666666666666667" data-duration="0.5417" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block center" id="s01-b" style="font-size:303px"><div class="ln" id="s01-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>W</span><span class="ch" data-layout-allow-occlusion>O</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>L</span><span class="ch" data-layout-allow-occlusion>D</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>C</span><span class="ch" data-layout-allow-occlusion>O</span><span class="ch" data-layout-allow-occlusion>N</span><span class="ch" data-layout-allow-occlusion>O</span><span class="ch" data-layout-allow-occlusion>M</span><span class="ch" data-layout-allow-occlusion>Y</span></span><span class="shine" id="s01-sh0" aria-hidden="true" data-layout-allow-occlusion>WORLD ECONOMY</span></div><div class="cap" data-layout-allow-occlusion>the global economy</div></div>
+      </div>
+      <div id="s02" class="clip stage" data-start="1.7083333333333333" data-duration="2.9167" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block center" id="s02-b" style="font-size:303px"><div class="ln" id="s02-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>$</span><span class="ch" data-layout-allow-occlusion>1</span><span class="ch" data-layout-allow-occlusion>1</span><span class="ch" data-layout-allow-occlusion>0</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>T</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>L</span><span class="ch" data-layout-allow-occlusion>L</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>O</span><span class="ch" data-layout-allow-occlusion>N</span></span><span class="shine" id="s02-sh0" aria-hidden="true" data-layout-allow-occlusion>$110 TRILLION</span></div><div class="cap" data-layout-allow-occlusion>world GDP per year, IMF</div></div>
+      </div>
+      <div id="s03" class="clip stage" data-start="4.625" data-duration="3.2917" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block center" id="s03-b" style="font-size:394px"><div class="ln" id="s03-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>V</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>Y</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>Y</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>R</span></span></div><div class="cap" data-layout-allow-occlusion>everything the planet produces</div></div>
+      </div>
+      <div id="s04" class="clip stage" data-start="7.916666666666667" data-duration="1.75" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block center" id="s04-b" style="font-size:438px"><div class="ln" id="s04-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>O</span><span class="ch" data-layout-allow-occlusion>W</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>S</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>M</span><span class="ch" data-layout-allow-occlusion>O</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>E</span></span></div></div>
+      </div>
+      <div id="s05" class="clip stage" data-start="9.666666666666666" data-duration="3.0" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block center" id="s05-b" style="font-size:303px"><div class="ln" id="s05-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>$</span><span class="ch" data-layout-allow-occlusion>3</span><span class="ch" data-layout-allow-occlusion>0</span><span class="ch" data-layout-allow-occlusion>0</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>T</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>L</span><span class="ch" data-layout-allow-occlusion>L</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>O</span><span class="ch" data-layout-allow-occlusion>N</span></span><span class="shine" id="s05-sh0" aria-hidden="true" data-layout-allow-occlusion>$300 TRILLION</span></div><div class="cap" data-layout-allow-occlusion>global debt, Institute of International Finance</div></div>
+      </div>
+      <div id="s06" class="clip stage" data-start="12.666666666666666" data-duration="3.125" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block center" id="s06-b" style="font-size:490px"><div class="ln" id="s06-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>3</span><span class="ch" data-layout-allow-occlusion>X</span></span></div><div class="cap" data-layout-allow-occlusion>almost three times world output</div></div>
+      </div>
+      <div id="s07" class="clip stage" data-start="15.791666666666666" data-duration="1.9167" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block center" id="s07-b" style="font-size:303px"><div class="ln" id="s07-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>T</span><span class="ch" data-layout-allow-occlusion>W</span><span class="ch" data-layout-allow-occlusion>O</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>C</span><span class="ch" data-layout-allow-occlusion>O</span><span class="ch" data-layout-allow-occlusion>U</span><span class="ch" data-layout-allow-occlusion>N</span><span class="ch" data-layout-allow-occlusion>T</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>S</span></span></div></div>
+      </div>
+      <div id="s08-p" class="clip person" data-start="17.708333333333332" data-duration="1.0" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="cam" id="s08-p-cam"><img class="plate" src="assets/people/trump_dark.png" alt="" /><img class="plate" id="s08-p-lit" src="assets/people/trump_lit.png" alt="" /></div>
+      </div>
+      <div id="s08" class="clip stage" data-start="17.708333333333332" data-duration="1.0" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block right" id="s08-b" style="font-size:416px"><div class="ln" id="s08-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>M</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>C</span><span class="ch" data-layout-allow-occlusion>A</span></span></div><div class="cap" data-layout-allow-occlusion>United States</div></div>
+      </div>
+      <div id="s09-p" class="clip person" data-start="18.708333333333332" data-duration="2.0417" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="cam" id="s09-p-cam"><img class="plate" src="assets/people/trump2_dark.png" alt="" /><img class="plate" id="s09-p-lit" src="assets/people/trump2_lit.png" alt="" /></div>
+      </div>
+      <div id="s09" class="clip stage" data-start="18.708333333333332" data-duration="2.0417" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block right" id="s09-b" style="font-size:520px"><div class="ln" id="s09-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>2</span><span class="ch" data-layout-allow-occlusion>6</span><span class="ch" data-layout-allow-occlusion>%</span></span><span class="shine" id="s09-sh0" aria-hidden="true" data-layout-allow-occlusion>26%</span></div><div class="cap" data-layout-allow-occlusion>a quarter of the world economy</div></div>
+      </div>
+      <div id="s10-p" class="clip person" data-start="20.75" data-duration="0.875" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="cam" id="s10-p-cam"><img class="plate" src="assets/people/xi_dark.png" alt="" /><img class="plate" id="s10-p-lit" src="assets/people/xi_lit.png" alt="" /></div>
+      </div>
+      <div id="s10" class="clip stage" data-start="20.75" data-duration="0.875" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block right" id="s10-b" style="font-size:520px"><div class="ln" id="s10-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>C</span><span class="ch" data-layout-allow-occlusion>H</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>N</span><span class="ch" data-layout-allow-occlusion>A</span></span></div><div class="cap" data-layout-allow-occlusion>People&#x27;s Republic of China</div></div>
+      </div>
+      <div id="s11-p" class="clip person" data-start="21.625" data-duration="1.3333" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="cam" id="s11-p-cam"><img class="plate" src="assets/people/xi_dark.png" alt="" /><img class="plate" id="s11-p-lit" src="assets/people/xi_lit.png" alt="" /></div>
+      </div>
+      <div id="s11" class="clip stage" data-start="21.625" data-duration="1.3333" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block right" id="s11-b" style="font-size:520px"><div class="ln" id="s11-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>1</span><span class="ch" data-layout-allow-occlusion>7</span><span class="ch" data-layout-allow-occlusion>%</span></span><span class="shine" id="s11-sh0" aria-hidden="true" data-layout-allow-occlusion>17%</span></div><div class="cap" data-layout-allow-occlusion>almost a fifth</div></div>
+      </div>
+      <div id="s12" class="clip stage" data-start="22.958333333333332" data-duration="0.9583" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block center" id="s12-b" style="font-size:328px"><div class="ln" id="s12-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>B</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>T</span><span class="ch" data-layout-allow-occlusion>W</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>N</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>T</span><span class="ch" data-layout-allow-occlusion>H</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>M</span></span></div></div>
+      </div>
+      <div id="s13" class="clip stage" data-start="23.916666666666668" data-duration="1.125" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block center" id="s13-b" style="font-size:490px"><div class="ln" id="s13-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>W</span><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>L</span><span class="ch" data-layout-allow-occlusion>L</span></span><span class="shine" id="s13-sh0" aria-hidden="true" data-layout-allow-occlusion>A WALL</span></div></div>
+      </div>
+      <div id="s14-p" class="clip person" data-start="25.041666666666668" data-duration="0.9583" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="cam" id="s14-p-cam"><img class="plate" src="assets/people/trump_dark.png" alt="" /><img class="plate" id="s14-p-lit" src="assets/people/trump_lit.png" alt="" /></div>
+      </div>
+      <div id="s14" class="clip stage" data-start="25.041666666666668" data-duration="0.9583" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block right" id="s14-b" style="font-size:416px"><div class="ln" id="s14-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>T</span><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>F</span><span class="ch" data-layout-allow-occlusion>F</span><span class="ch" data-layout-allow-occlusion>S</span></span><span class="shine" id="s14-sh0" aria-hidden="true" data-layout-allow-occlusion>TARIFFS</span></div><div class="cap" data-layout-allow-occlusion>U.S. import tariffs</div></div>
+      </div>
+      <div id="s15-p" class="clip person" data-start="26.0" data-duration="3.1667" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="cam" id="s15-p-cam"><img class="plate" src="assets/people/trump2_dark.png" alt="" /><img class="plate" id="s15-p-lit" src="assets/people/trump2_lit.png" alt="" /></div>
+      </div>
+      <div id="s15" class="clip stage" data-start="26.0" data-duration="3.1667" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block right" id="s15-b" style="font-size:324px"><div class="ln" id="s15-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>1</span><span class="ch" data-layout-allow-occlusion>0</span><span class="ch" data-layout-allow-occlusion>0</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>Y</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>S</span></span></div><div class="cap" data-layout-allow-occlusion>highest U.S. tariff level in nearly a century</div></div>
+      </div>
+      <div id="s16" class="clip stage" data-start="29.166666666666668" data-duration="1.4583" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block center" id="s16-b" style="font-size:281px"><div class="ln" id="s16-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>V</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>Y</span><span class="ch" data-layout-allow-occlusion>B</span><span class="ch" data-layout-allow-occlusion>O</span><span class="ch" data-layout-allow-occlusion>D</span><span class="ch" data-layout-allow-occlusion>Y</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>P</span><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>Y</span><span class="ch" data-layout-allow-occlusion>S</span></span></div></div>
+      </div>
+      <div id="s17" class="clip stage" data-start="30.625" data-duration="1.5833" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block center" id="s17-b" style="font-size:438px"><div class="ln" id="s17-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>W</span><span class="ch" data-layout-allow-occlusion>H</span><span class="ch" data-layout-allow-occlusion>O</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>W</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>N</span><span class="ch" data-layout-allow-occlusion>S</span><span class="ch" data-layout-allow-occlusion>?</span></span></div></div>
+      </div>
+      <div id="s18" class="clip stage" data-start="32.208333333333336" data-duration="2.4167" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block center" id="s18-b"><div class="ln" style="font-size:150px"><span id="counter">$338,417,630,552,000</span></div><div class="cap">global debt. the clock keeps running</div></div>
+      </div>
+      <div id="eye0-0" class="clip eyeband" data-start="23.083333333333332" data-duration="0.8333" data-track-index="4" data-track-kind="graphics" style="z-index:7;left:0px;top:0;width:640px;height:1080px">
+        <img id="eye0-0-i" src="assets/eyes/xi_v0.jpg" alt="" />
+      </div>
+      <div id="eye0-1" class="clip eyeband" data-start="23.291666666666668" data-duration="0.625" data-track-index="4" data-track-kind="graphics" style="z-index:7;left:640px;top:0;width:640px;height:1080px">
+        <img id="eye0-1-i" src="assets/eyes/xi_v1.jpg" alt="" />
+      </div>
+      <div id="eye0-2" class="clip eyeband" data-start="23.5" data-duration="0.4167" data-track-index="4" data-track-kind="graphics" style="z-index:7;left:1280px;top:0;width:640px;height:1080px">
+        <img id="eye0-2-i" src="assets/eyes/xi_v2.jpg" alt="" />
+      </div>
+      <div id="eye1-0" class="clip eyeband" data-start="24.125" data-duration="0.9167" data-track-index="4" data-track-kind="graphics" style="z-index:7;left:0;top:360px;width:1920px;height:360px">
+        <img id="eye1-0-i" src="assets/eyes/trump_h1.jpg" alt="" />
+      </div>
+      <div id="eye1-1" class="clip eyeband" data-start="24.333333333333332" data-duration="0.7083" data-track-index="4" data-track-kind="graphics" style="z-index:7;left:0;top:0px;width:1920px;height:360px">
+        <img id="eye1-1-i" src="assets/eyes/trump_h0.jpg" alt="" />
+      </div>
+      <div id="eye1-2" class="clip eyeband" data-start="24.541666666666668" data-duration="0.5" data-track-index="4" data-track-kind="graphics" style="z-index:7;left:0;top:720px;width:1920px;height:360px">
+        <img id="eye1-2-i" src="assets/eyes/trump_h2.jpg" alt="" />
+      </div>
+      <audio id="voice" src="voice_lola.mp3" data-start="0" data-duration="34.04" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s00-cam",{scale:1},{scale:1.045,duration:1.1667,ease:"none"},0.0);
+      tl.fromTo("#s01-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},1.1666666666666667);
+      tl.fromTo("#s01-l0 .ink .ch",{x:function(i){return (i-6.0)*20.02;}},{x:0,duration:0.75,ease:"expo.out"},1.1666666666666667);
+      tl.fromTo("#s01-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},1.1666666666666667);
+      tl.set("#s01-b",{y:21},1.5833);
+      tl.fromTo("#s01 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.900,ease:"none"},1.3750);
+      tl.fromTo("#s02-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},1.7083333333333333);
+      tl.fromTo("#s02-l0 .ink .ch",{x:function(i){return (i-6.0)*20.02;}},{x:0,duration:0.75,ease:"expo.out"},1.7083333333333333);
+      tl.fromTo("#s02-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},1.7083333333333333);
+      tl.set("#s02-b",{y:0},2.0000);
+      tl.set("#s02-b",{y:-21},2.4167);
+      tl.set("#s02-b",{y:0},2.8333);
+      tl.set("#s02-b",{y:-21},3.2500);
+      tl.set("#s02-b",{y:0},3.6667);
+      tl.set("#s02-b",{y:-21},4.0833);
+      tl.set("#s02-b",{y:0},4.4583);
+      tl.fromTo("#s02 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.900,ease:"none"},1.9167);
+      tl.fromTo("#s03-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},4.625);
+      tl.fromTo("#s03-l0 .ink .ch",{x:function(i){return (i-4.5)*26.70;}},{x:0,duration:0.75,ease:"expo.out"},4.625);
+      tl.fromTo("#s03-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},4.625);
+      tl.set("#s03-b",{y:21},4.8750);
+      tl.set("#s03-b",{y:0},5.2917);
+      tl.set("#s03-b",{y:21},5.7083);
+      tl.set("#s03-b",{y:0},6.1250);
+      tl.set("#s03-b",{y:21},6.5417);
+      tl.set("#s03-b",{y:0},6.9583);
+      tl.set("#s03-b",{y:21},7.3750);
+      tl.set("#s03-b",{y:0},7.7917);
+      tl.fromTo("#s04-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},7.916666666666667);
+      tl.fromTo("#s04-l0 .ink .ch",{x:function(i){return (i-4.0)*30.06;}},{x:0,duration:0.75,ease:"expo.out"},7.916666666666667);
+      tl.fromTo("#s04-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},7.916666666666667);
+      tl.set("#s04-b",{y:-21},8.2083);
+      tl.set("#s04-b",{y:0},8.6250);
+      tl.set("#s04-b",{y:-21},9.0417);
+      tl.set("#s04-b",{y:0},9.4583);
+      tl.fromTo("#s05-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},9.666666666666666);
+      tl.fromTo("#s05-l0 .ink .ch",{x:function(i){return (i-6.0)*20.02;}},{x:0,duration:0.75,ease:"expo.out"},9.666666666666666);
+      tl.fromTo("#s05-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},9.666666666666666);
+      tl.set("#s05-b",{y:0},10.2500);
+      tl.set("#s05-b",{y:21},10.6667);
+      tl.set("#s05-b",{y:0},11.0833);
+      tl.set("#s05-b",{y:21},11.5000);
+      tl.set("#s05-b",{y:0},11.9167);
+      tl.set("#s05-b",{y:21},12.3333);
+      tl.fromTo("#s05 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.900,ease:"none"},9.8750);
+      tl.fromTo("#s06-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},12.666666666666666);
+      tl.fromTo("#s06-l0 .ink .ch",{x:function(i){return (i-0.5)*59.78;}},{x:0,duration:0.75,ease:"expo.out"},12.666666666666666);
+      tl.fromTo("#s06-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},12.666666666666666);
+      tl.set("#s06-b",{y:-21},13.1667);
+      tl.set("#s06-b",{y:0},13.5833);
+      tl.set("#s06-b",{y:-21},14.0000);
+      tl.set("#s06-b",{y:0},14.4167);
+      tl.set("#s06-b",{y:-21},14.8333);
+      tl.set("#s06-b",{y:0},15.2500);
+      tl.set("#s06-b",{y:-21},15.6667);
+      tl.fromTo("#s07-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},15.791666666666666);
+      tl.fromTo("#s07-l0 .ink .ch",{x:function(i){return (i-6.0)*20.02;}},{x:0,duration:0.75,ease:"expo.out"},15.791666666666666);
+      tl.fromTo("#s07-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},15.791666666666666);
+      tl.set("#s07-b",{y:0},16.0833);
+      tl.set("#s07-b",{y:21},16.4583);
+      tl.set("#s07-b",{y:0},16.8750);
+      tl.set("#s07-b",{y:21},17.2917);
+      tl.fromTo("#s08-p-cam",{scale:0.8778,x:60},{scale:0.8866,x:60,duration:0.0000,ease:"none"},17.7083);
+      tl.fromTo("#s08-p-cam",{scale:0.9156,x:60},{scale:0.9248,x:60,duration:0.4167,ease:"none"},17.7083);
+      tl.fromTo("#s08-p-cam",{scale:0.9492,x:60},{scale:0.9587,x:60,duration:0.4167,ease:"none",immediateRender:false},18.1250);
+      tl.fromTo("#s08-p-cam",{scale:0.8400,x:60},{scale:0.8484,x:60,duration:0.1667,ease:"none",immediateRender:false},18.5417);
+      tl.set("#s08-p-lit",{opacity:0},17.708333333333332);
+      tl.set("#s08-p-lit",{opacity:1},17.7083);
+      tl.set("#s08-p-lit",{opacity:0},18.1250);
+      tl.set("#s08-p-lit",{opacity:1},18.5417);
+      tl.fromTo("#s08-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},17.708333333333332);
+      tl.fromTo("#s08-l0 .ink .ch",{x:function(i){return (i-3.0)*29.61;}},{x:0,duration:0.75,ease:"expo.out"},17.708333333333332);
+      tl.fromTo("#s08-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},17.708333333333332);
+      tl.fromTo("#s09-p-cam",{scale:0.8600,x:50},{scale:0.8686,x:50,duration:0.2500,ease:"none"},18.7083);
+      tl.fromTo("#s09-p-cam",{scale:0.8987,x:50},{scale:0.9077,x:50,duration:0.4167,ease:"none",immediateRender:false},18.9583);
+      tl.fromTo("#s09-p-cam",{scale:0.9374,x:50},{scale:0.9468,x:50,duration:0.4167,ease:"none",immediateRender:false},19.3750);
+      tl.fromTo("#s09-p-cam",{scale:0.9718,x:50},{scale:0.9815,x:50,duration:0.4167,ease:"none",immediateRender:false},19.7917);
+      tl.fromTo("#s09-p-cam",{scale:0.8600,x:50},{scale:0.8686,x:50,duration:0.4167,ease:"none",immediateRender:false},20.2083);
+      tl.fromTo("#s09-p-cam",{scale:0.8987,x:50},{scale:0.9077,x:50,duration:0.1250,ease:"none",immediateRender:false},20.6250);
+      tl.set("#s09-p-lit",{opacity:1},18.708333333333332);
+      tl.set("#s09-p-lit",{opacity:0},18.9583);
+      tl.set("#s09-p-lit",{opacity:1},19.3750);
+      tl.set("#s09-p-lit",{opacity:0},19.7917);
+      tl.set("#s09-p-lit",{opacity:1},20.2083);
+      tl.set("#s09-p-lit",{opacity:0},20.6250);
+      tl.fromTo("#s09-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},18.708333333333332);
+      tl.fromTo("#s09-l0 .ink .ch",{x:function(i){return (i-1.0)*47.58;}},{x:0,duration:0.75,ease:"expo.out"},18.708333333333332);
+      tl.fromTo("#s09-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},18.708333333333332);
+      tl.fromTo("#s09 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.300,ease:"none"},18.9167);
+      tl.fromTo("#s10-p-cam",{scale:0.8673,x:70},{scale:0.8760,x:70,duration:0.2917,ease:"none"},20.7500);
+      tl.fromTo("#s10-p-cam",{scale:0.9047,x:70},{scale:0.9137,x:70,duration:0.4167,ease:"none",immediateRender:false},21.0417);
+      tl.fromTo("#s10-p-cam",{scale:0.9379,x:70},{scale:0.9473,x:70,duration:0.1667,ease:"none",immediateRender:false},21.4583);
+      tl.set("#s10-p-lit",{opacity:0},20.75);
+      tl.set("#s10-p-lit",{opacity:1},21.0417);
+      tl.set("#s10-p-lit",{opacity:0},21.4583);
+      tl.fromTo("#s10-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},20.75);
+      tl.fromTo("#s10-l0 .ink .ch",{x:function(i){return (i-2.0)*39.65;}},{x:0,duration:0.75,ease:"expo.out"},20.75);
+      tl.fromTo("#s10-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},20.75);
+      tl.fromTo("#s11-p-cam",{scale:0.9831,x:40},{scale:0.9929,x:40,duration:0.2500,ease:"none"},21.6250);
+      tl.fromTo("#s11-p-cam",{scale:0.8700,x:40},{scale:0.8787,x:40,duration:0.3750,ease:"none",immediateRender:false},21.8750);
+      tl.fromTo("#s11-p-cam",{scale:0.9091,x:40},{scale:0.9182,x:40,duration:0.4167,ease:"none",immediateRender:false},22.2500);
+      tl.fromTo("#s11-p-cam",{scale:0.9483,x:40},{scale:0.9578,x:40,duration:0.2917,ease:"none",immediateRender:false},22.6667);
+      tl.set("#s11-p-lit",{opacity:0},21.625);
+      tl.set("#s11-p-lit",{opacity:1},21.8750);
+      tl.set("#s11-p-lit",{opacity:0},22.2500);
+      tl.set("#s11-p-lit",{opacity:1},22.6667);
+      tl.fromTo("#s11-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},21.625);
+      tl.fromTo("#s11-l0 .ink .ch",{x:function(i){return (i-1.0)*47.58;}},{x:0,duration:0.75,ease:"expo.out"},21.625);
+      tl.fromTo("#s11-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},21.625);
+      tl.fromTo("#s11 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.300,ease:"none"},21.8333);
+      tl.fromTo("#s12-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},22.958333333333332);
+      tl.fromTo("#s12-l0 .ink .ch",{x:function(i){return (i-5.5)*21.83;}},{x:0,duration:0.75,ease:"expo.out"},22.958333333333332);
+      tl.fromTo("#s12-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},22.958333333333332);
+      tl.set("#s12-b",{y:0},23.5000);
+      tl.fromTo("#s13-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},23.916666666666668);
+      tl.fromTo("#s13-l0 .ink .ch",{x:function(i){return (i-2.5)*35.87;}},{x:0,duration:0.75,ease:"expo.out"},23.916666666666668);
+      tl.fromTo("#s13-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},23.916666666666668);
+      tl.set("#s13-b",{y:0},24.3333);
+      tl.set("#s13-b",{y:21},24.7500);
+      tl.fromTo("#s13 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.500,ease:"none"},24.1250);
+      tl.fromTo("#s14-p-cam",{scale:0.9605,x:55},{scale:0.9701,x:55,duration:0.1250,ease:"none"},25.0417);
+      tl.fromTo("#s14-p-cam",{scale:0.8500,x:55},{scale:0.8585,x:55,duration:0.4167,ease:"none",immediateRender:false},25.1667);
+      tl.fromTo("#s14-p-cam",{scale:0.8882,x:55},{scale:0.8971,x:55,duration:0.4167,ease:"none",immediateRender:false},25.5833);
+      tl.set("#s14-p-lit",{opacity:0},25.041666666666668);
+      tl.set("#s14-p-lit",{opacity:1},25.1667);
+      tl.set("#s14-p-lit",{opacity:0},25.5833);
+      tl.fromTo("#s14-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},25.041666666666668);
+      tl.fromTo("#s14-l0 .ink .ch",{x:function(i){return (i-3.0)*29.61;}},{x:0,duration:0.75,ease:"expo.out"},25.041666666666668);
+      tl.fromTo("#s14-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},25.041666666666668);
+      tl.fromTo("#s14 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.583,ease:"none"},25.2500);
+      tl.fromTo("#s15-p-cam",{scale:0.9156,x:60},{scale:0.9248,x:60,duration:0.4167,ease:"none"},26.0000);
+      tl.fromTo("#s15-p-cam",{scale:0.9492,x:60},{scale:0.9587,x:60,duration:0.4167,ease:"none",immediateRender:false},26.4167);
+      tl.fromTo("#s15-p-cam",{scale:0.8400,x:60},{scale:0.8484,x:60,duration:0.4167,ease:"none",immediateRender:false},26.8333);
+      tl.fromTo("#s15-p-cam",{scale:0.8778,x:60},{scale:0.8866,x:60,duration:0.4167,ease:"none",immediateRender:false},27.2500);
+      tl.fromTo("#s15-p-cam",{scale:0.9156,x:60},{scale:0.9248,x:60,duration:0.4167,ease:"none",immediateRender:false},27.6667);
+      tl.fromTo("#s15-p-cam",{scale:0.9492,x:60},{scale:0.9587,x:60,duration:0.3750,ease:"none",immediateRender:false},28.0833);
+      tl.fromTo("#s15-p-cam",{scale:0.8400,x:60},{scale:0.8484,x:60,duration:0.4167,ease:"none",immediateRender:false},28.4583);
+      tl.fromTo("#s15-p-cam",{scale:0.8778,x:60},{scale:0.8866,x:60,duration:0.2917,ease:"none",immediateRender:false},28.8750);
+      tl.set("#s15-p-lit",{opacity:1},26.0);
+      tl.set("#s15-p-lit",{opacity:0},26.4167);
+      tl.set("#s15-p-lit",{opacity:1},26.8333);
+      tl.set("#s15-p-lit",{opacity:0},27.2500);
+      tl.set("#s15-p-lit",{opacity:1},27.6667);
+      tl.set("#s15-p-lit",{opacity:0},28.0833);
+      tl.set("#s15-p-lit",{opacity:1},28.4583);
+      tl.set("#s15-p-lit",{opacity:0},28.8750);
+      tl.fromTo("#s15-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},26.0);
+      tl.fromTo("#s15-l0 .ink .ch",{x:function(i){return (i-4.0)*22.23;}},{x:0,duration:0.75,ease:"expo.out"},26.0);
+      tl.fromTo("#s15-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},26.0);
+      tl.fromTo("#s16-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},29.166666666666668);
+      tl.fromTo("#s16-l0 .ink .ch",{x:function(i){return (i-6.5)*18.46;}},{x:0,duration:0.75,ease:"expo.out"},29.166666666666668);
+      tl.fromTo("#s16-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},29.166666666666668);
+      tl.set("#s16-b",{y:-21},29.7083);
+      tl.set("#s16-b",{y:0},30.1250);
+      tl.set("#s16-b",{y:-21},30.5417);
+      tl.fromTo("#s17-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},30.625);
+      tl.fromTo("#s17-l0 .ink .ch",{x:function(i){return (i-4.0)*30.06;}},{x:0,duration:0.75,ease:"expo.out"},30.625);
+      tl.fromTo("#s17-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},30.625);
+      tl.set("#s17-b",{y:0},30.9583);
+      tl.set("#s17-b",{y:21},31.3750);
+      tl.set("#s17-b",{y:0},31.7917);
+      tl.fromTo("#s18-b",{scaleX:1.25,scaleY:1.15,filter:"blur(24px)"},{scaleX:1,scaleY:1,filter:"blur(0px)",duration:0.3,ease:"expo.out"},32.208333333333336);
+      (function(){var o={v:338417630552000};tl.to(o,{v:338417630552000+2.42*1300000,duration:2.417,ease:"none",onUpdate:function(){document.getElementById("counter").textContent="$"+Math.round(o.v).toLocaleString("en-US");}},32.208333333333336);})();
+      tl.fromTo("#eye0-0-i",{x:-10.39},{x:14,duration:0.8333,ease:"none"},23.083333333333332);
+      tl.fromTo("#eye0-1-i",{x:-4.29},{x:14,duration:0.6250,ease:"none"},23.291666666666668);
+      tl.fromTo("#eye0-2-i",{x:1.80},{x:14,duration:0.4167,ease:"none"},23.5);
+      tl.fromTo("#eye1-0-i",{scale:1.03,x:-18},{scale:1.06,x:18,duration:0.9167,ease:"none"},24.125);
+      tl.fromTo("#eye1-1-i",{scale:1.03,x:18},{scale:1.06,x:-18,duration:0.7083,ease:"none"},24.333333333333332);
+      tl.fromTo("#eye1-2-i",{scale:1.03,x:-18},{scale:1.06,x:18,duration:0.5000,ease:"none"},24.541666666666668);
+      tl.set({}, {}, 34.625);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
