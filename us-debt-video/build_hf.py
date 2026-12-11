@@ -20,7 +20,7 @@ FPS = 24
 END = math.floor(79.6 * FPS) / FPS
 INK = "#14000a"
 SHINE = {"UNPATRIOTIC", "THREAT", "OUR DEBT", "> DEFENSE", "100 DAYS", "SURPLUS", "INTEREST"}
-ZOOM = [1.0, 1.045, 1.084, 1.13]  # per-beat punch levels inside a bar
+ZOOM = [1.0, 1.075, 1.15, 1.23]  # per-beat punch levels inside a bar
 FRAMES = [(1.00, 0), (1.14, -30), (1.06, 30), (1.20, -70), (1.03, -10)]  # person reframes: scale, x
 
 
@@ -102,7 +102,7 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
             t1 = min(e, fn(beat_time(k + 1)))
             z = sc * ZOOM[k % 4]
             ir = "" if t0 == s else ",immediateRender:false"
-            tweens.append(f'tl.fromTo("#{pid}-cam",{{scale:{z:.4f},x:{dx}}},{{scale:{z * 1.01:.4f},x:{dx},duration:{t1 - t0:.4f},ease:"none"{ir}}},{t0:.4f});')
+            tweens.append(f'tl.fromTo("#{pid}-cam",{{scale:{z:.4f},x:{dx}}},{{scale:{z * 1.018:.4f},x:{dx},duration:{t1 - t0:.4f},ease:"none"{ir}}},{t0:.4f});')
             k, t0 = k + 1, t1
         # light flips exactly on every beat of the music, with one global parity across cuts
         k = beat_index(s)
