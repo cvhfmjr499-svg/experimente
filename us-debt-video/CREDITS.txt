@@ -1,3 +1,13 @@
 Photos in assets/loc and hf/assets/broll/*_full|*_half.jpg: Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division (public domain).
 Portraits: official U.S. government portraits via Wikimedia Commons (public domain).
 Hi-res portraits in assets/hires: official U.S. government portraits via Wikimedia Commons (public domain).
+
+Alternate photos (v17, one different photo per scene; US government works, public domain, via Wikimedia Commons):
+- reagan2: Ronald_Reagan_1985_presidential_portrait_(3x4).jpg
+- clinton2: President_Clinton_talks_with_Col._Paul_Fletcher,_USAF.jpeg
+- bush2: George_W_Bush_Portrait_(3x4_close_cropped).jpg
+- obama2: Official_portrait_of_Barack_Obama.jpg (2009)
+- obama3: President_Barack_Obama.jpg (2012, Oval Office)
+- trump2: Official_Presidential_Portrait_of_President_Donald_J._Trump_(2025).jpg
+- biden2: Joe_Biden_official_portrait_2013.jpg
+- mullen2: Michael_Mullen,_CJCS,_official_photo_portrait,_2007.jpg

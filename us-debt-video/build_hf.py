@@ -34,6 +34,10 @@ BROLL_IMG = {2: "treasury_red.jpg", 39: "treasury_red.jpg"}
 EYES = [("reagan", "h", 20.64, 11), ("clinton", "h", 25.64, 14), ("bush", "h", 29.24, 17),
         ("obama", "v", 38.78, 23), ("trump", "h", 53.54, 31), ("biden", "v", 57.34, 34),
         ("mullen", "h", None, 25)]  # Mullen: over his name card, from its first beat
+# each person gets a different photo in each of their scenes (cycled per appearance)
+VARIANTS = {"trump": ["trump", "trump2"], "reagan": ["reagan", "reagan2"], "clinton": ["clinton", "clinton2"],
+            "bush": ["bush", "bush2"], "obama": ["obama", "obama2", "obama3"], "mullen": ["mullen", "mullen2"],
+            "biden": ["biden", "biden2"]}
 FRAMES = [(0.84, 60), (0.86, 50), (0.83, 70), (0.87, 40), (0.85, 55)]  # person reframes: scale, x
 
 
@@ -95,6 +99,7 @@ def lcg(seed):
 
 clips, tweens = [], []
 shot_no = 0
+seen = {}
 
 for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     s, e = scene_start(i), scene_end(i)
@@ -106,6 +111,10 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     if who:
         sc, dx = FRAMES[shot_no % len(FRAMES)]
         shot_no += 1
+        n = seen.get(who, 0)
+        seen[who] = n + 1
+        vs = VARIANTS.get(who, [who])
+        who = vs[n % len(vs)]
         pid = f"{sid}-p"
         clips.append(f'''      <div id="{pid}" class="clip person" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="{pid}-cam"><img class="plate" src="assets/people/{who}_dark.png" alt="" /><img class="plate" id="{pid}-lit" src="assets/people/{who}_lit.png" alt="" /></div>
