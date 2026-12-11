@@ -6,3 +6,17 @@ Photos:
   UK Government / Simon Dawson, via Wikimedia Commons (Open Government Licence / CC BY 2.0).
 Figures: world GDP ~ $110T+ (IMF), global debt > $300T (Institute of International Finance),
 US ~26 % and China ~17 % of world GDP (IMF), US tariffs 2025 at the highest level in nearly a century.
+
+Topical photos (v3, red duotone), via Wikimedia Commons:
+- globe: Blue_Marble_Eastern_Hemisphere_2022.jpg (NASA, public domain)
+- port: Shanghai-Yangshan-Port-Containers2013-01.JPG (Wikimedia Commons, CC BY-SA)
+- ship: CSCL_Globe_arriving_at_Felixstowe,_United_Kingdom.jpg (Wikimedia Commons, CC BY-SA)
+- nyse: New_York_Stock_Exchange_Facade_2015.jpg (Wikimedia Commons, CC BY-SA)
+- wallst: NewYorkStockExchangeWallStreetManhattan.jpg (Wikimedia Commons, CC BY-SA)
+- shanghai: Shanghai_-_Pudong_-_Lujiazui.jpg (Wikimedia Commons, CC BY-SA)
+- greatwall: The_Great_Wall_of_China_at_Jinshanling-edit.jpg (Wikimedia Commons, CC BY-SA)
+- tariffboard: President_Trump_Participates_in_the_Make_America_Wealthy_Again_Event_(cropped).png (White House, public domain)
+- smoot: Smoot_and_Hawley_standing_together,_April_11,_1929.jpg (Library of Congress, public domain)
+- checkout: Supermarket_check_out.JPG (Wikimedia Commons, CC BY-SA)
+- trumpxi: President Donald Trump ... bilateral meeting with Chinese President Xi Jinping at Gimhae International Airport (54890737150).jpg (White House, public domain)
+Check each CC BY-SA file's author on its Commons page before publishing and credit them in the post.

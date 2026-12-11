@@ -32,7 +32,8 @@ BROLL_IMG = {2: "treasury_red.jpg", 39: "treasury_red.jpg"}
 # placed where the voice names the person: "January 1989. Reagan ...", "January 2001. Clinton ...":
 # strips start on the first beat after the spoken date ends and hold through the name card, up to the number.
 # (person, mode, end of the spoken date in the voice track, scene index of the number that follows)
-EYES = [("xi", "v", 22.96, 17), ("trump", "h", 24.00, 18)]  # "between them": Xi, then Trump ("a wall")
+NOCUT = {"globe", "trumpxi", "tariffboard"}  # photos that keep their full framing (people at the edges)
+EYES = [("xi", "v", 22.96, 17)]  # "between them": Xi eye columns
 # each person gets a different photo in each of their scenes (cycled per appearance)
 VARIANTS = {"trump": ["trump", "trump2"], "xi": ["xi"]}
 FRAMES = [(0.84, 60), (0.86, 50), (0.83, 70), (0.87, 40), (0.85, 55)]  # person reframes: scale, x
@@ -187,27 +188,30 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
         tweens.append(f'tl.fromTo("#{sid}-glare",{{xPercent:-160}},{{xPercent:260,duration:0.38,ease:"power1.inOut"}},{fr(s + 0.45):.4f});')
         continue
 
-    # ---- b-roll with source card
+    # ---- topical photo, full frame (red duotone), optional source card: text = "photo|source|headline"
     if kind == "broll":
-        src, head = text.split("|")
+        parts = text.split("|")
+        photo = parts[0]
+        card = len(parts) == 3
         cut = fn(beat_time(beat_index(s + min(1.0, dur * 0.45)) + 1))
-        if cut >= e - 0.2:
-            cut = fr(s + min(1.0, dur * 0.45))
+        if cut >= e - 0.2 or photo in NOCUT:
+            cut = e
+        card_html = (f'<div class="card" id="{sid}-card"><div class="src">{esc(parts[1])}</div><div class="head">{esc(parts[2])}</div><div class="glare" id="{sid}-glare"></div></div>') if card else ""
         clips.append(f'''      <div id="{sid}" class="clip broll" data-start="{s}" data-duration="{dur}" data-track-index="0" data-track-kind="graphics" style="z-index:1">
-        <div class="kb" id="{sid}-kb"><img src="assets/broll/{BROLL_IMG.get(i, "treasury_red.jpg")}" alt="" /></div>
-        <div class="card" id="{sid}-card"><div class="src">{esc(src)}</div><div class="head">{esc(head)}</div><div class="glare" id="{sid}-glare"></div></div>
+        <div class="kb" id="{sid}-kb"><img src="assets/broll/{photo}.jpg" alt="" /></div>
+        {card_html}
       </div>''')
         tweens.append(f'tl.fromTo("#{sid}-kb",{{scale:1.06,x:0,y:0}},{{scale:1.09,x:-20,duration:{cut - s:.4f},ease:"none"}},{s});')
-        # intra-shot cut to a tighter, lower framing
-        tweens.append(f'tl.fromTo("#{sid}-kb",{{scale:1.32,x:120,y:-90}},{{scale:1.36,x:100,y:-90,duration:{e - cut:.4f},ease:"none",immediateRender:false}},{cut});')
-        c0 = fr(s + 2 / FPS)
-        tweens.append(f'tl.fromTo("#{sid}-card",{{opacity:0.45,scale:1.18,rotation:-2.5,filter:"blur(6px)"}},{{opacity:1,scale:1,rotation:0,filter:"blur(0px)",duration:0.2,ease:"expo.out"}},{c0});')
-        # the picture jumps ~20 px up/down on every beat
+        if cut < e:  # intra-shot cut to a tighter framing (reference)
+            tweens.append(f'tl.fromTo("#{sid}-kb",{{scale:1.28,x:90,y:-60}},{{scale:1.32,x:70,y:-60,duration:{e - cut:.4f},ease:"none",immediateRender:false}},{cut});')
         k = beat_index(s) + 1
         while beat_time(k) < e - 0.5 / FPS:
             tweens.append(f'tl.set("#{sid}-kb img",{{y:{20 if k % 2 else 0}}},{fn(beat_time(k)):.4f});')
             k += 1
-        tweens.append(f'tl.fromTo("#{sid}-glare",{{xPercent:-160}},{{xPercent:260,duration:0.38,ease:"power1.inOut"}},{fr(s + 0.45):.4f});')
+        if card:
+            c0 = fr(s + 2 / FPS)
+            tweens.append(f'tl.fromTo("#{sid}-card",{{opacity:0.45,scale:1.18,rotation:-2.5,filter:"blur(6px)"}},{{opacity:1,scale:1,rotation:0,filter:"blur(0px)",duration:0.2,ease:"expo.out"}},{c0});')
+            tweens.append(f'tl.fromTo("#{sid}-glare",{{xPercent:-160}},{{xPercent:260,duration:0.38,ease:"power1.inOut"}},{fr(s + 0.45):.4f});')
         continue
 
     # ---- live counter
@@ -371,6 +375,7 @@ doc = f'''<!doctype html>
       .split .half.l {{ left: 0; }}
       .split .half.r {{ left: 960px; }}
       .split .cam {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 470px 1080px; }}
+      .broll .card {{ top: 690px; }}
       .card.pc {{ left: 960px; top: 300px; width: 640px; }}
       .cap {{ font-family: Inter, sans-serif; font-weight: 600; font-size: 34px; line-height: 1.25; color: #1e0006;
         -webkit-text-stroke: 0; margin-top: 70px; }}
