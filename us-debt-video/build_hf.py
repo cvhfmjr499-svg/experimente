@@ -20,7 +20,12 @@ FPS = 24
 END = math.floor(79.6 * FPS) / FPS
 INK = "#14000a"
 SHINE = {"UNPATRIOTIC", "THREAT", "OUR DEBT", "> DEFENSE", "100 DAYS", "SURPLUS", "INTEREST"}
-ZOOM = [1.0, 1.075, 1.15, 1.23]  # per-beat punch levels inside a bar
+ZOOM = [1.0, 1.055, 1.11, 1.17]  # per-beat punch levels inside a bar
+# more pictures, as in the reference: photo on the left half with the line on the right
+HALF = {1: "capitol", 9: "mall_dusk", 12: "treasury2", 15: "wallst", 18: "nyse_floor", 21: "capitol_aerial",
+        29: "whitehouse_aerial", 32: "nyse_floor2", 36: "treasury", 37: "pentagon", 40: "capitol"}
+ADD_PERSON = {5: "clinton"}  # a person behind a key word, like FAILLITE / CRISE in the reference
+BROLL_IMG = {2: "treasury_red.jpg", 39: "nyse_floor2_full.jpg"}
 FRAMES = [(1.00, 0), (1.14, -30), (1.06, 30), (1.20, -70), (1.03, -10)]  # person reframes: scale, x
 
 
@@ -63,11 +68,11 @@ def scene_end(i):
     return scene_start(i + 1) if i + 1 < len(SCENES) else END
 
 
-def font_size(kind, text, has_person):
+def font_size(kind, text, has_person, half=False):
     longest = max(len(l) for l in text.split("\n"))
     if kind == "name":
         return min(150, int(820 / (longest * 0.43)))
-    area = 1040 if has_person else 1560
+    area = 800 if half else (1040 if has_person else 1560)
     cap = 290 if has_person else 330
     return min(cap, int(area / (longest * 0.44)))
 
@@ -86,6 +91,7 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     s, e = scene_start(i), scene_end(i)
     dur = round(e - s, 4)
     sid = f"s{i:02d}"
+    who = who or ADD_PERSON.get(i)
 
     # ---- person: its own clip per line, reframed each time (hard cut), slow creep, 1-frame lit flips
     if who:
@@ -102,7 +108,7 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
             t1 = min(e, fn(beat_time(k + 1)))
             z = sc * ZOOM[k % 4]
             ir = "" if t0 == s else ",immediateRender:false"
-            tweens.append(f'tl.fromTo("#{pid}-cam",{{scale:{z:.4f},x:{dx}}},{{scale:{z * 1.018:.4f},x:{dx},duration:{t1 - t0:.4f},ease:"none"{ir}}},{t0:.4f});')
+            tweens.append(f'tl.fromTo("#{pid}-cam",{{scale:{z:.4f},x:{dx}}},{{scale:{z * 1.014:.4f},x:{dx},duration:{t1 - t0:.4f},ease:"none"{ir}}},{t0:.4f});')
             k, t0 = k + 1, t1
         # light flips exactly on every beat of the music, with one global parity across cuts
         k = beat_index(s)
@@ -119,7 +125,7 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
         if cut >= e - 0.2:
             cut = fr(s + min(1.0, dur * 0.45))
         clips.append(f'''      <div id="{sid}" class="clip broll" data-start="{s}" data-duration="{dur}" data-track-index="0" data-track-kind="graphics" style="z-index:1">
-        <div class="kb" id="{sid}-kb"><img src="assets/broll/treasury_red.jpg" alt="U.S. Treasury building" /></div>
+        <div class="kb" id="{sid}-kb"><img src="assets/broll/{BROLL_IMG.get(i, "treasury_red.jpg")}" alt="" /></div>
         <div class="card" id="{sid}-card"><div class="src">{esc(src)}</div><div class="head">{esc(head)}</div><div class="glare" id="{sid}-glare"></div></div>
       </div>''')
         tweens.append(f'tl.fromTo("#{sid}-kb",{{scale:1.06,x:0,y:0}},{{scale:1.09,x:-20,duration:{cut - s:.4f},ease:"none"}},{s});')
@@ -144,10 +150,22 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
         tweens.append(f'''(function(){{var o={{v:38400000000000}};tl.to(o,{{v:38400000000000+{dur:.2f}*1041000000,duration:{dur:.3f},ease:"none",onUpdate:function(){{document.getElementById("counter").textContent="$"+Math.round(o.v).toLocaleString("en-US");}}}},{s});}})();''')
         continue
 
+    # ---- photo on the left half (hard cut in, slow creep, jumps on the beat)
+    half = HALF.get(i)
+    if half:
+        clips.append(f'''      <div id="{sid}-ph" class="clip halfph" data-start="{s}" data-duration="{dur}" data-track-index="0" data-track-kind="graphics" style="z-index:1">
+        <div class="kb" id="{sid}-ph-kb"><img src="assets/broll/{half}_half.jpg" alt="" /></div>
+      </div>''')
+        tweens.append(f'tl.fromTo("#{sid}-ph-kb",{{scale:1.08,x:0}},{{scale:1.13,x:-14,duration:{dur},ease:"none"}},{s});')
+        k = beat_index(s) + 1
+        while beat_time(k) < e - 0.5 / FPS:
+            tweens.append(f'tl.set("#{sid}-ph-kb img",{{y:{20 if k % 2 else 0}}},{fn(beat_time(k)):.4f});')
+            k += 1
+
     # ---- a line of type
     has_p = who is not None
-    fs = font_size(kind, text, has_p)
-    cls = "name" if kind == "name" else ("right" if has_p else "center")
+    fs = font_size(kind, text, has_p, bool(half))
+    cls = "name" if kind == "name" else ("half" if half else ("right" if has_p else "center"))
     shine = text.startswith("$") or text in SHINE
     lines = []
     for li, line in enumerate(text.split("\n")):
@@ -160,7 +178,7 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     # lands whole: wide + heavily blurred on frame 1, sharp in 4 frames, settled in ~7, then still
     tweens.append(f'tl.fromTo("#{sid}-b",{{scaleX:1.24,scaleY:1.14}},{{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"}},{s});')
     tweens.append(f'tl.fromTo("#{sid}-b",{{filter:"blur(24px)"}},{{filter:"blur(0px)",duration:0.17,ease:"power2.out"}},{s});')
-    if not has_p and kind != "name":
+    if not has_p and not half and kind != "name":
         # text-only shots: the line steps ~21 px on every beat and back on the next
         d = 21 if i % 2 else -21
         k = beat_index(s) + 1
@@ -207,6 +225,11 @@ doc = f'''<!doctype html>
         -webkit-background-clip: text; background-clip: text; }}
       .block.center {{ left: 0; right: 0; top: 41%; text-align: center; }}
       .block.right {{ left: 720px; right: 90px; top: 41%; text-align: center; }}
+      .halfph {{ overflow: hidden; }}
+      .halfph .kb {{ position: absolute; left: 0; top: 0; width: 960px; height: 1080px; overflow: hidden; }}
+      .halfph .kb img {{ position: absolute; left: 0; top: -20px; width: 960px; height: 1120px; object-fit: cover; }}
+      .block.half {{ left: 980px; right: 60px; top: 41%; text-align: center; }}
+      .block.half .shine {{ text-align: center; }}
       .block.name {{ left: 1000px; right: 120px; top: 41%; text-align: left; transform-origin: 0% 45%; }}
       .block.center .shine, .block.right .shine {{ text-align: center; }}
       .cap {{ font-family: Inter, sans-serif; font-size: 28px; line-height: 1.3; color: {INK}; opacity: 0.85; margin-top: 22px; }}
