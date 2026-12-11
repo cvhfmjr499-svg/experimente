@@ -182,14 +182,14 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     # the letters stand apart and track in over ~8 frames (expo out); blur for 2-3 frames; caption is static.
     nmax = max(len(l) for l in text.split("\n"))
     ls0 = 0.061 * nmax / (nmax - 1) if nmax > 1 else 0
-    tweens.append(f'tl.fromTo("#{sid}-b .ln",{{scale:1.045}},{{scale:1,duration:0.36,ease:"expo.out"}},{s});')
+    tweens.append(f'tl.fromTo("#{sid}-b .ln",{{scale:1.045}},{{scale:1,duration:0.75,ease:"expo.out"}},{s});')
     if ls0:
         d = ls0 * fs  # px between neighbouring glyphs on frame 1
         for li, line in enumerate(text.split("\n")):
             n = len(line)
             c = 0 if kind == "name" else (n - 1) / 2
             for part in ("ink",):  # the sweep starts once the letters have (almost) settled
-                tweens.append(f'tl.fromTo("#{sid}-l{li} .{part} .ch",{{x:function(i){{return (i-{c})*{d:.2f};}}}},{{x:0,duration:0.36,ease:"expo.out"}},{s});')
+                tweens.append(f'tl.fromTo("#{sid}-l{li} .{part} .ch",{{x:function(i){{return (i-{c})*{d:.2f};}}}},{{x:0,duration:0.75,ease:"expo.out"}},{s});')
     tweens.append(f'tl.fromTo("#{sid}-b .ln",{{filter:"blur(18px)"}},{{filter:"blur(0px)",duration:0.13,ease:"power1.out"}},{s});')
     if not has_p and not half and kind != "name":
         # text-only shots: the line steps ~21 px on every beat and back on the next
