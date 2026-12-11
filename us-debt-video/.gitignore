@@ -1,2 +1,5 @@
 *.mp4
 *.wav
+__pycache__/
+.*.hf-transaction-*/
+work-*/
