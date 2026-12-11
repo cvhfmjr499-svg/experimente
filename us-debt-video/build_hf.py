@@ -28,8 +28,12 @@ BROLL_IMG = {2: "treasury_red.jpg", 39: "treasury_red.jpg"}
 # person framing measured from the reference: head ~400 px wide, head top ~190 px at the base zoom
 # eye close-up strips (newer t4ctix videos): one strip slams in on every beat until the frame is covered
 # only on the longer person shots, so the full frame of eyes is held for a while before the cut
-EYES = {4: ("trump", "h"), 5: ("clinton", "h"), 8: ("reagan", "h"), 20: ("obama", "v"),
-        25: ("mullen", "h"), 34: ("biden", "v")}
+# placed where the voice names the person: "January 1989. Reagan ...", "January 2001. Clinton ...":
+# strips start on the first beat after the spoken date ends and hold through the name card, up to the number.
+# (person, mode, end of the spoken date in the voice track, scene index of the number that follows)
+EYES = [("reagan", "h", 20.64, 11), ("clinton", "h", 25.64, 14), ("bush", "h", 29.24, 17),
+        ("obama", "v", 38.78, 23), ("trump", "h", 53.54, 31), ("biden", "v", 57.34, 34),
+        ("mullen", "h", None, 25)]  # Mullen: over his name card, from its first beat
 FRAMES = [(0.84, 60), (0.86, 50), (0.83, 70), (0.87, 40), (0.85, 55)]  # person reframes: scale, x
 
 
@@ -123,32 +127,6 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
             tweens.append(f'tl.set("#{pid}-lit",{{opacity:{1 if k % 2 == 0 else 0}}},{fn(beat_time(k)):.4f});')
             k += 1
 
-    # ---- eye strips over the person shot
-    if i in EYES:
-        who_e, mode = EYES[i]
-        order = [1, 0, 2] if mode == "h" else [0, 1, 2]  # columns: one face, left side first, then middle, then right
-        k = beat_index(s) + 1
-        for j, slot in enumerate(order):
-            t0 = fn(beat_time(k + j))
-            if t0 > e - 3 / FPS:
-                break
-            bid = f"{sid}-eye{j}"
-            if mode == "h":
-                box = f"left:0;top:{slot * 360}px;width:1920px;height:360px"
-                img = f"assets/eyes/{who_e}_h{slot}.jpg"
-            else:
-                box = f"left:{slot * 640}px;top:0;width:640px;height:1080px"
-                img = f"assets/eyes/{who_e}_v{slot}.jpg"
-            clips.append(f'''      <div id="{bid}" class="clip eyeband" data-start="{t0}" data-duration="{round(e - t0, 4)}" data-track-index="4" data-track-kind="graphics" style="z-index:7;{box}">
-        <img id="{bid}-i" src="{img}" alt="" />
-      </div>''')
-            if mode == "h":
-                d = 1 if j % 2 == 0 else -1
-                tweens.append(f'tl.fromTo("#{bid}-i",{{scale:1.03,x:{-18 * d}}},{{scale:1.06,x:{18 * d},duration:{e - t0:.4f},ease:"none"}},{t0});')
-            else:  # columns drift together on one clock, so the face stays joined at the seams
-                x0, x1 = -14 + 28 * (t0 - s) / dur, 14
-                tweens.append(f'tl.fromTo("#{bid}-i",{{x:{x0:.2f}}},{{x:{x1},duration:{e - t0:.4f},ease:"none"}},{t0});')
-
     # ---- b-roll with source card
     if kind == "broll":
         src, head = text.split("|")
@@ -234,6 +212,37 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
         sweep = min(0.9, max(0.3, n * 2 / FPS))
         if dur > 0.45:
             tweens.append(f'tl.fromTo("#{sid} .shine",{{backgroundPosition:"108% 0"}},{{backgroundPosition:"-8% 0",duration:{sweep:.3f},ease:"none"}},{fr(s + 5 / FPS):.4f});')
+
+# ---- eye strips (after the scene loop: they span scene cuts)
+for ei, (who_e, mode, after, nxt) in enumerate(EYES):
+    if after is None:  # over the scene's own length (Mullen's name card)
+        s, e = scene_start(nxt), scene_end(nxt)
+        k = beat_index(s) + 1
+    else:
+        s, e = after, scene_start(nxt)
+        k = beat_index(after + 1 / FPS) + 1
+    dur = e - s
+    order = [1, 0, 2] if mode == "h" else [0, 1, 2]  # columns: one face, left side first, then middle, then right
+    for j, slot in enumerate(order):
+        t0 = fn(beat_time(k + j))
+        if t0 > e - 3 / FPS:
+            break
+        bid = f"eye{ei}-{j}"
+        if mode == "h":
+            box = f"left:0;top:{slot * 360}px;width:1920px;height:360px"
+            img = f"assets/eyes/{who_e}_h{slot}.jpg"
+        else:
+            box = f"left:{slot * 640}px;top:0;width:640px;height:1080px"
+            img = f"assets/eyes/{who_e}_v{slot}.jpg"
+        clips.append(f'''      <div id="{bid}" class="clip eyeband" data-start="{t0}" data-duration="{round(e - t0, 4)}" data-track-index="4" data-track-kind="graphics" style="z-index:7;{box}">
+        <img id="{bid}-i" src="{img}" alt="" />
+      </div>''')
+        if mode == "h":
+            d = 1 if j % 2 == 0 else -1
+            tweens.append(f'tl.fromTo("#{bid}-i",{{scale:1.03,x:{-18 * d}}},{{scale:1.06,x:{18 * d},duration:{e - t0:.4f},ease:"none"}},{t0});')
+        else:  # columns drift together on one clock, so the face stays joined at the seams
+            x0 = -14 + 28 * (t0 - s) / dur
+            tweens.append(f'tl.fromTo("#{bid}-i",{{x:{x0:.2f}}},{{x:14,duration:{e - t0:.4f},ease:"none"}},{t0});')
 
 doc = f'''<!doctype html>
 <html lang="en" data-resolution="landscape">
