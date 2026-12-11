@@ -23,22 +23,25 @@
       .card .head { font-size: 30px; font-weight: 700; line-height: 1.22; }
       .card .glare { position: absolute; top: -40%; left: 0; width: 38%; height: 180%; transform: rotate(18deg);
         background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,235,240,0.45) 50%, rgba(255,255,255,0) 100%); }
-      .block { position: absolute; font-family: "Bebas Neue", sans-serif; color: #14000a; line-height: 0.9; transform-origin: 50% 45%; }
+      .block { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center;
+        font-family: "Bebas Neue", sans-serif; color: #14000a; line-height: 0.86; transform-origin: 50% 45%;
+        -webkit-text-stroke: 0.028em #14000a; paint-order: stroke fill; }
       .block .ln { position: relative; white-space: nowrap; }
       .block .shine { position: absolute; left: 0; top: 0; right: 0; color: transparent;
         background-image: linear-gradient(100deg, rgba(255,240,242,0) 42%, rgba(255,240,242,0.97) 50%, rgba(255,240,242,0) 58%);
         background-size: 260% 100%; background-repeat: no-repeat; background-position: 130% 0;
-        -webkit-background-clip: text; background-clip: text; }
-      .block.center { left: 0; right: 0; top: 41%; text-align: center; }
-      .block.right { left: 720px; right: 90px; top: 41%; text-align: center; }
+        -webkit-background-clip: text; background-clip: text; -webkit-text-stroke: 0; }
+      .block.center { left: 0; right: 0; text-align: center; padding-bottom: 10px; }
+      .block.right { left: 740px; right: 50px; text-align: center; padding-bottom: 170px; }
       .halfph { overflow: hidden; }
       .halfph .kb { position: absolute; left: 0; top: 0; width: 960px; height: 1080px; overflow: hidden; }
       .halfph .kb img { position: absolute; left: 0; top: -20px; width: 960px; height: 1120px; object-fit: cover; }
-      .block.half { left: 980px; right: 60px; top: 41%; text-align: center; }
+      .block.half { left: 980px; right: 60px; text-align: center; }
       .block.half .shine { text-align: center; }
-      .block.name { left: 1000px; right: 120px; top: 41%; text-align: left; transform-origin: 0% 45%; }
+      .block.name { left: 1010px; right: 60px; text-align: left; padding-bottom: 130px; transform-origin: 0% 45%; }
       .block.center .shine, .block.right .shine { text-align: center; }
-      .cap { font-family: Inter, sans-serif; font-size: 28px; line-height: 1.3; color: #14000a; opacity: 0.85; margin-top: 22px; }
+      .cap { font-family: Inter, sans-serif; font-weight: 600; font-size: 34px; line-height: 1.25; color: #1e0006;
+        -webkit-text-stroke: 0; margin-top: 70px; }
     </style>
   </head>
   <body>
@@ -48,246 +51,213 @@
         <div class="cam" id="s00-p-cam"><img class="plate" src="assets/people/trump_dark.png" alt="" /><img class="plate" id="s00-p-lit" src="assets/people/trump_lit.png" alt="" /></div>
       </div>
       <div id="s00" class="clip stage" data-start="0.0" data-duration="2.1667" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block right" id="s00-b" style="font-size:196px"><div class="ln"><span class="ink" data-layout-allow-occlusion>$38 TRILLION</span><span class="shine" id="s00-sh0" aria-hidden="true">$38 TRILLION</span></div><div class="cap">U.S. national debt</div></div>
-      </div>
-      <div id="s01-ph" class="clip halfph" data-start="2.1666666666666665" data-duration="2.4167" data-track-index="0" data-track-kind="graphics" style="z-index:1">
-        <div class="kb" id="s01-ph-kb"><img src="assets/broll/capitol_half.jpg" alt="" /></div>
+        <div class="block right" id="s00-b" style="font-size:243px"><div class="ln"><span class="ink" data-layout-allow-occlusion>$38 TRILLION</span><span class="shine" id="s00-sh0" aria-hidden="true">$38 TRILLION</span></div><div class="cap">U.S. national debt</div></div>
       </div>
       <div id="s01" class="clip stage" data-start="2.1666666666666665" data-duration="2.4167" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block half" id="s01-b" style="font-size:139px"><div class="ln"><span class="ink" data-layout-allow-occlusion>NATIONAL DEBT</span></div><div class="cap">total public debt outstanding</div></div>
+        <div class="block center" id="s01-b" style="font-size:303px"><div class="ln"><span class="ink" data-layout-allow-occlusion>NATIONAL DEBT</span></div><div class="cap">total public debt outstanding</div></div>
       </div>
       <div id="s02" class="clip broll" data-start="4.583333333333333" data-duration="3.0" data-track-index="0" data-track-kind="graphics" style="z-index:1">
         <div class="kb" id="s02-kb"><img src="assets/broll/treasury_red.jpg" alt="" /></div>
         <div class="card" id="s02-card"><div class="src">U.S. TREASURY  ·  FISCAL DATA</div><div class="head">Total public debt outstanding passes $38 trillion, October 2025</div><div class="glare" id="s02-glare"></div></div>
       </div>
       <div id="s03" class="clip stage" data-start="7.583333333333333" data-duration="1.875" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block center" id="s03-b" style="font-size:330px"><div class="ln"><span class="ink" data-layout-allow-occlusion>$112,000</span><span class="shine" id="s03-sh0" aria-hidden="true">$112,000</span></div><div class="cap">per American, roughly</div></div>
+        <div class="block center" id="s03-b" style="font-size:490px"><div class="ln"><span class="ink" data-layout-allow-occlusion>$112,000</span><span class="shine" id="s03-sh0" aria-hidden="true">$112,000</span></div><div class="cap">per American, roughly</div></div>
       </div>
       <div id="s04-p" class="clip person" data-start="9.458333333333334" data-duration="2.1667" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="s04-p-cam"><img class="plate" src="assets/people/trump_dark.png" alt="" /><img class="plate" id="s04-p-lit" src="assets/people/trump_lit.png" alt="" /></div>
       </div>
       <div id="s04" class="clip stage" data-start="9.458333333333334" data-duration="2.1667" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block right" id="s04-b" style="font-size:196px"><div class="ln"><span class="ink" data-layout-allow-occlusion>PER AMERICAN</span></div><div class="cap">about 340 million people</div></div>
+        <div class="block right" id="s04-b" style="font-size:243px"><div class="ln"><span class="ink" data-layout-allow-occlusion>PER AMERICAN</span></div><div class="cap">about 340 million people</div></div>
       </div>
       <div id="s05-p" class="clip person" data-start="11.625" data-duration="2.0833" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="s05-p-cam"><img class="plate" src="assets/people/clinton_dark.png" alt="" /><img class="plate" id="s05-p-lit" src="assets/people/clinton_lit.png" alt="" /></div>
       </div>
       <div id="s05" class="clip stage" data-start="11.625" data-duration="2.0833" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block right" id="s05-b" style="font-size:290px"><div class="ln"><span class="ink" data-layout-allow-occlusion>SURPLUS</span><span class="shine" id="s05-sh0" aria-hidden="true">SURPLUS</span></div><div class="cap">the last federal budget surplus</div></div>
+        <div class="block right" id="s05-b" style="font-size:416px"><div class="ln"><span class="ink" data-layout-allow-occlusion>SURPLUS</span><span class="shine" id="s05-sh0" aria-hidden="true">SURPLUS</span></div><div class="cap">the last federal budget surplus</div></div>
       </div>
       <div id="s06" class="clip stage" data-start="13.708333333333334" data-duration="1.5417" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block center" id="s06-b" style="font-size:330px"><div class="ln"><span class="ink" data-layout-allow-occlusion>2001</span></div><div class="cap">fiscal year 2001</div></div>
+        <div class="block center" id="s06-b" style="font-size:490px"><div class="ln"><span class="ink" data-layout-allow-occlusion>2001</span></div><div class="cap">fiscal year 2001</div></div>
       </div>
       <div id="s07" class="clip stage" data-start="15.25" data-duration="1.2083" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block center" id="s07-b" style="font-size:330px"><div class="ln"><span class="ink" data-layout-allow-occlusion>1981</span></div></div>
+        <div class="block center" id="s07-b" style="font-size:490px"><div class="ln"><span class="ink" data-layout-allow-occlusion>1981</span></div></div>
       </div>
       <div id="s08-p" class="clip person" data-start="16.458333333333332" data-duration="3.0417" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="s08-p-cam"><img class="plate" src="assets/people/reagan_dark.png" alt="" /><img class="plate" id="s08-p-lit" src="assets/people/reagan_lit.png" alt="" /></div>
       </div>
       <div id="s08" class="clip stage" data-start="16.458333333333332" data-duration="3.0417" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block right" id="s08-b" style="font-size:214px"><div class="ln"><span class="ink" data-layout-allow-occlusion>$1 TRILLION</span><span class="shine" id="s08-sh0" aria-hidden="true">$1 TRILLION</span></div><div class="cap">crossed for the first time, October 1981</div></div>
-      </div>
-      <div id="s09-ph" class="clip halfph" data-start="19.5" data-duration="1.9583" data-track-index="0" data-track-kind="graphics" style="z-index:1">
-        <div class="kb" id="s09-ph-kb"><img src="assets/broll/mall_dusk_half.jpg" alt="" /></div>
+        <div class="block right" id="s08-b" style="font-size:265px"><div class="ln"><span class="ink" data-layout-allow-occlusion>$1 TRILLION</span><span class="shine" id="s08-sh0" aria-hidden="true">$1 TRILLION</span></div><div class="cap">crossed for the first time, October 1981</div></div>
       </div>
       <div id="s09" class="clip stage" data-start="19.5" data-duration="1.9583" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block half" id="s09-b" style="font-size:151px"><div class="ln"><span class="ink" data-layout-allow-occlusion>JANUARY 1989</span></div></div>
+        <div class="block center" id="s09-b" style="font-size:328px"><div class="ln"><span class="ink" data-layout-allow-occlusion>JANUARY 1989</span></div></div>
       </div>
       <div id="s10-p" class="clip person" data-start="21.458333333333332" data-duration="0.7917" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="s10-p-cam"><img class="plate" src="assets/people/reagan_dark.png" alt="" /><img class="plate" id="s10-p-lit" src="assets/people/reagan_lit.png" alt="" /></div>
       </div>
       <div id="s10" class="clip stage" data-start="21.458333333333332" data-duration="0.7917" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block name" id="s10-b" style="font-size:150px"><div class="ln"><span class="ink" data-layout-allow-occlusion>RONALD</span></div><div class="ln"><span class="ink" data-layout-allow-occlusion>REAGAN</span></div><div class="cap">president, 1981-1989</div></div>
+        <div class="block name" id="s10-b" style="font-size:205px"><div class="ln"><span class="ink" data-layout-allow-occlusion>RONALD</span></div><div class="ln"><span class="ink" data-layout-allow-occlusion>REAGAN</span></div><div class="cap">president, 1981-1989</div></div>
       </div>
       <div id="s11-p" class="clip person" data-start="22.25" data-duration="2.0833" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="s11-p-cam"><img class="plate" src="assets/people/reagan_dark.png" alt="" /><img class="plate" id="s11-p-lit" src="assets/people/reagan_lit.png" alt="" /></div>
       </div>
       <div id="s11" class="clip stage" data-start="22.25" data-duration="2.0833" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block right" id="s11-b" style="font-size:290px"><div class="ln"><span class="ink" data-layout-allow-occlusion>$2.7T</span><span class="shine" id="s11-sh0" aria-hidden="true">$2.7T</span></div><div class="cap">January 1989</div></div>
-      </div>
-      <div id="s12-ph" class="clip halfph" data-start="24.333333333333332" data-duration="1.6667" data-track-index="0" data-track-kind="graphics" style="z-index:1">
-        <div class="kb" id="s12-ph-kb"><img src="assets/broll/treasury2_half.jpg" alt="" /></div>
+        <div class="block right" id="s11-b" style="font-size:520px"><div class="ln"><span class="ink" data-layout-allow-occlusion>$2.7T</span><span class="shine" id="s11-sh0" aria-hidden="true">$2.7T</span></div><div class="cap">January 1989</div></div>
       </div>
       <div id="s12" class="clip stage" data-start="24.333333333333332" data-duration="1.6667" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block half" id="s12-b" style="font-size:151px"><div class="ln"><span class="ink" data-layout-allow-occlusion>JANUARY 2001</span></div></div>
+        <div class="block center" id="s12-b" style="font-size:328px"><div class="ln"><span class="ink" data-layout-allow-occlusion>JANUARY 2001</span></div></div>
       </div>
       <div id="s13-p" class="clip person" data-start="26.0" data-duration="0.8333" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="s13-p-cam"><img class="plate" src="assets/people/clinton_dark.png" alt="" /><img class="plate" id="s13-p-lit" src="assets/people/clinton_lit.png" alt="" /></div>
       </div>
       <div id="s13" class="clip stage" data-start="26.0" data-duration="0.8333" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block name" id="s13-b" style="font-size:150px"><div class="ln"><span class="ink" data-layout-allow-occlusion>BILL</span></div><div class="ln"><span class="ink" data-layout-allow-occlusion>CLINTON</span></div><div class="cap">president, 1993-2001</div></div>
+        <div class="block name" id="s13-b" style="font-size:205px"><div class="ln"><span class="ink" data-layout-allow-occlusion>BILL</span></div><div class="ln"><span class="ink" data-layout-allow-occlusion>CLINTON</span></div><div class="cap">president, 1993-2001</div></div>
       </div>
       <div id="s14-p" class="clip person" data-start="26.833333333333332" data-duration="1.375" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="s14-p-cam"><img class="plate" src="assets/people/clinton_dark.png" alt="" /><img class="plate" id="s14-p-lit" src="assets/people/clinton_lit.png" alt="" /></div>
       </div>
       <div id="s14" class="clip stage" data-start="26.833333333333332" data-duration="1.375" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block right" id="s14-b" style="font-size:290px"><div class="ln"><span class="ink" data-layout-allow-occlusion>$5.7T</span><span class="shine" id="s14-sh0" aria-hidden="true">$5.7T</span></div><div class="cap">January 2001</div></div>
-      </div>
-      <div id="s15-ph" class="clip halfph" data-start="28.208333333333332" data-duration="1.7917" data-track-index="0" data-track-kind="graphics" style="z-index:1">
-        <div class="kb" id="s15-ph-kb"><img src="assets/broll/wallst_half.jpg" alt="" /></div>
+        <div class="block right" id="s14-b" style="font-size:520px"><div class="ln"><span class="ink" data-layout-allow-occlusion>$5.7T</span><span class="shine" id="s14-sh0" aria-hidden="true">$5.7T</span></div><div class="cap">January 2001</div></div>
       </div>
       <div id="s15" class="clip stage" data-start="28.208333333333332" data-duration="1.7917" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block half" id="s15-b" style="font-size:151px"><div class="ln"><span class="ink" data-layout-allow-occlusion>JANUARY 2009</span></div></div>
+        <div class="block center" id="s15-b" style="font-size:328px"><div class="ln"><span class="ink" data-layout-allow-occlusion>JANUARY 2009</span></div></div>
       </div>
       <div id="s16-p" class="clip person" data-start="30.0" data-duration="0.5417" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="s16-p-cam"><img class="plate" src="assets/people/bush_dark.png" alt="" /><img class="plate" id="s16-p-lit" src="assets/people/bush_lit.png" alt="" /></div>
       </div>
       <div id="s16" class="clip stage" data-start="30.0" data-duration="0.5417" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block name" id="s16-b" style="font-size:150px"><div class="ln"><span class="ink" data-layout-allow-occlusion>GEORGE W.</span></div><div class="ln"><span class="ink" data-layout-allow-occlusion>BUSH</span></div><div class="cap">president, 2001-2009</div></div>
+        <div class="block name" id="s16-b" style="font-size:205px"><div class="ln"><span class="ink" data-layout-allow-occlusion>GEORGE W.</span></div><div class="ln"><span class="ink" data-layout-allow-occlusion>BUSH</span></div><div class="cap">president, 2001-2009</div></div>
       </div>
       <div id="s17-p" class="clip person" data-start="30.541666666666668" data-duration="1.25" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="s17-p-cam"><img class="plate" src="assets/people/bush_dark.png" alt="" /><img class="plate" id="s17-p-lit" src="assets/people/bush_lit.png" alt="" /></div>
       </div>
       <div id="s17" class="clip stage" data-start="30.541666666666668" data-duration="1.25" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block right" id="s17-b" style="font-size:290px"><div class="ln"><span class="ink" data-layout-allow-occlusion>$10.6T</span><span class="shine" id="s17-sh0" aria-hidden="true">$10.6T</span></div><div class="cap">January 2009</div></div>
-      </div>
-      <div id="s18-ph" class="clip halfph" data-start="31.791666666666668" data-duration="1.8333" data-track-index="0" data-track-kind="graphics" style="z-index:1">
-        <div class="kb" id="s18-ph-kb"><img src="assets/broll/nyse_floor_half.jpg" alt="" /></div>
+        <div class="block right" id="s17-b" style="font-size:486px"><div class="ln"><span class="ink" data-layout-allow-occlusion>$10.6T</span><span class="shine" id="s17-sh0" aria-hidden="true">$10.6T</span></div><div class="cap">January 2009</div></div>
       </div>
       <div id="s18" class="clip stage" data-start="31.791666666666668" data-duration="1.8333" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block half" id="s18-b" style="font-size:330px"><div class="ln"><span class="ink" data-layout-allow-occlusion>2008</span></div></div>
+        <div class="block center" id="s18-b" style="font-size:490px"><div class="ln"><span class="ink" data-layout-allow-occlusion>2008</span></div></div>
       </div>
       <div id="s19-p" class="clip person" data-start="33.625" data-duration="1.2917" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="s19-p-cam"><img class="plate" src="assets/people/obama_dark.png" alt="" /><img class="plate" id="s19-p-lit" src="assets/people/obama_lit.png" alt="" /></div>
       </div>
       <div id="s19" class="clip stage" data-start="33.625" data-duration="1.2917" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block name" id="s19-b" style="font-size:150px"><div class="ln"><span class="ink" data-layout-allow-occlusion>BARACK</span></div><div class="ln"><span class="ink" data-layout-allow-occlusion>OBAMA</span></div><div class="cap">U.S. senator, July 2008</div></div>
+        <div class="block name" id="s19-b" style="font-size:205px"><div class="ln"><span class="ink" data-layout-allow-occlusion>BARACK</span></div><div class="ln"><span class="ink" data-layout-allow-occlusion>OBAMA</span></div><div class="cap">U.S. senator, July 2008</div></div>
       </div>
       <div id="s20-p" class="clip person" data-start="34.916666666666664" data-duration="2.75" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="s20-p-cam"><img class="plate" src="assets/people/obama_dark.png" alt="" /><img class="plate" id="s20-p-lit" src="assets/people/obama_lit.png" alt="" /></div>
       </div>
       <div id="s20" class="clip stage" data-start="34.916666666666664" data-duration="2.75" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block right" id="s20-b" style="font-size:214px"><div class="ln"><span class="ink" data-layout-allow-occlusion>UNPATRIOTIC</span><span class="shine" id="s20-sh0" aria-hidden="true">UNPATRIOTIC</span></div><div class="cap">on the debt added under George W. Bush</div></div>
-      </div>
-      <div id="s21-ph" class="clip halfph" data-start="37.666666666666664" data-duration="1.7917" data-track-index="0" data-track-kind="graphics" style="z-index:1">
-        <div class="kb" id="s21-ph-kb"><img src="assets/broll/capitol_aerial_half.jpg" alt="" /></div>
+        <div class="block right" id="s20-b" style="font-size:265px"><div class="ln"><span class="ink" data-layout-allow-occlusion>UNPATRIOTIC</span><span class="shine" id="s20-sh0" aria-hidden="true">UNPATRIOTIC</span></div><div class="cap">on the debt added under George W. Bush</div></div>
       </div>
       <div id="s21" class="clip stage" data-start="37.666666666666664" data-duration="1.7917" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block half" id="s21-b" style="font-size:151px"><div class="ln"><span class="ink" data-layout-allow-occlusion>JANUARY 2017</span></div></div>
+        <div class="block center" id="s21-b" style="font-size:328px"><div class="ln"><span class="ink" data-layout-allow-occlusion>JANUARY 2017</span></div></div>
       </div>
       <div id="s22-p" class="clip person" data-start="39.458333333333336" data-duration="1.4167" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="s22-p-cam"><img class="plate" src="assets/people/obama_dark.png" alt="" /><img class="plate" id="s22-p-lit" src="assets/people/obama_lit.png" alt="" /></div>
       </div>
       <div id="s22" class="clip stage" data-start="39.458333333333336" data-duration="1.4167" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block name" id="s22-b" style="font-size:150px"><div class="ln"><span class="ink" data-layout-allow-occlusion>BARACK</span></div><div class="ln"><span class="ink" data-layout-allow-occlusion>OBAMA</span></div><div class="cap">president, 2009-2017</div></div>
+        <div class="block name" id="s22-b" style="font-size:205px"><div class="ln"><span class="ink" data-layout-allow-occlusion>BARACK</span></div><div class="ln"><span class="ink" data-layout-allow-occlusion>OBAMA</span></div><div class="cap">president, 2009-2017</div></div>
       </div>
       <div id="s23-p" class="clip person" data-start="40.875" data-duration="1.5417" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="s23-p-cam"><img class="plate" src="assets/people/obama_dark.png" alt="" /><img class="plate" id="s23-p-lit" src="assets/people/obama_lit.png" alt="" /></div>
       </div>
       <div id="s23" class="clip stage" data-start="40.875" data-duration="1.5417" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block right" id="s23-b" style="font-size:290px"><div class="ln"><span class="ink" data-layout-allow-occlusion>$19.9T</span><span class="shine" id="s23-sh0" aria-hidden="true">$19.9T</span></div><div class="cap">January 2017</div></div>
+        <div class="block right" id="s23-b" style="font-size:486px"><div class="ln"><span class="ink" data-layout-allow-occlusion>$19.9T</span><span class="shine" id="s23-sh0" aria-hidden="true">$19.9T</span></div><div class="cap">January 2017</div></div>
       </div>
       <div id="s24" class="clip stage" data-start="42.416666666666664" data-duration="1.375" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block center" id="s24-b" style="font-size:330px"><div class="ln"><span class="ink" data-layout-allow-occlusion>2010</span></div></div>
+        <div class="block center" id="s24-b" style="font-size:490px"><div class="ln"><span class="ink" data-layout-allow-occlusion>2010</span></div></div>
       </div>
       <div id="s25-p" class="clip person" data-start="43.791666666666664" data-duration="3.5" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="s25-p-cam"><img class="plate" src="assets/people/mullen_dark.png" alt="" /><img class="plate" id="s25-p-lit" src="assets/people/mullen_lit.png" alt="" /></div>
       </div>
       <div id="s25" class="clip stage" data-start="43.791666666666664" data-duration="3.5" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block name" id="s25-b" style="font-size:150px"><div class="ln"><span class="ink" data-layout-allow-occlusion>MIKE</span></div><div class="ln"><span class="ink" data-layout-allow-occlusion>MULLEN</span></div><div class="cap">Chairman of the Joint Chiefs of Staff</div></div>
+        <div class="block name" id="s25-b" style="font-size:205px"><div class="ln"><span class="ink" data-layout-allow-occlusion>MIKE</span></div><div class="ln"><span class="ink" data-layout-allow-occlusion>MULLEN</span></div><div class="cap">Chairman of the Joint Chiefs of Staff</div></div>
       </div>
       <div id="s26-p" class="clip person" data-start="47.291666666666664" data-duration="2.4167" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="s26-p-cam"><img class="plate" src="assets/people/mullen_dark.png" alt="" /><img class="plate" id="s26-p-lit" src="assets/people/mullen_lit.png" alt="" /></div>
       </div>
       <div id="s26" class="clip stage" data-start="47.291666666666664" data-duration="2.4167" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block right" id="s26-b" style="font-size:290px"><div class="ln"><span class="ink" data-layout-allow-occlusion>THREAT</span><span class="shine" id="s26-sh0" aria-hidden="true">THREAT</span></div><div class="cap">“the most significant threat to our national security”</div></div>
+        <div class="block right" id="s26-b" style="font-size:486px"><div class="ln"><span class="ink" data-layout-allow-occlusion>THREAT</span><span class="shine" id="s26-sh0" aria-hidden="true">THREAT</span></div><div class="cap">“the most significant threat to our national security”</div></div>
       </div>
       <div id="s27-p" class="clip person" data-start="49.708333333333336" data-duration="1.375" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="s27-p-cam"><img class="plate" src="assets/people/mullen_dark.png" alt="" /><img class="plate" id="s27-p-lit" src="assets/people/mullen_lit.png" alt="" /></div>
       </div>
       <div id="s27" class="clip stage" data-start="49.708333333333336" data-duration="1.375" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block right" id="s27-b" style="font-size:290px"><div class="ln"><span class="ink" data-layout-allow-occlusion>OUR DEBT</span><span class="shine" id="s27-sh0" aria-hidden="true">OUR DEBT</span></div><div class="cap">Adm. Mike Mullen, 2010</div></div>
+        <div class="block right" id="s27-b" style="font-size:364px"><div class="ln"><span class="ink" data-layout-allow-occlusion>OUR DEBT</span><span class="shine" id="s27-sh0" aria-hidden="true">OUR DEBT</span></div><div class="cap">Adm. Mike Mullen, 2010</div></div>
       </div>
       <div id="s28" class="clip stage" data-start="51.083333333333336" data-duration="1.5" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block center" id="s28-b" style="font-size:330px"><div class="ln"><span class="ink" data-layout-allow-occlusion>COVID</span></div><div class="cap">2020</div></div>
-      </div>
-      <div id="s29-ph" class="clip halfph" data-start="52.583333333333336" data-duration="1.5417" data-track-index="0" data-track-kind="graphics" style="z-index:1">
-        <div class="kb" id="s29-ph-kb"><img src="assets/broll/whitehouse_aerial_half.jpg" alt="" /></div>
+        <div class="block center" id="s28-b" style="font-size:490px"><div class="ln"><span class="ink" data-layout-allow-occlusion>COVID</span></div><div class="cap">2020</div></div>
       </div>
       <div id="s29" class="clip stage" data-start="52.583333333333336" data-duration="1.5417" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block half" id="s29-b" style="font-size:151px"><div class="ln"><span class="ink" data-layout-allow-occlusion>JANUARY 2021</span></div></div>
+        <div class="block center" id="s29-b" style="font-size:328px"><div class="ln"><span class="ink" data-layout-allow-occlusion>JANUARY 2021</span></div></div>
       </div>
       <div id="s30-p" class="clip person" data-start="54.125" data-duration="0.625" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="s30-p-cam"><img class="plate" src="assets/people/trump_dark.png" alt="" /><img class="plate" id="s30-p-lit" src="assets/people/trump_lit.png" alt="" /></div>
       </div>
       <div id="s30" class="clip stage" data-start="54.125" data-duration="0.625" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block name" id="s30-b" style="font-size:150px"><div class="ln"><span class="ink" data-layout-allow-occlusion>DONALD</span></div><div class="ln"><span class="ink" data-layout-allow-occlusion>TRUMP</span></div><div class="cap">president, 2017-2021</div></div>
+        <div class="block name" id="s30-b" style="font-size:205px"><div class="ln"><span class="ink" data-layout-allow-occlusion>DONALD</span></div><div class="ln"><span class="ink" data-layout-allow-occlusion>TRUMP</span></div><div class="cap">president, 2017-2021</div></div>
       </div>
       <div id="s31-p" class="clip person" data-start="54.75" data-duration="1.5833" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="s31-p-cam"><img class="plate" src="assets/people/trump_dark.png" alt="" /><img class="plate" id="s31-p-lit" src="assets/people/trump_lit.png" alt="" /></div>
       </div>
       <div id="s31" class="clip stage" data-start="54.75" data-duration="1.5833" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block right" id="s31-b" style="font-size:290px"><div class="ln"><span class="ink" data-layout-allow-occlusion>$27.8T</span><span class="shine" id="s31-sh0" aria-hidden="true">$27.8T</span></div><div class="cap">January 2021</div></div>
-      </div>
-      <div id="s32-ph" class="clip halfph" data-start="56.333333333333336" data-duration="1.9167" data-track-index="0" data-track-kind="graphics" style="z-index:1">
-        <div class="kb" id="s32-ph-kb"><img src="assets/broll/nyse_floor2_half.jpg" alt="" /></div>
+        <div class="block right" id="s31-b" style="font-size:486px"><div class="ln"><span class="ink" data-layout-allow-occlusion>$27.8T</span><span class="shine" id="s31-sh0" aria-hidden="true">$27.8T</span></div><div class="cap">January 2021</div></div>
       </div>
       <div id="s32" class="clip stage" data-start="56.333333333333336" data-duration="1.9167" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block half" id="s32-b" style="font-size:151px"><div class="ln"><span class="ink" data-layout-allow-occlusion>JANUARY 2025</span></div></div>
+        <div class="block center" id="s32-b" style="font-size:328px"><div class="ln"><span class="ink" data-layout-allow-occlusion>JANUARY 2025</span></div></div>
       </div>
       <div id="s33-p" class="clip person" data-start="58.25" data-duration="0.4167" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="s33-p-cam"><img class="plate" src="assets/people/biden_dark.png" alt="" /><img class="plate" id="s33-p-lit" src="assets/people/biden_lit.png" alt="" /></div>
       </div>
       <div id="s33" class="clip stage" data-start="58.25" data-duration="0.4167" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block name" id="s33-b" style="font-size:150px"><div class="ln"><span class="ink" data-layout-allow-occlusion>JOE</span></div><div class="ln"><span class="ink" data-layout-allow-occlusion>BIDEN</span></div><div class="cap">president, 2021-2025</div></div>
+        <div class="block name" id="s33-b" style="font-size:205px"><div class="ln"><span class="ink" data-layout-allow-occlusion>JOE</span></div><div class="ln"><span class="ink" data-layout-allow-occlusion>BIDEN</span></div><div class="cap">president, 2021-2025</div></div>
       </div>
       <div id="s34-p" class="clip person" data-start="58.666666666666664" data-duration="1.875" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="s34-p-cam"><img class="plate" src="assets/people/biden_dark.png" alt="" /><img class="plate" id="s34-p-lit" src="assets/people/biden_lit.png" alt="" /></div>
       </div>
       <div id="s34" class="clip stage" data-start="58.666666666666664" data-duration="1.875" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block right" id="s34-b" style="font-size:290px"><div class="ln"><span class="ink" data-layout-allow-occlusion>$36.2T</span><span class="shine" id="s34-sh0" aria-hidden="true">$36.2T</span></div><div class="cap">January 2025</div></div>
+        <div class="block right" id="s34-b" style="font-size:486px"><div class="ln"><span class="ink" data-layout-allow-occlusion>$36.2T</span><span class="shine" id="s34-sh0" aria-hidden="true">$36.2T</span></div><div class="cap">January 2025</div></div>
       </div>
       <div id="s35" class="clip stage" data-start="60.541666666666664" data-duration="1.1667" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block center" id="s35-b" style="font-size:330px"><div class="ln"><span class="ink" data-layout-allow-occlusion>2024</span></div></div>
-      </div>
-      <div id="s36-ph" class="clip halfph" data-start="61.708333333333336" data-duration="2.25" data-track-index="0" data-track-kind="graphics" style="z-index:1">
-        <div class="kb" id="s36-ph-kb"><img src="assets/broll/treasury_half.jpg" alt="" /></div>
+        <div class="block center" id="s35-b" style="font-size:490px"><div class="ln"><span class="ink" data-layout-allow-occlusion>2024</span></div></div>
       </div>
       <div id="s36" class="clip stage" data-start="61.708333333333336" data-duration="2.25" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block half" id="s36-b" style="font-size:227px"><div class="ln"><span class="ink" data-layout-allow-occlusion>INTEREST</span><span class="shine" id="s36-sh0" aria-hidden="true">INTEREST</span></div><div class="cap">net interest on the debt</div></div>
-      </div>
-      <div id="s37-ph" class="clip halfph" data-start="63.958333333333336" data-duration="1.3333" data-track-index="0" data-track-kind="graphics" style="z-index:1">
-        <div class="kb" id="s37-ph-kb"><img src="assets/broll/pentagon_half.jpg" alt="" /></div>
+        <div class="block center" id="s36-b" style="font-size:490px"><div class="ln"><span class="ink" data-layout-allow-occlusion>INTEREST</span><span class="shine" id="s36-sh0" aria-hidden="true">INTEREST</span></div><div class="cap">net interest on the debt</div></div>
       </div>
       <div id="s37" class="clip stage" data-start="63.958333333333336" data-duration="1.3333" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block half" id="s37-b" style="font-size:202px"><div class="ln"><span class="ink" data-layout-allow-occlusion>&gt; DEFENSE</span><span class="shine" id="s37-sh0" aria-hidden="true">&gt; DEFENSE</span></div><div class="cap">more than the entire defense budget, fiscal year 2024</div></div>
+        <div class="block center" id="s37-b" style="font-size:438px"><div class="ln"><span class="ink" data-layout-allow-occlusion>&gt; DEFENSE</span><span class="shine" id="s37-sh0" aria-hidden="true">&gt; DEFENSE</span></div><div class="cap">more than the entire defense budget, fiscal year 2024</div></div>
       </div>
       <div id="s38" class="clip stage" data-start="65.29166666666667" data-duration="1.6667" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block center" id="s38-b" style="font-size:330px"><div class="ln"><span class="ink" data-layout-allow-occlusion>MAY 2025</span></div></div>
+        <div class="block center" id="s38-b" style="font-size:490px"><div class="ln"><span class="ink" data-layout-allow-occlusion>MAY 2025</span></div></div>
       </div>
       <div id="s39" class="clip broll" data-start="66.95833333333333" data-duration="3.9583" data-track-index="0" data-track-kind="graphics" style="z-index:1">
-        <div class="kb" id="s39-kb"><img src="assets/broll/nyse_floor2_full.jpg" alt="" /></div>
+        <div class="kb" id="s39-kb"><img src="assets/broll/treasury_red.jpg" alt="" /></div>
         <div class="card" id="s39-card"><div class="src">MOODY&#x27;S RATINGS  ·  MAY 16, 2025</div><div class="head">Moody&#x27;s downgrades the United States&#x27; long-term issuer rating to Aa1 from Aaa</div><div class="glare" id="s39-glare"></div></div>
       </div>
-      <div id="s40-ph" class="clip halfph" data-start="70.91666666666667" data-duration="1.8333" data-track-index="0" data-track-kind="graphics" style="z-index:1">
-        <div class="kb" id="s40-ph-kb"><img src="assets/broll/capitol_half.jpg" alt="" /></div>
-      </div>
       <div id="s40" class="clip stage" data-start="70.91666666666667" data-duration="1.8333" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block half" id="s40-b" style="font-size:151px"><div class="ln"><span class="ink" data-layout-allow-occlusion>OCTOBER 2025</span></div></div>
+        <div class="block center" id="s40-b" style="font-size:328px"><div class="ln"><span class="ink" data-layout-allow-occlusion>OCTOBER 2025</span></div></div>
       </div>
       <div id="s41-p" class="clip person" data-start="72.75" data-duration="1.6667" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="s41-p-cam"><img class="plate" src="assets/people/trump_dark.png" alt="" /><img class="plate" id="s41-p-lit" src="assets/people/trump_lit.png" alt="" /></div>
       </div>
       <div id="s41" class="clip stage" data-start="72.75" data-duration="1.6667" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block right" id="s41-b" style="font-size:196px"><div class="ln"><span class="ink" data-layout-allow-occlusion>$38 TRILLION</span><span class="shine" id="s41-sh0" aria-hidden="true">$38 TRILLION</span></div></div>
+        <div class="block right" id="s41-b" style="font-size:243px"><div class="ln"><span class="ink" data-layout-allow-occlusion>$38 TRILLION</span><span class="shine" id="s41-sh0" aria-hidden="true">$38 TRILLION</span></div></div>
       </div>
       <div id="s42" class="clip stage" data-start="74.41666666666667" data-duration="2.6667" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block center" id="s42-b" style="font-size:330px"><div class="ln"><span class="ink" data-layout-allow-occlusion>100 DAYS</span><span class="shine" id="s42-sh0" aria-hidden="true">100 DAYS</span></div><div class="cap">roughly one trillion more</div></div>
+        <div class="block center" id="s42-b" style="font-size:490px"><div class="ln"><span class="ink" data-layout-allow-occlusion>100 DAYS</span><span class="shine" id="s42-sh0" aria-hidden="true">100 DAYS</span></div><div class="cap">roughly one trillion more</div></div>
       </div>
       <div id="s43" class="clip stage" data-start="77.08333333333333" data-duration="2.5" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block center" id="s43-b"><div class="ln" style="font-size:190px"><span id="counter">$38,400,000,000,000</span></div><div class="cap">the clock is still running</div></div>
+        <div class="block center" id="s43-b"><div class="ln" style="font-size:200px"><span id="counter">$38,400,000,000,000</span></div><div class="cap">the clock is still running</div></div>
       </div>
       <audio id="voice" src="voice_lola.mp3" data-start="0" data-duration="78.76" data-track-index="5" data-volume="1"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#s00-p-cam",{scale:1.1700,x:0},{scale:1.1864,x:0,duration:0.3333,ease:"none"},0.0000);
-      tl.fromTo("#s00-p-cam",{scale:1.0000,x:0},{scale:1.0140,x:0,duration:0.4167,ease:"none",immediateRender:false},0.3333);
-      tl.fromTo("#s00-p-cam",{scale:1.0550,x:0},{scale:1.0698,x:0,duration:0.4167,ease:"none",immediateRender:false},0.7500);
-      tl.fromTo("#s00-p-cam",{scale:1.1100,x:0},{scale:1.1255,x:0,duration:0.4167,ease:"none",immediateRender:false},1.1667);
-      tl.fromTo("#s00-p-cam",{scale:1.1700,x:0},{scale:1.1864,x:0,duration:0.4167,ease:"none",immediateRender:false},1.5833);
-      tl.fromTo("#s00-p-cam",{scale:1.0000,x:0},{scale:1.0140,x:0,duration:0.1667,ease:"none",immediateRender:false},2.0000);
+      tl.fromTo("#s00-p-cam",{scale:0.9492,x:60},{scale:0.9587,x:60,duration:0.3333,ease:"none"},0.0000);
+      tl.fromTo("#s00-p-cam",{scale:0.8400,x:60},{scale:0.8484,x:60,duration:0.4167,ease:"none",immediateRender:false},0.3333);
+      tl.fromTo("#s00-p-cam",{scale:0.8778,x:60},{scale:0.8866,x:60,duration:0.4167,ease:"none",immediateRender:false},0.7500);
+      tl.fromTo("#s00-p-cam",{scale:0.9156,x:60},{scale:0.9248,x:60,duration:0.4167,ease:"none",immediateRender:false},1.1667);
+      tl.fromTo("#s00-p-cam",{scale:0.9492,x:60},{scale:0.9587,x:60,duration:0.4167,ease:"none",immediateRender:false},1.5833);
+      tl.fromTo("#s00-p-cam",{scale:0.8400,x:60},{scale:0.8484,x:60,duration:0.1667,ease:"none",immediateRender:false},2.0000);
       tl.set("#s00-p-lit",{opacity:0},0.0);
       tl.set("#s00-p-lit",{opacity:1},0.3333);
       tl.set("#s00-p-lit",{opacity:0},0.7500);
@@ -297,15 +267,13 @@
       tl.fromTo("#s00-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},0.0);
       tl.fromTo("#s00-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},0.0);
       tl.fromTo("#s00 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.900,ease:"none"},0.2083);
-      tl.fromTo("#s01-ph-kb",{scale:1.08,x:0},{scale:1.13,x:-14,duration:2.4167,ease:"none"},2.1666666666666665);
-      tl.set("#s01-ph-kb img",{y:20},2.4167);
-      tl.set("#s01-ph-kb img",{y:0},2.8333);
-      tl.set("#s01-ph-kb img",{y:20},3.2500);
-      tl.set("#s01-ph-kb img",{y:0},3.6667);
-      tl.set("#s01-ph-kb img",{y:20},4.0833);
-      tl.set("#s01-ph-kb img",{y:0},4.4583);
       tl.fromTo("#s01-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},2.1666666666666665);
       tl.fromTo("#s01-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},2.1666666666666665);
+      tl.set("#s01-b",{y:0},2.8333);
+      tl.set("#s01-b",{y:21},3.2500);
+      tl.set("#s01-b",{y:0},3.6667);
+      tl.set("#s01-b",{y:21},4.0833);
+      tl.set("#s01-b",{y:0},4.4583);
       tl.fromTo("#s02-kb",{scale:1.06,x:0,y:0},{scale:1.09,x:-20,duration:1.1250,ease:"none"},4.583333333333333);
       tl.fromTo("#s02-kb",{scale:1.32,x:120,y:-90},{scale:1.36,x:100,y:-90,duration:1.8750,ease:"none",immediateRender:false},5.708333333333333);
       tl.fromTo("#s02-card",{opacity:0.45,scale:1.18,rotation:-2.5,filter:"blur(6px)"},{opacity:1,scale:1,rotation:0,filter:"blur(0px)",duration:0.2,ease:"expo.out"},4.666666666666667);
@@ -323,12 +291,12 @@
       tl.set("#s03-b",{y:0},8.6250);
       tl.set("#s03-b",{y:21},9.0417);
       tl.fromTo("#s03 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.667,ease:"none"},7.7917);
-      tl.fromTo("#s04-p-cam",{scale:1.2654,x:-30},{scale:1.2831,x:-30,duration:0.4167,ease:"none"},9.4583);
-      tl.fromTo("#s04-p-cam",{scale:1.3338,x:-30},{scale:1.3525,x:-30,duration:0.3750,ease:"none",immediateRender:false},9.8750);
-      tl.fromTo("#s04-p-cam",{scale:1.1400,x:-30},{scale:1.1560,x:-30,duration:0.4167,ease:"none",immediateRender:false},10.2500);
-      tl.fromTo("#s04-p-cam",{scale:1.2027,x:-30},{scale:1.2195,x:-30,duration:0.4167,ease:"none",immediateRender:false},10.6667);
-      tl.fromTo("#s04-p-cam",{scale:1.2654,x:-30},{scale:1.2831,x:-30,duration:0.4167,ease:"none",immediateRender:false},11.0833);
-      tl.fromTo("#s04-p-cam",{scale:1.3338,x:-30},{scale:1.3525,x:-30,duration:0.1250,ease:"none",immediateRender:false},11.5000);
+      tl.fromTo("#s04-p-cam",{scale:0.9374,x:50},{scale:0.9468,x:50,duration:0.4167,ease:"none"},9.4583);
+      tl.fromTo("#s04-p-cam",{scale:0.9718,x:50},{scale:0.9815,x:50,duration:0.3750,ease:"none",immediateRender:false},9.8750);
+      tl.fromTo("#s04-p-cam",{scale:0.8600,x:50},{scale:0.8686,x:50,duration:0.4167,ease:"none",immediateRender:false},10.2500);
+      tl.fromTo("#s04-p-cam",{scale:0.8987,x:50},{scale:0.9077,x:50,duration:0.4167,ease:"none",immediateRender:false},10.6667);
+      tl.fromTo("#s04-p-cam",{scale:0.9374,x:50},{scale:0.9468,x:50,duration:0.4167,ease:"none",immediateRender:false},11.0833);
+      tl.fromTo("#s04-p-cam",{scale:0.9718,x:50},{scale:0.9815,x:50,duration:0.1250,ease:"none",immediateRender:false},11.5000);
       tl.set("#s04-p-lit",{opacity:1},9.458333333333334);
       tl.set("#s04-p-lit",{opacity:0},9.8750);
       tl.set("#s04-p-lit",{opacity:1},10.2500);
@@ -337,12 +305,12 @@
       tl.set("#s04-p-lit",{opacity:0},11.5000);
       tl.fromTo("#s04-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},9.458333333333334);
       tl.fromTo("#s04-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},9.458333333333334);
-      tl.fromTo("#s05-p-cam",{scale:1.2402,x:30},{scale:1.2576,x:30,duration:0.2917,ease:"none"},11.6250);
-      tl.fromTo("#s05-p-cam",{scale:1.0600,x:30},{scale:1.0748,x:30,duration:0.4167,ease:"none",immediateRender:false},11.9167);
-      tl.fromTo("#s05-p-cam",{scale:1.1183,x:30},{scale:1.1340,x:30,duration:0.4167,ease:"none",immediateRender:false},12.3333);
-      tl.fromTo("#s05-p-cam",{scale:1.1766,x:30},{scale:1.1931,x:30,duration:0.4167,ease:"none",immediateRender:false},12.7500);
-      tl.fromTo("#s05-p-cam",{scale:1.2402,x:30},{scale:1.2576,x:30,duration:0.4167,ease:"none",immediateRender:false},13.1667);
-      tl.fromTo("#s05-p-cam",{scale:1.0600,x:30},{scale:1.0748,x:30,duration:0.1250,ease:"none",immediateRender:false},13.5833);
+      tl.fromTo("#s05-p-cam",{scale:0.9379,x:70},{scale:0.9473,x:70,duration:0.2917,ease:"none"},11.6250);
+      tl.fromTo("#s05-p-cam",{scale:0.8300,x:70},{scale:0.8383,x:70,duration:0.4167,ease:"none",immediateRender:false},11.9167);
+      tl.fromTo("#s05-p-cam",{scale:0.8673,x:70},{scale:0.8760,x:70,duration:0.4167,ease:"none",immediateRender:false},12.3333);
+      tl.fromTo("#s05-p-cam",{scale:0.9047,x:70},{scale:0.9137,x:70,duration:0.4167,ease:"none",immediateRender:false},12.7500);
+      tl.fromTo("#s05-p-cam",{scale:0.9379,x:70},{scale:0.9473,x:70,duration:0.4167,ease:"none",immediateRender:false},13.1667);
+      tl.fromTo("#s05-p-cam",{scale:0.8300,x:70},{scale:0.8383,x:70,duration:0.1250,ease:"none",immediateRender:false},13.5833);
       tl.set("#s05-p-lit",{opacity:0},11.625);
       tl.set("#s05-p-lit",{opacity:1},11.9167);
       tl.set("#s05-p-lit",{opacity:0},12.3333);
@@ -361,15 +329,15 @@
       tl.fromTo("#s07-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},15.25);
       tl.set("#s07-b",{y:21},15.6667);
       tl.set("#s07-b",{y:0},16.0833);
-      tl.fromTo("#s08-p-cam",{scale:1.3320,x:-70},{scale:1.3506,x:-70,duration:0.0000,ease:"none"},16.4583);
-      tl.fromTo("#s08-p-cam",{scale:1.4040,x:-70},{scale:1.4237,x:-70,duration:0.4167,ease:"none"},16.4583);
-      tl.fromTo("#s08-p-cam",{scale:1.2000,x:-70},{scale:1.2168,x:-70,duration:0.4167,ease:"none",immediateRender:false},16.8750);
-      tl.fromTo("#s08-p-cam",{scale:1.2660,x:-70},{scale:1.2837,x:-70,duration:0.4167,ease:"none",immediateRender:false},17.2917);
-      tl.fromTo("#s08-p-cam",{scale:1.3320,x:-70},{scale:1.3506,x:-70,duration:0.4167,ease:"none",immediateRender:false},17.7083);
-      tl.fromTo("#s08-p-cam",{scale:1.4040,x:-70},{scale:1.4237,x:-70,duration:0.4167,ease:"none",immediateRender:false},18.1250);
-      tl.fromTo("#s08-p-cam",{scale:1.2000,x:-70},{scale:1.2168,x:-70,duration:0.4167,ease:"none",immediateRender:false},18.5417);
-      tl.fromTo("#s08-p-cam",{scale:1.2660,x:-70},{scale:1.2837,x:-70,duration:0.4167,ease:"none",immediateRender:false},18.9583);
-      tl.fromTo("#s08-p-cam",{scale:1.3320,x:-70},{scale:1.3506,x:-70,duration:0.1250,ease:"none",immediateRender:false},19.3750);
+      tl.fromTo("#s08-p-cam",{scale:0.9483,x:40},{scale:0.9578,x:40,duration:0.0000,ease:"none"},16.4583);
+      tl.fromTo("#s08-p-cam",{scale:0.9831,x:40},{scale:0.9929,x:40,duration:0.4167,ease:"none"},16.4583);
+      tl.fromTo("#s08-p-cam",{scale:0.8700,x:40},{scale:0.8787,x:40,duration:0.4167,ease:"none",immediateRender:false},16.8750);
+      tl.fromTo("#s08-p-cam",{scale:0.9091,x:40},{scale:0.9182,x:40,duration:0.4167,ease:"none",immediateRender:false},17.2917);
+      tl.fromTo("#s08-p-cam",{scale:0.9483,x:40},{scale:0.9578,x:40,duration:0.4167,ease:"none",immediateRender:false},17.7083);
+      tl.fromTo("#s08-p-cam",{scale:0.9831,x:40},{scale:0.9929,x:40,duration:0.4167,ease:"none",immediateRender:false},18.1250);
+      tl.fromTo("#s08-p-cam",{scale:0.8700,x:40},{scale:0.8787,x:40,duration:0.4167,ease:"none",immediateRender:false},18.5417);
+      tl.fromTo("#s08-p-cam",{scale:0.9091,x:40},{scale:0.9182,x:40,duration:0.4167,ease:"none",immediateRender:false},18.9583);
+      tl.fromTo("#s08-p-cam",{scale:0.9483,x:40},{scale:0.9578,x:40,duration:0.1250,ease:"none",immediateRender:false},19.3750);
       tl.set("#s08-p-lit",{opacity:1},16.458333333333332);
       tl.set("#s08-p-lit",{opacity:0},16.4583);
       tl.set("#s08-p-lit",{opacity:1},16.8750);
@@ -382,25 +350,24 @@
       tl.fromTo("#s08-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},16.458333333333332);
       tl.fromTo("#s08-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},16.458333333333332);
       tl.fromTo("#s08 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.900,ease:"none"},16.6667);
-      tl.fromTo("#s09-ph-kb",{scale:1.08,x:0},{scale:1.13,x:-14,duration:1.9583,ease:"none"},19.5);
-      tl.set("#s09-ph-kb img",{y:20},19.7917);
-      tl.set("#s09-ph-kb img",{y:0},20.2083);
-      tl.set("#s09-ph-kb img",{y:20},20.6250);
-      tl.set("#s09-ph-kb img",{y:0},21.0417);
       tl.fromTo("#s09-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},19.5);
       tl.fromTo("#s09-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},19.5);
-      tl.fromTo("#s10-p-cam",{scale:1.2051,x:-10},{scale:1.2220,x:-10,duration:0.4167,ease:"none"},21.4583);
-      tl.fromTo("#s10-p-cam",{scale:1.0300,x:-10},{scale:1.0444,x:-10,duration:0.3750,ease:"none",immediateRender:false},21.8750);
+      tl.set("#s09-b",{y:21},19.7917);
+      tl.set("#s09-b",{y:0},20.2083);
+      tl.set("#s09-b",{y:21},20.6250);
+      tl.set("#s09-b",{y:0},21.0417);
+      tl.fromTo("#s10-p-cam",{scale:0.9605,x:55},{scale:0.9701,x:55,duration:0.4167,ease:"none"},21.4583);
+      tl.fromTo("#s10-p-cam",{scale:0.8500,x:55},{scale:0.8585,x:55,duration:0.3750,ease:"none",immediateRender:false},21.8750);
       tl.set("#s10-p-lit",{opacity:0},21.458333333333332);
       tl.set("#s10-p-lit",{opacity:1},21.8750);
       tl.fromTo("#s10-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},21.458333333333332);
       tl.fromTo("#s10-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},21.458333333333332);
-      tl.fromTo("#s11-p-cam",{scale:1.0000,x:0},{scale:1.0140,x:0,duration:0.0000,ease:"none"},22.2500);
-      tl.fromTo("#s11-p-cam",{scale:1.0550,x:0},{scale:1.0698,x:0,duration:0.4167,ease:"none"},22.2500);
-      tl.fromTo("#s11-p-cam",{scale:1.1100,x:0},{scale:1.1255,x:0,duration:0.4167,ease:"none",immediateRender:false},22.6667);
-      tl.fromTo("#s11-p-cam",{scale:1.1700,x:0},{scale:1.1864,x:0,duration:0.4167,ease:"none",immediateRender:false},23.0833);
-      tl.fromTo("#s11-p-cam",{scale:1.0000,x:0},{scale:1.0140,x:0,duration:0.4167,ease:"none",immediateRender:false},23.5000);
-      tl.fromTo("#s11-p-cam",{scale:1.0550,x:0},{scale:1.0698,x:0,duration:0.4167,ease:"none",immediateRender:false},23.9167);
+      tl.fromTo("#s11-p-cam",{scale:0.8400,x:60},{scale:0.8484,x:60,duration:0.0000,ease:"none"},22.2500);
+      tl.fromTo("#s11-p-cam",{scale:0.8778,x:60},{scale:0.8866,x:60,duration:0.4167,ease:"none"},22.2500);
+      tl.fromTo("#s11-p-cam",{scale:0.9156,x:60},{scale:0.9248,x:60,duration:0.4167,ease:"none",immediateRender:false},22.6667);
+      tl.fromTo("#s11-p-cam",{scale:0.9492,x:60},{scale:0.9587,x:60,duration:0.4167,ease:"none",immediateRender:false},23.0833);
+      tl.fromTo("#s11-p-cam",{scale:0.8400,x:60},{scale:0.8484,x:60,duration:0.4167,ease:"none",immediateRender:false},23.5000);
+      tl.fromTo("#s11-p-cam",{scale:0.8778,x:60},{scale:0.8866,x:60,duration:0.4167,ease:"none",immediateRender:false},23.9167);
       tl.set("#s11-p-lit",{opacity:1},22.25);
       tl.set("#s11-p-lit",{opacity:0},22.2500);
       tl.set("#s11-p-lit",{opacity:1},22.6667);
@@ -410,23 +377,21 @@
       tl.fromTo("#s11-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},22.25);
       tl.fromTo("#s11-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},22.25);
       tl.fromTo("#s11 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.417,ease:"none"},22.4583);
-      tl.fromTo("#s12-ph-kb",{scale:1.08,x:0},{scale:1.13,x:-14,duration:1.6667,ease:"none"},24.333333333333332);
-      tl.set("#s12-ph-kb img",{y:0},24.3333);
-      tl.set("#s12-ph-kb img",{y:20},24.7500);
-      tl.set("#s12-ph-kb img",{y:0},25.1667);
-      tl.set("#s12-ph-kb img",{y:20},25.5833);
       tl.fromTo("#s12-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},24.333333333333332);
       tl.fromTo("#s12-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},24.333333333333332);
-      tl.fromTo("#s13-p-cam",{scale:1.2654,x:-30},{scale:1.2831,x:-30,duration:0.4167,ease:"none"},26.0000);
-      tl.fromTo("#s13-p-cam",{scale:1.3338,x:-30},{scale:1.3525,x:-30,duration:0.4167,ease:"none",immediateRender:false},26.4167);
+      tl.set("#s12-b",{y:-21},24.7500);
+      tl.set("#s12-b",{y:0},25.1667);
+      tl.set("#s12-b",{y:-21},25.5833);
+      tl.fromTo("#s13-p-cam",{scale:0.9374,x:50},{scale:0.9468,x:50,duration:0.4167,ease:"none"},26.0000);
+      tl.fromTo("#s13-p-cam",{scale:0.9718,x:50},{scale:0.9815,x:50,duration:0.4167,ease:"none",immediateRender:false},26.4167);
       tl.set("#s13-p-lit",{opacity:1},26.0);
       tl.set("#s13-p-lit",{opacity:0},26.4167);
       tl.fromTo("#s13-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},26.0);
       tl.fromTo("#s13-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},26.0);
-      tl.fromTo("#s14-p-cam",{scale:1.0600,x:30},{scale:1.0748,x:30,duration:0.4167,ease:"none"},26.8333);
-      tl.fromTo("#s14-p-cam",{scale:1.1183,x:30},{scale:1.1340,x:30,duration:0.4167,ease:"none",immediateRender:false},27.2500);
-      tl.fromTo("#s14-p-cam",{scale:1.1766,x:30},{scale:1.1931,x:30,duration:0.4167,ease:"none",immediateRender:false},27.6667);
-      tl.fromTo("#s14-p-cam",{scale:1.2402,x:30},{scale:1.2576,x:30,duration:0.1250,ease:"none",immediateRender:false},28.0833);
+      tl.fromTo("#s14-p-cam",{scale:0.8300,x:70},{scale:0.8383,x:70,duration:0.4167,ease:"none"},26.8333);
+      tl.fromTo("#s14-p-cam",{scale:0.8673,x:70},{scale:0.8760,x:70,duration:0.4167,ease:"none",immediateRender:false},27.2500);
+      tl.fromTo("#s14-p-cam",{scale:0.9047,x:70},{scale:0.9137,x:70,duration:0.4167,ease:"none",immediateRender:false},27.6667);
+      tl.fromTo("#s14-p-cam",{scale:0.9379,x:70},{scale:0.9473,x:70,duration:0.1250,ease:"none",immediateRender:false},28.0833);
       tl.set("#s14-p-lit",{opacity:1},26.833333333333332);
       tl.set("#s14-p-lit",{opacity:0},27.2500);
       tl.set("#s14-p-lit",{opacity:1},27.6667);
@@ -434,23 +399,22 @@
       tl.fromTo("#s14-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},26.833333333333332);
       tl.fromTo("#s14-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},26.833333333333332);
       tl.fromTo("#s14 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.417,ease:"none"},27.0417);
-      tl.fromTo("#s15-ph-kb",{scale:1.08,x:0},{scale:1.13,x:-14,duration:1.7917,ease:"none"},28.208333333333332);
-      tl.set("#s15-ph-kb img",{y:0},28.4583);
-      tl.set("#s15-ph-kb img",{y:20},28.8750);
-      tl.set("#s15-ph-kb img",{y:0},29.2917);
-      tl.set("#s15-ph-kb img",{y:20},29.7083);
       tl.fromTo("#s15-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},28.208333333333332);
       tl.fromTo("#s15-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},28.208333333333332);
-      tl.fromTo("#s16-p-cam",{scale:1.4040,x:-70},{scale:1.4237,x:-70,duration:0.1250,ease:"none"},30.0000);
-      tl.fromTo("#s16-p-cam",{scale:1.2000,x:-70},{scale:1.2168,x:-70,duration:0.4167,ease:"none",immediateRender:false},30.1250);
+      tl.set("#s15-b",{y:0},28.4583);
+      tl.set("#s15-b",{y:21},28.8750);
+      tl.set("#s15-b",{y:0},29.2917);
+      tl.set("#s15-b",{y:21},29.7083);
+      tl.fromTo("#s16-p-cam",{scale:0.9831,x:40},{scale:0.9929,x:40,duration:0.1250,ease:"none"},30.0000);
+      tl.fromTo("#s16-p-cam",{scale:0.8700,x:40},{scale:0.8787,x:40,duration:0.4167,ease:"none",immediateRender:false},30.1250);
       tl.set("#s16-p-lit",{opacity:0},30.0);
       tl.set("#s16-p-lit",{opacity:1},30.1250);
       tl.fromTo("#s16-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},30.0);
       tl.fromTo("#s16-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},30.0);
-      tl.fromTo("#s17-p-cam",{scale:1.0300,x:-10},{scale:1.0444,x:-10,duration:0.0000,ease:"none"},30.5417);
-      tl.fromTo("#s17-p-cam",{scale:1.0866,x:-10},{scale:1.1019,x:-10,duration:0.4167,ease:"none"},30.5417);
-      tl.fromTo("#s17-p-cam",{scale:1.1433,x:-10},{scale:1.1593,x:-10,duration:0.4167,ease:"none",immediateRender:false},30.9583);
-      tl.fromTo("#s17-p-cam",{scale:1.2051,x:-10},{scale:1.2220,x:-10,duration:0.4167,ease:"none",immediateRender:false},31.3750);
+      tl.fromTo("#s17-p-cam",{scale:0.8500,x:55},{scale:0.8585,x:55,duration:0.0000,ease:"none"},30.5417);
+      tl.fromTo("#s17-p-cam",{scale:0.8882,x:55},{scale:0.8971,x:55,duration:0.4167,ease:"none"},30.5417);
+      tl.fromTo("#s17-p-cam",{scale:0.9265,x:55},{scale:0.9358,x:55,duration:0.4167,ease:"none",immediateRender:false},30.9583);
+      tl.fromTo("#s17-p-cam",{scale:0.9605,x:55},{scale:0.9701,x:55,duration:0.4167,ease:"none",immediateRender:false},31.3750);
       tl.set("#s17-p-lit",{opacity:1},30.541666666666668);
       tl.set("#s17-p-lit",{opacity:0},30.5417);
       tl.set("#s17-p-lit",{opacity:1},30.9583);
@@ -458,31 +422,30 @@
       tl.fromTo("#s17-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},30.541666666666668);
       tl.fromTo("#s17-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},30.541666666666668);
       tl.fromTo("#s17 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.500,ease:"none"},30.7500);
-      tl.fromTo("#s18-ph-kb",{scale:1.08,x:0},{scale:1.13,x:-14,duration:1.8333,ease:"none"},31.791666666666668);
-      tl.set("#s18-ph-kb img",{y:20},32.2083);
-      tl.set("#s18-ph-kb img",{y:0},32.6250);
-      tl.set("#s18-ph-kb img",{y:20},33.0417);
-      tl.set("#s18-ph-kb img",{y:0},33.4583);
       tl.fromTo("#s18-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},31.791666666666668);
       tl.fromTo("#s18-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},31.791666666666668);
-      tl.fromTo("#s19-p-cam",{scale:1.0000,x:0},{scale:1.0140,x:0,duration:0.2500,ease:"none"},33.6250);
-      tl.fromTo("#s19-p-cam",{scale:1.0550,x:0},{scale:1.0698,x:0,duration:0.3750,ease:"none",immediateRender:false},33.8750);
-      tl.fromTo("#s19-p-cam",{scale:1.1100,x:0},{scale:1.1255,x:0,duration:0.4167,ease:"none",immediateRender:false},34.2500);
-      tl.fromTo("#s19-p-cam",{scale:1.1700,x:0},{scale:1.1864,x:0,duration:0.2500,ease:"none",immediateRender:false},34.6667);
+      tl.set("#s18-b",{y:-21},32.2083);
+      tl.set("#s18-b",{y:0},32.6250);
+      tl.set("#s18-b",{y:-21},33.0417);
+      tl.set("#s18-b",{y:0},33.4583);
+      tl.fromTo("#s19-p-cam",{scale:0.8400,x:60},{scale:0.8484,x:60,duration:0.2500,ease:"none"},33.6250);
+      tl.fromTo("#s19-p-cam",{scale:0.8778,x:60},{scale:0.8866,x:60,duration:0.3750,ease:"none",immediateRender:false},33.8750);
+      tl.fromTo("#s19-p-cam",{scale:0.9156,x:60},{scale:0.9248,x:60,duration:0.4167,ease:"none",immediateRender:false},34.2500);
+      tl.fromTo("#s19-p-cam",{scale:0.9492,x:60},{scale:0.9587,x:60,duration:0.2500,ease:"none",immediateRender:false},34.6667);
       tl.set("#s19-p-lit",{opacity:1},33.625);
       tl.set("#s19-p-lit",{opacity:0},33.8750);
       tl.set("#s19-p-lit",{opacity:1},34.2500);
       tl.set("#s19-p-lit",{opacity:0},34.6667);
       tl.fromTo("#s19-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},33.625);
       tl.fromTo("#s19-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},33.625);
-      tl.fromTo("#s20-p-cam",{scale:1.3338,x:-30},{scale:1.3525,x:-30,duration:0.1667,ease:"none"},34.9167);
-      tl.fromTo("#s20-p-cam",{scale:1.1400,x:-30},{scale:1.1560,x:-30,duration:0.4167,ease:"none",immediateRender:false},35.0833);
-      tl.fromTo("#s20-p-cam",{scale:1.2027,x:-30},{scale:1.2195,x:-30,duration:0.4167,ease:"none",immediateRender:false},35.5000);
-      tl.fromTo("#s20-p-cam",{scale:1.2654,x:-30},{scale:1.2831,x:-30,duration:0.4167,ease:"none",immediateRender:false},35.9167);
-      tl.fromTo("#s20-p-cam",{scale:1.3338,x:-30},{scale:1.3525,x:-30,duration:0.4167,ease:"none",immediateRender:false},36.3333);
-      tl.fromTo("#s20-p-cam",{scale:1.1400,x:-30},{scale:1.1560,x:-30,duration:0.4167,ease:"none",immediateRender:false},36.7500);
-      tl.fromTo("#s20-p-cam",{scale:1.2027,x:-30},{scale:1.2195,x:-30,duration:0.4167,ease:"none",immediateRender:false},37.1667);
-      tl.fromTo("#s20-p-cam",{scale:1.2654,x:-30},{scale:1.2831,x:-30,duration:0.0833,ease:"none",immediateRender:false},37.5833);
+      tl.fromTo("#s20-p-cam",{scale:0.9718,x:50},{scale:0.9815,x:50,duration:0.1667,ease:"none"},34.9167);
+      tl.fromTo("#s20-p-cam",{scale:0.8600,x:50},{scale:0.8686,x:50,duration:0.4167,ease:"none",immediateRender:false},35.0833);
+      tl.fromTo("#s20-p-cam",{scale:0.8987,x:50},{scale:0.9077,x:50,duration:0.4167,ease:"none",immediateRender:false},35.5000);
+      tl.fromTo("#s20-p-cam",{scale:0.9374,x:50},{scale:0.9468,x:50,duration:0.4167,ease:"none",immediateRender:false},35.9167);
+      tl.fromTo("#s20-p-cam",{scale:0.9718,x:50},{scale:0.9815,x:50,duration:0.4167,ease:"none",immediateRender:false},36.3333);
+      tl.fromTo("#s20-p-cam",{scale:0.8600,x:50},{scale:0.8686,x:50,duration:0.4167,ease:"none",immediateRender:false},36.7500);
+      tl.fromTo("#s20-p-cam",{scale:0.8987,x:50},{scale:0.9077,x:50,duration:0.4167,ease:"none",immediateRender:false},37.1667);
+      tl.fromTo("#s20-p-cam",{scale:0.9374,x:50},{scale:0.9468,x:50,duration:0.0833,ease:"none",immediateRender:false},37.5833);
       tl.set("#s20-p-lit",{opacity:0},34.916666666666664);
       tl.set("#s20-p-lit",{opacity:1},35.0833);
       tl.set("#s20-p-lit",{opacity:0},35.5000);
@@ -494,28 +457,27 @@
       tl.fromTo("#s20-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},34.916666666666664);
       tl.fromTo("#s20-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},34.916666666666664);
       tl.fromTo("#s20 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.900,ease:"none"},35.1250);
-      tl.fromTo("#s21-ph-kb",{scale:1.08,x:0},{scale:1.13,x:-14,duration:1.7917,ease:"none"},37.666666666666664);
-      tl.set("#s21-ph-kb img",{y:20},38.0000);
-      tl.set("#s21-ph-kb img",{y:0},38.4167);
-      tl.set("#s21-ph-kb img",{y:20},38.8333);
-      tl.set("#s21-ph-kb img",{y:0},39.2500);
       tl.fromTo("#s21-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},37.666666666666664);
       tl.fromTo("#s21-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},37.666666666666664);
-      tl.fromTo("#s22-p-cam",{scale:1.1766,x:30},{scale:1.1931,x:30,duration:0.2083,ease:"none"},39.4583);
-      tl.fromTo("#s22-p-cam",{scale:1.2402,x:30},{scale:1.2576,x:30,duration:0.4167,ease:"none",immediateRender:false},39.6667);
-      tl.fromTo("#s22-p-cam",{scale:1.0600,x:30},{scale:1.0748,x:30,duration:0.3750,ease:"none",immediateRender:false},40.0833);
-      tl.fromTo("#s22-p-cam",{scale:1.1183,x:30},{scale:1.1340,x:30,duration:0.4167,ease:"none",immediateRender:false},40.4583);
+      tl.set("#s21-b",{y:21},38.0000);
+      tl.set("#s21-b",{y:0},38.4167);
+      tl.set("#s21-b",{y:21},38.8333);
+      tl.set("#s21-b",{y:0},39.2500);
+      tl.fromTo("#s22-p-cam",{scale:0.9047,x:70},{scale:0.9137,x:70,duration:0.2083,ease:"none"},39.4583);
+      tl.fromTo("#s22-p-cam",{scale:0.9379,x:70},{scale:0.9473,x:70,duration:0.4167,ease:"none",immediateRender:false},39.6667);
+      tl.fromTo("#s22-p-cam",{scale:0.8300,x:70},{scale:0.8383,x:70,duration:0.3750,ease:"none",immediateRender:false},40.0833);
+      tl.fromTo("#s22-p-cam",{scale:0.8673,x:70},{scale:0.8760,x:70,duration:0.4167,ease:"none",immediateRender:false},40.4583);
       tl.set("#s22-p-lit",{opacity:1},39.458333333333336);
       tl.set("#s22-p-lit",{opacity:0},39.6667);
       tl.set("#s22-p-lit",{opacity:1},40.0833);
       tl.set("#s22-p-lit",{opacity:0},40.4583);
       tl.fromTo("#s22-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},39.458333333333336);
       tl.fromTo("#s22-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},39.458333333333336);
-      tl.fromTo("#s23-p-cam",{scale:1.2660,x:-70},{scale:1.2837,x:-70,duration:0.0000,ease:"none"},40.8750);
-      tl.fromTo("#s23-p-cam",{scale:1.3320,x:-70},{scale:1.3506,x:-70,duration:0.4167,ease:"none"},40.8750);
-      tl.fromTo("#s23-p-cam",{scale:1.4040,x:-70},{scale:1.4237,x:-70,duration:0.4167,ease:"none",immediateRender:false},41.2917);
-      tl.fromTo("#s23-p-cam",{scale:1.2000,x:-70},{scale:1.2168,x:-70,duration:0.4167,ease:"none",immediateRender:false},41.7083);
-      tl.fromTo("#s23-p-cam",{scale:1.2660,x:-70},{scale:1.2837,x:-70,duration:0.2917,ease:"none",immediateRender:false},42.1250);
+      tl.fromTo("#s23-p-cam",{scale:0.9091,x:40},{scale:0.9182,x:40,duration:0.0000,ease:"none"},40.8750);
+      tl.fromTo("#s23-p-cam",{scale:0.9483,x:40},{scale:0.9578,x:40,duration:0.4167,ease:"none"},40.8750);
+      tl.fromTo("#s23-p-cam",{scale:0.9831,x:40},{scale:0.9929,x:40,duration:0.4167,ease:"none",immediateRender:false},41.2917);
+      tl.fromTo("#s23-p-cam",{scale:0.8700,x:40},{scale:0.8787,x:40,duration:0.4167,ease:"none",immediateRender:false},41.7083);
+      tl.fromTo("#s23-p-cam",{scale:0.9091,x:40},{scale:0.9182,x:40,duration:0.2917,ease:"none",immediateRender:false},42.1250);
       tl.set("#s23-p-lit",{opacity:0},40.875);
       tl.set("#s23-p-lit",{opacity:1},40.8750);
       tl.set("#s23-p-lit",{opacity:0},41.2917);
@@ -528,15 +490,15 @@
       tl.fromTo("#s24-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},42.416666666666664);
       tl.set("#s24-b",{y:-21},42.9583);
       tl.set("#s24-b",{y:0},43.3750);
-      tl.fromTo("#s25-p-cam",{scale:1.0866,x:-10},{scale:1.1019,x:-10,duration:0.4167,ease:"none"},43.7917);
-      tl.fromTo("#s25-p-cam",{scale:1.1433,x:-10},{scale:1.1593,x:-10,duration:0.4167,ease:"none",immediateRender:false},44.2083);
-      tl.fromTo("#s25-p-cam",{scale:1.2051,x:-10},{scale:1.2220,x:-10,duration:0.4167,ease:"none",immediateRender:false},44.6250);
-      tl.fromTo("#s25-p-cam",{scale:1.0300,x:-10},{scale:1.0444,x:-10,duration:0.4167,ease:"none",immediateRender:false},45.0417);
-      tl.fromTo("#s25-p-cam",{scale:1.0866,x:-10},{scale:1.1019,x:-10,duration:0.4167,ease:"none",immediateRender:false},45.4583);
-      tl.fromTo("#s25-p-cam",{scale:1.1433,x:-10},{scale:1.1593,x:-10,duration:0.3750,ease:"none",immediateRender:false},45.8750);
-      tl.fromTo("#s25-p-cam",{scale:1.2051,x:-10},{scale:1.2220,x:-10,duration:0.4167,ease:"none",immediateRender:false},46.2500);
-      tl.fromTo("#s25-p-cam",{scale:1.0300,x:-10},{scale:1.0444,x:-10,duration:0.4167,ease:"none",immediateRender:false},46.6667);
-      tl.fromTo("#s25-p-cam",{scale:1.0866,x:-10},{scale:1.1019,x:-10,duration:0.2083,ease:"none",immediateRender:false},47.0833);
+      tl.fromTo("#s25-p-cam",{scale:0.8882,x:55},{scale:0.8971,x:55,duration:0.4167,ease:"none"},43.7917);
+      tl.fromTo("#s25-p-cam",{scale:0.9265,x:55},{scale:0.9358,x:55,duration:0.4167,ease:"none",immediateRender:false},44.2083);
+      tl.fromTo("#s25-p-cam",{scale:0.9605,x:55},{scale:0.9701,x:55,duration:0.4167,ease:"none",immediateRender:false},44.6250);
+      tl.fromTo("#s25-p-cam",{scale:0.8500,x:55},{scale:0.8585,x:55,duration:0.4167,ease:"none",immediateRender:false},45.0417);
+      tl.fromTo("#s25-p-cam",{scale:0.8882,x:55},{scale:0.8971,x:55,duration:0.4167,ease:"none",immediateRender:false},45.4583);
+      tl.fromTo("#s25-p-cam",{scale:0.9265,x:55},{scale:0.9358,x:55,duration:0.3750,ease:"none",immediateRender:false},45.8750);
+      tl.fromTo("#s25-p-cam",{scale:0.9605,x:55},{scale:0.9701,x:55,duration:0.4167,ease:"none",immediateRender:false},46.2500);
+      tl.fromTo("#s25-p-cam",{scale:0.8500,x:55},{scale:0.8585,x:55,duration:0.4167,ease:"none",immediateRender:false},46.6667);
+      tl.fromTo("#s25-p-cam",{scale:0.8882,x:55},{scale:0.8971,x:55,duration:0.2083,ease:"none",immediateRender:false},47.0833);
       tl.set("#s25-p-lit",{opacity:0},43.791666666666664);
       tl.set("#s25-p-lit",{opacity:1},44.2083);
       tl.set("#s25-p-lit",{opacity:0},44.6250);
@@ -548,13 +510,13 @@
       tl.set("#s25-p-lit",{opacity:0},47.0833);
       tl.fromTo("#s25-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},43.791666666666664);
       tl.fromTo("#s25-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},43.791666666666664);
-      tl.fromTo("#s26-p-cam",{scale:1.0550,x:0},{scale:1.0698,x:0,duration:0.2083,ease:"none"},47.2917);
-      tl.fromTo("#s26-p-cam",{scale:1.1100,x:0},{scale:1.1255,x:0,duration:0.4167,ease:"none",immediateRender:false},47.5000);
-      tl.fromTo("#s26-p-cam",{scale:1.1700,x:0},{scale:1.1864,x:0,duration:0.4167,ease:"none",immediateRender:false},47.9167);
-      tl.fromTo("#s26-p-cam",{scale:1.0000,x:0},{scale:1.0140,x:0,duration:0.4167,ease:"none",immediateRender:false},48.3333);
-      tl.fromTo("#s26-p-cam",{scale:1.0550,x:0},{scale:1.0698,x:0,duration:0.4167,ease:"none",immediateRender:false},48.7500);
-      tl.fromTo("#s26-p-cam",{scale:1.1100,x:0},{scale:1.1255,x:0,duration:0.4167,ease:"none",immediateRender:false},49.1667);
-      tl.fromTo("#s26-p-cam",{scale:1.1700,x:0},{scale:1.1864,x:0,duration:0.1250,ease:"none",immediateRender:false},49.5833);
+      tl.fromTo("#s26-p-cam",{scale:0.8778,x:60},{scale:0.8866,x:60,duration:0.2083,ease:"none"},47.2917);
+      tl.fromTo("#s26-p-cam",{scale:0.9156,x:60},{scale:0.9248,x:60,duration:0.4167,ease:"none",immediateRender:false},47.5000);
+      tl.fromTo("#s26-p-cam",{scale:0.9492,x:60},{scale:0.9587,x:60,duration:0.4167,ease:"none",immediateRender:false},47.9167);
+      tl.fromTo("#s26-p-cam",{scale:0.8400,x:60},{scale:0.8484,x:60,duration:0.4167,ease:"none",immediateRender:false},48.3333);
+      tl.fromTo("#s26-p-cam",{scale:0.8778,x:60},{scale:0.8866,x:60,duration:0.4167,ease:"none",immediateRender:false},48.7500);
+      tl.fromTo("#s26-p-cam",{scale:0.9156,x:60},{scale:0.9248,x:60,duration:0.4167,ease:"none",immediateRender:false},49.1667);
+      tl.fromTo("#s26-p-cam",{scale:0.9492,x:60},{scale:0.9587,x:60,duration:0.1250,ease:"none",immediateRender:false},49.5833);
       tl.set("#s26-p-lit",{opacity:0},47.291666666666664);
       tl.set("#s26-p-lit",{opacity:1},47.5000);
       tl.set("#s26-p-lit",{opacity:0},47.9167);
@@ -565,10 +527,10 @@
       tl.fromTo("#s26-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},47.291666666666664);
       tl.fromTo("#s26-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},47.291666666666664);
       tl.fromTo("#s26 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.500,ease:"none"},47.5000);
-      tl.fromTo("#s27-p-cam",{scale:1.3338,x:-30},{scale:1.3525,x:-30,duration:0.2917,ease:"none"},49.7083);
-      tl.fromTo("#s27-p-cam",{scale:1.1400,x:-30},{scale:1.1560,x:-30,duration:0.4167,ease:"none",immediateRender:false},50.0000);
-      tl.fromTo("#s27-p-cam",{scale:1.2027,x:-30},{scale:1.2195,x:-30,duration:0.4167,ease:"none",immediateRender:false},50.4167);
-      tl.fromTo("#s27-p-cam",{scale:1.2654,x:-30},{scale:1.2831,x:-30,duration:0.2500,ease:"none",immediateRender:false},50.8333);
+      tl.fromTo("#s27-p-cam",{scale:0.9718,x:50},{scale:0.9815,x:50,duration:0.2917,ease:"none"},49.7083);
+      tl.fromTo("#s27-p-cam",{scale:0.8600,x:50},{scale:0.8686,x:50,duration:0.4167,ease:"none",immediateRender:false},50.0000);
+      tl.fromTo("#s27-p-cam",{scale:0.8987,x:50},{scale:0.9077,x:50,duration:0.4167,ease:"none",immediateRender:false},50.4167);
+      tl.fromTo("#s27-p-cam",{scale:0.9374,x:50},{scale:0.9468,x:50,duration:0.2500,ease:"none",immediateRender:false},50.8333);
       tl.set("#s27-p-lit",{opacity:0},49.708333333333336);
       tl.set("#s27-p-lit",{opacity:1},50.0000);
       tl.set("#s27-p-lit",{opacity:0},50.4167);
@@ -581,25 +543,24 @@
       tl.set("#s28-b",{y:0},51.6667);
       tl.set("#s28-b",{y:-21},52.0833);
       tl.set("#s28-b",{y:0},52.4583);
-      tl.fromTo("#s29-ph-kb",{scale:1.08,x:0},{scale:1.13,x:-14,duration:1.5417,ease:"none"},52.583333333333336);
-      tl.set("#s29-ph-kb img",{y:20},52.8750);
-      tl.set("#s29-ph-kb img",{y:0},53.2917);
-      tl.set("#s29-ph-kb img",{y:20},53.7083);
       tl.fromTo("#s29-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},52.583333333333336);
       tl.fromTo("#s29-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},52.583333333333336);
-      tl.fromTo("#s30-p-cam",{scale:1.1183,x:30},{scale:1.1340,x:30,duration:0.0000,ease:"none"},54.1250);
-      tl.fromTo("#s30-p-cam",{scale:1.1766,x:30},{scale:1.1931,x:30,duration:0.4167,ease:"none"},54.1250);
-      tl.fromTo("#s30-p-cam",{scale:1.2402,x:30},{scale:1.2576,x:30,duration:0.2083,ease:"none",immediateRender:false},54.5417);
+      tl.set("#s29-b",{y:21},52.8750);
+      tl.set("#s29-b",{y:0},53.2917);
+      tl.set("#s29-b",{y:21},53.7083);
+      tl.fromTo("#s30-p-cam",{scale:0.8673,x:70},{scale:0.8760,x:70,duration:0.0000,ease:"none"},54.1250);
+      tl.fromTo("#s30-p-cam",{scale:0.9047,x:70},{scale:0.9137,x:70,duration:0.4167,ease:"none"},54.1250);
+      tl.fromTo("#s30-p-cam",{scale:0.9379,x:70},{scale:0.9473,x:70,duration:0.2083,ease:"none",immediateRender:false},54.5417);
       tl.set("#s30-p-lit",{opacity:0},54.125);
       tl.set("#s30-p-lit",{opacity:1},54.1250);
       tl.set("#s30-p-lit",{opacity:0},54.5417);
       tl.fromTo("#s30-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},54.125);
       tl.fromTo("#s30-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},54.125);
-      tl.fromTo("#s31-p-cam",{scale:1.4040,x:-70},{scale:1.4237,x:-70,duration:0.2083,ease:"none"},54.7500);
-      tl.fromTo("#s31-p-cam",{scale:1.2000,x:-70},{scale:1.2168,x:-70,duration:0.4167,ease:"none",immediateRender:false},54.9583);
-      tl.fromTo("#s31-p-cam",{scale:1.2660,x:-70},{scale:1.2837,x:-70,duration:0.4167,ease:"none",immediateRender:false},55.3750);
-      tl.fromTo("#s31-p-cam",{scale:1.3320,x:-70},{scale:1.3506,x:-70,duration:0.4167,ease:"none",immediateRender:false},55.7917);
-      tl.fromTo("#s31-p-cam",{scale:1.4040,x:-70},{scale:1.4237,x:-70,duration:0.1250,ease:"none",immediateRender:false},56.2083);
+      tl.fromTo("#s31-p-cam",{scale:0.9831,x:40},{scale:0.9929,x:40,duration:0.2083,ease:"none"},54.7500);
+      tl.fromTo("#s31-p-cam",{scale:0.8700,x:40},{scale:0.8787,x:40,duration:0.4167,ease:"none",immediateRender:false},54.9583);
+      tl.fromTo("#s31-p-cam",{scale:0.9091,x:40},{scale:0.9182,x:40,duration:0.4167,ease:"none",immediateRender:false},55.3750);
+      tl.fromTo("#s31-p-cam",{scale:0.9483,x:40},{scale:0.9578,x:40,duration:0.4167,ease:"none",immediateRender:false},55.7917);
+      tl.fromTo("#s31-p-cam",{scale:0.9831,x:40},{scale:0.9929,x:40,duration:0.1250,ease:"none",immediateRender:false},56.2083);
       tl.set("#s31-p-lit",{opacity:0},54.75);
       tl.set("#s31-p-lit",{opacity:1},54.9583);
       tl.set("#s31-p-lit",{opacity:0},55.3750);
@@ -608,25 +569,24 @@
       tl.fromTo("#s31-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},54.75);
       tl.fromTo("#s31-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},54.75);
       tl.fromTo("#s31 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.500,ease:"none"},54.9583);
-      tl.fromTo("#s32-ph-kb",{scale:1.08,x:0},{scale:1.13,x:-14,duration:1.9167,ease:"none"},56.333333333333336);
-      tl.set("#s32-ph-kb img",{y:0},56.6250);
-      tl.set("#s32-ph-kb img",{y:20},57.0417);
-      tl.set("#s32-ph-kb img",{y:0},57.4583);
-      tl.set("#s32-ph-kb img",{y:20},57.8750);
       tl.fromTo("#s32-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},56.333333333333336);
       tl.fromTo("#s32-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},56.333333333333336);
-      tl.fromTo("#s33-p-cam",{scale:1.2051,x:-10},{scale:1.2220,x:-10,duration:0.0000,ease:"none"},58.2500);
-      tl.fromTo("#s33-p-cam",{scale:1.0300,x:-10},{scale:1.0444,x:-10,duration:0.4167,ease:"none"},58.2500);
+      tl.set("#s32-b",{y:0},56.6250);
+      tl.set("#s32-b",{y:-21},57.0417);
+      tl.set("#s32-b",{y:0},57.4583);
+      tl.set("#s32-b",{y:-21},57.8750);
+      tl.fromTo("#s33-p-cam",{scale:0.9605,x:55},{scale:0.9701,x:55,duration:0.0000,ease:"none"},58.2500);
+      tl.fromTo("#s33-p-cam",{scale:0.8500,x:55},{scale:0.8585,x:55,duration:0.4167,ease:"none"},58.2500);
       tl.set("#s33-p-lit",{opacity:0},58.25);
       tl.set("#s33-p-lit",{opacity:1},58.2500);
       tl.fromTo("#s33-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},58.25);
       tl.fromTo("#s33-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},58.25);
-      tl.fromTo("#s34-p-cam",{scale:1.0000,x:0},{scale:1.0140,x:0,duration:0.0000,ease:"none"},58.6667);
-      tl.fromTo("#s34-p-cam",{scale:1.0550,x:0},{scale:1.0698,x:0,duration:0.4167,ease:"none"},58.6667);
-      tl.fromTo("#s34-p-cam",{scale:1.1100,x:0},{scale:1.1255,x:0,duration:0.4167,ease:"none",immediateRender:false},59.0833);
-      tl.fromTo("#s34-p-cam",{scale:1.1700,x:0},{scale:1.1864,x:0,duration:0.4167,ease:"none",immediateRender:false},59.5000);
-      tl.fromTo("#s34-p-cam",{scale:1.0000,x:0},{scale:1.0140,x:0,duration:0.4167,ease:"none",immediateRender:false},59.9167);
-      tl.fromTo("#s34-p-cam",{scale:1.0550,x:0},{scale:1.0698,x:0,duration:0.2083,ease:"none",immediateRender:false},60.3333);
+      tl.fromTo("#s34-p-cam",{scale:0.8400,x:60},{scale:0.8484,x:60,duration:0.0000,ease:"none"},58.6667);
+      tl.fromTo("#s34-p-cam",{scale:0.8778,x:60},{scale:0.8866,x:60,duration:0.4167,ease:"none"},58.6667);
+      tl.fromTo("#s34-p-cam",{scale:0.9156,x:60},{scale:0.9248,x:60,duration:0.4167,ease:"none",immediateRender:false},59.0833);
+      tl.fromTo("#s34-p-cam",{scale:0.9492,x:60},{scale:0.9587,x:60,duration:0.4167,ease:"none",immediateRender:false},59.5000);
+      tl.fromTo("#s34-p-cam",{scale:0.8400,x:60},{scale:0.8484,x:60,duration:0.4167,ease:"none",immediateRender:false},59.9167);
+      tl.fromTo("#s34-p-cam",{scale:0.8778,x:60},{scale:0.8866,x:60,duration:0.2083,ease:"none",immediateRender:false},60.3333);
       tl.set("#s34-p-lit",{opacity:1},58.666666666666664);
       tl.set("#s34-p-lit",{opacity:0},58.6667);
       tl.set("#s34-p-lit",{opacity:1},59.0833);
@@ -640,21 +600,18 @@
       tl.fromTo("#s35-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},60.541666666666664);
       tl.set("#s35-b",{y:21},61.1667);
       tl.set("#s35-b",{y:0},61.5833);
-      tl.fromTo("#s36-ph-kb",{scale:1.08,x:0},{scale:1.13,x:-14,duration:2.25,ease:"none"},61.708333333333336);
-      tl.set("#s36-ph-kb img",{y:20},62.0000);
-      tl.set("#s36-ph-kb img",{y:0},62.4167);
-      tl.set("#s36-ph-kb img",{y:20},62.8333);
-      tl.set("#s36-ph-kb img",{y:0},63.2500);
-      tl.set("#s36-ph-kb img",{y:20},63.6667);
       tl.fromTo("#s36-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},61.708333333333336);
       tl.fromTo("#s36-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},61.708333333333336);
+      tl.set("#s36-b",{y:-21},62.0000);
+      tl.set("#s36-b",{y:0},62.4167);
+      tl.set("#s36-b",{y:-21},62.8333);
+      tl.set("#s36-b",{y:0},63.2500);
+      tl.set("#s36-b",{y:-21},63.6667);
       tl.fromTo("#s36 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.667,ease:"none"},61.9167);
-      tl.fromTo("#s37-ph-kb",{scale:1.08,x:0},{scale:1.13,x:-14,duration:1.3333,ease:"none"},63.958333333333336);
-      tl.set("#s37-ph-kb img",{y:0},64.0833);
-      tl.set("#s37-ph-kb img",{y:20},64.4583);
-      tl.set("#s37-ph-kb img",{y:0},64.8750);
       tl.fromTo("#s37-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},63.958333333333336);
       tl.fromTo("#s37-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},63.958333333333336);
+      tl.set("#s37-b",{y:21},64.4583);
+      tl.set("#s37-b",{y:0},64.8750);
       tl.fromTo("#s37 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.750,ease:"none"},64.1667);
       tl.fromTo("#s38-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},65.29166666666667);
       tl.fromTo("#s38-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},65.29166666666667);
@@ -675,18 +632,16 @@
       tl.set("#s39-kb img",{y:20},70.2500);
       tl.set("#s39-kb img",{y:0},70.6667);
       tl.fromTo("#s39-glare",{xPercent:-160},{xPercent:260,duration:0.38,ease:"power1.inOut"},67.3750);
-      tl.fromTo("#s40-ph-kb",{scale:1.08,x:0},{scale:1.13,x:-14,duration:1.8333,ease:"none"},70.91666666666667);
-      tl.set("#s40-ph-kb img",{y:20},71.0833);
-      tl.set("#s40-ph-kb img",{y:0},71.5000);
-      tl.set("#s40-ph-kb img",{y:20},71.9167);
-      tl.set("#s40-ph-kb img",{y:0},72.3333);
       tl.fromTo("#s40-b",{scaleX:1.24,scaleY:1.14},{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"},70.91666666666667);
       tl.fromTo("#s40-b",{filter:"blur(24px)"},{filter:"blur(0px)",duration:0.17,ease:"power2.out"},70.91666666666667);
-      tl.fromTo("#s41-p-cam",{scale:1.2654,x:-30},{scale:1.2831,x:-30,duration:0.0000,ease:"none"},72.7500);
-      tl.fromTo("#s41-p-cam",{scale:1.3338,x:-30},{scale:1.3525,x:-30,duration:0.4167,ease:"none"},72.7500);
-      tl.fromTo("#s41-p-cam",{scale:1.1400,x:-30},{scale:1.1560,x:-30,duration:0.4167,ease:"none",immediateRender:false},73.1667);
-      tl.fromTo("#s41-p-cam",{scale:1.2027,x:-30},{scale:1.2195,x:-30,duration:0.4167,ease:"none",immediateRender:false},73.5833);
-      tl.fromTo("#s41-p-cam",{scale:1.2654,x:-30},{scale:1.2831,x:-30,duration:0.4167,ease:"none",immediateRender:false},74.0000);
+      tl.set("#s40-b",{y:0},71.5000);
+      tl.set("#s40-b",{y:-21},71.9167);
+      tl.set("#s40-b",{y:0},72.3333);
+      tl.fromTo("#s41-p-cam",{scale:0.9374,x:50},{scale:0.9468,x:50,duration:0.0000,ease:"none"},72.7500);
+      tl.fromTo("#s41-p-cam",{scale:0.9718,x:50},{scale:0.9815,x:50,duration:0.4167,ease:"none"},72.7500);
+      tl.fromTo("#s41-p-cam",{scale:0.8600,x:50},{scale:0.8686,x:50,duration:0.4167,ease:"none",immediateRender:false},73.1667);
+      tl.fromTo("#s41-p-cam",{scale:0.8987,x:50},{scale:0.9077,x:50,duration:0.4167,ease:"none",immediateRender:false},73.5833);
+      tl.fromTo("#s41-p-cam",{scale:0.9374,x:50},{scale:0.9468,x:50,duration:0.4167,ease:"none",immediateRender:false},74.0000);
       tl.set("#s41-p-lit",{opacity:1},72.75);
       tl.set("#s41-p-lit",{opacity:0},72.7500);
       tl.set("#s41-p-lit",{opacity:1},73.1667);

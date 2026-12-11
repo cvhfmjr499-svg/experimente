@@ -20,13 +20,13 @@ FPS = 24
 END = math.floor(79.6 * FPS) / FPS
 INK = "#14000a"
 SHINE = {"UNPATRIOTIC", "THREAT", "OUR DEBT", "> DEFENSE", "100 DAYS", "SURPLUS", "INTEREST"}
-ZOOM = [1.0, 1.055, 1.11, 1.17]  # per-beat punch levels inside a bar
+ZOOM = [1.0, 1.045, 1.09, 1.13]  # per-beat punch levels inside a bar
 # more pictures, as in the reference: photo on the left half with the line on the right
-HALF = {1: "capitol", 9: "mall_dusk", 12: "treasury2", 15: "wallst", 18: "nyse_floor", 21: "capitol_aerial",
-        29: "whitehouse_aerial", 32: "nyse_floor2", 36: "treasury", 37: "pentagon", 40: "capitol"}
+HALF = {}  # half-frame photos switched off (not wanted)
 ADD_PERSON = {5: "clinton"}  # a person behind a key word, like FAILLITE / CRISE in the reference
-BROLL_IMG = {2: "treasury_red.jpg", 39: "nyse_floor2_full.jpg"}
-FRAMES = [(1.00, 0), (1.14, -30), (1.06, 30), (1.20, -70), (1.03, -10)]  # person reframes: scale, x
+BROLL_IMG = {2: "treasury_red.jpg", 39: "treasury_red.jpg"}
+# person framing measured from the reference: head ~400 px wide, head top ~190 px at the base zoom
+FRAMES = [(0.84, 60), (0.86, 50), (0.83, 70), (0.87, 40), (0.85, 55)]  # person reframes: scale, x
 
 
 # beat grid of the music (Matryoshka II, measured with librosa: 145.0 BPM, first beat 0.3388 s)
@@ -69,12 +69,13 @@ def scene_end(i):
 
 
 def font_size(kind, text, has_person, half=False):
+    # Bebas + stroke: ~0.37 em per glyph; caps ~0.72 em (reference: 300-390 px caps next to a person, ~350 alone)
     longest = max(len(l) for l in text.split("\n"))
     if kind == "name":
-        return min(150, int(820 / (longest * 0.43)))
-    area = 800 if half else (1040 if has_person else 1560)
-    cap = 290 if has_person else 330
-    return min(cap, int(area / (longest * 0.44)))
+        return min(205, int(820 / (longest * 0.37)))
+    area = 800 if half else (1080 if has_person else 1460)
+    cap = 520 if has_person else 490
+    return min(cap, int(area / (longest * 0.37)))
 
 
 def lcg(seed):
@@ -108,7 +109,7 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
             t1 = min(e, fn(beat_time(k + 1)))
             z = sc * ZOOM[k % 4]
             ir = "" if t0 == s else ",immediateRender:false"
-            tweens.append(f'tl.fromTo("#{pid}-cam",{{scale:{z:.4f},x:{dx}}},{{scale:{z * 1.014:.4f},x:{dx},duration:{t1 - t0:.4f},ease:"none"{ir}}},{t0:.4f});')
+            tweens.append(f'tl.fromTo("#{pid}-cam",{{scale:{z:.4f},x:{dx}}},{{scale:{z * 1.01:.4f},x:{dx},duration:{t1 - t0:.4f},ease:"none"{ir}}},{t0:.4f});')
             k, t0 = k + 1, t1
         # light flips exactly on every beat of the music, with one global parity across cuts
         k = beat_index(s)
@@ -144,7 +145,7 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     # ---- live counter
     if kind == "counter":
         clips.append(f'''      <div id="{sid}" class="clip stage" data-start="{s}" data-duration="{dur}" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block center" id="{sid}-b"><div class="ln" style="font-size:190px"><span id="counter">$38,400,000,000,000</span></div><div class="cap">{esc(caption)}</div></div>
+        <div class="block center" id="{sid}-b"><div class="ln" style="font-size:200px"><span id="counter">$38,400,000,000,000</span></div><div class="cap">{esc(caption)}</div></div>
       </div>''')
         tweens.append(f'tl.fromTo("#{sid}-b",{{scaleX:1.25,scaleY:1.15,filter:"blur(24px)"}},{{scaleX:1,scaleY:1,filter:"blur(0px)",duration:0.3,ease:"expo.out"}},{s});')
         tweens.append(f'''(function(){{var o={{v:38400000000000}};tl.to(o,{{v:38400000000000+{dur:.2f}*1041000000,duration:{dur:.3f},ease:"none",onUpdate:function(){{document.getElementById("counter").textContent="$"+Math.round(o.v).toLocaleString("en-US");}}}},{s});}})();''')
@@ -217,22 +218,25 @@ doc = f'''<!doctype html>
       .card .head {{ font-size: 30px; font-weight: 700; line-height: 1.22; }}
       .card .glare {{ position: absolute; top: -40%; left: 0; width: 38%; height: 180%; transform: rotate(18deg);
         background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,235,240,0.45) 50%, rgba(255,255,255,0) 100%); }}
-      .block {{ position: absolute; font-family: "Bebas Neue", sans-serif; color: {INK}; line-height: 0.9; transform-origin: 50% 45%; }}
+      .block {{ position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center;
+        font-family: "Bebas Neue", sans-serif; color: {INK}; line-height: 0.86; transform-origin: 50% 45%;
+        -webkit-text-stroke: 0.028em {INK}; paint-order: stroke fill; }}
       .block .ln {{ position: relative; white-space: nowrap; }}
       .block .shine {{ position: absolute; left: 0; top: 0; right: 0; color: transparent;
         background-image: linear-gradient(100deg, rgba(255,240,242,0) 42%, rgba(255,240,242,0.97) 50%, rgba(255,240,242,0) 58%);
         background-size: 260% 100%; background-repeat: no-repeat; background-position: 130% 0;
-        -webkit-background-clip: text; background-clip: text; }}
-      .block.center {{ left: 0; right: 0; top: 41%; text-align: center; }}
-      .block.right {{ left: 720px; right: 90px; top: 41%; text-align: center; }}
+        -webkit-background-clip: text; background-clip: text; -webkit-text-stroke: 0; }}
+      .block.center {{ left: 0; right: 0; text-align: center; padding-bottom: 10px; }}
+      .block.right {{ left: 740px; right: 50px; text-align: center; padding-bottom: 170px; }}
       .halfph {{ overflow: hidden; }}
       .halfph .kb {{ position: absolute; left: 0; top: 0; width: 960px; height: 1080px; overflow: hidden; }}
       .halfph .kb img {{ position: absolute; left: 0; top: -20px; width: 960px; height: 1120px; object-fit: cover; }}
-      .block.half {{ left: 980px; right: 60px; top: 41%; text-align: center; }}
+      .block.half {{ left: 980px; right: 60px; text-align: center; }}
       .block.half .shine {{ text-align: center; }}
-      .block.name {{ left: 1000px; right: 120px; top: 41%; text-align: left; transform-origin: 0% 45%; }}
+      .block.name {{ left: 1010px; right: 60px; text-align: left; padding-bottom: 130px; transform-origin: 0% 45%; }}
       .block.center .shine, .block.right .shine {{ text-align: center; }}
-      .cap {{ font-family: Inter, sans-serif; font-size: 28px; line-height: 1.3; color: {INK}; opacity: 0.85; margin-top: 22px; }}
+      .cap {{ font-family: Inter, sans-serif; font-weight: 600; font-size: 34px; line-height: 1.25; color: #1e0006;
+        -webkit-text-stroke: 0; margin-top: 70px; }}
     </style>
   </head>
   <body>
