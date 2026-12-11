@@ -20,6 +20,7 @@ FPS = 24
 END = math.floor(79.6 * FPS) / FPS
 INK = "#14000a"
 SHINE = {"UNPATRIOTIC", "THREAT", "OUR DEBT", "> DEFENSE", "100 DAYS", "SURPLUS", "INTEREST"}
+ZOOM = [1.0, 1.045, 1.084, 1.13]  # per-beat punch levels inside a bar
 FRAMES = [(1.00, 0), (1.14, -30), (1.06, 30), (1.20, -70), (1.03, -10)]  # person reframes: scale, x
 
 
@@ -94,7 +95,15 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
         clips.append(f'''      <div id="{pid}" class="clip person" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="{pid}-cam"><img class="plate" src="assets/people/{who}_dark.png" alt="" /><img class="plate" id="{pid}-lit" src="assets/people/{who}_lit.png" alt="" /></div>
       </div>''')
-        tweens.append(f'tl.fromTo("#{pid}-cam",{{scale:{sc},x:{dx}}},{{scale:{sc * 1.045:.4f},x:{dx - 12},duration:{dur},ease:"none"}},{s});')
+        # camera punches in one hard step on every beat (1.0, 1.045, 1.084, 1.13), resets each bar,
+        # and creeps ~1% inside every beat; anchored at the person's feet (measured from the reference)
+        k, t0 = beat_index(s), s
+        while t0 < e - 0.5 / FPS:
+            t1 = min(e, fn(beat_time(k + 1)))
+            z = sc * ZOOM[k % 4]
+            ir = "" if t0 == s else ",immediateRender:false"
+            tweens.append(f'tl.fromTo("#{pid}-cam",{{scale:{z:.4f},x:{dx}}},{{scale:{z * 1.01:.4f},x:{dx},duration:{t1 - t0:.4f},ease:"none"{ir}}},{t0:.4f});')
+            k, t0 = k + 1, t1
         # light flips exactly on every beat of the music, with one global parity across cuts
         k = beat_index(s)
         tweens.append(f'tl.set("#{pid}-lit",{{opacity:{1 if k % 2 == 0 else 0}}},{s});')
@@ -118,6 +127,11 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
         tweens.append(f'tl.fromTo("#{sid}-kb",{{scale:1.32,x:120,y:-90}},{{scale:1.36,x:100,y:-90,duration:{e - cut:.4f},ease:"none",immediateRender:false}},{cut});')
         c0 = fr(s + 2 / FPS)
         tweens.append(f'tl.fromTo("#{sid}-card",{{opacity:0.45,scale:1.18,rotation:-2.5,filter:"blur(6px)"}},{{opacity:1,scale:1,rotation:0,filter:"blur(0px)",duration:0.2,ease:"expo.out"}},{c0});')
+        # the picture jumps ~20 px up/down on every beat
+        k = beat_index(s) + 1
+        while beat_time(k) < e - 0.5 / FPS:
+            tweens.append(f'tl.set("#{sid}-kb img",{{y:{20 if k % 2 else 0}}},{fn(beat_time(k)):.4f});')
+            k += 1
         tweens.append(f'tl.fromTo("#{sid}-glare",{{xPercent:-160}},{{xPercent:260,duration:0.38,ease:"power1.inOut"}},{fr(s + 0.45):.4f});')
         continue
 
@@ -146,6 +160,14 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     # lands whole: wide + heavily blurred on frame 1, sharp in 4 frames, settled in ~7, then still
     tweens.append(f'tl.fromTo("#{sid}-b",{{scaleX:1.24,scaleY:1.14}},{{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"}},{s});')
     tweens.append(f'tl.fromTo("#{sid}-b",{{filter:"blur(24px)"}},{{filter:"blur(0px)",duration:0.17,ease:"power2.out"}},{s});')
+    if not has_p and kind != "name":
+        # text-only shots: the line steps ~21 px on every beat and back on the next
+        d = 21 if i % 2 else -21
+        k = beat_index(s) + 1
+        while beat_time(k) < e - 0.5 / FPS:
+            if beat_time(k) - s > 0.25:
+                tweens.append(f'tl.set("#{sid}-b",{{y:{d if k % 2 else 0}}},{fn(beat_time(k)):.4f});')
+            k += 1
     if shine:
         n = max(len(l) for l in text.split("\n"))
         sweep = min(0.9, max(0.3, n * 2 / FPS))
