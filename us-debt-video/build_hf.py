@@ -219,8 +219,7 @@ doc = f'''<!doctype html>
       .card .glare {{ position: absolute; top: -40%; left: 0; width: 38%; height: 180%; transform: rotate(18deg);
         background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,235,240,0.45) 50%, rgba(255,255,255,0) 100%); }}
       .block {{ position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center;
-        font-family: "Bebas Neue", sans-serif; color: {INK}; line-height: 0.86; transform-origin: 50% 45%;
-        -webkit-text-stroke: 0.028em {INK}; paint-order: stroke fill; }}
+        font-family: "Bebas Neue", sans-serif; color: {INK}; line-height: 0.86; transform-origin: 50% 45%; }}
       .block .ln {{ position: relative; white-space: nowrap; }}
       .block .shine {{ position: absolute; left: 0; top: 0; right: 0; color: transparent;
         background-image: linear-gradient(100deg, rgba(255,240,242,0) 42%, rgba(255,240,242,0.97) 50%, rgba(255,240,242,0) 58%);
