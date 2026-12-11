@@ -33,9 +33,9 @@ BROLL_IMG = {2: "treasury_red.jpg", 39: "treasury_red.jpg"}
 # strips start on the first beat after the spoken date ends and hold through the name card, up to the number.
 # (person, mode, end of the spoken date in the voice track, scene index of the number that follows)
 NOCUT = {"globe", "trumpxi", "tariffboard"}  # photos that keep their full framing (people at the edges)
-EYES = []  # "between them" now shows the two leaders side by side
+EYES = [("georgieva", "h", 7.92, 8), ("xi", "v", 22.96, 18)]  # "the world owes more" / "between them"
 # each person gets a different photo in each of their scenes (cycled per appearance)
-VARIANTS = {"trump": ["trump", "trump2"], "xi": ["xi"]}
+VARIANTS = {"trump": ["trump", "trump2"], "georgieva": ["georgieva"]}
 FRAMES = [(0.84, 60), (0.86, 50), (0.83, 70), (0.87, 40), (0.85, 55)]  # person reframes: scale, x
 
 
@@ -83,8 +83,8 @@ def font_size(kind, text, has_person, half=False):
     longest = max(len(l) for l in text.split("\n"))
     if kind == "name":
         return min(205, int(820 / (longest * 0.37)))
-    area = 800 if half else (1080 if has_person else 1460)
-    cap = 520 if has_person else 490
+    area = 800 if half else (930 if has_person else 1460)
+    cap = 400 if has_person else 490
     return min(cap, int(area / (longest * 0.37)))
 
 
@@ -358,7 +358,7 @@ doc = f'''<!doctype html>
         background-size: 260% 100%; background-repeat: no-repeat; background-position: 130% 0;
         -webkit-background-clip: text; background-clip: text; -webkit-text-stroke: 0; }}
       .block.center {{ left: 0; right: 0; text-align: center; padding-bottom: 10px; }}
-      .block.right {{ left: 740px; right: 50px; text-align: center; padding-bottom: 170px; }}
+      .block.right {{ left: 830px; right: 50px; text-align: center; padding-bottom: 170px; }}
       .halfph {{ overflow: hidden; }}
       .halfph .kb {{ position: absolute; left: 0; top: 0; width: 960px; height: 1080px; overflow: hidden; }}
       .halfph .kb img {{ position: absolute; left: 0; top: -20px; width: 960px; height: 1120px; object-fit: cover; }}

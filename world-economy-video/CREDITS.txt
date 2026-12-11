@@ -31,3 +31,7 @@ v6 additions:
 - earthnight: Black_Marble_Americas.jpg (NASA, public domain)
 - containers: Line3174_-_Shipping_Containers_at_the_terminal_at_Port_Elizabeth,_New_Jersey_-_NOAA.jpg (NOAA, public domain)
 - busan: Korea_busan_pusan_harbour_cargo_container_terminal.JPG (Wikimedia Commons; check licence/author)
+
+v7 additions (Wikimedia Commons):
+- Kristalina Georgieva: "Kristalina_Georgieva_Headshot.jpg" (IMF, check licence/author on Commons before publishing)
+- Herbert Hoover: "President_Hoover_portrait.jpg" (public domain)
