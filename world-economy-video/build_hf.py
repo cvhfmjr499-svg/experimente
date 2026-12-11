@@ -14,11 +14,11 @@ Run: python3 build_hf.py   then   cd hf && npx hyperframes render --fps 24
 import html, math, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from scenes import SCENES, CHANNEL  # (start, kind, text, caption, person)
+from scenes import SCENES, CHANNEL, HANDLE  # (start, kind, text, caption, person)
 
 FPS = 24
 VOICE = 34.04
-END = math.floor((VOICE + 0.6) * FPS) / FPS
+END = math.floor((VOICE + 1.6) * FPS) / FPS
 INK = "#14000a"
 SHINE = {"WORLD ECONOMY", "TARIFFS", "A WALL", "26%", "17%"}
 ZOOM = [1.0, 1.045, 1.09, 1.13]  # per-beat punch levels inside a bar
@@ -32,7 +32,7 @@ BROLL_IMG = {2: "treasury_red.jpg", 39: "treasury_red.jpg"}
 # placed where the voice names the person: "January 1989. Reagan ...", "January 2001. Clinton ...":
 # strips start on the first beat after the spoken date ends and hold through the name card, up to the number.
 # (person, mode, end of the spoken date in the voice track, scene index of the number that follows)
-EYES = [("xi", "v", 22.96, 13), ("trump", "h", 24.00, 14)]  # "between them": Xi, then Trump ("a wall")
+EYES = [("xi", "v", 22.96, 17), ("trump", "h", 24.00, 18)]  # "between them": Xi, then Trump ("a wall")
 # each person gets a different photo in each of their scenes (cycled per appearance)
 VARIANTS = {"trump": ["trump", "trump2"], "xi": ["xi"]}
 FRAMES = [(0.84, 60), (0.86, 50), (0.83, 70), (0.87, 40), (0.85, 55)]  # person reframes: scale, x
@@ -104,6 +104,38 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     sid = f"s{i:02d}"
     who = who or ADD_PERSON.get(i)
 
+    # ---- cold open: dark close-up, the person's name small in red (reference: first second)
+    if kind == "closeup":
+        clips.append(f'''      <div id="{sid}" class="clip closeup" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <img id="{sid}-img" src="assets/closeup/{who}.jpg" alt="" /><div class="cuname">{esc(text)}</div>
+      </div>''')
+        tweens.append(f'tl.fromTo("#{sid}-img",{{scale:1.0}},{{scale:1.035,duration:{dur},ease:"none"}},{s});')
+        continue
+
+    # ---- black end card, the name small in red (reference: last seconds)
+    if kind == "end":
+        clips.append(f'''      <div id="{sid}" class="clip endcard" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:9">
+        <div class="cuname center">{esc(HANDLE)}</div>
+      </div>''')
+        continue
+
+    # ---- two people side by side (reference: two portraits next to each other, lit and dark together)
+    if kind == "split":
+        a, b = who.split(",")
+        clips.append(f'''      <div id="{sid}" class="clip split" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="half l"><div class="cam" id="{sid}-ca"><img class="plate" src="assets/people/{a}_dark.png" alt="" /><img class="plate lit" src="assets/people/{a}_lit.png" alt="" /></div></div>
+        <div class="half r"><div class="cam" id="{sid}-cb"><img class="plate" src="assets/people/{b}_dark.png" alt="" /><img class="plate lit" src="assets/people/{b}_lit.png" alt="" /></div></div>
+      </div>''')
+        tweens.append(f'tl.fromTo("#{sid}-ca",{{scale:0.82,x:-140}},{{scale:0.85,x:-140,duration:{dur},ease:"none"}},{s});')
+        tweens.append(f'tl.fromTo("#{sid}-cb",{{scale:0.82,x:-140}},{{scale:0.85,x:-140,duration:{dur},ease:"none"}},{s});')
+        k = beat_index(s)
+        tweens.append(f'tl.set("#{sid} .lit",{{opacity:{1 if k % 2 == 0 else 0}}},{s});')
+        k += 1
+        while beat_time(k) < e - 0.5 / FPS:
+            tweens.append(f'tl.set("#{sid} .lit",{{opacity:{1 if k % 2 == 0 else 0}}},{fn(beat_time(k)):.4f});')
+            k += 1
+        continue
+
     # ---- intro / watermark card (reference: "TAC [head] TIX" for ~1 s, person lit, no flicker, slow push-in)
     if kind == "intro":
         clips.append(f'''      <div id="{sid}" class="clip intro" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:2">
@@ -143,6 +175,17 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
         while beat_time(k) < e - 0.5 / FPS:
             tweens.append(f'tl.set("#{pid}-lit",{{opacity:{1 if k % 2 == 0 else 0}}},{fn(beat_time(k)):.4f});')
             k += 1
+
+    # ---- source card over a person shot (reference: small translucent card lands, glare crosses it)
+    if kind == "card":
+        src, head = text.split("|")
+        clips.append(f'''      <div id="{sid}" class="clip stage" data-start="{s}" data-duration="{dur}" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="card pc" id="{sid}-card"><div class="src">{esc(src)}</div><div class="head">{esc(head)}</div><div class="glare" id="{sid}-glare"></div></div>
+      </div>''')
+        c0 = fr(s + 2 / FPS)
+        tweens.append(f'tl.fromTo("#{sid}-card",{{opacity:0.45,scale:1.18,rotation:-2.5,filter:"blur(6px)"}},{{opacity:1,scale:1,rotation:0,filter:"blur(0px)",duration:0.2,ease:"expo.out"}},{c0});')
+        tweens.append(f'tl.fromTo("#{sid}-glare",{{xPercent:-160}},{{xPercent:260,duration:0.38,ease:"power1.inOut"}},{fr(s + 0.45):.4f});')
+        continue
 
     # ---- b-roll with source card
     if kind == "broll":
@@ -318,6 +361,17 @@ doc = f'''<!doctype html>
         transform: translate(490px, 0px) scale(0.84);
         -webkit-mask-image: linear-gradient(90deg, transparent 40px, #000 150px, #000 790px, transparent 900px);
         mask-image: linear-gradient(90deg, transparent 40px, #000 150px, #000 790px, transparent 900px); }}
+      .closeup {{ overflow: hidden; background: #34030c; }}
+      .closeup img {{ position: absolute; inset: 0; width: 1920px; height: 1080px; transform-origin: 66% 50%; }}
+      .cuname {{ position: absolute; left: 330px; top: 520px; font-family: Inter, sans-serif; font-weight: 700; font-size: 30px; color: #d3002a; }}
+      .endcard {{ background: #000; }}
+      .cuname.center {{ left: 0; right: 0; text-align: center; }}
+      .split .half {{ position: absolute; top: 0; width: 960px; height: 1080px; overflow: hidden; }}
+      .split .half {{ -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 90px, #000 870px, transparent 960px); mask-image: linear-gradient(90deg, transparent 0, #000 90px, #000 870px, transparent 960px); }}
+      .split .half.l {{ left: 0; }}
+      .split .half.r {{ left: 960px; }}
+      .split .cam {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 470px 1080px; }}
+      .card.pc {{ left: 960px; top: 300px; width: 640px; }}
       .cap {{ font-family: Inter, sans-serif; font-weight: 600; font-size: 34px; line-height: 1.25; color: #1e0006;
         -webkit-text-stroke: 0; margin-top: 70px; }}
     </style>

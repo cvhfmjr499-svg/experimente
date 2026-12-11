@@ -16,6 +16,10 @@ import cv2
 n, lab, st, _ = cv2.connectedComponentsWithStats((a[..., 3] > 40).astype(np.uint8))
 big = 1 + np.argmax(st[1:, cv2.CC_STAT_AREA])
 a[..., 3] *= cv2.dilate((lab == big).astype(np.uint8), np.ones((9, 9), np.uint8))   # drop flags/props
+# soften where the source photo cuts the body (left/right border): no hard vertical edges
+W_ = a.shape[1]
+xx = np.arange(W_)[None, :]
+a[..., 3] *= np.clip(np.minimum(xx, W_ - 1 - xx) / 90.0, 0, 1)
 alpha = a[..., 3]
 ys, xs = np.where(alpha > 40)
 a = a[ys.min():, xs.min():xs.max() + 1]           # top of head .. bottom of photo
