@@ -142,7 +142,7 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
         clips.append(f'''      <div id="{sid}" class="clip intro" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="icam" id="{sid}-cam">
           <div class="iw l">{esc(CHANNEL[0])}</div><div class="iw r">{esc(CHANNEL[1])}</div>
-          <img class="iperson" src="assets/people/trump2_lit.png" alt="" />
+          <img class="iglobe" src="assets/people/globe_card.png" alt="" />
         </div>
       </div>''')
         tweens.append(f'tl.fromTo("#{sid}-cam",{{scale:1}},{{scale:1.045,duration:{dur},ease:"none"}},{s});')
@@ -377,6 +377,7 @@ doc = f'''<!doctype html>
       .split .cam {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 470px 1080px; }}
       .broll .card {{ top: 690px; }}
       .card.pc {{ left: 960px; top: 300px; width: 640px; }}
+      .intro .iglobe {{ position: absolute; left: 665px; top: 360px; width: 590px; height: 590px; }}
       .cap {{ font-family: Inter, sans-serif; font-weight: 600; font-size: 34px; line-height: 1.25; color: #1e0006;
         -webkit-text-stroke: 0; margin-top: 70px; }}
     </style>

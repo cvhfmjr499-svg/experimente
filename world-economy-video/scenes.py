@@ -3,11 +3,11 @@ Times are from faster-whisper word timestamps of voice_lola.mp3 (words.json).
 Each line gets a picture that fits what is said; people only where they are the subject.
 Kinds: closeup (cold open), intro (channel-name card), num (big line), broll ("photo|source|headline"),
 split (two people side by side), counter, end (black card, name small in red)."""
-CHANNEL = ("YOUR", "NAME")  # watermark card at the start: the name split around the person's head
+CHANNEL = ("YOUR", "NAME")  # watermark card at the start: the name split around the Earth
 HANDLE = "YOUR NAME"        # small red text on the black end card
 SCENES = [
-    (0.00, "closeup", "Donald Trump", "", "trump"),
-    (0.753, "intro", "", "", "trump"),
+    (0.00, "closeup", "The world economy", "", "globe"),
+    (0.753, "intro", "", "", "globe"),
     (1.70, "broll", "globe", "", None),                                   # "Over $110 trillion"
     (2.40, "num", "$110 TRILLION", "world GDP per year", None),
     (3.235, "broll", "port|IMF  ·  WORLD ECONOMIC OUTLOOK|World GDP reaches about $117 trillion in 2025", "", None),
