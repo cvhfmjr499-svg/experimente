@@ -166,6 +166,7 @@ doc = f'''<!doctype html>
       <div id="bg"></div>
 {chr(10).join(clips)}
       <audio id="voice" src="voice_lola.mp3" data-start="0" data-duration="78.76" data-track-index="5" data-volume="1"></audio>
+      <audio id="music" src="assets/music/matryoshka.mp3" data-start="0" data-duration="{END}" data-track-index="7" data-volume="0.18" data-fade-in="0.6" data-fade-out="1.5"></audio>
       <audio id="bed" src="assets/bed.wav" data-start="0" data-duration="{END}" data-track-index="6" data-volume="0.8"></audio>
     </div>
     <script>
