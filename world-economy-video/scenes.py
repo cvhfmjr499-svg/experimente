@@ -8,19 +8,19 @@ HANDLE = "YOUR NAME"        # small red text on the black end card
 SCENES = [
     (0.00, "closeup", "The world economy", "", "globe"),
     (0.753, "intro", "", "", "globe"),
-    (1.70, "broll", "globe", "", None),                                   # "Over $110 trillion"
+    (1.70, "broll", "money", "", None),                                   # "Over $110 trillion"
     (2.40, "num", "$110 TRILLION", "world GDP per year", None),
     (3.235, "broll", "port|IMF  ·  WORLD ECONOMIC OUTLOOK|World GDP reaches about $117 trillion in 2025", "", None),
     (4.62, "broll", "ship", "", None),                                    # "everything the planet produces"
     (6.18, "num", "ONE YEAR", "in a single year", None),
-    (7.92, "broll", "nyse", "", None),                                    # "but the world owes more"
+    (7.92, "broll", "shreds", "", None),                                  # "but the world owes more"
     (9.68, "num", "$300 TRILLION", "global debt", None),
     (11.30, "broll", "nyse|INSTITUTE OF INTERNATIONAL FINANCE|Global debt hits a record of nearly $338 trillion", "", None),
     (12.66, "num", "3X", "almost three times its entire output", None),
     (15.78, "split", "", "", "trump,xi"),                                 # "two countries carry the weight"
-    (17.74, "broll", "wallst", "", None),                                 # "America"
+    (17.74, "broll", "usflag", "", None),                                 # "America": Capitol and flag
     (18.72, "num", "26%", "a quarter of the world economy", None),
-    (20.76, "broll", "shanghai", "", None),                               # "China"
+    (20.76, "broll", "cnflag", "", None),                                 # "China": the flag
     (21.62, "num", "17%", "almost a fifth", None),
     (22.96, "num", "BETWEEN THEM", "", None),                             # Xi / Trump eye strips
     (24.00, "broll", "greatwall", "", None),                              # "a wall"

@@ -20,3 +20,9 @@ Topical photos (v3, red duotone), via Wikimedia Commons:
 - checkout: Supermarket_check_out.JPG (Wikimedia Commons, CC BY-SA)
 - trumpxi: President Donald Trump ... bilateral meeting with Chinese President Xi Jinping at Gimhae International Airport (54890737150).jpg (White House, public domain)
 Check each CC BY-SA file's author on its Commons page before publishing and credit them in the post.
+
+v5 additions:
+- money: USDnotesNew.png (US currency images, public domain)
+- shreds: Shreds_US_Dollar_Details.jpg (Wikimedia Commons; check licence/author on its page)
+- usflag: United_States_Capitol_Dome_and_Flag.jpg (Architect of the Capitol, public domain)
+- cnflag: National_Flag_of_the_People's_Republic_of_China_outside_the_Beijing_Exhibition_Center_20250517172114.jpg (Wikimedia Commons, CC BY-SA; check author)

@@ -19,6 +19,10 @@ PHOTOS = {
     "tariffboard": ("tariffboard.png", 0.5, 0.08, "fit"),
     "smoot": ("smoot.jpg", 0.5, 0.25, "fit"),
     "checkout": ("checkout.jpg", 0.4, 0.5, "fit"),
+    "money": ("money.png", 0.5, 0.3, "fit"),
+    "shreds": ("shreds.jpg", 0.5, 0.5, "fit"),
+    "usflag": ("usflag.jpg", 0.62, 0.35, "fit"),
+    "cnflag": ("cnflag.jpg", 0.35, 0.45, "fit"),
     "trumpxi": ("trumpxi.jpg", 0.5, 0.45, "fit"),
 }
 
