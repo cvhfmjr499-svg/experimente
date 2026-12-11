@@ -215,16 +215,19 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
 
 # ---- eye strips (after the scene loop: they span scene cuts)
 for ei, (who_e, mode, after, nxt) in enumerate(EYES):
+    # strips land on the half-beat grid (8th notes), so all three are in quickly and the full face holds
+    half = BEAT_P / 2
     if after is None:  # over the scene's own length (Mullen's name card)
         s, e = scene_start(nxt), scene_end(nxt)
-        k = beat_index(s) + 1
+        t_first = s + 0.35
     else:
         s, e = after, scene_start(nxt)
-        k = beat_index(after + 1 / FPS) + 1
+        t_first = after + 1 / FPS
+    k = math.ceil((t_first - BEAT_0) / half - 1e-6)
     dur = e - s
     order = [1, 0, 2] if mode == "h" else [0, 1, 2]  # columns: one face, left side first, then middle, then right
     for j, slot in enumerate(order):
-        t0 = fn(beat_time(k + j))
+        t0 = fn(BEAT_0 + (k + j) * half)
         if t0 > e - 3 / FPS:
             break
         bid = f"eye{ei}-{j}"
