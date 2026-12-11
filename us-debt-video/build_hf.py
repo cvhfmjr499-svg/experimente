@@ -27,8 +27,9 @@ ADD_PERSON = {5: "clinton"}  # a person behind a key word, like FAILLITE / CRISE
 BROLL_IMG = {2: "treasury_red.jpg", 39: "treasury_red.jpg"}
 # person framing measured from the reference: head ~400 px wide, head top ~190 px at the base zoom
 # eye close-up strips (newer t4ctix videos): one strip slams in on every beat until the frame is covered
-EYES = {8: ("reagan", "h"), 14: ("clinton", "h"), 17: ("bush", "h"), 20: ("obama", "v"),
-        26: ("mullen", "h"), 34: ("biden", "v"), 41: ("trump", "h")}
+# only on the longer person shots, so the full frame of eyes is held for a while before the cut
+EYES = {4: ("trump", "h"), 5: ("clinton", "h"), 8: ("reagan", "h"), 20: ("obama", "v"),
+        25: ("mullen", "h"), 34: ("biden", "v")}
 FRAMES = [(0.84, 60), (0.86, 50), (0.83, 70), (0.87, 40), (0.85, 55)]  # person reframes: scale, x
 
 
@@ -125,24 +126,28 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     # ---- eye strips over the person shot
     if i in EYES:
         who_e, mode = EYES[i]
-        order = [1, 2, 0, 3] if mode == "h" else [2, 3, 1, 0]
-        k = beat_index(s) + (3 if dur > 2.5 else 2 if dur > 1.8 else 1)
+        order = [1, 0, 2] if mode == "h" else [0, 1, 2]  # columns: one face, left side first, then middle, then right
+        k = beat_index(s) + 1
         for j, slot in enumerate(order):
             t0 = fn(beat_time(k + j))
             if t0 > e - 3 / FPS:
                 break
             bid = f"{sid}-eye{j}"
             if mode == "h":
-                box = f"left:0;top:{slot * 270}px;width:1920px;height:270px"
+                box = f"left:0;top:{slot * 360}px;width:1920px;height:360px"
                 img = f"assets/eyes/{who_e}_h{slot}.jpg"
             else:
-                box = f"left:{slot * 480}px;top:0;width:480px;height:1080px"
+                box = f"left:{slot * 640}px;top:0;width:640px;height:1080px"
                 img = f"assets/eyes/{who_e}_v{slot}.jpg"
             clips.append(f'''      <div id="{bid}" class="clip eyeband" data-start="{t0}" data-duration="{round(e - t0, 4)}" data-track-index="4" data-track-kind="graphics" style="z-index:7;{box}">
         <img id="{bid}-i" src="{img}" alt="" />
       </div>''')
-            d = 1 if j % 2 == 0 else -1
-            tweens.append(f'tl.fromTo("#{bid}-i",{{scale:1.06,x:{-24 * d}}},{{scale:1.1,x:{24 * d},duration:{e - t0:.4f},ease:"none"}},{t0});')
+            if mode == "h":
+                d = 1 if j % 2 == 0 else -1
+                tweens.append(f'tl.fromTo("#{bid}-i",{{scale:1.03,x:{-18 * d}}},{{scale:1.06,x:{18 * d},duration:{e - t0:.4f},ease:"none"}},{t0});')
+            else:  # columns drift together on one clock, so the face stays joined at the seams
+                x0, x1 = -14 + 28 * (t0 - s) / dur, 14
+                tweens.append(f'tl.fromTo("#{bid}-i",{{x:{x0:.2f}}},{{x:{x1},duration:{e - t0:.4f},ease:"none"}},{t0});')
 
     # ---- b-roll with source card
     if kind == "broll":
@@ -260,7 +265,7 @@ doc = f'''<!doctype html>
       .block .ln {{ position: relative; white-space: nowrap; }}
       .block .ch {{ display: inline-block; }}
       .eyeband {{ overflow: hidden; background: #0a0003; }}
-      .eyeband img {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }}
+      .eyeband img {{ position: absolute; left: -16px; top: 0; width: calc(100% + 32px); height: 100%; object-fit: cover; }}
       .block {{ font-kerning: none; }}
       .block .shine {{ position: absolute; left: 0; top: -0.15em; right: 0; padding-top: 0.15em; padding-bottom: 0.1em; color: transparent;
         background-image: linear-gradient(100deg, rgba(255,240,242,0) 42%, rgba(255,240,242,0.97) 50%, rgba(255,240,242,0) 58%);

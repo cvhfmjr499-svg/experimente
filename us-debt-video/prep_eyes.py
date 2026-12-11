@@ -1,4 +1,4 @@
-"""Eye close-up strips (as in the newer t4ctix videos): horizontal bands 1920x270 and vertical columns 480x1080.
+"""Eye close-up strips (as in the newer t4ctix videos): horizontal bands 1920x360 and vertical columns 640x1080.
 
 Faces are found with OpenCV's Haar cascade; the eye line sits ~0.37 of the face box down.
 Sources: official portraits (public domain); hi-res copies in assets/hires where available, else the cutouts.
@@ -47,15 +47,18 @@ for n in PEOPLE:
     faces = fc.detectMultiScale(g, 1.1, 6, minSize=(g.shape[1] // 6, g.shape[1] // 6))
     x, y, w, h = max(faces, key=lambda f: f[2] * f[3])
     ey = y + 0.37 * h
+    # horizontal: three eye strips (unchanged look): one eye + temple, both eyes, the other eye
     bands = [  # (centre x, centre y, crop width)
-        (x + 0.50 * w, ey + 0.02 * h, 1.10 * w),   # both eyes
-        (x + 0.33 * w, ey + 0.025 * h, 0.75 * w),  # one eye, close
-        (x + 0.67 * w, ey + 0.025 * h, 0.75 * w),  # the other eye
-        (x + 0.50 * w, ey + 0.30 * h, 1.10 * w),  # nose / mouth
+        (x + 0.36 * w, ey + 0.03 * h, 1.15 * w),
+        (x + 0.50 * w, ey + 0.02 * h, 1.55 * w),
+        (x + 0.64 * w, ey + 0.03 * h, 1.15 * w),
     ]
-    for k, (cx, cy, cw) in enumerate(bands):
-        crop(im, cx, cy, cw, cw * 270 / 1920, (1920, 270)).save(os.path.join(OUT, f"{n}_h{k}.jpg"), quality=90)
-    for k, fx in enumerate((0.22, 0.42, 0.62, 0.82)):
-        cw = 0.36 * w
-        crop(im, x + fx * w, ey + 0.08 * w, cw, cw * 2.25, (480, 1080)).save(os.path.join(OUT, f"{n}_v{k}.jpg"), quality=90)
+    for k, (cx, cy, bw) in enumerate(bands):
+        crop(im, cx, cy, bw * 1952 / 1920, bw * 360 / 1920, (1952, 360)).save(os.path.join(OUT, f"{n}_h{k}.jpg"), quality=90)
+    # vertical: ONE face, graded once, cut into three columns (left side, middle, right side)
+    # so the seams match; each column is 32 px wider than its box so it can drift sideways
+    cw = 0.56 * w                      # vertical: left side, middle, right side
+    full = crop(im, x + 0.5 * w, ey + 0.30 * w, 3 * cw * 1952 / 1920, cw * 1080 / 640, (1952, 1080))
+    for k in range(3):
+        full.crop((k * 640, 0, k * 640 + 672, 1080)).save(os.path.join(OUT, f"{n}_v{k}.jpg"), quality=90)
     print(n, im.size, "face", x, y, w, h)
