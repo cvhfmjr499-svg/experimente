@@ -23,6 +23,29 @@ SHINE = {"UNPATRIOTIC", "THREAT", "OUR DEBT", "> DEFENSE", "100 DAYS", "SURPLUS"
 FRAMES = [(1.00, 0), (1.14, -30), (1.06, 30), (1.20, -70), (1.03, -10)]  # person reframes: scale, x
 
 
+# beat grid of the music (Matryoshka II, measured with librosa: 145.0 BPM, first beat 0.3388 s)
+BEAT_P, BEAT_0 = 60 / 145.0, 0.3388
+
+
+def beat_index(t):
+    return math.floor((t - BEAT_0) / BEAT_P + 1e-6)
+
+
+def beat_time(k):
+    return BEAT_0 + k * BEAT_P
+
+
+def snap_beat(t, tol=2.2 / 24):
+    """Snap a cut to the nearest beat when it is within ~2 frames (keeps the voice in sync)."""
+    k = round((t - BEAT_0) / BEAT_P)
+    b = beat_time(k)
+    return b if abs(b - t) <= tol else t
+
+
+def fn(t):  # nearest frame (for beat-locked events)
+    return round(t * FPS) / FPS
+
+
 def fr(t):  # snap to the frame grid (round down: a rounded-up time lands a frame late)
     return math.floor(t * FPS + 1e-6) / FPS
 
@@ -31,8 +54,12 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
+def scene_start(i):
+    return 0.0 if i == 0 else fn(snap_beat(SCENES[i][0]))
+
+
 def scene_end(i):
-    return fr(SCENES[i + 1][0]) if i + 1 < len(SCENES) else END
+    return scene_start(i + 1) if i + 1 < len(SCENES) else END
 
 
 def font_size(kind, text, has_person):
@@ -55,7 +82,7 @@ clips, tweens = [], []
 shot_no = 0
 
 for i, (s0, kind, text, caption, who) in enumerate(SCENES):
-    s, e = fr(s0), scene_end(i)
+    s, e = scene_start(i), scene_end(i)
     dur = round(e - s, 4)
     sid = f"s{i:02d}"
 
@@ -68,18 +95,20 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
         <div class="cam" id="{pid}-cam"><img class="plate" src="assets/people/{who}_dark.png" alt="" /><img class="plate" id="{pid}-lit" src="assets/people/{who}_lit.png" alt="" /></div>
       </div>''')
         tweens.append(f'tl.fromTo("#{pid}-cam",{{scale:{sc},x:{dx}}},{{scale:{sc * 1.045:.4f},x:{dx - 12},duration:{dur},ease:"none"}},{s});')
-        rnd = lcg(int(s * 1000) + 7)
-        lit = kind == "name"  # names open lit, numbers open in shadow, like the reference
-        t = s
-        while t < e - 1 / FPS:
-            tweens.append(f'tl.set("#{pid}-lit",{{opacity:{1 if lit else 0}}},{fr(t)});')
-            t += (0.25 + next(rnd) * 0.45) if lit else (0.3 + next(rnd) * 0.7)
-            lit = not lit
+        # light flips exactly on every beat of the music, with one global parity across cuts
+        k = beat_index(s)
+        tweens.append(f'tl.set("#{pid}-lit",{{opacity:{1 if k % 2 == 0 else 0}}},{s});')
+        k += 1
+        while beat_time(k) < e - 0.5 / FPS:
+            tweens.append(f'tl.set("#{pid}-lit",{{opacity:{1 if k % 2 == 0 else 0}}},{fn(beat_time(k)):.4f});')
+            k += 1
 
     # ---- b-roll with source card
     if kind == "broll":
         src, head = text.split("|")
-        cut = fr(s + min(1.0, dur * 0.45))
+        cut = fn(beat_time(beat_index(s + min(1.0, dur * 0.45)) + 1))
+        if cut >= e - 0.2:
+            cut = fr(s + min(1.0, dur * 0.45))
         clips.append(f'''      <div id="{sid}" class="clip broll" data-start="{s}" data-duration="{dur}" data-track-index="0" data-track-kind="graphics" style="z-index:1">
         <div class="kb" id="{sid}-kb"><img src="assets/broll/treasury_red.jpg" alt="U.S. Treasury building" /></div>
         <div class="card" id="{sid}-card"><div class="src">{esc(src)}</div><div class="head">{esc(head)}</div><div class="glare" id="{sid}-glare"></div></div>
