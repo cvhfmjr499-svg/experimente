@@ -33,7 +33,7 @@ BROLL_IMG = {2: "treasury_red.jpg", 39: "treasury_red.jpg"}
 # strips start on the first beat after the spoken date ends and hold through the name card, up to the number.
 # (person, mode, end of the spoken date in the voice track, scene index of the number that follows)
 NOCUT = {"globe", "trumpxi", "tariffboard"}  # photos that keep their full framing (people at the edges)
-EYES = [("xi", "v", 22.96, 17)]  # "between them": Xi eye columns
+EYES = []  # "between them" now shows the two leaders side by side
 # each person gets a different photo in each of their scenes (cycled per appearance)
 VARIANTS = {"trump": ["trump", "trump2"], "xi": ["xi"]}
 FRAMES = [(0.84, 60), (0.86, 50), (0.83, 70), (0.87, 40), (0.85, 55)]  # person reframes: scale, x
@@ -118,6 +118,16 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
         clips.append(f'''      <div id="{sid}" class="clip endcard" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:9">
         <div class="cuname center">{esc(HANDLE)}</div>
       </div>''')
+        continue
+
+    # ---- two photos side by side (e.g. the two flags for "two countries")
+    if kind == "pair":
+        pa, pb = text.split("|")
+        clips.append(f'''      <div id="{sid}" class="clip pair" data-start="{s}" data-duration="{dur}" data-track-index="0" data-track-kind="graphics" style="z-index:1">
+        <div class="ph l"><img id="{sid}-a" src="assets/broll/{pa}.jpg" alt="" /></div><div class="ph r"><img id="{sid}-b" src="assets/broll/{pb}.jpg" alt="" /></div>
+      </div>''')
+        tweens.append(f'tl.fromTo("#{sid}-a",{{scale:1.04}},{{scale:1.08,duration:{dur},ease:"none"}},{s});')
+        tweens.append(f'tl.fromTo("#{sid}-b",{{scale:1.04}},{{scale:1.08,duration:{dur},ease:"none"}},{s});')
         continue
 
     # ---- two people side by side (reference: two portraits next to each other, lit and dark together)
@@ -378,6 +388,11 @@ doc = f'''<!doctype html>
       .broll .card {{ top: 690px; }}
       .card.pc {{ left: 960px; top: 300px; width: 640px; }}
       .intro .iglobe {{ position: absolute; left: 665px; top: 360px; width: 590px; height: 590px; }}
+      .pair .ph {{ position: absolute; top: 0; width: 954px; height: 1080px; overflow: hidden; }}
+      .pair .ph.l {{ left: 0; }}
+      .pair .ph.r {{ left: 966px; }}
+      .pair {{ background: #000; }}
+      .pair img {{ width: 100%; height: 100%; object-fit: cover; }}
       .cap {{ font-family: Inter, sans-serif; font-weight: 600; font-size: 34px; line-height: 1.25; color: #1e0006;
         -webkit-text-stroke: 0; margin-top: 70px; }}
     </style>

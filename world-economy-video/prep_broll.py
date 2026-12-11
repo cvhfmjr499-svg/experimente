@@ -23,25 +23,33 @@ PHOTOS = {
     "shreds": ("shreds.jpg", 0.5, 0.5, "fit"),
     "usflag": ("usflag.jpg", 0.62, 0.35, "fit"),
     "cnflag": ("cnflag.jpg", 0.35, 0.45, "fit"),
+    "earthnight": ("earthnight.jpg", 0.5, 0.5, "contain", 0.45),
+    "containers": ("containers.jpg", 0.35, 0.55, "zoom"),
+    "busan": ("busan.jpg", 0.5, 0.6, "fit", 0.6),
     "trumpxi": ("trumpxi.jpg", 0.5, 0.45, "fit"),
 }
 
 
-def grade(im):
-    lum = np.asarray(ImageOps.grayscale(im)).astype(np.float32) / 255.0
+def grade(im, gamma=1.0):
+    lum = (np.asarray(ImageOps.grayscale(im)).astype(np.float32) / 255.0) ** gamma  # gamma < 1 lifts night shots
     lum = np.clip((lum - 0.04) / 0.78, 0, 1) ** 1.15
     r = 6 + 236 * lum
     return Image.fromarray(np.clip(np.stack([r, 4 * lum ** 3, r * 0.18], -1), 0, 255).astype(np.uint8))
 
 
 os.makedirs(OUT, exist_ok=True)
-for name, (f, fx, fy, mode) in PHOTOS.items():
+for name, (f, fx, fy, mode, *gm) in PHOTOS.items():
     im = Image.open(os.path.join(SRC, f)).convert("RGB")
     if mode == "contain":
         c = Image.new("RGB", (1920, 1080))
         t = ImageOps.contain(im, (1920, 1000), Image.LANCZOS)
         c.paste(t, ((1920 - t.width) // 2, (1080 - t.height) // 2))
+    elif mode == "zoom":  # tight crop: the stacked rows read as a wall
+        W, H = im.size
+        w, h = int(W * 0.55), int(W * 0.55 * 9 / 16)
+        x0, y0 = int(fx * W - w / 2), int(fy * H - h / 2)
+        c = im.crop((x0, y0, x0 + w, y0 + h)).resize((1920, 1080), Image.LANCZOS)
     else:
         c = ImageOps.fit(im, (1920, 1080), Image.LANCZOS, centering=(fx, fy))
-    grade(c).save(os.path.join(OUT, f"{name}.jpg"), quality=90)
+    grade(c, gm[0] if gm else 1.0).save(os.path.join(OUT, f"{name}.jpg"), quality=90)
     print(name)
