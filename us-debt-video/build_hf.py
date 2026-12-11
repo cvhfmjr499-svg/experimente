@@ -170,15 +170,27 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     shine = text.startswith("$") or text in SHINE
     lines = []
     for li, line in enumerate(text.split("\n")):
+        chars = "".join(f'<span class="ch" data-layout-allow-occlusion>{"&nbsp;" if c == " " else esc(c)}</span>' for c in line)
         sh = f'<span class="shine" id="{sid}-sh{li}" aria-hidden="true">{esc(line)}</span>' if shine else ""
-        lines.append(f'<div class="ln"><span class="ink" data-layout-allow-occlusion>{esc(line)}</span>{sh}</div>')
+        lines.append(f'<div class="ln" id="{sid}-l{li}"><span class="ink">{chars}</span>{sh}</div>')
     cap_html = f'<div class="cap">{esc(caption)}</div>' if caption else ""
     clips.append(f'''      <div id="{sid}" class="clip stage" data-start="{s}" data-duration="{dur}" data-track-index="3" data-track-kind="graphics" style="z-index:5">
         <div class="block {cls}" id="{sid}-b" style="font-size:{fs}px">{"".join(lines)}{cap_html}</div>
       </div>''')
     # lands whole: wide + heavily blurred on frame 1, sharp in 4 frames, settled in ~7, then still
-    tweens.append(f'tl.fromTo("#{sid}-b",{{scaleX:1.24,scaleY:1.14}},{{scaleX:1,scaleY:1,duration:0.3,ease:"expo.out"}},{s});')
-    tweens.append(f'tl.fromTo("#{sid}-b",{{filter:"blur(24px)"}},{{filter:"blur(0px)",duration:0.17,ease:"power2.out"}},{s});')
+    # reference (frame by frame): only the big line moves. Frame 1 is ~23 % wider but only ~4.5 % taller:
+    # the letters stand apart and track in over ~8 frames (expo out); blur for 2-3 frames; caption is static.
+    nmax = max(len(l) for l in text.split("\n"))
+    ls0 = 0.061 * nmax / (nmax - 1) if nmax > 1 else 0
+    tweens.append(f'tl.fromTo("#{sid}-b .ln",{{scale:1.045}},{{scale:1,duration:0.36,ease:"expo.out"}},{s});')
+    if ls0:
+        d = ls0 * fs  # px between neighbouring glyphs on frame 1
+        for li, line in enumerate(text.split("\n")):
+            n = len(line)
+            c = 0 if kind == "name" else (n - 1) / 2
+            for part in ("ink",):  # the sweep starts once the letters have (almost) settled
+                tweens.append(f'tl.fromTo("#{sid}-l{li} .{part} .ch",{{x:function(i){{return (i-{c})*{d:.2f};}}}},{{x:0,duration:0.36,ease:"expo.out"}},{s});')
+    tweens.append(f'tl.fromTo("#{sid}-b .ln",{{filter:"blur(18px)"}},{{filter:"blur(0px)",duration:0.13,ease:"power1.out"}},{s});')
     if not has_p and not half and kind != "name":
         # text-only shots: the line steps ~21 px on every beat and back on the next
         d = 21 if i % 2 else -21
@@ -221,7 +233,9 @@ doc = f'''<!doctype html>
       .block {{ position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center;
         font-family: "Bebas Neue", sans-serif; color: {INK}; line-height: 0.86; transform-origin: 50% 45%; }}
       .block .ln {{ position: relative; white-space: nowrap; }}
-      .block .shine {{ position: absolute; left: 0; top: 0; right: 0; color: transparent;
+      .block .ch {{ display: inline-block; }}
+      .block {{ font-kerning: none; }}
+      .block .shine {{ position: absolute; left: 0; top: -0.15em; right: 0; padding-top: 0.15em; padding-bottom: 0.1em; color: transparent;
         background-image: linear-gradient(100deg, rgba(255,240,242,0) 42%, rgba(255,240,242,0.97) 50%, rgba(255,240,242,0) 58%);
         background-size: 260% 100%; background-repeat: no-repeat; background-position: 130% 0;
         -webkit-background-clip: text; background-clip: text; -webkit-text-stroke: 0; }}
@@ -232,6 +246,7 @@ doc = f'''<!doctype html>
       .halfph .kb img {{ position: absolute; left: 0; top: -20px; width: 960px; height: 1120px; object-fit: cover; }}
       .block.half {{ left: 980px; right: 60px; text-align: center; }}
       .block.half .shine {{ text-align: center; }}
+      .block.name .ln {{ transform-origin: 0% 50%; }}
       .block.name {{ left: 1010px; right: 60px; text-align: left; padding-bottom: 130px; transform-origin: 0% 45%; }}
       .block.center .shine, .block.right .shine {{ text-align: center; }}
       .cap {{ font-family: Inter, sans-serif; font-weight: 600; font-size: 34px; line-height: 1.25; color: #1e0006;
