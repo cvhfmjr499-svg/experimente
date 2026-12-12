@@ -39,6 +39,15 @@ def grade(im, gamma=1.0):
     return Image.fromarray(np.clip(np.stack([r, 4 * lum ** 3, r * 0.18], -1), 0, 255).astype(np.uint8))
 
 
+def grade_hi(im, gamma=1.0):
+    """Bright red version for photos with black type on top (the stage red stays the darkest tone)."""
+    lum = (np.asarray(ImageOps.grayscale(im)).astype(np.float32) / 255.0) ** gamma
+    lo, hi = np.percentile(lum, 1), np.percentile(lum, 99.5)
+    lum = np.clip((lum - lo) / (hi - lo + 1e-6), 0, 1)
+    r = 118 + 132 * lum
+    return Image.fromarray(np.clip(np.stack([r, 2 + 20 * lum ** 4, r * 0.15], -1), 0, 255).astype(np.uint8))
+
+
 os.makedirs(OUT, exist_ok=True)
 for name, (f, fx, fy, mode, *gm) in PHOTOS.items():
     im = Image.open(os.path.join(SRC, f)).convert("RGB")
@@ -54,4 +63,5 @@ for name, (f, fx, fy, mode, *gm) in PHOTOS.items():
     else:
         c = ImageOps.fit(im, (1920, 1080), Image.LANCZOS, centering=(fx, fy))
     grade(c, gm[0] if gm else 1.0).save(os.path.join(OUT, f"{name}.jpg"), quality=90)
+    grade_hi(c, gm[0] if gm else 1.0).save(os.path.join(OUT, f"{name}_hi.jpg"), quality=90)
     print(name)
