@@ -36,6 +36,7 @@ NOCUT = {"globe", "trumpxi", "tariffboard"}  # photos that keep their full frami
 EYES = [("georgieva", "h", 7.92, 8), ("xi", "v", 22.96, 18)]  # "the world owes more" / "between them"
 # each person gets a different photo in each of their scenes (cycled per appearance)
 VARIANTS = {}
+FLAGBG = {13: "usflag_bg", 14: "usflag_bg", 15: "cnflag_bg", 16: "cnflag_bg"}
 FRAMES = [(0.84, 0), (0.86, -10), (0.83, 0), (0.87, -15), (0.85, -5)]  # person reframes: scale, x
 
 
@@ -163,6 +164,11 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     if who:
         sc, dx = FRAMES[shot_no % len(FRAMES)]
         shot_no += 1
+        if i in FLAGBG:   # the president in front of his country's flag
+            clips.append(f'''      <div id="{sid}-fl" class="clip flagbg" data-start="{s}" data-duration="{dur}" data-track-index="0" data-track-kind="graphics" style="z-index:1">
+        <img id="{sid}-fli" src="assets/broll/{FLAGBG[i]}.jpg" alt="" />
+      </div>''')
+            tweens.append(f'tl.fromTo("#{sid}-fli",{{scale:1.04,x:0}},{{scale:1.08,x:-18,duration:{dur},ease:"none"}},{s});')
         n = seen.get(who, 0)
         seen[who] = n + 1
         vs = VARIANTS.get(who, [who])
@@ -384,6 +390,8 @@ doc = f'''<!doctype html>
       .split .half {{ position: absolute; top: 0; width: 960px; height: 1080px; overflow: hidden; }}
       .split .half.l {{ left: 0; }}
       .split .half.r {{ left: 963px; width: 957px; }}
+      .flagbg {{ overflow: hidden; }}
+      .flagbg img {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }}
       .split .seam {{ position: absolute; left: 957px; top: 0; width: 6px; height: 1080px; background: #120004; }}
       .split .cam {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0px 1080px; }}
       .broll .card {{ top: 690px; }}
