@@ -48,7 +48,8 @@
       .intro .iw { position: absolute; top: 205px; font-family: "Bebas Neue", sans-serif; font-size: 400px; line-height: 1; color: #14000a; }
       .intro .iw.l { right: 1285px; text-align: right; }
       .intro .iw.r { left: 1285px; }
-      .intro .iw.c { left: 0; right: 0; top: 205px; font-size: 640px; text-align: center; }
+      .intro .iw.t { left: 0; right: 0; top: 235px; font-size: 290px; text-align: center; }
+      .intro .iw.c { left: 0; right: 0; top: 545px; font-size: 330px; text-align: center; }
       .intro .iperson { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 470px 1080px;
         transform: translate(490px, 0px) scale(0.84);
         -webkit-mask-image: linear-gradient(90deg, transparent 40px, #000 150px, #000 790px, transparent 900px);
@@ -71,8 +72,6 @@
       .split .cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0px 1080px; }
       .broll .card { top: 690px; }
       .card.pc { left: 960px; top: 300px; width: 640px; }
-      .intro .iglobe { position: absolute; left: 510px; top: 540px; width: 900px; height: 900px; }
-      .intro .iglobe img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
       .pair .ph { position: absolute; top: 0; width: 954px; height: 1080px; overflow: hidden; }
       .pair .ph.l { left: 0; }
       .pair .ph.r { left: 966px; }
@@ -90,8 +89,8 @@
       </div>
       <div id="s01" class="clip intro" data-start="0.75" data-duration="0.9583" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="icam" id="s01-cam">
+          <div class="iw t">WORLD ECONOMY</div>
           <div class="iw c">CK</div>
-          <div class="iglobe"><img id="s01-g0" src="assets/people/globe_spin/g00.png" alt="" /><img id="s01-g1" src="assets/people/globe_spin/g01.png" alt="" /><img id="s01-g2" src="assets/people/globe_spin/g02.png" alt="" /><img id="s01-g3" src="assets/people/globe_spin/g03.png" alt="" /><img id="s01-g4" src="assets/people/globe_spin/g04.png" alt="" /><img id="s01-g5" src="assets/people/globe_spin/g05.png" alt="" /><img id="s01-g6" src="assets/people/globe_spin/g06.png" alt="" /><img id="s01-g7" src="assets/people/globe_spin/g07.png" alt="" /><img id="s01-g8" src="assets/people/globe_spin/g08.png" alt="" /><img id="s01-g9" src="assets/people/globe_spin/g09.png" alt="" /><img id="s01-g10" src="assets/people/globe_spin/g10.png" alt="" /><img id="s01-g11" src="assets/people/globe_spin/g11.png" alt="" /><img id="s01-g12" src="assets/people/globe_spin/g12.png" alt="" /><img id="s01-g13" src="assets/people/globe_spin/g13.png" alt="" /><img id="s01-g14" src="assets/people/globe_spin/g14.png" alt="" /><img id="s01-g15" src="assets/people/globe_spin/g15.png" alt="" /><img id="s01-g16" src="assets/people/globe_spin/g16.png" alt="" /><img id="s01-g17" src="assets/people/globe_spin/g17.png" alt="" /><img id="s01-g18" src="assets/people/globe_spin/g18.png" alt="" /><img id="s01-g19" src="assets/people/globe_spin/g19.png" alt="" /><img id="s01-g20" src="assets/people/globe_spin/g20.png" alt="" /><img id="s01-g21" src="assets/people/globe_spin/g21.png" alt="" /><img id="s01-g22" src="assets/people/globe_spin/g22.png" alt="" /><img id="s01-g23" src="assets/people/globe_spin/g23.png" alt="" /><img id="s01-g24" src="assets/people/globe_spin/g24.png" alt="" /><img id="s01-g25" src="assets/people/globe_spin/g25.png" alt="" /><img id="s01-g26" src="assets/people/globe_spin/g26.png" alt="" /><img id="s01-g27" src="assets/people/globe_spin/g27.png" alt="" /><img id="s01-g28" src="assets/people/globe_spin/g28.png" alt="" /><img id="s01-g29" src="assets/people/globe_spin/g29.png" alt="" /></div>
         </div>
       </div>
       <div id="s02-ph" class="clip broll pnum" data-start="1.7083333333333333" data-duration="2.9167" data-track-index="0" data-track-kind="graphics" style="z-index:1">
@@ -206,29 +205,6 @@
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#s00-img",{scale:1.0},{scale:1.035,duration:0.75,ease:"none"},0.0);
       tl.fromTo("#s01-cam",{scale:1},{scale:1.045,duration:0.9583,ease:"none"},0.75);
-      tl.set("#s01-g0",{opacity:1},0.75);
-      tl.set("#s01-g0",{opacity:0},0.7917); tl.set("#s01-g1",{opacity:1},0.7917);
-      tl.set("#s01-g1",{opacity:0},0.8333); tl.set("#s01-g2",{opacity:1},0.8333);
-      tl.set("#s01-g2",{opacity:0},0.8750); tl.set("#s01-g3",{opacity:1},0.8750);
-      tl.set("#s01-g3",{opacity:0},0.9167); tl.set("#s01-g4",{opacity:1},0.9167);
-      tl.set("#s01-g4",{opacity:0},0.9583); tl.set("#s01-g5",{opacity:1},0.9583);
-      tl.set("#s01-g5",{opacity:0},1.0000); tl.set("#s01-g6",{opacity:1},1.0000);
-      tl.set("#s01-g6",{opacity:0},1.0417); tl.set("#s01-g7",{opacity:1},1.0417);
-      tl.set("#s01-g7",{opacity:0},1.0833); tl.set("#s01-g8",{opacity:1},1.0833);
-      tl.set("#s01-g8",{opacity:0},1.1250); tl.set("#s01-g9",{opacity:1},1.1250);
-      tl.set("#s01-g9",{opacity:0},1.1667); tl.set("#s01-g10",{opacity:1},1.1667);
-      tl.set("#s01-g10",{opacity:0},1.2083); tl.set("#s01-g11",{opacity:1},1.2083);
-      tl.set("#s01-g11",{opacity:0},1.2500); tl.set("#s01-g12",{opacity:1},1.2500);
-      tl.set("#s01-g12",{opacity:0},1.2917); tl.set("#s01-g13",{opacity:1},1.2917);
-      tl.set("#s01-g13",{opacity:0},1.3333); tl.set("#s01-g14",{opacity:1},1.3333);
-      tl.set("#s01-g14",{opacity:0},1.3750); tl.set("#s01-g15",{opacity:1},1.3750);
-      tl.set("#s01-g15",{opacity:0},1.4167); tl.set("#s01-g16",{opacity:1},1.4167);
-      tl.set("#s01-g16",{opacity:0},1.4583); tl.set("#s01-g17",{opacity:1},1.4583);
-      tl.set("#s01-g17",{opacity:0},1.5000); tl.set("#s01-g18",{opacity:1},1.5000);
-      tl.set("#s01-g18",{opacity:0},1.5417); tl.set("#s01-g19",{opacity:1},1.5417);
-      tl.set("#s01-g19",{opacity:0},1.5833); tl.set("#s01-g20",{opacity:1},1.5833);
-      tl.set("#s01-g20",{opacity:0},1.6250); tl.set("#s01-g21",{opacity:1},1.6250);
-      tl.set("#s01-g21",{opacity:0},1.6667); tl.set("#s01-g22",{opacity:1},1.6667);
       tl.fromTo("#s02-kb",{scale:1.1526},{scale:1.1641,duration:0.2917,ease:"none"},1.7083);
       tl.set("#s02-fk",{opacity:1},1.7083);
       tl.fromTo("#s02-kb",{scale:1.0200},{scale:1.0302,duration:0.4167,ease:"none",immediateRender:false},2.0000);

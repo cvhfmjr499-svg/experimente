@@ -9,7 +9,6 @@ US ~26 % and China ~17 % of world GDP (IMF), US tariffs 2025 at the highest leve
 
 Topical photos (v3, red duotone), via Wikimedia Commons:
 - globe: Blue_Marble_Eastern_Hemisphere_2022.jpg (NASA, public domain)
-- globe_spin frames: re-projected from the same Blue Marble image (prep_globe_spin.py)
 - port: Shanghai-Yangshan-Port-Containers2013-01.JPG (Wikimedia Commons, CC BY-SA)
 - ship: CSCL_Globe_arriving_at_Felixstowe,_United_Kingdom.jpg (Wikimedia Commons, CC BY-SA)
 - nyse: New_York_Stock_Exchange_Facade_2015.jpg (Wikimedia Commons, CC BY-SA)
