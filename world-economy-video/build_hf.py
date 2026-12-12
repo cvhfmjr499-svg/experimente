@@ -391,8 +391,8 @@ doc = f'''<!doctype html>
       .block.center .shine, .block.right .shine {{ text-align: center; }}
       .intro .icam {{ position: absolute; inset: 0; transform-origin: 50% 60%; }}
       .intro .iw {{ position: absolute; top: 205px; font-family: "Bebas Neue", sans-serif; font-size: 400px; line-height: 1; color: {INK}; }}
-      .intro .iw.l {{ right: 1150px; text-align: right; }}
-      .intro .iw.r {{ left: 1150px; }}
+      .intro .iw.l {{ right: 1285px; text-align: right; }}
+      .intro .iw.r {{ left: 1285px; }}
       .intro .iperson {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 470px 1080px;
         transform: translate(490px, 0px) scale(0.84);
         -webkit-mask-image: linear-gradient(90deg, transparent 40px, #000 150px, #000 790px, transparent 900px);
