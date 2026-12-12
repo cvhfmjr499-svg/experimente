@@ -27,6 +27,8 @@ PHOTOS = {
     "containers": ("containers.jpg", 0.35, 0.55, "zoom"),
     "busan": ("busan.jpg", 0.5, 0.6, "fit", 0.6),
     "trumpxi": ("trumpxi.jpg", 0.5, 0.45, "fit"),
+    "debtclock2": ("debtclock2.jpg", 0.5, 0.4, "fit"),
+    "debtzoom": ("debtclock2.jpg", 0.62, 0.42, "zoom"),
 }
 
 

@@ -20,7 +20,7 @@ FPS = 24
 VOICE = 34.04
 END = math.floor((VOICE + 1.6) * FPS) / FPS
 INK = "#14000a"
-SHINE = {"WORLD ECONOMY", "TARIFFS", "A WALL", "26%", "17%"}
+SHINE = {"TARIFFS", "A WALL", "AMERICA", "CHINA"}
 ZOOM = [1.0, 1.045, 1.09, 1.13]  # per-beat punch levels inside a bar
 # more pictures, as in the reference: photo on the left half with the line on the right
 HALF = {}  # half-frame photos switched off (not wanted)
@@ -33,10 +33,10 @@ BROLL_IMG = {2: "treasury_red.jpg", 39: "treasury_red.jpg"}
 # strips start on the first beat after the spoken date ends and hold through the name card, up to the number.
 # (person, mode, end of the spoken date in the voice track, scene index of the number that follows)
 NOCUT = {"globe", "trumpxi", "tariffboard"}  # photos that keep their full framing (people at the edges)
-EYES = [("georgieva", "h", 7.92, 8), ("xi", "v", 22.96, 18)]  # "the world owes more" / "between them"
+EYES = []  # "the world owes more" / "between them"
 # each person gets a different photo in each of their scenes (cycled per appearance)
 VARIANTS = {}
-FLAGBG = {13: "usflag_bg", 14: "usflag_bg", 15: "cnflag_bg", 16: "cnflag_bg"}
+FLAGBG = {10: "usflag_bg", 12: "cnflag_bg"}
 FRAMES = [(0.84, 0), (0.86, -10), (0.83, 0), (0.87, -15), (0.85, -5)]  # person reframes: scale, x
 
 
@@ -105,6 +105,9 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     dur = round(e - s, 4)
     sid = f"s{i:02d}"
     who = who or ADD_PERSON.get(i)
+    photo = None
+    if kind == "pnum":   # the 5th field names the photo, not a person
+        photo, who = who, None
 
     # ---- cold open: dark close-up, the person's name small in red (reference: first second)
     if kind == "closeup":
@@ -231,6 +234,14 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
             tweens.append(f'tl.fromTo("#{sid}-glare",{{xPercent:-160}},{{xPercent:260,duration:0.38,ease:"power1.inOut"}},{fr(s + 0.45):.4f});')
         continue
 
+    # ---- key word over its photo: full-frame red photo, darkened, the word big in white on top
+    onph = kind == "pnum"
+    if onph:
+        clips.append(f'''      <div id="{sid}-ph" class="clip broll" data-start="{s}" data-duration="{dur}" data-track-index="0" data-track-kind="graphics" style="z-index:1">
+        <div class="kb" id="{sid}-kb"><img src="assets/broll/{photo}.jpg" alt="" /></div><div class="dim"></div>
+      </div>''')
+        tweens.append(f'tl.fromTo("#{sid}-kb",{{scale:1.05,x:0}},{{scale:1.1,x:-24,duration:{dur},ease:"none"}},{s});')
+
     # ---- live counter
     if kind == "counter":
         clips.append(f'''      <div id="{sid}" class="clip stage" data-start="{s}" data-duration="{dur}" data-track-index="3" data-track-kind="graphics" style="z-index:5">
@@ -256,6 +267,8 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     has_p = who is not None
     fs = font_size(kind, text, has_p, bool(half))
     cls = "name" if kind == "name" else ("half" if half else ("right" if has_p else "center"))
+    if onph:
+        cls += " onph"
     shine = text.startswith("$") or text in SHINE
     lines = []
     for li, line in enumerate(text.split("\n")):
@@ -392,6 +405,9 @@ doc = f'''<!doctype html>
       .split .half.r {{ left: 963px; width: 957px; }}
       .flagbg {{ overflow: hidden; }}
       .flagbg img {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }}
+      .broll .dim {{ position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 48%, rgba(18,0,4,0.62) 0%, rgba(18,0,4,0.35) 70%, rgba(18,0,4,0.2) 100%); }}
+      .block.onph {{ color: #fff4f6; }}
+      .block.onph .cap {{ color: #ffd9df; }}
       .split .seam {{ position: absolute; left: 957px; top: 0; width: 6px; height: 1080px; background: #120004; }}
       .split .cam {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0px 1080px; }}
       .broll .card {{ top: 690px; }}
