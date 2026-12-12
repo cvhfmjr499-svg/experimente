@@ -112,7 +112,7 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     # ---- cold open: dark close-up, the person's name small in red (reference: first second)
     if kind == "closeup":
         clips.append(f'''      <div id="{sid}" class="clip closeup" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:2">
-        <img id="{sid}-img" src="assets/closeup/{who}.jpg" alt="" /><div class="cuname">{esc(text)}</div><div class="cuname sub">{esc("".join(CHANNEL)) if i == 0 else ""}</div>
+        <img id="{sid}-img" src="assets/closeup/{who}.jpg" alt="" /><div class="cuname">{esc(text)}</div><div class="cuname sub">{esc("".join(CHANNEL).lower()) if i == 0 else ""}</div>
       </div>''')
         tweens.append(f'tl.fromTo("#{sid}-img",{{scale:1.0}},{{scale:1.035,duration:{dur},ease:"none"}},{s});')
         continue
@@ -403,7 +403,7 @@ doc = f'''<!doctype html>
       .closeup img {{ position: absolute; inset: 0; width: 1920px; height: 1080px; transform-origin: 66% 50%; }}
       .cuname {{ position: absolute; left: 330px; top: 520px; font-family: Inter, sans-serif; font-weight: 700; font-size: 30px; color: #d3002a; }}
       .endcard {{ background: #000; }}
-      .cuname.sub {{ top: 562px; }}
+      .cuname.sub {{ top: 560px; font-size: 24px; }}
       .cuname.center {{ left: 0; right: 0; text-align: center; }}
       .split .half {{ position: absolute; top: 0; width: 960px; height: 1080px; overflow: hidden; }}
       .split .half.l {{ left: 0; }}
