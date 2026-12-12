@@ -1,8 +1,7 @@
 # only what the voice names: the world economy, money, debt, America (Trump), China (Xi), the wall, tariffs, shoppers
-CHANNEL = ("C", "K"); HANDLE = "@ck"   # intro shows CK, centred behind the globe
+CHANNEL = ("C", "K"); HANDLE = "@ck"   # shown as CK under "The world economy" in the opening shot
 SCENES = [
  (0.00,"closeup","The world economy","","globe"),
- (0.753,"intro","","","globe"),
  (1.70,"pnum","$110 TRILLION","","money"),
  (4.62,"pnum","EVERYTHING","","ship"),                                         # everything the planet produces
  (6.18,"pnum","1 YEAR","","containers"),                                   # in a single year

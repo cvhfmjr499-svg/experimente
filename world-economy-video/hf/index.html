@@ -58,6 +58,7 @@
       .closeup img { position: absolute; inset: 0; width: 1920px; height: 1080px; transform-origin: 66% 50%; }
       .cuname { position: absolute; left: 330px; top: 520px; font-family: Inter, sans-serif; font-weight: 700; font-size: 30px; color: #d3002a; }
       .endcard { background: #000; }
+      .cuname.sub { top: 562px; }
       .cuname.center { left: 0; right: 0; text-align: center; }
       .split .half { position: absolute; top: 0; width: 960px; height: 1080px; overflow: hidden; }
       .split .half.l { left: 0; }
@@ -84,118 +85,109 @@
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="35.625" data-width="1920" data-height="1080" data-fps="24">
       <div id="bg"></div>
-      <div id="s00" class="clip closeup" data-start="0.0" data-duration="0.75" data-track-index="1" data-track-kind="graphics" style="z-index:2">
-        <img id="s00-img" src="assets/closeup/globe.jpg" alt="" /><div class="cuname">The world economy</div>
+      <div id="s00" class="clip closeup" data-start="0.0" data-duration="1.7083" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <img id="s00-img" src="assets/closeup/globe.jpg" alt="" /><div class="cuname">The world economy</div><div class="cuname sub">CK</div>
       </div>
-      <div id="s01" class="clip intro" data-start="0.75" data-duration="0.9583" data-track-index="1" data-track-kind="graphics" style="z-index:2">
-        <div class="icam" id="s01-cam">
-          <div class="iw t">WORLD ECONOMY</div>
-          <div class="iw c">CK</div>
-        </div>
+      <div id="s01-ph" class="clip broll pnum" data-start="1.7083333333333333" data-duration="2.9167" data-track-index="0" data-track-kind="graphics" style="z-index:1">
+        <div class="kb" id="s01-kb"><img src="assets/broll/money_hi.jpg" alt="" /></div><div class="flick" id="s01-fk"></div>
       </div>
-      <div id="s02-ph" class="clip broll pnum" data-start="1.7083333333333333" data-duration="2.9167" data-track-index="0" data-track-kind="graphics" style="z-index:1">
-        <div class="kb" id="s02-kb"><img src="assets/broll/money_hi.jpg" alt="" /></div><div class="flick" id="s02-fk"></div>
+      <div id="s01" class="clip stage" data-start="1.7083333333333333" data-duration="2.9167" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block center onph" id="s01-b" style="font-size:303px"><div class="ln" id="s01-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>$</span><span class="ch" data-layout-allow-occlusion>1</span><span class="ch" data-layout-allow-occlusion>1</span><span class="ch" data-layout-allow-occlusion>0</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>T</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>L</span><span class="ch" data-layout-allow-occlusion>L</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>O</span><span class="ch" data-layout-allow-occlusion>N</span></span><span class="shine" id="s01-sh0" aria-hidden="true" data-layout-allow-occlusion>$110 TRILLION</span></div></div>
       </div>
-      <div id="s02" class="clip stage" data-start="1.7083333333333333" data-duration="2.9167" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block center onph" id="s02-b" style="font-size:303px"><div class="ln" id="s02-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>$</span><span class="ch" data-layout-allow-occlusion>1</span><span class="ch" data-layout-allow-occlusion>1</span><span class="ch" data-layout-allow-occlusion>0</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>T</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>L</span><span class="ch" data-layout-allow-occlusion>L</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>O</span><span class="ch" data-layout-allow-occlusion>N</span></span><span class="shine" id="s02-sh0" aria-hidden="true" data-layout-allow-occlusion>$110 TRILLION</span></div></div>
+      <div id="s02-ph" class="clip broll pnum" data-start="4.625" data-duration="1.5" data-track-index="0" data-track-kind="graphics" style="z-index:1">
+        <div class="kb" id="s02-kb"><img src="assets/broll/ship_hi.jpg" alt="" /></div><div class="flick" id="s02-fk"></div>
       </div>
-      <div id="s03-ph" class="clip broll pnum" data-start="4.625" data-duration="1.5" data-track-index="0" data-track-kind="graphics" style="z-index:1">
-        <div class="kb" id="s03-kb"><img src="assets/broll/ship_hi.jpg" alt="" /></div><div class="flick" id="s03-fk"></div>
+      <div id="s02" class="clip stage" data-start="4.625" data-duration="1.5" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block center onph" id="s02-b" style="font-size:394px"><div class="ln" id="s02-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>V</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>Y</span><span class="ch" data-layout-allow-occlusion>T</span><span class="ch" data-layout-allow-occlusion>H</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>N</span><span class="ch" data-layout-allow-occlusion>G</span></span></div></div>
       </div>
-      <div id="s03" class="clip stage" data-start="4.625" data-duration="1.5" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block center onph" id="s03-b" style="font-size:394px"><div class="ln" id="s03-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>V</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>Y</span><span class="ch" data-layout-allow-occlusion>T</span><span class="ch" data-layout-allow-occlusion>H</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>N</span><span class="ch" data-layout-allow-occlusion>G</span></span></div></div>
+      <div id="s03-ph" class="clip broll pnum" data-start="6.125" data-duration="1.7917" data-track-index="0" data-track-kind="graphics" style="z-index:1">
+        <div class="kb" id="s03-kb"><img src="assets/broll/containers_hi.jpg" alt="" /></div><div class="flick" id="s03-fk"></div>
       </div>
-      <div id="s04-ph" class="clip broll pnum" data-start="6.125" data-duration="1.7917" data-track-index="0" data-track-kind="graphics" style="z-index:1">
-        <div class="kb" id="s04-kb"><img src="assets/broll/containers_hi.jpg" alt="" /></div><div class="flick" id="s04-fk"></div>
+      <div id="s03" class="clip stage" data-start="6.125" data-duration="1.7917" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block center onph" id="s03-b" style="font-size:490px"><div class="ln" id="s03-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>1</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>Y</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>R</span></span></div></div>
       </div>
-      <div id="s04" class="clip stage" data-start="6.125" data-duration="1.7917" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block center onph" id="s04-b" style="font-size:490px"><div class="ln" id="s04-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>1</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>Y</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>R</span></span></div></div>
+      <div id="s04-ph" class="clip broll pnum" data-start="7.916666666666667" data-duration="1.75" data-track-index="0" data-track-kind="graphics" style="z-index:1">
+        <div class="kb" id="s04-kb"><img src="assets/broll/debtclock2_hi.jpg" alt="" /></div><div class="flick" id="s04-fk"></div>
       </div>
-      <div id="s05-ph" class="clip broll pnum" data-start="7.916666666666667" data-duration="1.75" data-track-index="0" data-track-kind="graphics" style="z-index:1">
-        <div class="kb" id="s05-kb"><img src="assets/broll/debtclock2_hi.jpg" alt="" /></div><div class="flick" id="s05-fk"></div>
+      <div id="s04" class="clip stage" data-start="7.916666666666667" data-duration="1.75" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block center onph" id="s04-b" style="font-size:438px"><div class="ln" id="s04-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>O</span><span class="ch" data-layout-allow-occlusion>W</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>S</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>M</span><span class="ch" data-layout-allow-occlusion>O</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>E</span></span></div></div>
       </div>
-      <div id="s05" class="clip stage" data-start="7.916666666666667" data-duration="1.75" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block center onph" id="s05-b" style="font-size:438px"><div class="ln" id="s05-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>O</span><span class="ch" data-layout-allow-occlusion>W</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>S</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>M</span><span class="ch" data-layout-allow-occlusion>O</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>E</span></span></div></div>
+      <div id="s05-ph" class="clip broll pnum" data-start="9.666666666666666" data-duration="3.0" data-track-index="0" data-track-kind="graphics" style="z-index:1">
+        <div class="kb" id="s05-kb"><img src="assets/broll/debtzoom_hi.jpg" alt="" /></div><div class="flick" id="s05-fk"></div>
       </div>
-      <div id="s06-ph" class="clip broll pnum" data-start="9.666666666666666" data-duration="3.0" data-track-index="0" data-track-kind="graphics" style="z-index:1">
-        <div class="kb" id="s06-kb"><img src="assets/broll/debtzoom_hi.jpg" alt="" /></div><div class="flick" id="s06-fk"></div>
+      <div id="s05" class="clip stage" data-start="9.666666666666666" data-duration="3.0" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block center onph" id="s05-b" style="font-size:303px"><div class="ln" id="s05-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>$</span><span class="ch" data-layout-allow-occlusion>3</span><span class="ch" data-layout-allow-occlusion>0</span><span class="ch" data-layout-allow-occlusion>0</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>T</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>L</span><span class="ch" data-layout-allow-occlusion>L</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>O</span><span class="ch" data-layout-allow-occlusion>N</span></span><span class="shine" id="s05-sh0" aria-hidden="true" data-layout-allow-occlusion>$300 TRILLION</span></div></div>
       </div>
-      <div id="s06" class="clip stage" data-start="9.666666666666666" data-duration="3.0" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block center onph" id="s06-b" style="font-size:303px"><div class="ln" id="s06-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>$</span><span class="ch" data-layout-allow-occlusion>3</span><span class="ch" data-layout-allow-occlusion>0</span><span class="ch" data-layout-allow-occlusion>0</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>T</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>L</span><span class="ch" data-layout-allow-occlusion>L</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>O</span><span class="ch" data-layout-allow-occlusion>N</span></span><span class="shine" id="s06-sh0" aria-hidden="true" data-layout-allow-occlusion>$300 TRILLION</span></div></div>
+      <div id="s06-ph" class="clip broll pnum" data-start="12.666666666666666" data-duration="3.125" data-track-index="0" data-track-kind="graphics" style="z-index:1">
+        <div class="kb" id="s06-kb"><img src="assets/broll/shreds_hi.jpg" alt="" /></div><div class="flick" id="s06-fk"></div>
       </div>
-      <div id="s07-ph" class="clip broll pnum" data-start="12.666666666666666" data-duration="3.125" data-track-index="0" data-track-kind="graphics" style="z-index:1">
-        <div class="kb" id="s07-kb"><img src="assets/broll/shreds_hi.jpg" alt="" /></div><div class="flick" id="s07-fk"></div>
+      <div id="s06" class="clip stage" data-start="12.666666666666666" data-duration="3.125" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block center onph" id="s06-b" style="font-size:490px"><div class="ln" id="s06-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>3</span><span class="ch" data-layout-allow-occlusion>X</span></span></div></div>
       </div>
-      <div id="s07" class="clip stage" data-start="12.666666666666666" data-duration="3.125" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block center onph" id="s07-b" style="font-size:490px"><div class="ln" id="s07-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>3</span><span class="ch" data-layout-allow-occlusion>X</span></span></div></div>
-      </div>
-      <div id="s08" class="clip split" data-start="15.791666666666666" data-duration="1.9167" data-track-index="1" data-track-kind="graphics" style="z-index:2">
-        <div class="half l"><img id="s08-ca" src="assets/broll/trump_half.jpg" alt="" /></div>
-        <div class="half r"><img id="s08-cb" src="assets/broll/xi_half.jpg" alt="" /></div>
+      <div id="s07" class="clip split" data-start="15.791666666666666" data-duration="1.9167" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="half l"><img id="s07-ca" src="assets/broll/trump_half.jpg" alt="" /></div>
+        <div class="half r"><img id="s07-cb" src="assets/broll/xi_half.jpg" alt="" /></div>
         <div class="seam"></div>
       </div>
-      <div id="s09-ph" class="clip halfph" data-start="17.708333333333332" data-duration="1.0" data-track-index="0" data-track-kind="graphics" style="z-index:1">
+      <div id="s08" class="clip stage" data-start="17.708333333333332" data-duration="1.0" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block center" id="s08-b" style="font-size:490px"><div class="ln" id="s08-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>M</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>C</span><span class="ch" data-layout-allow-occlusion>A</span></span><span class="shine" id="s08-sh0" aria-hidden="true" data-layout-allow-occlusion>AMERICA</span></div></div>
+      </div>
+      <div id="s09-ph" class="clip halfph" data-start="18.708333333333332" data-duration="2.0417" data-track-index="0" data-track-kind="graphics" style="z-index:1">
         <div class="kb" id="s09-ph-kb"><img src="assets/broll/trump_half.jpg" alt="" /></div>
       </div>
-      <div id="s09" class="clip stage" data-start="17.708333333333332" data-duration="1.0" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block half" id="s09-b" style="font-size:270px"><div class="ln" id="s09-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>M</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>C</span><span class="ch" data-layout-allow-occlusion>A</span></span><span class="shine" id="s09-sh0" aria-hidden="true" data-layout-allow-occlusion>AMERICA</span></div></div>
+      <div id="s09" class="clip stage" data-start="18.708333333333332" data-duration="2.0417" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block half" id="s09-b" style="font-size:490px"><div class="ln" id="s09-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>2</span><span class="ch" data-layout-allow-occlusion>6</span><span class="ch" data-layout-allow-occlusion>%</span></span></div></div>
       </div>
-      <div id="s10-ph" class="clip halfph" data-start="18.708333333333332" data-duration="2.0417" data-track-index="0" data-track-kind="graphics" style="z-index:1">
+      <div id="s10-ph" class="clip halfph" data-start="20.75" data-duration="0.875" data-track-index="0" data-track-kind="graphics" style="z-index:1">
         <div class="kb" id="s10-ph-kb"><img src="assets/broll/trump_half.jpg" alt="" /></div>
       </div>
-      <div id="s10" class="clip stage" data-start="18.708333333333332" data-duration="2.0417" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block half" id="s10-b" style="font-size:490px"><div class="ln" id="s10-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>2</span><span class="ch" data-layout-allow-occlusion>6</span><span class="ch" data-layout-allow-occlusion>%</span></span></div></div>
+      <div id="s10" class="clip stage" data-start="20.75" data-duration="0.875" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block half" id="s10-b" style="font-size:378px"><div class="ln" id="s10-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>C</span><span class="ch" data-layout-allow-occlusion>H</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>N</span><span class="ch" data-layout-allow-occlusion>A</span></span><span class="shine" id="s10-sh0" aria-hidden="true" data-layout-allow-occlusion>CHINA</span></div></div>
       </div>
-      <div id="s11-ph" class="clip halfph" data-start="20.75" data-duration="0.875" data-track-index="0" data-track-kind="graphics" style="z-index:1">
+      <div id="s11-ph" class="clip halfph" data-start="21.625" data-duration="1.3333" data-track-index="0" data-track-kind="graphics" style="z-index:1">
         <div class="kb" id="s11-ph-kb"><img src="assets/broll/xi_half.jpg" alt="" /></div>
       </div>
-      <div id="s11" class="clip stage" data-start="20.75" data-duration="0.875" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block half" id="s11-b" style="font-size:378px"><div class="ln" id="s11-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>C</span><span class="ch" data-layout-allow-occlusion>H</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>N</span><span class="ch" data-layout-allow-occlusion>A</span></span><span class="shine" id="s11-sh0" aria-hidden="true" data-layout-allow-occlusion>CHINA</span></div></div>
+      <div id="s11" class="clip stage" data-start="21.625" data-duration="1.3333" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block half" id="s11-b" style="font-size:490px"><div class="ln" id="s11-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>1</span><span class="ch" data-layout-allow-occlusion>7</span><span class="ch" data-layout-allow-occlusion>%</span></span></div></div>
       </div>
-      <div id="s12-ph" class="clip halfph" data-start="21.625" data-duration="1.3333" data-track-index="0" data-track-kind="graphics" style="z-index:1">
-        <div class="kb" id="s12-ph-kb"><img src="assets/broll/xi_half.jpg" alt="" /></div>
-      </div>
-      <div id="s12" class="clip stage" data-start="21.625" data-duration="1.3333" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block half" id="s12-b" style="font-size:490px"><div class="ln" id="s12-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>1</span><span class="ch" data-layout-allow-occlusion>7</span><span class="ch" data-layout-allow-occlusion>%</span></span></div></div>
-      </div>
-      <div id="s13" class="clip broll" data-start="22.958333333333332" data-duration="0.9583" data-track-index="0" data-track-kind="graphics" style="z-index:1">
-        <div class="kb" id="s13-kb"><img src="assets/broll/trumpxi.jpg" alt="" /></div>
+      <div id="s12" class="clip broll" data-start="22.958333333333332" data-duration="0.9583" data-track-index="0" data-track-kind="graphics" style="z-index:1">
+        <div class="kb" id="s12-kb"><img src="assets/broll/trumpxi.jpg" alt="" /></div>
         
       </div>
-      <div id="s14-ph" class="clip broll pnum" data-start="23.916666666666668" data-duration="1.125" data-track-index="0" data-track-kind="graphics" style="z-index:1">
-        <div class="kb" id="s14-kb"><img src="assets/broll/greatwall_hi.jpg" alt="" /></div><div class="flick" id="s14-fk"></div>
+      <div id="s13-ph" class="clip broll pnum" data-start="23.916666666666668" data-duration="1.125" data-track-index="0" data-track-kind="graphics" style="z-index:1">
+        <div class="kb" id="s13-kb"><img src="assets/broll/greatwall_hi.jpg" alt="" /></div><div class="flick" id="s13-fk"></div>
       </div>
-      <div id="s14" class="clip stage" data-start="23.916666666666668" data-duration="1.125" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block center onph" id="s14-b" style="font-size:490px"><div class="ln" id="s14-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>W</span><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>L</span><span class="ch" data-layout-allow-occlusion>L</span></span><span class="shine" id="s14-sh0" aria-hidden="true" data-layout-allow-occlusion>A WALL</span></div></div>
+      <div id="s13" class="clip stage" data-start="23.916666666666668" data-duration="1.125" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block center onph" id="s13-b" style="font-size:490px"><div class="ln" id="s13-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>W</span><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>L</span><span class="ch" data-layout-allow-occlusion>L</span></span><span class="shine" id="s13-sh0" aria-hidden="true" data-layout-allow-occlusion>A WALL</span></div></div>
       </div>
-      <div id="s15-ph" class="clip broll pnum" data-start="25.041666666666668" data-duration="0.9583" data-track-index="0" data-track-kind="graphics" style="z-index:1">
-        <div class="kb" id="s15-kb"><img src="assets/broll/tariffboard_hi.jpg" alt="" /></div><div class="flick" id="s15-fk"></div>
+      <div id="s14-ph" class="clip broll pnum" data-start="25.041666666666668" data-duration="0.9583" data-track-index="0" data-track-kind="graphics" style="z-index:1">
+        <div class="kb" id="s14-kb"><img src="assets/broll/tariffboard_hi.jpg" alt="" /></div><div class="flick" id="s14-fk"></div>
       </div>
-      <div id="s15" class="clip stage" data-start="25.041666666666668" data-duration="0.9583" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block center onph" id="s15-b" style="font-size:490px"><div class="ln" id="s15-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>T</span><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>F</span><span class="ch" data-layout-allow-occlusion>F</span><span class="ch" data-layout-allow-occlusion>S</span></span><span class="shine" id="s15-sh0" aria-hidden="true" data-layout-allow-occlusion>TARIFFS</span></div></div>
+      <div id="s14" class="clip stage" data-start="25.041666666666668" data-duration="0.9583" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block center onph" id="s14-b" style="font-size:490px"><div class="ln" id="s14-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>T</span><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>F</span><span class="ch" data-layout-allow-occlusion>F</span><span class="ch" data-layout-allow-occlusion>S</span></span><span class="shine" id="s14-sh0" aria-hidden="true" data-layout-allow-occlusion>TARIFFS</span></div></div>
       </div>
-      <div id="s16" class="clip stage" data-start="26.0" data-duration="1.6667" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block center" id="s16-b" style="font-size:438px"><div class="ln" id="s16-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>1</span><span class="ch" data-layout-allow-occlusion>0</span><span class="ch" data-layout-allow-occlusion>0</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>Y</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>S</span></span></div><div class="cap" data-layout-allow-occlusion>highest in nearly a century</div></div>
+      <div id="s15" class="clip stage" data-start="26.0" data-duration="1.6667" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block center" id="s15-b" style="font-size:438px"><div class="ln" id="s15-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>1</span><span class="ch" data-layout-allow-occlusion>0</span><span class="ch" data-layout-allow-occlusion>0</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>Y</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>S</span></span></div><div class="cap" data-layout-allow-occlusion>highest in nearly a century</div></div>
       </div>
-      <div id="s17" class="clip broll" data-start="27.666666666666668" data-duration="1.5" data-track-index="0" data-track-kind="graphics" style="z-index:1">
-        <div class="kb" id="s17-kb"><img src="assets/broll/port.jpg" alt="" /></div>
-        <div class="card" id="s17-card"><div class="src">U.S. TARIFFS  ·  2025</div><div class="head">Average effective U.S. tariff rate climbs to its highest since the 1930s</div><div class="glare" id="s17-glare"></div></div>
+      <div id="s16" class="clip broll" data-start="27.666666666666668" data-duration="1.5" data-track-index="0" data-track-kind="graphics" style="z-index:1">
+        <div class="kb" id="s16-kb"><img src="assets/broll/port.jpg" alt="" /></div>
+        <div class="card" id="s16-card"><div class="src">U.S. TARIFFS  ·  2025</div><div class="head">Average effective U.S. tariff rate climbs to its highest since the 1930s</div><div class="glare" id="s16-glare"></div></div>
       </div>
-      <div id="s18-ph" class="clip broll pnum" data-start="29.166666666666668" data-duration="1.4583" data-track-index="0" data-track-kind="graphics" style="z-index:1">
-        <div class="kb" id="s18-kb"><img src="assets/broll/checkout_hi.jpg" alt="" /></div><div class="flick" id="s18-fk"></div>
+      <div id="s17-ph" class="clip broll pnum" data-start="29.166666666666668" data-duration="1.4583" data-track-index="0" data-track-kind="graphics" style="z-index:1">
+        <div class="kb" id="s17-kb"><img src="assets/broll/checkout_hi.jpg" alt="" /></div><div class="flick" id="s17-fk"></div>
       </div>
-      <div id="s18" class="clip stage" data-start="29.166666666666668" data-duration="1.4583" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block center onph" id="s18-b" style="font-size:281px"><div class="ln" id="s18-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>V</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>Y</span><span class="ch" data-layout-allow-occlusion>B</span><span class="ch" data-layout-allow-occlusion>O</span><span class="ch" data-layout-allow-occlusion>D</span><span class="ch" data-layout-allow-occlusion>Y</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>P</span><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>Y</span><span class="ch" data-layout-allow-occlusion>S</span></span></div></div>
+      <div id="s17" class="clip stage" data-start="29.166666666666668" data-duration="1.4583" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block center onph" id="s17-b" style="font-size:281px"><div class="ln" id="s17-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>V</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>Y</span><span class="ch" data-layout-allow-occlusion>B</span><span class="ch" data-layout-allow-occlusion>O</span><span class="ch" data-layout-allow-occlusion>D</span><span class="ch" data-layout-allow-occlusion>Y</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>P</span><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>Y</span><span class="ch" data-layout-allow-occlusion>S</span></span></div></div>
       </div>
-      <div id="s19" class="clip split" data-start="30.625" data-duration="1.5833" data-track-index="1" data-track-kind="graphics" style="z-index:2">
-        <div class="half l"><img id="s19-ca" src="assets/broll/xi_half.jpg" alt="" /></div>
-        <div class="half r"><img id="s19-cb" src="assets/broll/trump_half.jpg" alt="" /></div>
+      <div id="s18" class="clip split" data-start="30.625" data-duration="1.5833" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="half l"><img id="s18-ca" src="assets/broll/xi_half.jpg" alt="" /></div>
+        <div class="half r"><img id="s18-cb" src="assets/broll/trump_half.jpg" alt="" /></div>
         <div class="seam"></div>
       </div>
-      <div id="s20" class="clip stage" data-start="32.208333333333336" data-duration="2.2083" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block center" id="s20-b"><div class="ln" style="font-size:150px"><span id="counter">$338,417,630,552,000</span></div><div class="cap"></div></div>
+      <div id="s19" class="clip stage" data-start="32.208333333333336" data-duration="2.2083" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <div class="block center" id="s19-b"><div class="ln" style="font-size:150px"><span id="counter">$338,417,630,552,000</span></div><div class="cap"></div></div>
       </div>
-      <div id="s21" class="clip endcard" data-start="34.416666666666664" data-duration="1.2083" data-track-index="1" data-track-kind="graphics" style="z-index:9">
+      <div id="s20" class="clip endcard" data-start="34.416666666666664" data-duration="1.2083" data-track-index="1" data-track-kind="graphics" style="z-index:9">
         <div class="cuname center">@ck</div>
       </div>
       <audio id="voice" src="voice_lola.mp3" data-start="0" data-duration="34.04" data-track-index="5" data-volume="1"></audio>
@@ -203,232 +195,229 @@
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#s00-img",{scale:1.0},{scale:1.035,duration:0.75,ease:"none"},0.0);
-      tl.fromTo("#s01-cam",{scale:1},{scale:1.045,duration:0.9583,ease:"none"},0.75);
-      tl.fromTo("#s02-kb",{scale:1.1526},{scale:1.1641,duration:0.2917,ease:"none"},1.7083);
-      tl.set("#s02-fk",{opacity:1},1.7083);
-      tl.fromTo("#s02-kb",{scale:1.0200},{scale:1.0302,duration:0.4167,ease:"none",immediateRender:false},2.0000);
-      tl.set("#s02-fk",{opacity:0},2.0000);
-      tl.fromTo("#s02-kb",{scale:1.0659},{scale:1.0766,duration:0.4167,ease:"none",immediateRender:false},2.4167);
-      tl.set("#s02-fk",{opacity:1},2.4167);
-      tl.fromTo("#s02-kb",{scale:1.1118},{scale:1.1229,duration:0.4167,ease:"none",immediateRender:false},2.8333);
-      tl.set("#s02-fk",{opacity:0},2.8333);
-      tl.fromTo("#s02-kb",{scale:1.1526},{scale:1.1641,duration:0.4167,ease:"none",immediateRender:false},3.2500);
-      tl.set("#s02-fk",{opacity:1},3.2500);
-      tl.fromTo("#s02-kb",{scale:1.0200},{scale:1.0302,duration:0.4167,ease:"none",immediateRender:false},3.6667);
-      tl.set("#s02-fk",{opacity:0},3.6667);
-      tl.fromTo("#s02-kb",{scale:1.0659},{scale:1.0766,duration:0.3750,ease:"none",immediateRender:false},4.0833);
-      tl.set("#s02-fk",{opacity:1},4.0833);
-      tl.fromTo("#s02-kb",{scale:1.1118},{scale:1.1229,duration:0.1667,ease:"none",immediateRender:false},4.4583);
-      tl.set("#s02-fk",{opacity:0},4.4583);
-      tl.fromTo("#s02-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},1.7083333333333333);
-      tl.fromTo("#s02-l0 .ink .ch",{x:function(i){return (i-6.0)*20.02;}},{x:0,duration:0.75,ease:"expo.out"},1.7083333333333333);
-      tl.fromTo("#s02-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},1.7083333333333333);
-      tl.set("#s02-b",{y:0},2.0000);
-      tl.set("#s02-b",{y:-21},2.4167);
-      tl.set("#s02-b",{y:0},2.8333);
-      tl.set("#s02-b",{y:-21},3.2500);
-      tl.set("#s02-b",{y:0},3.6667);
-      tl.set("#s02-b",{y:-21},4.0833);
-      tl.set("#s02-b",{y:0},4.4583);
-      tl.fromTo("#s02 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.900,ease:"none"},1.9167);
-      tl.fromTo("#s03-kb",{scale:1.1118},{scale:1.1229,duration:0.2500,ease:"none"},4.6250);
-      tl.set("#s03-fk",{opacity:0},4.6250);
-      tl.fromTo("#s03-kb",{scale:1.1526},{scale:1.1641,duration:0.4167,ease:"none",immediateRender:false},4.8750);
-      tl.set("#s03-fk",{opacity:1},4.8750);
-      tl.fromTo("#s03-kb",{scale:1.0200},{scale:1.0302,duration:0.4167,ease:"none",immediateRender:false},5.2917);
-      tl.set("#s03-fk",{opacity:0},5.2917);
-      tl.fromTo("#s03-kb",{scale:1.0659},{scale:1.0766,duration:0.4167,ease:"none",immediateRender:false},5.7083);
-      tl.set("#s03-fk",{opacity:1},5.7083);
-      tl.fromTo("#s03-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},4.625);
-      tl.fromTo("#s03-l0 .ink .ch",{x:function(i){return (i-4.5)*26.70;}},{x:0,duration:0.75,ease:"expo.out"},4.625);
-      tl.fromTo("#s03-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},4.625);
-      tl.set("#s03-b",{y:21},4.8750);
-      tl.set("#s03-b",{y:0},5.2917);
-      tl.set("#s03-b",{y:21},5.7083);
-      tl.fromTo("#s04-kb",{scale:1.0659},{scale:1.0766,duration:0.0000,ease:"none"},6.1250);
-      tl.set("#s04-fk",{opacity:1},6.1250);
-      tl.fromTo("#s04-kb",{scale:1.1118},{scale:1.1229,duration:0.4167,ease:"none"},6.1250);
-      tl.set("#s04-fk",{opacity:0},6.1250);
-      tl.fromTo("#s04-kb",{scale:1.1526},{scale:1.1641,duration:0.4167,ease:"none",immediateRender:false},6.5417);
-      tl.set("#s04-fk",{opacity:1},6.5417);
-      tl.fromTo("#s04-kb",{scale:1.0200},{scale:1.0302,duration:0.4167,ease:"none",immediateRender:false},6.9583);
-      tl.set("#s04-fk",{opacity:0},6.9583);
-      tl.fromTo("#s04-kb",{scale:1.0659},{scale:1.0766,duration:0.4167,ease:"none",immediateRender:false},7.3750);
-      tl.set("#s04-fk",{opacity:1},7.3750);
-      tl.fromTo("#s04-kb",{scale:1.1118},{scale:1.1229,duration:0.1250,ease:"none",immediateRender:false},7.7917);
-      tl.set("#s04-fk",{opacity:0},7.7917);
-      tl.fromTo("#s04-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},6.125);
-      tl.fromTo("#s04-l0 .ink .ch",{x:function(i){return (i-2.5)*35.87;}},{x:0,duration:0.75,ease:"expo.out"},6.125);
-      tl.fromTo("#s04-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},6.125);
-      tl.set("#s04-b",{y:-21},6.5417);
-      tl.set("#s04-b",{y:0},6.9583);
-      tl.set("#s04-b",{y:-21},7.3750);
-      tl.set("#s04-b",{y:0},7.7917);
-      tl.fromTo("#s05-kb",{scale:1.1118},{scale:1.1229,duration:0.2917,ease:"none"},7.9167);
-      tl.set("#s05-fk",{opacity:0},7.9167);
-      tl.fromTo("#s05-kb",{scale:1.1526},{scale:1.1641,duration:0.4167,ease:"none",immediateRender:false},8.2083);
-      tl.set("#s05-fk",{opacity:1},8.2083);
-      tl.fromTo("#s05-kb",{scale:1.0200},{scale:1.0302,duration:0.4167,ease:"none",immediateRender:false},8.6250);
-      tl.set("#s05-fk",{opacity:0},8.6250);
-      tl.fromTo("#s05-kb",{scale:1.0659},{scale:1.0766,duration:0.4167,ease:"none",immediateRender:false},9.0417);
-      tl.set("#s05-fk",{opacity:1},9.0417);
-      tl.fromTo("#s05-kb",{scale:1.1118},{scale:1.1229,duration:0.2083,ease:"none",immediateRender:false},9.4583);
-      tl.set("#s05-fk",{opacity:0},9.4583);
-      tl.fromTo("#s05-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},7.916666666666667);
-      tl.fromTo("#s05-l0 .ink .ch",{x:function(i){return (i-4.0)*30.06;}},{x:0,duration:0.75,ease:"expo.out"},7.916666666666667);
-      tl.fromTo("#s05-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},7.916666666666667);
-      tl.set("#s05-b",{y:21},8.2083);
-      tl.set("#s05-b",{y:0},8.6250);
-      tl.set("#s05-b",{y:21},9.0417);
-      tl.set("#s05-b",{y:0},9.4583);
-      tl.fromTo("#s06-kb",{scale:1.1118},{scale:1.1229,duration:0.2083,ease:"none"},9.6667);
-      tl.set("#s06-fk",{opacity:0},9.6667);
-      tl.fromTo("#s06-kb",{scale:1.1526},{scale:1.1641,duration:0.3750,ease:"none",immediateRender:false},9.8750);
-      tl.set("#s06-fk",{opacity:1},9.8750);
-      tl.fromTo("#s06-kb",{scale:1.0200},{scale:1.0302,duration:0.4167,ease:"none",immediateRender:false},10.2500);
-      tl.set("#s06-fk",{opacity:0},10.2500);
-      tl.fromTo("#s06-kb",{scale:1.0659},{scale:1.0766,duration:0.4167,ease:"none",immediateRender:false},10.6667);
-      tl.set("#s06-fk",{opacity:1},10.6667);
-      tl.fromTo("#s06-kb",{scale:1.1118},{scale:1.1229,duration:0.4167,ease:"none",immediateRender:false},11.0833);
-      tl.set("#s06-fk",{opacity:0},11.0833);
-      tl.fromTo("#s06-kb",{scale:1.1526},{scale:1.1641,duration:0.4167,ease:"none",immediateRender:false},11.5000);
-      tl.set("#s06-fk",{opacity:1},11.5000);
-      tl.fromTo("#s06-kb",{scale:1.0200},{scale:1.0302,duration:0.4167,ease:"none",immediateRender:false},11.9167);
-      tl.set("#s06-fk",{opacity:0},11.9167);
-      tl.fromTo("#s06-kb",{scale:1.0659},{scale:1.0766,duration:0.3333,ease:"none",immediateRender:false},12.3333);
-      tl.set("#s06-fk",{opacity:1},12.3333);
-      tl.fromTo("#s06-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},9.666666666666666);
-      tl.fromTo("#s06-l0 .ink .ch",{x:function(i){return (i-6.0)*20.02;}},{x:0,duration:0.75,ease:"expo.out"},9.666666666666666);
-      tl.fromTo("#s06-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},9.666666666666666);
-      tl.set("#s06-b",{y:0},10.2500);
-      tl.set("#s06-b",{y:-21},10.6667);
-      tl.set("#s06-b",{y:0},11.0833);
-      tl.set("#s06-b",{y:-21},11.5000);
-      tl.set("#s06-b",{y:0},11.9167);
-      tl.set("#s06-b",{y:-21},12.3333);
-      tl.fromTo("#s06 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.900,ease:"none"},9.8750);
-      tl.fromTo("#s07-kb",{scale:1.0659},{scale:1.0766,duration:0.0833,ease:"none"},12.6667);
-      tl.set("#s07-fk",{opacity:1},12.6667);
-      tl.fromTo("#s07-kb",{scale:1.1118},{scale:1.1229,duration:0.4167,ease:"none",immediateRender:false},12.7500);
-      tl.set("#s07-fk",{opacity:0},12.7500);
-      tl.fromTo("#s07-kb",{scale:1.1526},{scale:1.1641,duration:0.4167,ease:"none",immediateRender:false},13.1667);
-      tl.set("#s07-fk",{opacity:1},13.1667);
-      tl.fromTo("#s07-kb",{scale:1.0200},{scale:1.0302,duration:0.4167,ease:"none",immediateRender:false},13.5833);
-      tl.set("#s07-fk",{opacity:0},13.5833);
-      tl.fromTo("#s07-kb",{scale:1.0659},{scale:1.0766,duration:0.4167,ease:"none",immediateRender:false},14.0000);
-      tl.set("#s07-fk",{opacity:1},14.0000);
-      tl.fromTo("#s07-kb",{scale:1.1118},{scale:1.1229,duration:0.4167,ease:"none",immediateRender:false},14.4167);
-      tl.set("#s07-fk",{opacity:0},14.4167);
-      tl.fromTo("#s07-kb",{scale:1.1526},{scale:1.1641,duration:0.4167,ease:"none",immediateRender:false},14.8333);
-      tl.set("#s07-fk",{opacity:1},14.8333);
-      tl.fromTo("#s07-kb",{scale:1.0200},{scale:1.0302,duration:0.4167,ease:"none",immediateRender:false},15.2500);
-      tl.set("#s07-fk",{opacity:0},15.2500);
-      tl.fromTo("#s07-kb",{scale:1.0659},{scale:1.0766,duration:0.1250,ease:"none",immediateRender:false},15.6667);
-      tl.set("#s07-fk",{opacity:1},15.6667);
-      tl.fromTo("#s07-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},12.666666666666666);
-      tl.fromTo("#s07-l0 .ink .ch",{x:function(i){return (i-0.5)*59.78;}},{x:0,duration:0.75,ease:"expo.out"},12.666666666666666);
-      tl.fromTo("#s07-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},12.666666666666666);
-      tl.set("#s07-b",{y:21},13.1667);
-      tl.set("#s07-b",{y:0},13.5833);
-      tl.set("#s07-b",{y:21},14.0000);
-      tl.set("#s07-b",{y:0},14.4167);
-      tl.set("#s07-b",{y:21},14.8333);
-      tl.set("#s07-b",{y:0},15.2500);
-      tl.set("#s07-b",{y:21},15.6667);
-      tl.fromTo("#s08-ca",{scale:1.02,y:0},{scale:1.07,y:-12,duration:1.9167,ease:"none"},15.791666666666666);
-      tl.fromTo("#s08-cb",{scale:1.02,y:0},{scale:1.07,y:-12,duration:1.9167,ease:"none"},15.791666666666666);
-      tl.fromTo("#s09-ph-kb",{scale:1.08,x:0},{scale:1.13,x:-14,duration:1.0,ease:"none"},17.708333333333332);
-      tl.set("#s09-ph-kb img",{y:0},17.7083);
-      tl.set("#s09-ph-kb img",{y:20},18.1250);
-      tl.set("#s09-ph-kb img",{y:0},18.5417);
-      tl.fromTo("#s09-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},17.708333333333332);
-      tl.fromTo("#s09-l0 .ink .ch",{x:function(i){return (i-3.0)*19.21;}},{x:0,duration:0.75,ease:"expo.out"},17.708333333333332);
-      tl.fromTo("#s09-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},17.708333333333332);
-      tl.fromTo("#s09 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.583,ease:"none"},17.9167);
-      tl.fromTo("#s10-ph-kb",{scale:1.08,x:0},{scale:1.13,x:-14,duration:2.0417,ease:"none"},18.708333333333332);
-      tl.set("#s10-ph-kb img",{y:20},18.9583);
-      tl.set("#s10-ph-kb img",{y:0},19.3750);
-      tl.set("#s10-ph-kb img",{y:20},19.7917);
-      tl.set("#s10-ph-kb img",{y:0},20.2083);
-      tl.set("#s10-ph-kb img",{y:20},20.6250);
-      tl.fromTo("#s10-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},18.708333333333332);
-      tl.fromTo("#s10-l0 .ink .ch",{x:function(i){return (i-1.0)*44.84;}},{x:0,duration:0.75,ease:"expo.out"},18.708333333333332);
-      tl.fromTo("#s10-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},18.708333333333332);
-      tl.fromTo("#s11-ph-kb",{scale:1.08,x:0},{scale:1.13,x:-14,duration:0.875,ease:"none"},20.75);
-      tl.set("#s11-ph-kb img",{y:0},21.0417);
-      tl.set("#s11-ph-kb img",{y:20},21.4583);
-      tl.fromTo("#s11-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},20.75);
-      tl.fromTo("#s11-l0 .ink .ch",{x:function(i){return (i-2.0)*28.82;}},{x:0,duration:0.75,ease:"expo.out"},20.75);
-      tl.fromTo("#s11-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},20.75);
-      tl.fromTo("#s11 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.417,ease:"none"},20.9583);
-      tl.fromTo("#s12-ph-kb",{scale:1.08,x:0},{scale:1.13,x:-14,duration:1.3333,ease:"none"},21.625);
-      tl.set("#s12-ph-kb img",{y:0},21.8750);
-      tl.set("#s12-ph-kb img",{y:20},22.2500);
-      tl.set("#s12-ph-kb img",{y:0},22.6667);
-      tl.fromTo("#s12-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},21.625);
-      tl.fromTo("#s12-l0 .ink .ch",{x:function(i){return (i-1.0)*44.84;}},{x:0,duration:0.75,ease:"expo.out"},21.625);
-      tl.fromTo("#s12-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},21.625);
-      tl.fromTo("#s13-kb",{scale:1.06,x:0,y:0},{scale:1.09,x:-20,duration:0.9583,ease:"none"},22.958333333333332);
-      tl.set("#s13-kb img",{y:20},23.0833);
-      tl.set("#s13-kb img",{y:0},23.5000);
-      tl.fromTo("#s14-kb",{scale:1.0200},{scale:1.0302,duration:0.0000,ease:"none"},23.9167);
-      tl.set("#s14-fk",{opacity:0},23.9167);
-      tl.fromTo("#s14-kb",{scale:1.0659},{scale:1.0766,duration:0.4167,ease:"none"},23.9167);
-      tl.set("#s14-fk",{opacity:1},23.9167);
-      tl.fromTo("#s14-kb",{scale:1.1118},{scale:1.1229,duration:0.4167,ease:"none",immediateRender:false},24.3333);
-      tl.set("#s14-fk",{opacity:0},24.3333);
-      tl.fromTo("#s14-kb",{scale:1.1526},{scale:1.1641,duration:0.2917,ease:"none",immediateRender:false},24.7500);
-      tl.set("#s14-fk",{opacity:1},24.7500);
-      tl.fromTo("#s14-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},23.916666666666668);
-      tl.fromTo("#s14-l0 .ink .ch",{x:function(i){return (i-2.5)*35.87;}},{x:0,duration:0.75,ease:"expo.out"},23.916666666666668);
-      tl.fromTo("#s14-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},23.916666666666668);
-      tl.set("#s14-b",{y:0},24.3333);
-      tl.set("#s14-b",{y:-21},24.7500);
-      tl.fromTo("#s14 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.500,ease:"none"},24.1250);
-      tl.fromTo("#s15-kb",{scale:1.1526},{scale:1.1641,duration:0.1250,ease:"none"},25.0417);
-      tl.set("#s15-fk",{opacity:1},25.0417);
-      tl.fromTo("#s15-kb",{scale:1.0200},{scale:1.0302,duration:0.4167,ease:"none",immediateRender:false},25.1667);
-      tl.set("#s15-fk",{opacity:0},25.1667);
-      tl.fromTo("#s15-kb",{scale:1.0659},{scale:1.0766,duration:0.4167,ease:"none",immediateRender:false},25.5833);
-      tl.set("#s15-fk",{opacity:1},25.5833);
-      tl.fromTo("#s15-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},25.041666666666668);
-      tl.fromTo("#s15-l0 .ink .ch",{x:function(i){return (i-3.0)*34.87;}},{x:0,duration:0.75,ease:"expo.out"},25.041666666666668);
-      tl.fromTo("#s15-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},25.041666666666668);
-      tl.set("#s15-b",{y:21},25.5833);
-      tl.fromTo("#s15 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.583,ease:"none"},25.2500);
-      tl.fromTo("#s16-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},26.0);
-      tl.fromTo("#s16-l0 .ink .ch",{x:function(i){return (i-4.0)*30.06;}},{x:0,duration:0.75,ease:"expo.out"},26.0);
-      tl.fromTo("#s16-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},26.0);
-      tl.set("#s16-b",{y:-21},26.4167);
-      tl.set("#s16-b",{y:0},26.8333);
-      tl.set("#s16-b",{y:-21},27.2500);
-      tl.fromTo("#s17-kb",{scale:1.06,x:0,y:0},{scale:1.09,x:-20,duration:0.7917,ease:"none"},27.666666666666668);
-      tl.fromTo("#s17-kb",{scale:1.28,x:90,y:-60},{scale:1.32,x:70,y:-60,duration:0.7083,ease:"none",immediateRender:false},28.458333333333332);
-      tl.set("#s17-kb img",{y:20},28.0833);
-      tl.set("#s17-kb img",{y:0},28.4583);
-      tl.set("#s17-kb img",{y:20},28.8750);
-      tl.fromTo("#s17-card",{opacity:0.45,scale:1.18,rotation:-2.5,filter:"blur(6px)"},{opacity:1,scale:1,rotation:0,filter:"blur(0px)",duration:0.2,ease:"expo.out"},27.75);
-      tl.fromTo("#s17-glare",{xPercent:-160},{xPercent:260,duration:0.38,ease:"power1.inOut"},28.0833);
-      tl.fromTo("#s18-kb",{scale:1.0659},{scale:1.0766,duration:0.1250,ease:"none"},29.1667);
-      tl.set("#s18-fk",{opacity:1},29.1667);
-      tl.fromTo("#s18-kb",{scale:1.1118},{scale:1.1229,duration:0.4167,ease:"none",immediateRender:false},29.2917);
-      tl.set("#s18-fk",{opacity:0},29.2917);
-      tl.fromTo("#s18-kb",{scale:1.1526},{scale:1.1641,duration:0.4167,ease:"none",immediateRender:false},29.7083);
-      tl.set("#s18-fk",{opacity:1},29.7083);
-      tl.fromTo("#s18-kb",{scale:1.0200},{scale:1.0302,duration:0.4167,ease:"none",immediateRender:false},30.1250);
-      tl.set("#s18-fk",{opacity:0},30.1250);
-      tl.fromTo("#s18-kb",{scale:1.0659},{scale:1.0766,duration:0.0833,ease:"none",immediateRender:false},30.5417);
-      tl.set("#s18-fk",{opacity:1},30.5417);
-      tl.fromTo("#s18-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},29.166666666666668);
-      tl.fromTo("#s18-l0 .ink .ch",{x:function(i){return (i-6.5)*18.46;}},{x:0,duration:0.75,ease:"expo.out"},29.166666666666668);
-      tl.fromTo("#s18-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},29.166666666666668);
-      tl.set("#s18-b",{y:-21},29.7083);
-      tl.set("#s18-b",{y:0},30.1250);
-      tl.set("#s18-b",{y:-21},30.5417);
-      tl.fromTo("#s19-ca",{scale:1.02,y:0},{scale:1.07,y:-12,duration:1.5833,ease:"none"},30.625);
-      tl.fromTo("#s19-cb",{scale:1.02,y:0},{scale:1.07,y:-12,duration:1.5833,ease:"none"},30.625);
-      tl.fromTo("#s20-b",{scaleX:1.25,scaleY:1.15,filter:"blur(24px)"},{scaleX:1,scaleY:1,filter:"blur(0px)",duration:0.3,ease:"expo.out"},32.208333333333336);
+      tl.fromTo("#s00-img",{scale:1.0},{scale:1.035,duration:1.7083,ease:"none"},0.0);
+      tl.fromTo("#s01-kb",{scale:1.1526},{scale:1.1641,duration:0.2917,ease:"none"},1.7083);
+      tl.set("#s01-fk",{opacity:1},1.7083);
+      tl.fromTo("#s01-kb",{scale:1.0200},{scale:1.0302,duration:0.4167,ease:"none",immediateRender:false},2.0000);
+      tl.set("#s01-fk",{opacity:0},2.0000);
+      tl.fromTo("#s01-kb",{scale:1.0659},{scale:1.0766,duration:0.4167,ease:"none",immediateRender:false},2.4167);
+      tl.set("#s01-fk",{opacity:1},2.4167);
+      tl.fromTo("#s01-kb",{scale:1.1118},{scale:1.1229,duration:0.4167,ease:"none",immediateRender:false},2.8333);
+      tl.set("#s01-fk",{opacity:0},2.8333);
+      tl.fromTo("#s01-kb",{scale:1.1526},{scale:1.1641,duration:0.4167,ease:"none",immediateRender:false},3.2500);
+      tl.set("#s01-fk",{opacity:1},3.2500);
+      tl.fromTo("#s01-kb",{scale:1.0200},{scale:1.0302,duration:0.4167,ease:"none",immediateRender:false},3.6667);
+      tl.set("#s01-fk",{opacity:0},3.6667);
+      tl.fromTo("#s01-kb",{scale:1.0659},{scale:1.0766,duration:0.3750,ease:"none",immediateRender:false},4.0833);
+      tl.set("#s01-fk",{opacity:1},4.0833);
+      tl.fromTo("#s01-kb",{scale:1.1118},{scale:1.1229,duration:0.1667,ease:"none",immediateRender:false},4.4583);
+      tl.set("#s01-fk",{opacity:0},4.4583);
+      tl.fromTo("#s01-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},1.7083333333333333);
+      tl.fromTo("#s01-l0 .ink .ch",{x:function(i){return (i-6.0)*20.02;}},{x:0,duration:0.75,ease:"expo.out"},1.7083333333333333);
+      tl.fromTo("#s01-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},1.7083333333333333);
+      tl.set("#s01-b",{y:0},2.0000);
+      tl.set("#s01-b",{y:21},2.4167);
+      tl.set("#s01-b",{y:0},2.8333);
+      tl.set("#s01-b",{y:21},3.2500);
+      tl.set("#s01-b",{y:0},3.6667);
+      tl.set("#s01-b",{y:21},4.0833);
+      tl.set("#s01-b",{y:0},4.4583);
+      tl.fromTo("#s01 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.900,ease:"none"},1.9167);
+      tl.fromTo("#s02-kb",{scale:1.1118},{scale:1.1229,duration:0.2500,ease:"none"},4.6250);
+      tl.set("#s02-fk",{opacity:0},4.6250);
+      tl.fromTo("#s02-kb",{scale:1.1526},{scale:1.1641,duration:0.4167,ease:"none",immediateRender:false},4.8750);
+      tl.set("#s02-fk",{opacity:1},4.8750);
+      tl.fromTo("#s02-kb",{scale:1.0200},{scale:1.0302,duration:0.4167,ease:"none",immediateRender:false},5.2917);
+      tl.set("#s02-fk",{opacity:0},5.2917);
+      tl.fromTo("#s02-kb",{scale:1.0659},{scale:1.0766,duration:0.4167,ease:"none",immediateRender:false},5.7083);
+      tl.set("#s02-fk",{opacity:1},5.7083);
+      tl.fromTo("#s02-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},4.625);
+      tl.fromTo("#s02-l0 .ink .ch",{x:function(i){return (i-4.5)*26.70;}},{x:0,duration:0.75,ease:"expo.out"},4.625);
+      tl.fromTo("#s02-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},4.625);
+      tl.set("#s02-b",{y:-21},4.8750);
+      tl.set("#s02-b",{y:0},5.2917);
+      tl.set("#s02-b",{y:-21},5.7083);
+      tl.fromTo("#s03-kb",{scale:1.0659},{scale:1.0766,duration:0.0000,ease:"none"},6.1250);
+      tl.set("#s03-fk",{opacity:1},6.1250);
+      tl.fromTo("#s03-kb",{scale:1.1118},{scale:1.1229,duration:0.4167,ease:"none"},6.1250);
+      tl.set("#s03-fk",{opacity:0},6.1250);
+      tl.fromTo("#s03-kb",{scale:1.1526},{scale:1.1641,duration:0.4167,ease:"none",immediateRender:false},6.5417);
+      tl.set("#s03-fk",{opacity:1},6.5417);
+      tl.fromTo("#s03-kb",{scale:1.0200},{scale:1.0302,duration:0.4167,ease:"none",immediateRender:false},6.9583);
+      tl.set("#s03-fk",{opacity:0},6.9583);
+      tl.fromTo("#s03-kb",{scale:1.0659},{scale:1.0766,duration:0.4167,ease:"none",immediateRender:false},7.3750);
+      tl.set("#s03-fk",{opacity:1},7.3750);
+      tl.fromTo("#s03-kb",{scale:1.1118},{scale:1.1229,duration:0.1250,ease:"none",immediateRender:false},7.7917);
+      tl.set("#s03-fk",{opacity:0},7.7917);
+      tl.fromTo("#s03-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},6.125);
+      tl.fromTo("#s03-l0 .ink .ch",{x:function(i){return (i-2.5)*35.87;}},{x:0,duration:0.75,ease:"expo.out"},6.125);
+      tl.fromTo("#s03-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},6.125);
+      tl.set("#s03-b",{y:21},6.5417);
+      tl.set("#s03-b",{y:0},6.9583);
+      tl.set("#s03-b",{y:21},7.3750);
+      tl.set("#s03-b",{y:0},7.7917);
+      tl.fromTo("#s04-kb",{scale:1.1118},{scale:1.1229,duration:0.2917,ease:"none"},7.9167);
+      tl.set("#s04-fk",{opacity:0},7.9167);
+      tl.fromTo("#s04-kb",{scale:1.1526},{scale:1.1641,duration:0.4167,ease:"none",immediateRender:false},8.2083);
+      tl.set("#s04-fk",{opacity:1},8.2083);
+      tl.fromTo("#s04-kb",{scale:1.0200},{scale:1.0302,duration:0.4167,ease:"none",immediateRender:false},8.6250);
+      tl.set("#s04-fk",{opacity:0},8.6250);
+      tl.fromTo("#s04-kb",{scale:1.0659},{scale:1.0766,duration:0.4167,ease:"none",immediateRender:false},9.0417);
+      tl.set("#s04-fk",{opacity:1},9.0417);
+      tl.fromTo("#s04-kb",{scale:1.1118},{scale:1.1229,duration:0.2083,ease:"none",immediateRender:false},9.4583);
+      tl.set("#s04-fk",{opacity:0},9.4583);
+      tl.fromTo("#s04-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},7.916666666666667);
+      tl.fromTo("#s04-l0 .ink .ch",{x:function(i){return (i-4.0)*30.06;}},{x:0,duration:0.75,ease:"expo.out"},7.916666666666667);
+      tl.fromTo("#s04-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},7.916666666666667);
+      tl.set("#s04-b",{y:-21},8.2083);
+      tl.set("#s04-b",{y:0},8.6250);
+      tl.set("#s04-b",{y:-21},9.0417);
+      tl.set("#s04-b",{y:0},9.4583);
+      tl.fromTo("#s05-kb",{scale:1.1118},{scale:1.1229,duration:0.2083,ease:"none"},9.6667);
+      tl.set("#s05-fk",{opacity:0},9.6667);
+      tl.fromTo("#s05-kb",{scale:1.1526},{scale:1.1641,duration:0.3750,ease:"none",immediateRender:false},9.8750);
+      tl.set("#s05-fk",{opacity:1},9.8750);
+      tl.fromTo("#s05-kb",{scale:1.0200},{scale:1.0302,duration:0.4167,ease:"none",immediateRender:false},10.2500);
+      tl.set("#s05-fk",{opacity:0},10.2500);
+      tl.fromTo("#s05-kb",{scale:1.0659},{scale:1.0766,duration:0.4167,ease:"none",immediateRender:false},10.6667);
+      tl.set("#s05-fk",{opacity:1},10.6667);
+      tl.fromTo("#s05-kb",{scale:1.1118},{scale:1.1229,duration:0.4167,ease:"none",immediateRender:false},11.0833);
+      tl.set("#s05-fk",{opacity:0},11.0833);
+      tl.fromTo("#s05-kb",{scale:1.1526},{scale:1.1641,duration:0.4167,ease:"none",immediateRender:false},11.5000);
+      tl.set("#s05-fk",{opacity:1},11.5000);
+      tl.fromTo("#s05-kb",{scale:1.0200},{scale:1.0302,duration:0.4167,ease:"none",immediateRender:false},11.9167);
+      tl.set("#s05-fk",{opacity:0},11.9167);
+      tl.fromTo("#s05-kb",{scale:1.0659},{scale:1.0766,duration:0.3333,ease:"none",immediateRender:false},12.3333);
+      tl.set("#s05-fk",{opacity:1},12.3333);
+      tl.fromTo("#s05-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},9.666666666666666);
+      tl.fromTo("#s05-l0 .ink .ch",{x:function(i){return (i-6.0)*20.02;}},{x:0,duration:0.75,ease:"expo.out"},9.666666666666666);
+      tl.fromTo("#s05-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},9.666666666666666);
+      tl.set("#s05-b",{y:0},10.2500);
+      tl.set("#s05-b",{y:21},10.6667);
+      tl.set("#s05-b",{y:0},11.0833);
+      tl.set("#s05-b",{y:21},11.5000);
+      tl.set("#s05-b",{y:0},11.9167);
+      tl.set("#s05-b",{y:21},12.3333);
+      tl.fromTo("#s05 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.900,ease:"none"},9.8750);
+      tl.fromTo("#s06-kb",{scale:1.0659},{scale:1.0766,duration:0.0833,ease:"none"},12.6667);
+      tl.set("#s06-fk",{opacity:1},12.6667);
+      tl.fromTo("#s06-kb",{scale:1.1118},{scale:1.1229,duration:0.4167,ease:"none",immediateRender:false},12.7500);
+      tl.set("#s06-fk",{opacity:0},12.7500);
+      tl.fromTo("#s06-kb",{scale:1.1526},{scale:1.1641,duration:0.4167,ease:"none",immediateRender:false},13.1667);
+      tl.set("#s06-fk",{opacity:1},13.1667);
+      tl.fromTo("#s06-kb",{scale:1.0200},{scale:1.0302,duration:0.4167,ease:"none",immediateRender:false},13.5833);
+      tl.set("#s06-fk",{opacity:0},13.5833);
+      tl.fromTo("#s06-kb",{scale:1.0659},{scale:1.0766,duration:0.4167,ease:"none",immediateRender:false},14.0000);
+      tl.set("#s06-fk",{opacity:1},14.0000);
+      tl.fromTo("#s06-kb",{scale:1.1118},{scale:1.1229,duration:0.4167,ease:"none",immediateRender:false},14.4167);
+      tl.set("#s06-fk",{opacity:0},14.4167);
+      tl.fromTo("#s06-kb",{scale:1.1526},{scale:1.1641,duration:0.4167,ease:"none",immediateRender:false},14.8333);
+      tl.set("#s06-fk",{opacity:1},14.8333);
+      tl.fromTo("#s06-kb",{scale:1.0200},{scale:1.0302,duration:0.4167,ease:"none",immediateRender:false},15.2500);
+      tl.set("#s06-fk",{opacity:0},15.2500);
+      tl.fromTo("#s06-kb",{scale:1.0659},{scale:1.0766,duration:0.1250,ease:"none",immediateRender:false},15.6667);
+      tl.set("#s06-fk",{opacity:1},15.6667);
+      tl.fromTo("#s06-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},12.666666666666666);
+      tl.fromTo("#s06-l0 .ink .ch",{x:function(i){return (i-0.5)*59.78;}},{x:0,duration:0.75,ease:"expo.out"},12.666666666666666);
+      tl.fromTo("#s06-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},12.666666666666666);
+      tl.set("#s06-b",{y:-21},13.1667);
+      tl.set("#s06-b",{y:0},13.5833);
+      tl.set("#s06-b",{y:-21},14.0000);
+      tl.set("#s06-b",{y:0},14.4167);
+      tl.set("#s06-b",{y:-21},14.8333);
+      tl.set("#s06-b",{y:0},15.2500);
+      tl.set("#s06-b",{y:-21},15.6667);
+      tl.fromTo("#s07-ca",{scale:1.02,y:0},{scale:1.07,y:-12,duration:1.9167,ease:"none"},15.791666666666666);
+      tl.fromTo("#s07-cb",{scale:1.02,y:0},{scale:1.07,y:-12,duration:1.9167,ease:"none"},15.791666666666666);
+      tl.fromTo("#s08-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},17.708333333333332);
+      tl.fromTo("#s08-l0 .ink .ch",{x:function(i){return (i-3.0)*34.87;}},{x:0,duration:0.75,ease:"expo.out"},17.708333333333332);
+      tl.fromTo("#s08-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},17.708333333333332);
+      tl.set("#s08-b",{y:-21},18.1250);
+      tl.set("#s08-b",{y:0},18.5417);
+      tl.fromTo("#s08 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.583,ease:"none"},17.9167);
+      tl.fromTo("#s09-ph-kb",{scale:1.08,x:0},{scale:1.13,x:-14,duration:2.0417,ease:"none"},18.708333333333332);
+      tl.set("#s09-ph-kb img",{y:20},18.9583);
+      tl.set("#s09-ph-kb img",{y:0},19.3750);
+      tl.set("#s09-ph-kb img",{y:20},19.7917);
+      tl.set("#s09-ph-kb img",{y:0},20.2083);
+      tl.set("#s09-ph-kb img",{y:20},20.6250);
+      tl.fromTo("#s09-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},18.708333333333332);
+      tl.fromTo("#s09-l0 .ink .ch",{x:function(i){return (i-1.0)*44.84;}},{x:0,duration:0.75,ease:"expo.out"},18.708333333333332);
+      tl.fromTo("#s09-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},18.708333333333332);
+      tl.fromTo("#s10-ph-kb",{scale:1.08,x:0},{scale:1.13,x:-14,duration:0.875,ease:"none"},20.75);
+      tl.set("#s10-ph-kb img",{y:0},21.0417);
+      tl.set("#s10-ph-kb img",{y:20},21.4583);
+      tl.fromTo("#s10-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},20.75);
+      tl.fromTo("#s10-l0 .ink .ch",{x:function(i){return (i-2.0)*28.82;}},{x:0,duration:0.75,ease:"expo.out"},20.75);
+      tl.fromTo("#s10-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},20.75);
+      tl.fromTo("#s10 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.417,ease:"none"},20.9583);
+      tl.fromTo("#s11-ph-kb",{scale:1.08,x:0},{scale:1.13,x:-14,duration:1.3333,ease:"none"},21.625);
+      tl.set("#s11-ph-kb img",{y:0},21.8750);
+      tl.set("#s11-ph-kb img",{y:20},22.2500);
+      tl.set("#s11-ph-kb img",{y:0},22.6667);
+      tl.fromTo("#s11-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},21.625);
+      tl.fromTo("#s11-l0 .ink .ch",{x:function(i){return (i-1.0)*44.84;}},{x:0,duration:0.75,ease:"expo.out"},21.625);
+      tl.fromTo("#s11-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},21.625);
+      tl.fromTo("#s12-kb",{scale:1.06,x:0,y:0},{scale:1.09,x:-20,duration:0.9583,ease:"none"},22.958333333333332);
+      tl.set("#s12-kb img",{y:20},23.0833);
+      tl.set("#s12-kb img",{y:0},23.5000);
+      tl.fromTo("#s13-kb",{scale:1.0200},{scale:1.0302,duration:0.0000,ease:"none"},23.9167);
+      tl.set("#s13-fk",{opacity:0},23.9167);
+      tl.fromTo("#s13-kb",{scale:1.0659},{scale:1.0766,duration:0.4167,ease:"none"},23.9167);
+      tl.set("#s13-fk",{opacity:1},23.9167);
+      tl.fromTo("#s13-kb",{scale:1.1118},{scale:1.1229,duration:0.4167,ease:"none",immediateRender:false},24.3333);
+      tl.set("#s13-fk",{opacity:0},24.3333);
+      tl.fromTo("#s13-kb",{scale:1.1526},{scale:1.1641,duration:0.2917,ease:"none",immediateRender:false},24.7500);
+      tl.set("#s13-fk",{opacity:1},24.7500);
+      tl.fromTo("#s13-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},23.916666666666668);
+      tl.fromTo("#s13-l0 .ink .ch",{x:function(i){return (i-2.5)*35.87;}},{x:0,duration:0.75,ease:"expo.out"},23.916666666666668);
+      tl.fromTo("#s13-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},23.916666666666668);
+      tl.set("#s13-b",{y:0},24.3333);
+      tl.set("#s13-b",{y:21},24.7500);
+      tl.fromTo("#s13 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.500,ease:"none"},24.1250);
+      tl.fromTo("#s14-kb",{scale:1.1526},{scale:1.1641,duration:0.1250,ease:"none"},25.0417);
+      tl.set("#s14-fk",{opacity:1},25.0417);
+      tl.fromTo("#s14-kb",{scale:1.0200},{scale:1.0302,duration:0.4167,ease:"none",immediateRender:false},25.1667);
+      tl.set("#s14-fk",{opacity:0},25.1667);
+      tl.fromTo("#s14-kb",{scale:1.0659},{scale:1.0766,duration:0.4167,ease:"none",immediateRender:false},25.5833);
+      tl.set("#s14-fk",{opacity:1},25.5833);
+      tl.fromTo("#s14-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},25.041666666666668);
+      tl.fromTo("#s14-l0 .ink .ch",{x:function(i){return (i-3.0)*34.87;}},{x:0,duration:0.75,ease:"expo.out"},25.041666666666668);
+      tl.fromTo("#s14-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},25.041666666666668);
+      tl.set("#s14-b",{y:-21},25.5833);
+      tl.fromTo("#s14 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.583,ease:"none"},25.2500);
+      tl.fromTo("#s15-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},26.0);
+      tl.fromTo("#s15-l0 .ink .ch",{x:function(i){return (i-4.0)*30.06;}},{x:0,duration:0.75,ease:"expo.out"},26.0);
+      tl.fromTo("#s15-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},26.0);
+      tl.set("#s15-b",{y:21},26.4167);
+      tl.set("#s15-b",{y:0},26.8333);
+      tl.set("#s15-b",{y:21},27.2500);
+      tl.fromTo("#s16-kb",{scale:1.06,x:0,y:0},{scale:1.09,x:-20,duration:0.7917,ease:"none"},27.666666666666668);
+      tl.fromTo("#s16-kb",{scale:1.28,x:90,y:-60},{scale:1.32,x:70,y:-60,duration:0.7083,ease:"none",immediateRender:false},28.458333333333332);
+      tl.set("#s16-kb img",{y:20},28.0833);
+      tl.set("#s16-kb img",{y:0},28.4583);
+      tl.set("#s16-kb img",{y:20},28.8750);
+      tl.fromTo("#s16-card",{opacity:0.45,scale:1.18,rotation:-2.5,filter:"blur(6px)"},{opacity:1,scale:1,rotation:0,filter:"blur(0px)",duration:0.2,ease:"expo.out"},27.75);
+      tl.fromTo("#s16-glare",{xPercent:-160},{xPercent:260,duration:0.38,ease:"power1.inOut"},28.0833);
+      tl.fromTo("#s17-kb",{scale:1.0659},{scale:1.0766,duration:0.1250,ease:"none"},29.1667);
+      tl.set("#s17-fk",{opacity:1},29.1667);
+      tl.fromTo("#s17-kb",{scale:1.1118},{scale:1.1229,duration:0.4167,ease:"none",immediateRender:false},29.2917);
+      tl.set("#s17-fk",{opacity:0},29.2917);
+      tl.fromTo("#s17-kb",{scale:1.1526},{scale:1.1641,duration:0.4167,ease:"none",immediateRender:false},29.7083);
+      tl.set("#s17-fk",{opacity:1},29.7083);
+      tl.fromTo("#s17-kb",{scale:1.0200},{scale:1.0302,duration:0.4167,ease:"none",immediateRender:false},30.1250);
+      tl.set("#s17-fk",{opacity:0},30.1250);
+      tl.fromTo("#s17-kb",{scale:1.0659},{scale:1.0766,duration:0.0833,ease:"none",immediateRender:false},30.5417);
+      tl.set("#s17-fk",{opacity:1},30.5417);
+      tl.fromTo("#s17-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},29.166666666666668);
+      tl.fromTo("#s17-l0 .ink .ch",{x:function(i){return (i-6.5)*18.46;}},{x:0,duration:0.75,ease:"expo.out"},29.166666666666668);
+      tl.fromTo("#s17-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},29.166666666666668);
+      tl.set("#s17-b",{y:21},29.7083);
+      tl.set("#s17-b",{y:0},30.1250);
+      tl.set("#s17-b",{y:21},30.5417);
+      tl.fromTo("#s18-ca",{scale:1.02,y:0},{scale:1.07,y:-12,duration:1.5833,ease:"none"},30.625);
+      tl.fromTo("#s18-cb",{scale:1.02,y:0},{scale:1.07,y:-12,duration:1.5833,ease:"none"},30.625);
+      tl.fromTo("#s19-b",{scaleX:1.25,scaleY:1.15,filter:"blur(24px)"},{scaleX:1,scaleY:1,filter:"blur(0px)",duration:0.3,ease:"expo.out"},32.208333333333336);
       (function(){var o={v:338417630552000};tl.to(o,{v:338417630552000+2.21*1300000,duration:2.208,ease:"none",onUpdate:function(){document.getElementById("counter").textContent="$"+Math.round(o.v).toLocaleString("en-US");}},32.208333333333336);})();
       tl.set({}, {}, 35.625);
       window.__timelines["main"] = tl;
