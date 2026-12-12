@@ -151,10 +151,15 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
         clips.append(f'''      <div id="{sid}" class="clip intro" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="icam" id="{sid}-cam">
           <div class="iw c">{esc("".join(CHANNEL))}</div>
-          <img class="iglobe" src="assets/people/globe_card.png" alt="" />
+          <div class="iglobe">{"".join(f'<img id="{sid}-g{i}" src="assets/people/globe_spin/g{i:02d}.png" alt="" />' for i in range(30))}</div>
         </div>
       </div>''')
         tweens.append(f'tl.fromTo("#{sid}-cam",{{scale:1}},{{scale:1.045,duration:{dur},ease:"none"}},{s});')
+        # spinning Earth: one pre-rendered frame per video frame (24 fps)
+        nf = min(30, int(float(dur) * 24) + 1)
+        tweens.append(f'tl.set("#{sid}-g0",{{opacity:1}},{s});')
+        for i in range(1, nf):
+            tweens.append(f'tl.set("#{sid}-g{i-1}",{{opacity:0}},{float(s) + i / 24:.4f}); tl.set("#{sid}-g{i}",{{opacity:1}},{float(s) + i / 24:.4f});')
         continue
 
     # ---- person: its own clip per line, reframed each time (hard cut), slow creep, 1-frame lit flips
@@ -393,7 +398,7 @@ doc = f'''<!doctype html>
       .intro .iw {{ position: absolute; top: 205px; font-family: "Bebas Neue", sans-serif; font-size: 400px; line-height: 1; color: {INK}; }}
       .intro .iw.l {{ right: 1285px; text-align: right; }}
       .intro .iw.r {{ left: 1285px; }}
-      .intro .iw.c {{ left: 0; right: 0; top: 10px; font-size: 640px; text-align: center; }}
+      .intro .iw.c {{ left: 0; right: 0; top: 205px; font-size: 640px; text-align: center; }}
       .intro .iperson {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 470px 1080px;
         transform: translate(490px, 0px) scale(0.84);
         -webkit-mask-image: linear-gradient(90deg, transparent 40px, #000 150px, #000 790px, transparent 900px);
@@ -416,7 +421,8 @@ doc = f'''<!doctype html>
       .split .cam {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0px 1080px; }}
       .broll .card {{ top: 690px; }}
       .card.pc {{ left: 960px; top: 300px; width: 640px; }}
-      .intro .iglobe {{ position: absolute; left: 665px; top: 455px; width: 590px; height: 590px; }}
+      .intro .iglobe {{ position: absolute; left: 510px; top: 540px; width: 900px; height: 900px; }}
+      .intro .iglobe img {{ position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }}
       .pair .ph {{ position: absolute; top: 0; width: 954px; height: 1080px; overflow: hidden; }}
       .pair .ph.l {{ left: 0; }}
       .pair .ph.r {{ left: 966px; }}
