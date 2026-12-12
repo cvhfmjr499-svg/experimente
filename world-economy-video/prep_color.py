@@ -3,6 +3,8 @@ real colours, slightly punchier, shadows pulled towards the stage red so they si
 import numpy as np
 from PIL import Image, ImageOps, ImageEnhance
 
+RED = 0.55
+
 def color_grade(im):
     im = ImageEnhance.Contrast(im).enhance(1.12)
     im = ImageEnhance.Color(im).enhance(1.08)
@@ -13,7 +15,12 @@ def color_grade(im):
     a = a * (1 - w) + tint * w
     yy, xx = np.mgrid[:a.shape[0], :a.shape[1]]
     v = 1 - 0.28 * (((xx / a.shape[1]) - 0.5) ** 2 + ((yy / a.shape[0]) - 0.45) ** 2) * 2.2
-    return Image.fromarray(np.clip(a * v[..., None] * 255, 0, 255).astype(np.uint8))
+    a = a * v[..., None]
+    # red wash like the reference: keep some real colour, but the picture leans into the stage red
+    l2 = a.mean(-1, keepdims=True)
+    red = np.concatenate([0.03 + 0.95 * l2, 0.02 * l2, 0.17 * (0.03 + 0.95 * l2)], -1)
+    a = a * (1 - RED) + red * RED
+    return Image.fromarray(np.clip(a * 255, 0, 255).astype(np.uint8))
 
 im = Image.open("../us-debt-video/assets/hires/trump.jpg").convert("RGB")
 W, H = im.size
