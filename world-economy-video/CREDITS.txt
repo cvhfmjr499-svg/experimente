@@ -35,3 +35,9 @@ v6 additions:
 v7 additions (Wikimedia Commons):
 - Kristalina Georgieva: "Kristalina_Georgieva_Headshot.jpg" (IMF, check licence/author on Commons before publishing)
 - Herbert Hoover: "President_Hoover_portrait.jpg" (public domain)
+
+v8 additions (Wikimedia Commons, 1280px thumbnails):
+- Herbert Hoover: "Herbert_Clark_Hoover.jpg" (public domain)
+- Xi Jinping: "成都大运会_Chengdu_2021_20230728_10_-_Xi_Jinping_declares_Chengdu_Universiade_open.jpg" (check licence/author on Commons before publishing)
+- Donald Trump: official portrait 2017 (Shealah Craighead, White House, public domain), same source as us-debt-video
+Person plates are now made with prep_clean.py (body cut only by the frame bottom, or running off the left frame edge).

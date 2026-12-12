@@ -11,7 +11,7 @@
       #bg { position: absolute; inset: 0; z-index: 0;
         background: radial-gradient(ellipse 80% 75% at 50% 40%, #ec0a2b 0%, #dc0022 55%, #b20019 100%); }
       .clip { position: absolute; inset: 0; }
-      .person .cam { position: absolute; inset: 0; transform-origin: 20% 100%; }
+      .person .cam { position: absolute; inset: 0; transform-origin: 0% 100%; }
       .plate { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
       .broll { overflow: hidden; }
       .broll .kb { position: absolute; inset: 0; }
@@ -58,10 +58,10 @@
       .endcard { background: #000; }
       .cuname.center { left: 0; right: 0; text-align: center; }
       .split .half { position: absolute; top: 0; width: 960px; height: 1080px; overflow: hidden; }
-      .split .half { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 90px, #000 870px, transparent 960px); mask-image: linear-gradient(90deg, transparent 0, #000 90px, #000 870px, transparent 960px); }
       .split .half.l { left: 0; }
-      .split .half.r { left: 960px; }
-      .split .cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 470px 1080px; }
+      .split .half.r { left: 963px; width: 957px; }
+      .split .seam { position: absolute; left: 957px; top: 0; width: 6px; height: 1080px; background: #120004; }
+      .split .cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0px 1080px; }
       .broll .card { top: 690px; }
       .card.pc { left: 960px; top: 300px; width: 640px; }
       .intro .iglobe { position: absolute; left: 665px; top: 360px; width: 590px; height: 590px; }
@@ -142,6 +142,7 @@
       <div id="s12" class="clip split" data-start="15.791666666666666" data-duration="1.9167" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="half l"><div class="cam" id="s12-ca"><img class="plate" src="assets/people/trump_dark.png" alt="" /><img class="plate lit" src="assets/people/trump_lit.png" alt="" /></div></div>
         <div class="half r"><div class="cam" id="s12-cb"><img class="plate" src="assets/people/xi_dark.png" alt="" /><img class="plate lit" src="assets/people/xi_lit.png" alt="" /></div></div>
+        <div class="seam"></div>
       </div>
       <div id="s13-p" class="clip person" data-start="17.708333333333332" data-duration="1.0" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="s13-p-cam"><img class="plate" src="assets/people/trump_dark.png" alt="" /><img class="plate" id="s13-p-lit" src="assets/people/trump_lit.png" alt="" /></div>
@@ -150,7 +151,7 @@
         <div class="block name" id="s13-b" style="font-size:205px"><div class="ln" id="s13-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>D</span><span class="ch" data-layout-allow-occlusion>O</span><span class="ch" data-layout-allow-occlusion>N</span><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>L</span><span class="ch" data-layout-allow-occlusion>D</span></span></div><div class="ln" id="s13-l1"><span class="ink"><span class="ch" data-layout-allow-occlusion>T</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>U</span><span class="ch" data-layout-allow-occlusion>M</span><span class="ch" data-layout-allow-occlusion>P</span></span></div><div class="cap" data-layout-allow-occlusion>United States</div></div>
       </div>
       <div id="s14-p" class="clip person" data-start="18.708333333333332" data-duration="2.0417" data-track-index="1" data-track-kind="graphics" style="z-index:2">
-        <div class="cam" id="s14-p-cam"><img class="plate" src="assets/people/trump2_dark.png" alt="" /><img class="plate" id="s14-p-lit" src="assets/people/trump2_lit.png" alt="" /></div>
+        <div class="cam" id="s14-p-cam"><img class="plate" src="assets/people/trump_dark.png" alt="" /><img class="plate" id="s14-p-lit" src="assets/people/trump_lit.png" alt="" /></div>
       </div>
       <div id="s14" class="clip stage" data-start="18.708333333333332" data-duration="2.0417" data-track-index="3" data-track-kind="graphics" style="z-index:5">
         <div class="block right" id="s14-b" style="font-size:400px"><div class="ln" id="s14-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>2</span><span class="ch" data-layout-allow-occlusion>6</span><span class="ch" data-layout-allow-occlusion>%</span></span><span class="shine" id="s14-sh0" aria-hidden="true" data-layout-allow-occlusion>26%</span></div><div class="cap" data-layout-allow-occlusion>a quarter of the world economy</div></div>
@@ -177,7 +178,7 @@
         <div class="block right" id="s18-b" style="font-size:400px"><div class="ln" id="s18-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>W</span><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>L</span><span class="ch" data-layout-allow-occlusion>L</span></span><span class="shine" id="s18-sh0" aria-hidden="true" data-layout-allow-occlusion>A WALL</span></div></div>
       </div>
       <div id="s19-p" class="clip person" data-start="25.041666666666668" data-duration="0.9583" data-track-index="1" data-track-kind="graphics" style="z-index:2">
-        <div class="cam" id="s19-p-cam"><img class="plate" src="assets/people/trump2_dark.png" alt="" /><img class="plate" id="s19-p-lit" src="assets/people/trump2_lit.png" alt="" /></div>
+        <div class="cam" id="s19-p-cam"><img class="plate" src="assets/people/trump_dark.png" alt="" /><img class="plate" id="s19-p-lit" src="assets/people/trump_lit.png" alt="" /></div>
       </div>
       <div id="s19" class="clip stage" data-start="25.041666666666668" data-duration="0.9583" data-track-index="3" data-track-kind="graphics" style="z-index:5">
         <div class="block right" id="s19-b" style="font-size:359px"><div class="ln" id="s19-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>T</span><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>F</span><span class="ch" data-layout-allow-occlusion>F</span><span class="ch" data-layout-allow-occlusion>S</span></span><span class="shine" id="s19-sh0" aria-hidden="true" data-layout-allow-occlusion>TARIFFS</span></div><div class="cap" data-layout-allow-occlusion>U.S. import tariffs</div></div>
@@ -207,6 +208,7 @@
       <div id="s24" class="clip split" data-start="30.625" data-duration="1.5833" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="half l"><div class="cam" id="s24-ca"><img class="plate" src="assets/people/xi_dark.png" alt="" /><img class="plate lit" src="assets/people/xi_lit.png" alt="" /></div></div>
         <div class="half r"><div class="cam" id="s24-cb"><img class="plate" src="assets/people/trump_dark.png" alt="" /><img class="plate lit" src="assets/people/trump_lit.png" alt="" /></div></div>
+        <div class="seam"></div>
       </div>
       <div id="s25" class="clip stage" data-start="32.208333333333336" data-duration="2.2083" data-track-index="3" data-track-kind="graphics" style="z-index:5">
         <div class="block center" id="s25-b"><div class="ln" style="font-size:150px"><span id="counter">$338,417,630,552,000</span></div><div class="cap">global debt. the clock keeps running</div></div>
@@ -239,16 +241,16 @@
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#s00-img",{scale:1.0},{scale:1.035,duration:0.75,ease:"none"},0.0);
       tl.fromTo("#s01-cam",{scale:1},{scale:1.045,duration:0.9583,ease:"none"},0.75);
-      tl.fromTo("#s02-p-cam",{scale:0.9492,x:60},{scale:0.9587,x:60,duration:0.2917,ease:"none"},1.7083);
-      tl.fromTo("#s02-p-cam",{scale:0.8400,x:60},{scale:0.8484,x:60,duration:0.4167,ease:"none",immediateRender:false},2.0000);
+      tl.fromTo("#s02-p-cam",{scale:0.9492,x:0},{scale:0.9587,x:0,duration:0.2917,ease:"none"},1.7083);
+      tl.fromTo("#s02-p-cam",{scale:0.8400,x:0},{scale:0.8484,x:0,duration:0.4167,ease:"none",immediateRender:false},2.0000);
       tl.set("#s02-p-lit",{opacity:0},1.7083333333333333);
       tl.set("#s02-p-lit",{opacity:1},2.0000);
       tl.fromTo("#s02-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},1.7083333333333333);
       tl.fromTo("#s02-l0 .ink .ch",{x:function(i){return (i-0)*13.89;}},{x:0,duration:0.75,ease:"expo.out"},1.7083333333333333);
       tl.fromTo("#s02-l1 .ink .ch",{x:function(i){return (i-0)*13.89;}},{x:0,duration:0.75,ease:"expo.out"},1.7083333333333333);
       tl.fromTo("#s02-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},1.7083333333333333);
-      tl.fromTo("#s03-p-cam",{scale:0.8987,x:50},{scale:0.9077,x:50,duration:0.4167,ease:"none"},2.4167);
-      tl.fromTo("#s03-p-cam",{scale:0.9374,x:50},{scale:0.9468,x:50,duration:0.4167,ease:"none",immediateRender:false},2.8333);
+      tl.fromTo("#s03-p-cam",{scale:0.8987,x:-10},{scale:0.9077,x:-10,duration:0.4167,ease:"none"},2.4167);
+      tl.fromTo("#s03-p-cam",{scale:0.9374,x:-10},{scale:0.9468,x:-10,duration:0.4167,ease:"none",immediateRender:false},2.8333);
       tl.set("#s03-p-lit",{opacity:0},2.4166666666666665);
       tl.set("#s03-p-lit",{opacity:1},2.8333);
       tl.fromTo("#s03-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},2.4166666666666665);
@@ -262,10 +264,10 @@
       tl.set("#s04-kb img",{y:0},4.4583);
       tl.fromTo("#s04-card",{opacity:0.45,scale:1.18,rotation:-2.5,filter:"blur(6px)"},{opacity:1,scale:1,rotation:0,filter:"blur(0px)",duration:0.2,ease:"expo.out"},3.3333333333333335);
       tl.fromTo("#s04-glare",{xPercent:-160},{xPercent:260,duration:0.38,ease:"power1.inOut"},3.6667);
-      tl.fromTo("#s05-p-cam",{scale:0.9047,x:70},{scale:0.9137,x:70,duration:0.2500,ease:"none"},4.6250);
-      tl.fromTo("#s05-p-cam",{scale:0.9379,x:70},{scale:0.9473,x:70,duration:0.4167,ease:"none",immediateRender:false},4.8750);
-      tl.fromTo("#s05-p-cam",{scale:0.8300,x:70},{scale:0.8383,x:70,duration:0.4167,ease:"none",immediateRender:false},5.2917);
-      tl.fromTo("#s05-p-cam",{scale:0.8673,x:70},{scale:0.8760,x:70,duration:0.4167,ease:"none",immediateRender:false},5.7083);
+      tl.fromTo("#s05-p-cam",{scale:0.9047,x:0},{scale:0.9137,x:0,duration:0.2500,ease:"none"},4.6250);
+      tl.fromTo("#s05-p-cam",{scale:0.9379,x:0},{scale:0.9473,x:0,duration:0.4167,ease:"none",immediateRender:false},4.8750);
+      tl.fromTo("#s05-p-cam",{scale:0.8300,x:0},{scale:0.8383,x:0,duration:0.4167,ease:"none",immediateRender:false},5.2917);
+      tl.fromTo("#s05-p-cam",{scale:0.8673,x:0},{scale:0.8760,x:0,duration:0.4167,ease:"none",immediateRender:false},5.7083);
       tl.set("#s05-p-lit",{opacity:1},4.625);
       tl.set("#s05-p-lit",{opacity:0},4.8750);
       tl.set("#s05-p-lit",{opacity:1},5.2917);
@@ -273,12 +275,12 @@
       tl.fromTo("#s05-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},4.625);
       tl.fromTo("#s05-l0 .ink .ch",{x:function(i){return (i-4.5)*17.01;}},{x:0,duration:0.75,ease:"expo.out"},4.625);
       tl.fromTo("#s05-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},4.625);
-      tl.fromTo("#s06-p-cam",{scale:0.9091,x:40},{scale:0.9182,x:40,duration:0.0000,ease:"none"},6.1250);
-      tl.fromTo("#s06-p-cam",{scale:0.9483,x:40},{scale:0.9578,x:40,duration:0.4167,ease:"none"},6.1250);
-      tl.fromTo("#s06-p-cam",{scale:0.9831,x:40},{scale:0.9929,x:40,duration:0.4167,ease:"none",immediateRender:false},6.5417);
-      tl.fromTo("#s06-p-cam",{scale:0.8700,x:40},{scale:0.8787,x:40,duration:0.4167,ease:"none",immediateRender:false},6.9583);
-      tl.fromTo("#s06-p-cam",{scale:0.9091,x:40},{scale:0.9182,x:40,duration:0.4167,ease:"none",immediateRender:false},7.3750);
-      tl.fromTo("#s06-p-cam",{scale:0.9483,x:40},{scale:0.9578,x:40,duration:0.1250,ease:"none",immediateRender:false},7.7917);
+      tl.fromTo("#s06-p-cam",{scale:0.9091,x:-15},{scale:0.9182,x:-15,duration:0.0000,ease:"none"},6.1250);
+      tl.fromTo("#s06-p-cam",{scale:0.9483,x:-15},{scale:0.9578,x:-15,duration:0.4167,ease:"none"},6.1250);
+      tl.fromTo("#s06-p-cam",{scale:0.9831,x:-15},{scale:0.9929,x:-15,duration:0.4167,ease:"none",immediateRender:false},6.5417);
+      tl.fromTo("#s06-p-cam",{scale:0.8700,x:-15},{scale:0.8787,x:-15,duration:0.4167,ease:"none",immediateRender:false},6.9583);
+      tl.fromTo("#s06-p-cam",{scale:0.9091,x:-15},{scale:0.9182,x:-15,duration:0.4167,ease:"none",immediateRender:false},7.3750);
+      tl.fromTo("#s06-p-cam",{scale:0.9483,x:-15},{scale:0.9578,x:-15,duration:0.1250,ease:"none",immediateRender:false},7.7917);
       tl.set("#s06-p-lit",{opacity:0},6.125);
       tl.set("#s06-p-lit",{opacity:1},6.1250);
       tl.set("#s06-p-lit",{opacity:0},6.5417);
@@ -295,11 +297,11 @@
       tl.set("#s07-b",{y:0},8.6250);
       tl.set("#s07-b",{y:21},9.0417);
       tl.set("#s07-b",{y:0},9.4583);
-      tl.fromTo("#s08-p-cam",{scale:0.9265,x:55},{scale:0.9358,x:55,duration:0.2083,ease:"none"},9.6667);
-      tl.fromTo("#s08-p-cam",{scale:0.9605,x:55},{scale:0.9701,x:55,duration:0.3750,ease:"none",immediateRender:false},9.8750);
-      tl.fromTo("#s08-p-cam",{scale:0.8500,x:55},{scale:0.8585,x:55,duration:0.4167,ease:"none",immediateRender:false},10.2500);
-      tl.fromTo("#s08-p-cam",{scale:0.8882,x:55},{scale:0.8971,x:55,duration:0.4167,ease:"none",immediateRender:false},10.6667);
-      tl.fromTo("#s08-p-cam",{scale:0.9265,x:55},{scale:0.9358,x:55,duration:0.2083,ease:"none",immediateRender:false},11.0833);
+      tl.fromTo("#s08-p-cam",{scale:0.9265,x:-5},{scale:0.9358,x:-5,duration:0.2083,ease:"none"},9.6667);
+      tl.fromTo("#s08-p-cam",{scale:0.9605,x:-5},{scale:0.9701,x:-5,duration:0.3750,ease:"none",immediateRender:false},9.8750);
+      tl.fromTo("#s08-p-cam",{scale:0.8500,x:-5},{scale:0.8585,x:-5,duration:0.4167,ease:"none",immediateRender:false},10.2500);
+      tl.fromTo("#s08-p-cam",{scale:0.8882,x:-5},{scale:0.8971,x:-5,duration:0.4167,ease:"none",immediateRender:false},10.6667);
+      tl.fromTo("#s08-p-cam",{scale:0.9265,x:-5},{scale:0.9358,x:-5,duration:0.2083,ease:"none",immediateRender:false},11.0833);
       tl.set("#s08-p-lit",{opacity:1},9.666666666666666);
       tl.set("#s08-p-lit",{opacity:0},9.8750);
       tl.set("#s08-p-lit",{opacity:1},10.2500);
@@ -316,10 +318,10 @@
       tl.set("#s09-kb img",{y:20},12.3333);
       tl.fromTo("#s09-card",{opacity:0.45,scale:1.18,rotation:-2.5,filter:"blur(6px)"},{opacity:1,scale:1,rotation:0,filter:"blur(0px)",duration:0.2,ease:"expo.out"},11.375);
       tl.fromTo("#s09-glare",{xPercent:-160},{xPercent:260,duration:0.38,ease:"power1.inOut"},11.7083);
-      tl.fromTo("#s10-p-cam",{scale:0.8778,x:60},{scale:0.8866,x:60,duration:0.0833,ease:"none"},12.6667);
-      tl.fromTo("#s10-p-cam",{scale:0.9156,x:60},{scale:0.9248,x:60,duration:0.4167,ease:"none",immediateRender:false},12.7500);
-      tl.fromTo("#s10-p-cam",{scale:0.9492,x:60},{scale:0.9587,x:60,duration:0.4167,ease:"none",immediateRender:false},13.1667);
-      tl.fromTo("#s10-p-cam",{scale:0.8400,x:60},{scale:0.8484,x:60,duration:0.2500,ease:"none",immediateRender:false},13.5833);
+      tl.fromTo("#s10-p-cam",{scale:0.8778,x:0},{scale:0.8866,x:0,duration:0.0833,ease:"none"},12.6667);
+      tl.fromTo("#s10-p-cam",{scale:0.9156,x:0},{scale:0.9248,x:0,duration:0.4167,ease:"none",immediateRender:false},12.7500);
+      tl.fromTo("#s10-p-cam",{scale:0.9492,x:0},{scale:0.9587,x:0,duration:0.4167,ease:"none",immediateRender:false},13.1667);
+      tl.fromTo("#s10-p-cam",{scale:0.8400,x:0},{scale:0.8484,x:0,duration:0.2500,ease:"none",immediateRender:false},13.5833);
       tl.set("#s10-p-lit",{opacity:0},12.666666666666666);
       tl.set("#s10-p-lit",{opacity:1},12.7500);
       tl.set("#s10-p-lit",{opacity:0},13.1667);
@@ -327,12 +329,12 @@
       tl.fromTo("#s10-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},12.666666666666666);
       tl.fromTo("#s10-l0 .ink .ch",{x:function(i){return (i-0.5)*48.80;}},{x:0,duration:0.75,ease:"expo.out"},12.666666666666666);
       tl.fromTo("#s10-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},12.666666666666666);
-      tl.fromTo("#s11-p-cam",{scale:0.8600,x:50},{scale:0.8686,x:50,duration:0.1667,ease:"none"},13.8333);
-      tl.fromTo("#s11-p-cam",{scale:0.8987,x:50},{scale:0.9077,x:50,duration:0.4167,ease:"none",immediateRender:false},14.0000);
-      tl.fromTo("#s11-p-cam",{scale:0.9374,x:50},{scale:0.9468,x:50,duration:0.4167,ease:"none",immediateRender:false},14.4167);
-      tl.fromTo("#s11-p-cam",{scale:0.9718,x:50},{scale:0.9815,x:50,duration:0.4167,ease:"none",immediateRender:false},14.8333);
-      tl.fromTo("#s11-p-cam",{scale:0.8600,x:50},{scale:0.8686,x:50,duration:0.4167,ease:"none",immediateRender:false},15.2500);
-      tl.fromTo("#s11-p-cam",{scale:0.8987,x:50},{scale:0.9077,x:50,duration:0.1250,ease:"none",immediateRender:false},15.6667);
+      tl.fromTo("#s11-p-cam",{scale:0.8600,x:-10},{scale:0.8686,x:-10,duration:0.1667,ease:"none"},13.8333);
+      tl.fromTo("#s11-p-cam",{scale:0.8987,x:-10},{scale:0.9077,x:-10,duration:0.4167,ease:"none",immediateRender:false},14.0000);
+      tl.fromTo("#s11-p-cam",{scale:0.9374,x:-10},{scale:0.9468,x:-10,duration:0.4167,ease:"none",immediateRender:false},14.4167);
+      tl.fromTo("#s11-p-cam",{scale:0.9718,x:-10},{scale:0.9815,x:-10,duration:0.4167,ease:"none",immediateRender:false},14.8333);
+      tl.fromTo("#s11-p-cam",{scale:0.8600,x:-10},{scale:0.8686,x:-10,duration:0.4167,ease:"none",immediateRender:false},15.2500);
+      tl.fromTo("#s11-p-cam",{scale:0.8987,x:-10},{scale:0.9077,x:-10,duration:0.1250,ease:"none",immediateRender:false},15.6667);
       tl.set("#s11-p-lit",{opacity:1},13.833333333333334);
       tl.set("#s11-p-lit",{opacity:0},14.0000);
       tl.set("#s11-p-lit",{opacity:1},14.4167);
@@ -342,17 +344,17 @@
       tl.fromTo("#s11-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},13.833333333333334);
       tl.fromTo("#s11-l0 .ink .ch",{x:function(i){return (i-2.5)*29.28;}},{x:0,duration:0.75,ease:"expo.out"},13.833333333333334);
       tl.fromTo("#s11-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},13.833333333333334);
-      tl.fromTo("#s12-ca",{scale:0.82,x:-140},{scale:0.85,x:-140,duration:1.9167,ease:"none"},15.791666666666666);
-      tl.fromTo("#s12-cb",{scale:0.82,x:-140},{scale:0.85,x:-140,duration:1.9167,ease:"none"},15.791666666666666);
+      tl.fromTo("#s12-ca",{scale:0.8,x:0},{scale:0.83,x:0,duration:1.9167,ease:"none"},15.791666666666666);
+      tl.fromTo("#s12-cb",{scale:0.8,x:0},{scale:0.83,x:0,duration:1.9167,ease:"none"},15.791666666666666);
       tl.set("#s12 .lit",{opacity:0},15.791666666666666);
       tl.set("#s12 .lit",{opacity:1},16.0833);
       tl.set("#s12 .lit",{opacity:0},16.4583);
       tl.set("#s12 .lit",{opacity:1},16.8750);
       tl.set("#s12 .lit",{opacity:0},17.2917);
-      tl.fromTo("#s13-p-cam",{scale:0.8673,x:70},{scale:0.8760,x:70,duration:0.0000,ease:"none"},17.7083);
-      tl.fromTo("#s13-p-cam",{scale:0.9047,x:70},{scale:0.9137,x:70,duration:0.4167,ease:"none"},17.7083);
-      tl.fromTo("#s13-p-cam",{scale:0.9379,x:70},{scale:0.9473,x:70,duration:0.4167,ease:"none",immediateRender:false},18.1250);
-      tl.fromTo("#s13-p-cam",{scale:0.8300,x:70},{scale:0.8383,x:70,duration:0.1667,ease:"none",immediateRender:false},18.5417);
+      tl.fromTo("#s13-p-cam",{scale:0.8673,x:0},{scale:0.8760,x:0,duration:0.0000,ease:"none"},17.7083);
+      tl.fromTo("#s13-p-cam",{scale:0.9047,x:0},{scale:0.9137,x:0,duration:0.4167,ease:"none"},17.7083);
+      tl.fromTo("#s13-p-cam",{scale:0.9379,x:0},{scale:0.9473,x:0,duration:0.4167,ease:"none",immediateRender:false},18.1250);
+      tl.fromTo("#s13-p-cam",{scale:0.8300,x:0},{scale:0.8383,x:0,duration:0.1667,ease:"none",immediateRender:false},18.5417);
       tl.set("#s13-p-lit",{opacity:0},17.708333333333332);
       tl.set("#s13-p-lit",{opacity:1},17.7083);
       tl.set("#s13-p-lit",{opacity:0},18.1250);
@@ -361,12 +363,12 @@
       tl.fromTo("#s13-l0 .ink .ch",{x:function(i){return (i-0)*15.01;}},{x:0,duration:0.75,ease:"expo.out"},17.708333333333332);
       tl.fromTo("#s13-l1 .ink .ch",{x:function(i){return (i-0)*15.01;}},{x:0,duration:0.75,ease:"expo.out"},17.708333333333332);
       tl.fromTo("#s13-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},17.708333333333332);
-      tl.fromTo("#s14-p-cam",{scale:0.8700,x:40},{scale:0.8787,x:40,duration:0.2500,ease:"none"},18.7083);
-      tl.fromTo("#s14-p-cam",{scale:0.9091,x:40},{scale:0.9182,x:40,duration:0.4167,ease:"none",immediateRender:false},18.9583);
-      tl.fromTo("#s14-p-cam",{scale:0.9483,x:40},{scale:0.9578,x:40,duration:0.4167,ease:"none",immediateRender:false},19.3750);
-      tl.fromTo("#s14-p-cam",{scale:0.9831,x:40},{scale:0.9929,x:40,duration:0.4167,ease:"none",immediateRender:false},19.7917);
-      tl.fromTo("#s14-p-cam",{scale:0.8700,x:40},{scale:0.8787,x:40,duration:0.4167,ease:"none",immediateRender:false},20.2083);
-      tl.fromTo("#s14-p-cam",{scale:0.9091,x:40},{scale:0.9182,x:40,duration:0.1250,ease:"none",immediateRender:false},20.6250);
+      tl.fromTo("#s14-p-cam",{scale:0.8700,x:-15},{scale:0.8787,x:-15,duration:0.2500,ease:"none"},18.7083);
+      tl.fromTo("#s14-p-cam",{scale:0.9091,x:-15},{scale:0.9182,x:-15,duration:0.4167,ease:"none",immediateRender:false},18.9583);
+      tl.fromTo("#s14-p-cam",{scale:0.9483,x:-15},{scale:0.9578,x:-15,duration:0.4167,ease:"none",immediateRender:false},19.3750);
+      tl.fromTo("#s14-p-cam",{scale:0.9831,x:-15},{scale:0.9929,x:-15,duration:0.4167,ease:"none",immediateRender:false},19.7917);
+      tl.fromTo("#s14-p-cam",{scale:0.8700,x:-15},{scale:0.8787,x:-15,duration:0.4167,ease:"none",immediateRender:false},20.2083);
+      tl.fromTo("#s14-p-cam",{scale:0.9091,x:-15},{scale:0.9182,x:-15,duration:0.1250,ease:"none",immediateRender:false},20.6250);
       tl.set("#s14-p-lit",{opacity:1},18.708333333333332);
       tl.set("#s14-p-lit",{opacity:0},18.9583);
       tl.set("#s14-p-lit",{opacity:1},19.3750);
@@ -377,9 +379,9 @@
       tl.fromTo("#s14-l0 .ink .ch",{x:function(i){return (i-1.0)*36.60;}},{x:0,duration:0.75,ease:"expo.out"},18.708333333333332);
       tl.fromTo("#s14-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},18.708333333333332);
       tl.fromTo("#s14 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.300,ease:"none"},18.9167);
-      tl.fromTo("#s15-p-cam",{scale:0.8882,x:55},{scale:0.8971,x:55,duration:0.2917,ease:"none"},20.7500);
-      tl.fromTo("#s15-p-cam",{scale:0.9265,x:55},{scale:0.9358,x:55,duration:0.4167,ease:"none",immediateRender:false},21.0417);
-      tl.fromTo("#s15-p-cam",{scale:0.9605,x:55},{scale:0.9701,x:55,duration:0.1667,ease:"none",immediateRender:false},21.4583);
+      tl.fromTo("#s15-p-cam",{scale:0.8882,x:-5},{scale:0.8971,x:-5,duration:0.2917,ease:"none"},20.7500);
+      tl.fromTo("#s15-p-cam",{scale:0.9265,x:-5},{scale:0.9358,x:-5,duration:0.4167,ease:"none",immediateRender:false},21.0417);
+      tl.fromTo("#s15-p-cam",{scale:0.9605,x:-5},{scale:0.9701,x:-5,duration:0.1667,ease:"none",immediateRender:false},21.4583);
       tl.set("#s15-p-lit",{opacity:0},20.75);
       tl.set("#s15-p-lit",{opacity:1},21.0417);
       tl.set("#s15-p-lit",{opacity:0},21.4583);
@@ -387,10 +389,10 @@
       tl.fromTo("#s15-l0 .ink .ch",{x:function(i){return (i-0)*14.59;}},{x:0,duration:0.75,ease:"expo.out"},20.75);
       tl.fromTo("#s15-l1 .ink .ch",{x:function(i){return (i-0)*14.59;}},{x:0,duration:0.75,ease:"expo.out"},20.75);
       tl.fromTo("#s15-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},20.75);
-      tl.fromTo("#s16-p-cam",{scale:0.9492,x:60},{scale:0.9587,x:60,duration:0.2500,ease:"none"},21.6250);
-      tl.fromTo("#s16-p-cam",{scale:0.8400,x:60},{scale:0.8484,x:60,duration:0.3750,ease:"none",immediateRender:false},21.8750);
-      tl.fromTo("#s16-p-cam",{scale:0.8778,x:60},{scale:0.8866,x:60,duration:0.4167,ease:"none",immediateRender:false},22.2500);
-      tl.fromTo("#s16-p-cam",{scale:0.9156,x:60},{scale:0.9248,x:60,duration:0.2917,ease:"none",immediateRender:false},22.6667);
+      tl.fromTo("#s16-p-cam",{scale:0.9492,x:0},{scale:0.9587,x:0,duration:0.2500,ease:"none"},21.6250);
+      tl.fromTo("#s16-p-cam",{scale:0.8400,x:0},{scale:0.8484,x:0,duration:0.3750,ease:"none",immediateRender:false},21.8750);
+      tl.fromTo("#s16-p-cam",{scale:0.8778,x:0},{scale:0.8866,x:0,duration:0.4167,ease:"none",immediateRender:false},22.2500);
+      tl.fromTo("#s16-p-cam",{scale:0.9156,x:0},{scale:0.9248,x:0,duration:0.2917,ease:"none",immediateRender:false},22.6667);
       tl.set("#s16-p-lit",{opacity:0},21.625);
       tl.set("#s16-p-lit",{opacity:1},21.8750);
       tl.set("#s16-p-lit",{opacity:0},22.2500);
@@ -403,10 +405,10 @@
       tl.fromTo("#s17-l0 .ink .ch",{x:function(i){return (i-5.5)*21.83;}},{x:0,duration:0.75,ease:"expo.out"},22.958333333333332);
       tl.fromTo("#s17-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},22.958333333333332);
       tl.set("#s17-b",{y:0},23.5000);
-      tl.fromTo("#s18-p-cam",{scale:0.8600,x:50},{scale:0.8686,x:50,duration:0.0000,ease:"none"},23.9167);
-      tl.fromTo("#s18-p-cam",{scale:0.8987,x:50},{scale:0.9077,x:50,duration:0.4167,ease:"none"},23.9167);
-      tl.fromTo("#s18-p-cam",{scale:0.9374,x:50},{scale:0.9468,x:50,duration:0.4167,ease:"none",immediateRender:false},24.3333);
-      tl.fromTo("#s18-p-cam",{scale:0.9718,x:50},{scale:0.9815,x:50,duration:0.2917,ease:"none",immediateRender:false},24.7500);
+      tl.fromTo("#s18-p-cam",{scale:0.8600,x:-10},{scale:0.8686,x:-10,duration:0.0000,ease:"none"},23.9167);
+      tl.fromTo("#s18-p-cam",{scale:0.8987,x:-10},{scale:0.9077,x:-10,duration:0.4167,ease:"none"},23.9167);
+      tl.fromTo("#s18-p-cam",{scale:0.9374,x:-10},{scale:0.9468,x:-10,duration:0.4167,ease:"none",immediateRender:false},24.3333);
+      tl.fromTo("#s18-p-cam",{scale:0.9718,x:-10},{scale:0.9815,x:-10,duration:0.2917,ease:"none",immediateRender:false},24.7500);
       tl.set("#s18-p-lit",{opacity:1},23.916666666666668);
       tl.set("#s18-p-lit",{opacity:0},23.9167);
       tl.set("#s18-p-lit",{opacity:1},24.3333);
@@ -415,9 +417,9 @@
       tl.fromTo("#s18-l0 .ink .ch",{x:function(i){return (i-2.5)*29.28;}},{x:0,duration:0.75,ease:"expo.out"},23.916666666666668);
       tl.fromTo("#s18-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},23.916666666666668);
       tl.fromTo("#s18 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.500,ease:"none"},24.1250);
-      tl.fromTo("#s19-p-cam",{scale:0.9379,x:70},{scale:0.9473,x:70,duration:0.1250,ease:"none"},25.0417);
-      tl.fromTo("#s19-p-cam",{scale:0.8300,x:70},{scale:0.8383,x:70,duration:0.4167,ease:"none",immediateRender:false},25.1667);
-      tl.fromTo("#s19-p-cam",{scale:0.8673,x:70},{scale:0.8760,x:70,duration:0.4167,ease:"none",immediateRender:false},25.5833);
+      tl.fromTo("#s19-p-cam",{scale:0.9379,x:0},{scale:0.9473,x:0,duration:0.1250,ease:"none"},25.0417);
+      tl.fromTo("#s19-p-cam",{scale:0.8300,x:0},{scale:0.8383,x:0,duration:0.4167,ease:"none",immediateRender:false},25.1667);
+      tl.fromTo("#s19-p-cam",{scale:0.8673,x:0},{scale:0.8760,x:0,duration:0.4167,ease:"none",immediateRender:false},25.5833);
       tl.set("#s19-p-lit",{opacity:0},25.041666666666668);
       tl.set("#s19-p-lit",{opacity:1},25.1667);
       tl.set("#s19-p-lit",{opacity:0},25.5833);
@@ -425,16 +427,16 @@
       tl.fromTo("#s19-l0 .ink .ch",{x:function(i){return (i-3.0)*25.55;}},{x:0,duration:0.75,ease:"expo.out"},25.041666666666668);
       tl.fromTo("#s19-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},25.041666666666668);
       tl.fromTo("#s19 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.583,ease:"none"},25.2500);
-      tl.fromTo("#s20-p-cam",{scale:0.9483,x:40},{scale:0.9578,x:40,duration:0.4167,ease:"none"},26.0000);
-      tl.fromTo("#s20-p-cam",{scale:0.9831,x:40},{scale:0.9929,x:40,duration:0.4167,ease:"none",immediateRender:false},26.4167);
+      tl.fromTo("#s20-p-cam",{scale:0.9483,x:-15},{scale:0.9578,x:-15,duration:0.4167,ease:"none"},26.0000);
+      tl.fromTo("#s20-p-cam",{scale:0.9831,x:-15},{scale:0.9929,x:-15,duration:0.4167,ease:"none",immediateRender:false},26.4167);
       tl.set("#s20-p-lit",{opacity:1},26.0);
       tl.set("#s20-p-lit",{opacity:0},26.4167);
       tl.fromTo("#s20-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},26.0);
       tl.fromTo("#s20-l0 .ink .ch",{x:function(i){return (i-0)*14.59;}},{x:0,duration:0.75,ease:"expo.out"},26.0);
       tl.fromTo("#s20-l1 .ink .ch",{x:function(i){return (i-0)*14.59;}},{x:0,duration:0.75,ease:"expo.out"},26.0);
       tl.fromTo("#s20-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},26.0);
-      tl.fromTo("#s21-p-cam",{scale:0.8500,x:55},{scale:0.8585,x:55,duration:0.4167,ease:"none"},26.8333);
-      tl.fromTo("#s21-p-cam",{scale:0.8882,x:55},{scale:0.8971,x:55,duration:0.4167,ease:"none",immediateRender:false},27.2500);
+      tl.fromTo("#s21-p-cam",{scale:0.8500,x:-5},{scale:0.8585,x:-5,duration:0.4167,ease:"none"},26.8333);
+      tl.fromTo("#s21-p-cam",{scale:0.8882,x:-5},{scale:0.8971,x:-5,duration:0.4167,ease:"none",immediateRender:false},27.2500);
       tl.set("#s21-p-lit",{opacity:1},26.833333333333332);
       tl.set("#s21-p-lit",{opacity:0},27.2500);
       tl.fromTo("#s21-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},26.833333333333332);
@@ -447,11 +449,11 @@
       tl.set("#s22-kb img",{y:20},28.8750);
       tl.fromTo("#s22-card",{opacity:0.45,scale:1.18,rotation:-2.5,filter:"blur(6px)"},{opacity:1,scale:1,rotation:0,filter:"blur(0px)",duration:0.2,ease:"expo.out"},27.75);
       tl.fromTo("#s22-glare",{xPercent:-160},{xPercent:260,duration:0.38,ease:"power1.inOut"},28.0833);
-      tl.fromTo("#s23-p-cam",{scale:0.8778,x:60},{scale:0.8866,x:60,duration:0.1250,ease:"none"},29.1667);
-      tl.fromTo("#s23-p-cam",{scale:0.9156,x:60},{scale:0.9248,x:60,duration:0.4167,ease:"none",immediateRender:false},29.2917);
-      tl.fromTo("#s23-p-cam",{scale:0.9492,x:60},{scale:0.9587,x:60,duration:0.4167,ease:"none",immediateRender:false},29.7083);
-      tl.fromTo("#s23-p-cam",{scale:0.8400,x:60},{scale:0.8484,x:60,duration:0.4167,ease:"none",immediateRender:false},30.1250);
-      tl.fromTo("#s23-p-cam",{scale:0.8778,x:60},{scale:0.8866,x:60,duration:0.0833,ease:"none",immediateRender:false},30.5417);
+      tl.fromTo("#s23-p-cam",{scale:0.8778,x:0},{scale:0.8866,x:0,duration:0.1250,ease:"none"},29.1667);
+      tl.fromTo("#s23-p-cam",{scale:0.9156,x:0},{scale:0.9248,x:0,duration:0.4167,ease:"none",immediateRender:false},29.2917);
+      tl.fromTo("#s23-p-cam",{scale:0.9492,x:0},{scale:0.9587,x:0,duration:0.4167,ease:"none",immediateRender:false},29.7083);
+      tl.fromTo("#s23-p-cam",{scale:0.8400,x:0},{scale:0.8484,x:0,duration:0.4167,ease:"none",immediateRender:false},30.1250);
+      tl.fromTo("#s23-p-cam",{scale:0.8778,x:0},{scale:0.8866,x:0,duration:0.0833,ease:"none",immediateRender:false},30.5417);
       tl.set("#s23-p-lit",{opacity:0},29.166666666666668);
       tl.set("#s23-p-lit",{opacity:1},29.2917);
       tl.set("#s23-p-lit",{opacity:0},29.7083);
@@ -460,8 +462,8 @@
       tl.fromTo("#s23-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},29.166666666666668);
       tl.fromTo("#s23-l0 .ink .ch",{x:function(i){return (i-6.5)*11.76;}},{x:0,duration:0.75,ease:"expo.out"},29.166666666666668);
       tl.fromTo("#s23-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},29.166666666666668);
-      tl.fromTo("#s24-ca",{scale:0.82,x:-140},{scale:0.85,x:-140,duration:1.5833,ease:"none"},30.625);
-      tl.fromTo("#s24-cb",{scale:0.82,x:-140},{scale:0.85,x:-140,duration:1.5833,ease:"none"},30.625);
+      tl.fromTo("#s24-ca",{scale:0.8,x:0},{scale:0.83,x:0,duration:1.5833,ease:"none"},30.625);
+      tl.fromTo("#s24-cb",{scale:0.8,x:0},{scale:0.83,x:0,duration:1.5833,ease:"none"},30.625);
       tl.set("#s24 .lit",{opacity:0},30.625);
       tl.set("#s24 .lit",{opacity:1},30.9583);
       tl.set("#s24 .lit",{opacity:0},31.3750);

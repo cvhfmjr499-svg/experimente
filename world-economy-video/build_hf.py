@@ -35,8 +35,8 @@ BROLL_IMG = {2: "treasury_red.jpg", 39: "treasury_red.jpg"}
 NOCUT = {"globe", "trumpxi", "tariffboard"}  # photos that keep their full framing (people at the edges)
 EYES = [("georgieva", "h", 7.92, 8), ("xi", "v", 22.96, 18)]  # "the world owes more" / "between them"
 # each person gets a different photo in each of their scenes (cycled per appearance)
-VARIANTS = {"trump": ["trump", "trump2"], "georgieva": ["georgieva"]}
-FRAMES = [(0.84, 60), (0.86, 50), (0.83, 70), (0.87, 40), (0.85, 55)]  # person reframes: scale, x
+VARIANTS = {}
+FRAMES = [(0.84, 0), (0.86, -10), (0.83, 0), (0.87, -15), (0.85, -5)]  # person reframes: scale, x
 
 
 # beat grid of the music (Matryoshka II, measured with librosa: 145.0 BPM, first beat 0.3388 s)
@@ -136,9 +136,10 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
         clips.append(f'''      <div id="{sid}" class="clip split" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="half l"><div class="cam" id="{sid}-ca"><img class="plate" src="assets/people/{a}_dark.png" alt="" /><img class="plate lit" src="assets/people/{a}_lit.png" alt="" /></div></div>
         <div class="half r"><div class="cam" id="{sid}-cb"><img class="plate" src="assets/people/{b}_dark.png" alt="" /><img class="plate lit" src="assets/people/{b}_lit.png" alt="" /></div></div>
+        <div class="seam"></div>
       </div>''')
-        tweens.append(f'tl.fromTo("#{sid}-ca",{{scale:0.82,x:-140}},{{scale:0.85,x:-140,duration:{dur},ease:"none"}},{s});')
-        tweens.append(f'tl.fromTo("#{sid}-cb",{{scale:0.82,x:-140}},{{scale:0.85,x:-140,duration:{dur},ease:"none"}},{s});')
+        tweens.append(f'tl.fromTo("#{sid}-ca",{{scale:0.8,x:0}},{{scale:0.83,x:0,duration:{dur},ease:"none"}},{s});')
+        tweens.append(f'tl.fromTo("#{sid}-cb",{{scale:0.8,x:0}},{{scale:0.83,x:0,duration:{dur},ease:"none"}},{s});')
         k = beat_index(s)
         tweens.append(f'tl.set("#{sid} .lit",{{opacity:{1 if k % 2 == 0 else 0}}},{s});')
         k += 1
@@ -334,7 +335,7 @@ doc = f'''<!doctype html>
       #bg {{ position: absolute; inset: 0; z-index: 0;
         background: radial-gradient(ellipse 80% 75% at 50% 40%, #ec0a2b 0%, #dc0022 55%, #b20019 100%); }}
       .clip {{ position: absolute; inset: 0; }}
-      .person .cam {{ position: absolute; inset: 0; transform-origin: 20% 100%; }}
+      .person .cam {{ position: absolute; inset: 0; transform-origin: 0% 100%; }}
       .plate {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }}
       .broll {{ overflow: hidden; }}
       .broll .kb {{ position: absolute; inset: 0; }}
@@ -381,10 +382,10 @@ doc = f'''<!doctype html>
       .endcard {{ background: #000; }}
       .cuname.center {{ left: 0; right: 0; text-align: center; }}
       .split .half {{ position: absolute; top: 0; width: 960px; height: 1080px; overflow: hidden; }}
-      .split .half {{ -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 90px, #000 870px, transparent 960px); mask-image: linear-gradient(90deg, transparent 0, #000 90px, #000 870px, transparent 960px); }}
       .split .half.l {{ left: 0; }}
-      .split .half.r {{ left: 960px; }}
-      .split .cam {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 470px 1080px; }}
+      .split .half.r {{ left: 963px; width: 957px; }}
+      .split .seam {{ position: absolute; left: 957px; top: 0; width: 6px; height: 1080px; background: #120004; }}
+      .split .cam {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0px 1080px; }}
       .broll .card {{ top: 690px; }}
       .card.pc {{ left: 960px; top: 300px; width: 640px; }}
       .intro .iglobe {{ position: absolute; left: 665px; top: 360px; width: 590px; height: 590px; }}
