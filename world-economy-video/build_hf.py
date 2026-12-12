@@ -23,7 +23,7 @@ INK = "#14000a"
 SHINE = {"TARIFFS", "A WALL", "AMERICA", "CHINA"}
 ZOOM = [1.0, 1.045, 1.09, 1.13]  # per-beat punch levels inside a bar
 # more pictures, as in the reference: photo on the left half with the line on the right
-HALF = {11: "xi", 12: "xi"}  # Xi in front of the Chinese flag and the Great Wall (one photo)
+HALF = {9: "trump", 10: "trump", 11: "xi", 12: "xi"}  # each president in his own photo, his flag behind him
 ADD_PERSON = {}  # a person behind a key word, like FAILLITE / CRISE in the reference
 BROLL_IMG = {2: "treasury_red.jpg", 39: "treasury_red.jpg"}
 # person framing measured from the reference: head ~400 px wide, head top ~190 px at the base zoom
@@ -36,7 +36,7 @@ NOCUT = {"globe", "trumpxi", "tariffboard", "ship", "containers", "checkout"}  #
 EYES = []
 # each person gets a different photo in each of their scenes (cycled per appearance)
 VARIANTS = {}
-FLAGBG = {9: "usflag_bg", 10: "usflag_bg"}
+FLAGBG = {}
 FRAMES = [(0.84, 0), (0.86, -10), (0.83, 0), (0.87, -15), (0.85, -5)]  # person reframes: scale, x
 
 
@@ -84,7 +84,7 @@ def font_size(kind, text, has_person, half=False):
     longest = max(len(l) for l in text.split("\n"))
     if kind == "name":
         return min(205, int(820 / (longest * 0.37)))
-    area = 800 if half else (930 if has_person else 1460)
+    area = 700 if half else (930 if has_person else 1460)
     cap = 400 if has_person else 490
     return min(cap, int(area / (longest * 0.37)))
 
@@ -135,21 +135,15 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
         continue
 
     # ---- two people side by side (reference: two portraits next to each other, lit and dark together)
-    if kind == "split":
+    if kind == "split":   # two portraits side by side, each with its own flag in the photo, held large
         a, b = who.split(",")
         clips.append(f'''      <div id="{sid}" class="clip split" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:2">
-        <div class="half l"><div class="cam" id="{sid}-ca"><img class="plate" src="assets/people/{a}_dark.png" alt="" /><img class="plate lit" src="assets/people/{a}_lit.png" alt="" /></div></div>
-        <div class="half r"><div class="cam" id="{sid}-cb"><img class="plate" src="assets/people/{b}_dark.png" alt="" /><img class="plate lit" src="assets/people/{b}_lit.png" alt="" /></div></div>
+        <div class="half l"><img id="{sid}-ca" src="assets/broll/{a}_half.jpg" alt="" /></div>
+        <div class="half r"><img id="{sid}-cb" src="assets/broll/{b}_half.jpg" alt="" /></div>
         <div class="seam"></div>
       </div>''')
-        tweens.append(f'tl.fromTo("#{sid}-ca",{{scale:0.8,x:0}},{{scale:0.83,x:0,duration:{dur},ease:"none"}},{s});')
-        tweens.append(f'tl.fromTo("#{sid}-cb",{{scale:0.8,x:0}},{{scale:0.83,x:0,duration:{dur},ease:"none"}},{s});')
-        k = beat_index(s)
-        tweens.append(f'tl.set("#{sid} .lit",{{opacity:{1 if k % 2 == 0 else 0}}},{s});')
-        k += 1
-        while beat_time(k) < e - 0.5 / FPS:
-            tweens.append(f'tl.set("#{sid} .lit",{{opacity:{1 if k % 2 == 0 else 0}}},{fn(beat_time(k)):.4f});')
-            k += 1
+        tweens.append(f'tl.fromTo("#{sid}-ca",{{scale:1.02,y:0}},{{scale:1.07,y:-12,duration:{dur},ease:"none"}},{s});')
+        tweens.append(f'tl.fromTo("#{sid}-cb",{{scale:1.02,y:0}},{{scale:1.07,y:-12,duration:{dur},ease:"none"}},{s});')
         continue
 
     # ---- intro / watermark card (reference: "TAC [head] TIX" for ~1 s, person lit, no flicker, slow push-in)
@@ -411,6 +405,7 @@ doc = f'''<!doctype html>
       .split .half {{ position: absolute; top: 0; width: 960px; height: 1080px; overflow: hidden; }}
       .split .half.l {{ left: 0; }}
       .split .half.r {{ left: 963px; width: 957px; }}
+      .split .half img {{ position: absolute; left: 0; top: -20px; width: 960px; height: 1120px; transform-origin: 50% 30%; }}
       .flagbg {{ overflow: hidden; }}
       .flagbg img {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }}
       .pnum .flick {{ position: absolute; inset: 0; background: rgba(40, 0, 8, 0.22); opacity: 0; }}
