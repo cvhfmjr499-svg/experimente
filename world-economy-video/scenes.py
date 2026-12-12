@@ -1,5 +1,5 @@
 # only what the voice names: the world economy, money, debt, America (Trump), China (Xi), the wall, tariffs, shoppers
-CHANNEL = ("@C", "K"); HANDLE = "@ck"
+CHANNEL = ("@C", "K"); HANDLE = "@ck"   # intro shows it as one word: @CK
 SCENES = [
  (0.00,"closeup","The world economy","","globe"),
  (0.753,"intro","","","globe"),
