@@ -150,8 +150,8 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     if kind == "intro":
         clips.append(f'''      <div id="{sid}" class="clip intro" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="icam" id="{sid}-cam">
-          <img class="iglobe" src="assets/people/globe_card.png" alt="" />
           <div class="iw c">{esc("".join(CHANNEL))}</div>
+          <img class="iglobe" src="assets/people/globe_card.png" alt="" />
         </div>
       </div>''')
         tweens.append(f'tl.fromTo("#{sid}-cam",{{scale:1}},{{scale:1.045,duration:{dur},ease:"none"}},{s});')
@@ -393,7 +393,7 @@ doc = f'''<!doctype html>
       .intro .iw {{ position: absolute; top: 205px; font-family: "Bebas Neue", sans-serif; font-size: 400px; line-height: 1; color: {INK}; }}
       .intro .iw.l {{ right: 1285px; text-align: right; }}
       .intro .iw.r {{ left: 1285px; }}
-      .intro .iw.c {{ left: 0; right: 0; top: 30px; text-align: center; }}
+      .intro .iw.c {{ left: 0; right: 0; top: 10px; font-size: 640px; text-align: center; }}
       .intro .iperson {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 470px 1080px;
         transform: translate(490px, 0px) scale(0.84);
         -webkit-mask-image: linear-gradient(90deg, transparent 40px, #000 150px, #000 790px, transparent 900px);
@@ -416,7 +416,7 @@ doc = f'''<!doctype html>
       .split .cam {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0px 1080px; }}
       .broll .card {{ top: 690px; }}
       .card.pc {{ left: 960px; top: 300px; width: 640px; }}
-      .intro .iglobe {{ position: absolute; left: 665px; top: 360px; width: 590px; height: 590px; }}
+      .intro .iglobe {{ position: absolute; left: 665px; top: 455px; width: 590px; height: 590px; }}
       .pair .ph {{ position: absolute; top: 0; width: 954px; height: 1080px; overflow: hidden; }}
       .pair .ph.l {{ left: 0; }}
       .pair .ph.r {{ left: 966px; }}
