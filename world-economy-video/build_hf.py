@@ -23,7 +23,7 @@ INK = "#14000a"
 SHINE = {"TARIFFS", "A WALL", "AMERICA", "CHINA"}
 ZOOM = [1.0, 1.045, 1.09, 1.13]  # per-beat punch levels inside a bar
 # more pictures, as in the reference: photo on the left half with the line on the right
-HALF = {}  # half-frame photos switched off (not wanted)
+HALF = {11: "xi", 12: "xi"}  # Xi in front of the Chinese flag and the Great Wall (one photo)
 ADD_PERSON = {}  # a person behind a key word, like FAILLITE / CRISE in the reference
 BROLL_IMG = {2: "treasury_red.jpg", 39: "treasury_red.jpg"}
 # person framing measured from the reference: head ~400 px wide, head top ~190 px at the base zoom
@@ -32,11 +32,11 @@ BROLL_IMG = {2: "treasury_red.jpg", 39: "treasury_red.jpg"}
 # placed where the voice names the person: "January 1989. Reagan ...", "January 2001. Clinton ...":
 # strips start on the first beat after the spoken date ends and hold through the name card, up to the number.
 # (person, mode, end of the spoken date in the voice track, scene index of the number that follows)
-NOCUT = {"globe", "trumpxi", "tariffboard"}  # photos that keep their full framing (people at the edges)
-EYES = [("georgieva", "h", 7.92, 7)]  # "but the world owes more" -> up to $300 TRILLION  # "the world owes more" / "between them"
+NOCUT = {"globe", "trumpxi", "tariffboard", "ship", "containers", "checkout"}  # photos that keep their full framing (people at the edges)
+EYES = []
 # each person gets a different photo in each of their scenes (cycled per appearance)
 VARIANTS = {}
-FLAGBG = {12: "usflag_bg", 14: "cnflag_bg"}
+FLAGBG = {9: "usflag_bg", 10: "usflag_bg"}
 FRAMES = [(0.84, 0), (0.86, -10), (0.83, 0), (0.87, -15), (0.85, -5)]  # person reframes: scale, x
 
 

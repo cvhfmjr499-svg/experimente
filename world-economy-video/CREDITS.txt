@@ -44,3 +44,6 @@ Person plates are now made with prep_clean.py (body cut only by the frame bottom
 
 v10 additions:
 - debtclock2 / debtzoom: photo of the National Debt Clock, NYC (assets/broll_src/debtclock2.jpg, Wikimedia Commons; check licence/author on its page before publishing)
+
+v12 additions:
+- xi_flag: "Xi_Jinping_meets_Putin_May_2026.jpg" (Wikimedia Commons, likely kremlin.ru CC BY 4.0; check licence/author on Commons before publishing)

@@ -30,8 +30,11 @@ if os.environ.get("HEADBOX"):        # drop flags/props around the head: above t
     big = 1 + np.argmax(st[1:, cv2.CC_STAT_AREA]); a[..., 3] *= (lab == big)
 if "--extend" in sys.argv:   # continue shoulders that run into the photo's side borders (dark suit, replicated outward)
     H0, W0 = a.shape[:2]; P = W0 // 2
-    b = np.zeros((H0, W0 + 2 * P, 4), np.float32); b[:, P:P + W0] = a
-    for sgn in (-1, 1):
+    if "--anchorleft" in sys.argv:   # the left side runs off the frame anyway: grow to the right only
+        b = np.zeros((H0, W0 + 2 * P, 4), np.float32); b[:, P:P + W0] = a
+    else:
+        b = np.zeros((H0, W0 + 2 * P, 4), np.float32); b[:, P:P + W0] = a
+    for sgn in ((1,) if "--anchorleft" in sys.argv else (-1, 1)):
         col = a[:, 2, 3] if sgn < 0 else a[:, -3, 3]
         t_ = np.where(col > 128)[0]
         if not len(t_): continue
@@ -51,7 +54,7 @@ if "--extend" in sys.argv:   # continue shoulders that run into the photo's side
                 x0e = int(max(0, xe + P)); b[y, x0e:P + 2] = src; b[y, x0e:P + 2, 3] = 255
             else:
                 x1e = int(min(W0 + 2 * P, xe + P)); b[y, P + W0 - 3:x1e] = src; b[y, P + W0 - 3:x1e, 3] = 255
-    a = b
+    a = b[:, P:] if "--anchorleft" in sys.argv else b
 al = a[..., 3]
 ANCHOR = "--anchorleft" in sys.argv   # body runs off the frame's left edge like a camera crop
 side = al[:, -4:].max(1) if ANCHOR else np.maximum(al[:, :4].max(1), al[:, -4:].max(1))
