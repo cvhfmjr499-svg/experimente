@@ -28,3 +28,8 @@ Photos behind ARMIES / SPIES / POLICE (v6):
 - assets/src/thiel_serious.jpg (v7 person plate): "Peter Thiel (51876289196).jpg", Gage Skidmore, Wikimedia Commons, CC BY-SA 2.0
 
 - thiel_h0-2.jpg eye bands (v10): now made by prep_eyes.py from assets/src/thiel_serious.jpg ("Peter Thiel (51876289196).jpg", Gage Skidmore, CC BY-SA 2.0).
+
+More photos per person (v14), same sources as above, each made into its own plate by prep_faces.py:
+- thiel_b: assets/src/thiel.jpg (Peter_Thiel_by_Gage_Skidmore.jpg, CC BY-SA 2.0)
+- thiel_c: assets/src/thiel_34.jpg ("Peter Thiel (51875328132).jpg", Gage Skidmore, CC BY-SA 2.0)
+- karp_b: assets/src/karp_34.jpg (photo supplied by the channel owner, source/licence not verified here)

@@ -12,7 +12,10 @@ sess = new_session("u2net_human_seg")
 fc = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
 TINT = np.array([1.0, 0.40, 0.56])
 # name: source, head width on screen (px), head centre x, head top y, key light from the left (+1) / right (-1)
-PEOPLE = {"thiel": ("thiel_serious.jpg", 420, 450, 130, 1), "karp": ("karp.jpg", 360, 450, 150, 1)}   # estimated by eye from a side-by-side with refs r01/r04/r06 (not tool-measured): head centre ~0.23 W, top ~0.13 H, width ~0.22 W
+PEOPLE = {"thiel": ("thiel_serious.jpg", 420, 450, 130, 1), "karp": ("karp.jpg", 360, 450, 150, 1),
+          # more photos per person (user: not the same picture over and over)
+          "thiel_b": ("thiel.jpg", 420, 450, 130, 1), "thiel_c": ("thiel_34.jpg", 420, 450, 130, 1),
+          "karp_b": ("karp_34.jpg", 380, 450, 150, 1)}   # estimated by eye from a side-by-side with refs r01/r04/r06 (not tool-measured): head centre ~0.23 W, top ~0.13 H, width ~0.22 W
 
 
 def relight(rgb, a, fx0, fx1, fy0, fh, side):

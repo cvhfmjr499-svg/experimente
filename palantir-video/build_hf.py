@@ -36,7 +36,7 @@ BROLL_IMG = {2: "treasury_red.jpg", 39: "treasury_red.jpg"}
 NOCUT = set()  # photos that keep their full framing (people at the edges)
 EYES = [("thiel", "h", None, 33, 35)]   # EITHER WAY + WATCHING: ~2 s (user: 1 s was too short)   # surveillance: eye bands; watching: face columns
 # each person gets a different photo in each of their scenes (cycled per appearance)
-VARIANTS = {"thiel": ["thiel"], "karp": ["karp"]}  # one photo per person: same face every time  # camera angle changes on every cut
+VARIANTS = {"thiel": ["thiel", "thiel_b", "thiel_c"], "karp": ["karp", "karp_b"]}  # user: a different photo on each new appearance
 # transitions (reference): eye bands or face columns of the next person slide in over the last ~0.45 s before a cut
 WIPES = []
 FLAGBG = {}
@@ -224,10 +224,10 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
         <img id="{sid}-fli" src="assets/broll/{FLAGBG[i]}.jpg" alt="" />
       </div>''')
             tweens.append(f'tl.fromTo("#{sid}-fli",{{scale:1.04,x:0}},{{scale:1.08,x:-18,duration:{dur},ease:"none"}},{s});')
-        n = seen.get(who, 0)
-        seen[who] = n + 1
         vs = VARIANTS.get(who, [who])
-        who = vs[n % len(vs)]
+        if prev_who not in vs and kind != "card":   # a new appearance of this person -> the next photo; the same run keeps its photo
+            seen[who] = seen.get(who, -1) + 1
+        who = vs[seen[who] % len(vs)]
         pid = f"{sid}-p"
         if kind == "card":   # reference: the headline card sits next to a dark close-up of the face
             base = who.split("_")[0]
