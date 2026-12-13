@@ -1,0 +1,1265 @@
+{
+  "passed": false,
+  "failed_checks": [
+    "Frameanzahl",
+    "Dauer",
+    "Schnitt @F170",
+    "Schnitt @F775",
+    "Schnitt @F805",
+    "Schnitt @F825",
+    "Schnitt @F1042",
+    "Schnitt @F1050",
+    "Keine zusaetzlichen Schnitte",
+    "Flash @F944",
+    "Keine zusaetzlichen Flashes",
+    "Segment 4 Zoom",
+    "Segment 4 Pan",
+    "Segment 5 Zoom",
+    "Segment 5 Pan",
+    "Segment 13 Pan",
+    "Segment 15 Pan",
+    "Segment 18 Zoom",
+    "Segment 18 Pan",
+    "Segment 21 Zoom",
+    "Segment 21 Pan",
+    "Segment 23 Pan",
+    "Segment 28 Pan",
+    "Segment 35 Zoom",
+    "Segment 35 Pan"
+  ],
+  "checks": [
+    {
+      "check": "Aufloesung",
+      "ok": true,
+      "detail": "1024x576 vs 1024x576"
+    },
+    {
+      "check": "FPS",
+      "ok": true,
+      "detail": "24.0 vs 24.0"
+    },
+    {
+      "check": "Frameanzahl",
+      "ok": false,
+      "detail": "1138 vs 1042"
+    },
+    {
+      "check": "Dauer",
+      "ok": false,
+      "detail": "47.43s vs 43.4167s"
+    },
+    {
+      "check": "Schnitt @F20",
+      "ok": true,
+      "detail": "Nachbau F20 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F30",
+      "ok": true,
+      "detail": "Nachbau F30 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F40",
+      "ok": true,
+      "detail": "Nachbau F40 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F70",
+      "ok": true,
+      "detail": "Nachbau F70 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F90",
+      "ok": true,
+      "detail": "Nachbau F90 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F110",
+      "ok": true,
+      "detail": "Nachbau F110 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F120",
+      "ok": true,
+      "detail": "Nachbau F120 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F140",
+      "ok": true,
+      "detail": "Nachbau F140 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F150",
+      "ok": true,
+      "detail": "Nachbau F150 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F165",
+      "ok": true,
+      "detail": "Nachbau F165 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F170",
+      "ok": false,
+      "detail": "Nachbau F165 (Abweichung -5 Frames)"
+    },
+    {
+      "check": "Schnitt @F189",
+      "ok": true,
+      "detail": "Nachbau F189 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F289",
+      "ok": true,
+      "detail": "Nachbau F289 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F318",
+      "ok": true,
+      "detail": "Nachbau F318 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F393",
+      "ok": true,
+      "detail": "Nachbau F393 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F418",
+      "ok": true,
+      "detail": "Nachbau F418 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F468",
+      "ok": true,
+      "detail": "Nachbau F468 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F497",
+      "ok": true,
+      "detail": "Nachbau F497 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F517",
+      "ok": true,
+      "detail": "Nachbau F517 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F537",
+      "ok": true,
+      "detail": "Nachbau F537 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F636",
+      "ok": true,
+      "detail": "Nachbau F636 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F696",
+      "ok": true,
+      "detail": "Nachbau F696 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F726",
+      "ok": true,
+      "detail": "Nachbau F726 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F736",
+      "ok": true,
+      "detail": "Nachbau F736 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F741",
+      "ok": true,
+      "detail": "Nachbau F741 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F756",
+      "ok": true,
+      "detail": "Nachbau F756 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F775",
+      "ok": false,
+      "detail": "Nachbau F756 (Abweichung -19 Frames)"
+    },
+    {
+      "check": "Schnitt @F805",
+      "ok": false,
+      "detail": "Nachbau F845 (Abweichung 40 Frames)"
+    },
+    {
+      "check": "Schnitt @F825",
+      "ok": false,
+      "detail": "Nachbau F845 (Abweichung 20 Frames)"
+    },
+    {
+      "check": "Schnitt @F845",
+      "ok": true,
+      "detail": "Nachbau F845 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F855",
+      "ok": true,
+      "detail": "Nachbau F855 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F875",
+      "ok": true,
+      "detail": "Nachbau F875 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F924",
+      "ok": true,
+      "detail": "Nachbau F924 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F944",
+      "ok": true,
+      "detail": "Nachbau F944 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F994",
+      "ok": true,
+      "detail": "Nachbau F994 (Abweichung 0 Frames)"
+    },
+    {
+      "check": "Schnitt @F1042",
+      "ok": false,
+      "detail": "Nachbau F994 (Abweichung -48 Frames)"
+    },
+    {
+      "check": "Schnitt @F1050",
+      "ok": false,
+      "detail": "Nachbau F994 (Abweichung -56 Frames)"
+    },
+    {
+      "check": "Keine zusaetzlichen Schnitte",
+      "ok": false,
+      "detail": "Nachbau hat Schnitte bei [239, 259, 358, 438, 458, 557, 577, 894, 904], die das Original nicht hat"
+    },
+    {
+      "check": "Flash @F150",
+      "ok": true,
+      "detail": "Start +0, Ende +0 Frames"
+    },
+    {
+      "check": "Flash @F189",
+      "ok": true,
+      "detail": "Start +0, Ende +0 Frames"
+    },
+    {
+      "check": "Flash @F537",
+      "ok": true,
+      "detail": "Start +0, Ende +0 Frames"
+    },
+    {
+      "check": "Flash @F726",
+      "ok": true,
+      "detail": "Start +0, Ende +0 Frames"
+    },
+    {
+      "check": "Flash @F756",
+      "ok": true,
+      "detail": "Start +0, Ende +0 Frames"
+    },
+    {
+      "check": "Flash @F944",
+      "ok": false,
+      "detail": "Start +0, Ende -2 Frames"
+    },
+    {
+      "check": "Keine zusaetzlichen Flashes",
+      "ok": false,
+      "detail": "bei [875]"
+    },
+    {
+      "check": "Segment 1 Zoom",
+      "ok": true,
+      "detail": "Differenz -0.09 Prozentpunkte (Orig -0.73%)"
+    },
+    {
+      "check": "Segment 1 Pan",
+      "ok": true,
+      "detail": "Differenz [-0.4, -0.5] px"
+    },
+    {
+      "check": "Segment 2 Zoom",
+      "ok": true,
+      "detail": "Differenz -0.02 Prozentpunkte (Orig 3.4%)"
+    },
+    {
+      "check": "Segment 2 Pan",
+      "ok": true,
+      "detail": "Differenz [0.0, -0.2] px"
+    },
+    {
+      "check": "Segment 3 Zoom",
+      "ok": true,
+      "detail": "Differenz 0.03 Prozentpunkte (Orig 3.31%)"
+    },
+    {
+      "check": "Segment 3 Pan",
+      "ok": true,
+      "detail": "Differenz [0.0, 0.1] px"
+    },
+    {
+      "check": "Segment 4 Zoom",
+      "ok": false,
+      "detail": "Differenz -8.12 Prozentpunkte (Orig 38.17%)"
+    },
+    {
+      "check": "Segment 4 Pan",
+      "ok": false,
+      "detail": "Differenz [-45.8, -62.4] px"
+    },
+    {
+      "check": "Segment 5 Zoom",
+      "ok": false,
+      "detail": "Differenz 5.37 Prozentpunkte (Orig -1.33%)"
+    },
+    {
+      "check": "Segment 5 Pan",
+      "ok": false,
+      "detail": "Differenz [-29.8, 0.9] px"
+    },
+    {
+      "check": "Segment 6 Zoom",
+      "ok": true,
+      "detail": "Differenz -0.61 Prozentpunkte (Orig 0.76%)"
+    },
+    {
+      "check": "Segment 6 Pan",
+      "ok": true,
+      "detail": "Differenz [-1.0, -0.1] px"
+    },
+    {
+      "check": "Segment 7 Zoom",
+      "ok": true,
+      "detail": "Differenz 0.0 Prozentpunkte (Orig 0.0%)"
+    },
+    {
+      "check": "Segment 7 Pan",
+      "ok": true,
+      "detail": "Differenz [0.0, 0.0] px"
+    },
+    {
+      "check": "Segment 8 Zoom",
+      "ok": true,
+      "detail": "Differenz -0.26 Prozentpunkte (Orig 0.26%)"
+    },
+    {
+      "check": "Segment 8 Pan",
+      "ok": true,
+      "detail": "Differenz [0.2, -0.9] px"
+    },
+    {
+      "check": "Segment 9 Zoom",
+      "ok": true,
+      "detail": "Differenz -0.08 Prozentpunkte (Orig -0.96%)"
+    },
+    {
+      "check": "Segment 9 Pan",
+      "ok": true,
+      "detail": "Differenz [-0.2, 0.2] px"
+    },
+    {
+      "check": "Segment 10 Zoom",
+      "ok": true,
+      "detail": "Differenz -0.05 Prozentpunkte (Orig 1.18%)"
+    },
+    {
+      "check": "Segment 10 Pan",
+      "ok": true,
+      "detail": "Differenz [2.4, 0.2] px"
+    },
+    {
+      "check": "Segment 11 Zoom",
+      "ok": true,
+      "detail": "Differenz 1.26 Prozentpunkte (Orig 0.71%)"
+    },
+    {
+      "check": "Segment 11 Pan",
+      "ok": true,
+      "detail": "Differenz [0.6, -1.1] px"
+    },
+    {
+      "check": "Segment 12 Zoom",
+      "ok": true,
+      "detail": "Differenz 0.23 Prozentpunkte (Orig 1.74%)"
+    },
+    {
+      "check": "Segment 12 Pan",
+      "ok": true,
+      "detail": "Differenz [-0.1, -0.2] px"
+    },
+    {
+      "check": "Segment 13 Zoom",
+      "ok": true,
+      "detail": "Differenz 2.49 Prozentpunkte (Orig -2.65%)"
+    },
+    {
+      "check": "Segment 13 Pan",
+      "ok": false,
+      "detail": "Differenz [-94.3, -12.5] px"
+    },
+    {
+      "check": "Segment 14 Zoom",
+      "ok": true,
+      "detail": "Differenz -0.01 Prozentpunkte (Orig 0.16%)"
+    },
+    {
+      "check": "Segment 14 Pan",
+      "ok": true,
+      "detail": "Differenz [0.8, -1.3] px"
+    },
+    {
+      "check": "Segment 15 Zoom",
+      "ok": true,
+      "detail": "Differenz 0.11 Prozentpunkte (Orig 0.11%)"
+    },
+    {
+      "check": "Segment 15 Pan",
+      "ok": false,
+      "detail": "Differenz [-91.9, 6.3] px"
+    },
+    {
+      "check": "Segment 16 Zoom",
+      "ok": true,
+      "detail": "Differenz 0.08 Prozentpunkte (Orig 0.18%)"
+    },
+    {
+      "check": "Segment 16 Pan",
+      "ok": true,
+      "detail": "Differenz [0.6, -1.1] px"
+    },
+    {
+      "check": "Segment 17 Zoom",
+      "ok": true,
+      "detail": "Differenz 2.87 Prozentpunkte (Orig -2.49%)"
+    },
+    {
+      "check": "Segment 17 Pan",
+      "ok": true,
+      "detail": "Differenz [-5.1, 5.7] px"
+    },
+    {
+      "check": "Segment 18 Zoom",
+      "ok": false,
+      "detail": "Differenz -21.23 Prozentpunkte (Orig 21.39%)"
+    },
+    {
+      "check": "Segment 18 Pan",
+      "ok": false,
+      "detail": "Differenz [-31.3, -12.4] px"
+    },
+    {
+      "check": "Segment 19 Zoom",
+      "ok": true,
+      "detail": "Differenz -0.42 Prozentpunkte (Orig 0.42%)"
+    },
+    {
+      "check": "Segment 19 Pan",
+      "ok": true,
+      "detail": "Differenz [-0.4, 0.5] px"
+    },
+    {
+      "check": "Segment 20 Zoom",
+      "ok": true,
+      "detail": "Differenz -0.27 Prozentpunkte (Orig -1.3%)"
+    },
+    {
+      "check": "Segment 20 Pan",
+      "ok": true,
+      "detail": "Differenz [0.3, -0.3] px"
+    },
+    {
+      "check": "Segment 21 Zoom",
+      "ok": false,
+      "detail": "Differenz 4.95 Prozentpunkte (Orig -4.91%)"
+    },
+    {
+      "check": "Segment 21 Pan",
+      "ok": false,
+      "detail": "Differenz [-31.2, 19.8] px"
+    },
+    {
+      "check": "Segment 22 Zoom",
+      "ok": true,
+      "detail": "Differenz 2.72 Prozentpunkte (Orig -2.52%)"
+    },
+    {
+      "check": "Segment 22 Pan",
+      "ok": true,
+      "detail": "Differenz [5.7, 1.3] px"
+    },
+    {
+      "check": "Segment 23 Zoom",
+      "ok": true,
+      "detail": "Differenz -2.47 Prozentpunkte (Orig -5.2%)"
+    },
+    {
+      "check": "Segment 23 Pan",
+      "ok": false,
+      "detail": "Differenz [34.0, -1.8] px"
+    },
+    {
+      "check": "Segment 24 Zoom",
+      "ok": true,
+      "detail": "Differenz 0.0 Prozentpunkte (Orig 0.0%)"
+    },
+    {
+      "check": "Segment 24 Pan",
+      "ok": true,
+      "detail": "Differenz [0.0, 0.0] px"
+    },
+    {
+      "check": "Segment 25 Zoom",
+      "ok": true,
+      "detail": "Differenz 0.03 Prozentpunkte (Orig -0.69%)"
+    },
+    {
+      "check": "Segment 25 Pan",
+      "ok": true,
+      "detail": "Differenz [0.0, 0.2] px"
+    },
+    {
+      "check": "Segment 26 Zoom",
+      "ok": true,
+      "detail": "Differenz -0.04 Prozentpunkte (Orig -0.16%)"
+    },
+    {
+      "check": "Segment 26 Pan",
+      "ok": true,
+      "detail": "Differenz [-0.5, 0.2] px"
+    },
+    {
+      "check": "Segment 27 Zoom",
+      "ok": true,
+      "detail": "Differenz -0.12 Prozentpunkte (Orig 0.04%)"
+    },
+    {
+      "check": "Segment 27 Pan",
+      "ok": true,
+      "detail": "Differenz [2.6, -0.1] px"
+    },
+    {
+      "check": "Segment 28 Zoom",
+      "ok": true,
+      "detail": "Differenz 0.0 Prozentpunkte (Orig -0.08%)"
+    },
+    {
+      "check": "Segment 28 Pan",
+      "ok": false,
+      "detail": "Differenz [-18.5, -1.4] px"
+    },
+    {
+      "check": "Segment 29 Zoom",
+      "ok": true,
+      "detail": "Differenz 0.0 Prozentpunkte (Orig 0.0%)"
+    },
+    {
+      "check": "Segment 29 Pan",
+      "ok": true,
+      "detail": "Differenz [-0.2, -0.3] px"
+    },
+    {
+      "check": "Segment 30 Zoom",
+      "ok": true,
+      "detail": "Differenz 0.0 Prozentpunkte (Orig -0.0%)"
+    },
+    {
+      "check": "Segment 30 Pan",
+      "ok": true,
+      "detail": "Differenz [-0.2, -0.5] px"
+    },
+    {
+      "check": "Segment 31 Zoom",
+      "ok": true,
+      "detail": "Differenz -0.07 Prozentpunkte (Orig 0.07%)"
+    },
+    {
+      "check": "Segment 31 Pan",
+      "ok": true,
+      "detail": "Differenz [0.0, -0.2] px"
+    },
+    {
+      "check": "Segment 32 Zoom",
+      "ok": true,
+      "detail": "Differenz -0.15 Prozentpunkte (Orig -1.58%)"
+    },
+    {
+      "check": "Segment 32 Pan",
+      "ok": true,
+      "detail": "Differenz [0.3, 0.0] px"
+    },
+    {
+      "check": "Segment 33 Zoom",
+      "ok": true,
+      "detail": "Differenz 1.91 Prozentpunkte (Orig -1.91%)"
+    },
+    {
+      "check": "Segment 33 Pan",
+      "ok": true,
+      "detail": "Differenz [7.6, 2.4] px"
+    },
+    {
+      "check": "Segment 34 Zoom",
+      "ok": true,
+      "detail": "Differenz -0.27 Prozentpunkte (Orig -1.52%)"
+    },
+    {
+      "check": "Segment 34 Pan",
+      "ok": true,
+      "detail": "Differenz [0.8, -0.4] px"
+    },
+    {
+      "check": "Segment 35 Zoom",
+      "ok": false,
+      "detail": "Differenz 9.13 Prozentpunkte (Orig 0.08%)"
+    },
+    {
+      "check": "Segment 35 Pan",
+      "ok": false,
+      "detail": "Differenz [142.9, 8.9] px"
+    }
+  ],
+  "segments": [
+    {
+      "segment": 1,
+      "zoom_diff_pct": -0.09,
+      "pan_diff_px": [
+        -0.4,
+        -0.5
+      ],
+      "shake_orig": 0.46,
+      "shake_nachbau": 0.51,
+      "easing": [
+        "linear",
+        "linear"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 2,
+      "zoom_diff_pct": -0.02,
+      "pan_diff_px": [
+        0.0,
+        -0.2
+      ],
+      "shake_orig": 0.07,
+      "shake_nachbau": 0.06,
+      "easing": [
+        "linear",
+        "linear"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 3,
+      "zoom_diff_pct": 0.03,
+      "pan_diff_px": [
+        0.0,
+        0.1
+      ],
+      "shake_orig": 0.1,
+      "shake_nachbau": 0.1,
+      "easing": [
+        "linear",
+        "linear"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 4,
+      "zoom_diff_pct": -8.12,
+      "pan_diff_px": [
+        -45.8,
+        -62.4
+      ],
+      "shake_orig": 5.03,
+      "shake_nachbau": 6.32,
+      "easing": [
+        "ease-in-out",
+        "ease-in-out"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 5,
+      "zoom_diff_pct": 5.37,
+      "pan_diff_px": [
+        -29.8,
+        0.9
+      ],
+      "shake_orig": 0.32,
+      "shake_nachbau": 4.97,
+      "easing": [
+        "linear",
+        "ease-in-out"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 6,
+      "zoom_diff_pct": -0.61,
+      "pan_diff_px": [
+        -1.0,
+        -0.1
+      ],
+      "shake_orig": 0.13,
+      "shake_nachbau": 0.03,
+      "easing": [
+        "linear",
+        "linear"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 7,
+      "zoom_diff_pct": 0.0,
+      "pan_diff_px": [
+        0.0,
+        0.0
+      ],
+      "shake_orig": 0.0,
+      "shake_nachbau": 0.0,
+      "easing": [
+        "keine",
+        "keine"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 8,
+      "zoom_diff_pct": -0.26,
+      "pan_diff_px": [
+        0.2,
+        -0.9
+      ],
+      "shake_orig": 0.09,
+      "shake_nachbau": 0.0,
+      "easing": [
+        "linear",
+        "keine"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 9,
+      "zoom_diff_pct": -0.08,
+      "pan_diff_px": [
+        -0.2,
+        0.2
+      ],
+      "shake_orig": 0.56,
+      "shake_nachbau": 0.54,
+      "easing": [
+        "linear",
+        "linear"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 10,
+      "zoom_diff_pct": -0.05,
+      "pan_diff_px": [
+        2.4,
+        0.2
+      ],
+      "shake_orig": 0.32,
+      "shake_nachbau": 0.09,
+      "easing": [
+        "ease-in (langsam->schnell)",
+        "ease-in (langsam->schnell)"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 11,
+      "zoom_diff_pct": 1.26,
+      "pan_diff_px": [
+        0.6,
+        -1.1
+      ],
+      "shake_orig": 0.17,
+      "shake_nachbau": 0.13,
+      "easing": [
+        "linear",
+        "ease-in (langsam->schnell)"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 12,
+      "zoom_diff_pct": 0.23,
+      "pan_diff_px": [
+        -0.1,
+        -0.2
+      ],
+      "shake_orig": 0.13,
+      "shake_nachbau": 0.13,
+      "easing": [
+        "linear",
+        "ease-in (langsam->schnell)"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 13,
+      "zoom_diff_pct": 2.49,
+      "pan_diff_px": [
+        -94.3,
+        -12.5
+      ],
+      "shake_orig": 7.21,
+      "shake_nachbau": 0.1,
+      "easing": [
+        "ease-in-out",
+        "ease-out (schnell->langsam)"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 14,
+      "zoom_diff_pct": -0.01,
+      "pan_diff_px": [
+        0.8,
+        -1.3
+      ],
+      "shake_orig": 0.55,
+      "shake_nachbau": 0.66,
+      "easing": [
+        "linear",
+        "linear"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 15,
+      "zoom_diff_pct": 0.11,
+      "pan_diff_px": [
+        -91.9,
+        6.3
+      ],
+      "shake_orig": 8.23,
+      "shake_nachbau": 0.27,
+      "easing": [
+        "ease-out (schnell->langsam)",
+        "ease-in (langsam->schnell)"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 16,
+      "zoom_diff_pct": 0.08,
+      "pan_diff_px": [
+        0.6,
+        -1.1
+      ],
+      "shake_orig": 0.43,
+      "shake_nachbau": 0.53,
+      "easing": [
+        "linear",
+        "linear"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 17,
+      "zoom_diff_pct": 2.87,
+      "pan_diff_px": [
+        -5.1,
+        5.7
+      ],
+      "shake_orig": 2.7,
+      "shake_nachbau": 0.04,
+      "easing": [
+        "ease-in (langsam->schnell)",
+        "linear"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 18,
+      "zoom_diff_pct": -21.23,
+      "pan_diff_px": [
+        -31.3,
+        -12.4
+      ],
+      "shake_orig": 4.34,
+      "shake_nachbau": 0.03,
+      "easing": [
+        "ease-in-out",
+        "linear"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 19,
+      "zoom_diff_pct": -0.42,
+      "pan_diff_px": [
+        -0.4,
+        0.5
+      ],
+      "shake_orig": 0.05,
+      "shake_nachbau": 0.0,
+      "easing": [
+        "linear",
+        "keine"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 20,
+      "zoom_diff_pct": -0.27,
+      "pan_diff_px": [
+        0.3,
+        -0.3
+      ],
+      "shake_orig": 0.43,
+      "shake_nachbau": 0.47,
+      "easing": [
+        "linear",
+        "linear"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 21,
+      "zoom_diff_pct": 4.95,
+      "pan_diff_px": [
+        -31.2,
+        19.8
+      ],
+      "shake_orig": 2.31,
+      "shake_nachbau": 0.25,
+      "easing": [
+        "ease-in-out",
+        "linear"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 22,
+      "zoom_diff_pct": 2.72,
+      "pan_diff_px": [
+        5.7,
+        1.3
+      ],
+      "shake_orig": 0.69,
+      "shake_nachbau": 0.04,
+      "easing": [
+        "ease-in-out",
+        "ease-in-out"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 23,
+      "zoom_diff_pct": -2.47,
+      "pan_diff_px": [
+        34.0,
+        -1.8
+      ],
+      "shake_orig": 1.87,
+      "shake_nachbau": 6.0,
+      "easing": [
+        "linear",
+        "linear"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 24,
+      "zoom_diff_pct": 0.0,
+      "pan_diff_px": [
+        0.0,
+        0.0
+      ],
+      "shake_orig": 0.0,
+      "shake_nachbau": 0.0,
+      "easing": [
+        "keine",
+        "keine"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 25,
+      "zoom_diff_pct": 0.03,
+      "pan_diff_px": [
+        0.0,
+        0.2
+      ],
+      "shake_orig": 1.22,
+      "shake_nachbau": 1.23,
+      "easing": [
+        "linear",
+        "linear"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 26,
+      "zoom_diff_pct": -0.04,
+      "pan_diff_px": [
+        -0.5,
+        0.2
+      ],
+      "shake_orig": 0.73,
+      "shake_nachbau": 0.8,
+      "easing": [
+        "ease-out (schnell->langsam)",
+        "linear"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 27,
+      "zoom_diff_pct": -0.12,
+      "pan_diff_px": [
+        2.6,
+        -0.1
+      ],
+      "shake_orig": 0.03,
+      "shake_nachbau": 3.78,
+      "easing": [
+        "ease-in (langsam->schnell)",
+        "ease-in-out"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 28,
+      "zoom_diff_pct": 0.0,
+      "pan_diff_px": [
+        -18.5,
+        -1.4
+      ],
+      "shake_orig": 2.93,
+      "shake_nachbau": 3.78,
+      "easing": [
+        "ease-in-out",
+        "ease-in-out"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 29,
+      "zoom_diff_pct": 0.0,
+      "pan_diff_px": [
+        -0.2,
+        -0.3
+      ],
+      "shake_orig": 0.03,
+      "shake_nachbau": 0.0,
+      "easing": [
+        "ease-in (langsam->schnell)",
+        "keine"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 30,
+      "zoom_diff_pct": 0.0,
+      "pan_diff_px": [
+        -0.2,
+        -0.5
+      ],
+      "shake_orig": 0.05,
+      "shake_nachbau": 0.0,
+      "easing": [
+        "ease-in (langsam->schnell)",
+        "keine"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 31,
+      "zoom_diff_pct": -0.07,
+      "pan_diff_px": [
+        0.0,
+        -0.2
+      ],
+      "shake_orig": 0.05,
+      "shake_nachbau": 0.0,
+      "easing": [
+        "linear",
+        "keine"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 32,
+      "zoom_diff_pct": -0.15,
+      "pan_diff_px": [
+        0.3,
+        0.0
+      ],
+      "shake_orig": 0.58,
+      "shake_nachbau": 0.61,
+      "easing": [
+        "linear",
+        "linear"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 33,
+      "zoom_diff_pct": 1.91,
+      "pan_diff_px": [
+        7.6,
+        2.4
+      ],
+      "shake_orig": 0.82,
+      "shake_nachbau": 0.0,
+      "easing": [
+        "ease-in-out",
+        "keine"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 34,
+      "zoom_diff_pct": -0.27,
+      "pan_diff_px": [
+        0.8,
+        -0.4
+      ],
+      "shake_orig": 0.58,
+      "shake_nachbau": 0.66,
+      "easing": [
+        "linear",
+        "linear"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 35,
+      "zoom_diff_pct": 9.13,
+      "pan_diff_px": [
+        142.9,
+        8.9
+      ],
+      "shake_orig": 13.32,
+      "shake_nachbau": 21.06,
+      "easing": [
+        "ease-in-out",
+        "ease-in-out"
+      ],
+      "reliable": true,
+      "skipped": false
+    },
+    {
+      "segment": 36,
+      "zoom_diff_pct": 0.0,
+      "pan_diff_px": [
+        0.0,
+        0.0
+      ],
+      "shake_orig": 0.0,
+      "shake_nachbau": 0.0,
+      "easing": [
+        "keine",
+        "keine"
+      ],
+      "reliable": false,
+      "skipped": false
+    },
+    {
+      "segment": 37,
+      "zoom_diff_pct": 1.21,
+      "pan_diff_px": [
+        0.1,
+        0.2
+      ],
+      "shake_orig": 0.08,
+      "shake_nachbau": 0.0,
+      "easing": [
+        "ease-out (schnell->langsam)",
+        "keine"
+      ],
+      "reliable": false,
+      "skipped": false
+    },
+    {
+      "segment": 38,
+      "zoom_diff_pct": 0.54,
+      "pan_diff_px": [
+        0.7,
+        -1.0
+      ],
+      "shake_orig": 0.24,
+      "shake_nachbau": 0.0,
+      "easing": [
+        "linear",
+        "keine"
+      ],
+      "reliable": false,
+      "skipped": false
+    }
+  ],
+  "sheets": [
+    "out/vergleich/compare_01.jpg",
+    "out/vergleich/compare_02.jpg",
+    "out/vergleich/compare_03.jpg",
+    "out/vergleich/compare_04.jpg",
+    "out/vergleich/compare_05.jpg",
+    "out/vergleich/compare_06.jpg",
+    "out/vergleich/compare_07.jpg",
+    "out/vergleich/compare_08.jpg",
+    "out/vergleich/compare_09.jpg",
+    "out/vergleich/compare_10.jpg",
+    "out/vergleich/compare_11.jpg",
+    "out/vergleich/compare_12.jpg",
+    "out/vergleich/compare_13.jpg",
+    "out/vergleich/compare_14.jpg",
+    "out/vergleich/compare_15.jpg",
+    "out/vergleich/compare_16.jpg",
+    "out/vergleich/compare_17.jpg",
+    "out/vergleich/compare_18.jpg",
+    "out/vergleich/compare_19.jpg",
+    "out/vergleich/compare_20.jpg",
+    "out/vergleich/compare_21.jpg",
+    "out/vergleich/compare_22.jpg",
+    "out/vergleich/compare_23.jpg",
+    "out/vergleich/compare_24.jpg",
+    "out/vergleich/compare_25.jpg",
+    "out/vergleich/compare_26.jpg"
+  ]
+}
