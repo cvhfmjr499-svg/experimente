@@ -40,7 +40,7 @@ VARIANTS = {"thiel": ["thiel"], "karp": ["karp"]}  # one photo per person: same 
 # transitions (reference): eye bands or face columns of the next person slide in over the last ~0.45 s before a cut
 WIPES = []
 FLAGBG = {}
-STAIR = [1.00, 1.07, 1.10, 1.18, 1.00, 1.07, 1.01, 1.03, 1.07, 1.12]   # r04 F36-F133, measured
+STAIR = [1.00, 1.04, 1.08, 1.00, 1.04, 1.08, 1.12, 1.04]   # ms scan of all 13 refs: 686 jumps, median +4.0 % forward, -8.2 % back
 FRAMES = [(0.84, 0), (0.86, -10), (0.83, 0), (0.87, -15), (0.85, -5)]  # person reframes: scale, x
 
 
@@ -184,6 +184,26 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
         tweens.append(f'tl.fromTo("#{sid}-cb",{{scale:1.02,y:0}},{{scale:1.07,y:-12,duration:{dur},ease:"none"}},{s});')
         continue
 
+    # ---- two people (refs r01 F234-263, measured frame by frame): left person alone with a thin line in the middle,
+    #      the second person appears hard on the next beat, on the beat after that both go dark together
+    if kind == "duo":
+        a, bb = who.split(",")
+        t1 = fn(beat_time(beat_index(s) + 1))
+        t2 = fn(beat_time(beat_index(s) + 2))
+        clips.append(f'''      <div id="{sid}" class="clip duo" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="dh l"><div class="cam" id="{sid}-ca"><img class="plate" src="assets/people/{a}_dark.png" alt="" /><img class="plate" id="{sid}-la" src="assets/people/{a}_lit.png" alt="" /></div></div>
+        <div class="dh r" id="{sid}-rb"><div class="cam" id="{sid}-cb"><img class="plate" src="assets/people/{bb}_dark.png" alt="" /><img class="plate" id="{sid}-lb" src="assets/people/{bb}_lit.png" alt="" /></div></div>
+        <div class="seam"></div>
+      </div>''')
+        tweens.append(f'tl.fromTo("#{sid}-ca",{{scale:1.0}},{{scale:{1 + 0.0015 * dur * FPS:.4f},duration:{dur},ease:"none"}},{s});')
+        tweens.append(f'tl.fromTo("#{sid}-cb",{{scale:1.0}},{{scale:{1 + 0.0015 * (e - t1) * FPS:.4f},duration:{e - t1:.4f},ease:"none"}},{t1});')
+        tweens.append(f'tl.set("#{sid}-rb",{{opacity:0}},{s});')
+        tweens.append(f'tl.set("#{sid}-rb",{{opacity:1}},{t1});')
+        if t2 < e - 0.5 / FPS:
+            tweens.append(f'tl.set("#{sid}-la,#{sid}-lb",{{opacity:0}},{t2});')
+        prev_who = None
+        continue
+
     # ---- intro / watermark card (reference: "TAC [head] TIX" for ~1 s, person lit, no flicker, slow push-in)
     if kind == "intro":
         clips.append(f'''      <div id="{sid}" class="clip intro" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:2">
@@ -245,6 +265,14 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
                 k, t0 = k + 1, t1
             pstate["next_lit"] = lit
     prev_who = who if who else None
+
+    # ---- giant word behind the person (refs r01 CNEWS F403-422, r07 "2026"): person in front, word cut by the frame
+    if kind == "behind":
+        clips.append(f'''      <div id="{sid}-bw" class="clip stage" data-start="{s}" data-duration="{dur}" data-track-index="0" data-track-kind="graphics" style="z-index:1">
+        <div class="bigword" id="{sid}-bwt" data-layout-allow-overflow>{esc(text)}</div>
+      </div>''')
+        tweens.append(f'tl.fromTo("#{sid}-bwt",{{scale:1.0}},{{scale:{1 + 0.0008 * dur * FPS:.4f},duration:{dur},ease:"none"}},{s});')
+        continue
 
     # ---- logo alone, centred, with one line under it (who pays / who uses it)
     if kind == "clogo":
@@ -338,15 +366,21 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
 
     # ---- a line of type
     has_p = who is not None
-    fs = font_size(kind, text, has_p, bool(half))
+    fs = font_size(kind, text.replace("|", "\n"), has_p, bool(half))
     cls = "name" if kind == "name" else ("half" if half else ("right" if has_p else "center"))
     if onph:
         cls += " onph"
-    shine = False  # references: plain black words, no glint
+    shine = dur >= 0.8  # refs (ms scan): a soft light band crosses the word in 6-7 frames, 5-8 frames after it lands
     lines = []
+    strike = "|" in text   # refs r01 F224: the old number struck through (hard, no animation), the new one under it
+    if strike:
+        text = text.replace("|", "\n")
     for li, line in enumerate(text.split("\n")):
         chars = "".join(f'<span class="ch" data-layout-allow-occlusion>{"&nbsp;" if c == " " else esc(c)}</span>' for c in line)
         sh = f'<span class="shine" id="{sid}-sh{li}" aria-hidden="true" data-layout-allow-occlusion>{esc(line)}</span>' if shine else ""
+        if strike and li == 0:
+            lines.append(f'<div class="ln old" id="{sid}-l{li}"><span class="ink">{chars}</span><span class="bar"></span></div>')
+            continue
         lines.append(f'<div class="ln" id="{sid}-l{li}"><span class="ink">{chars}</span>{sh}</div>')
     cap_html = f'<div class="cap" data-layout-allow-occlusion>{esc(caption)}</div>' if caption else ""
     clips.append(f'''      <div id="{sid}" class="clip stage" data-start="{s}" data-duration="{dur}" data-track-index="3" data-track-kind="graphics" style="z-index:5">
@@ -357,15 +391,17 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     # the letters stand apart and track in over ~8 frames (expo out); blur for 2-3 frames; caption is static.
     nmax = max(len(l) for l in text.split("\n"))
     ls0 = 0.061 * nmax / (nmax - 1) if nmax > 1 else 0
-    tweens.append(f'tl.fromTo("#{sid}-b .ln",{{scale:1.045}},{{scale:1,duration:0.75,ease:"expo.out"}},{s});')
+    # refs frame by frame (r04 F451/F630, r09 F312): the new word is blurred and spread for exactly ONE frame (41.7 ms)
+    t1f = fr(s + 1 / FPS)
+    tweens.append(f'tl.fromTo("#{sid}-b .ln",{{scale:1.045}},{{scale:1,duration:{1 / FPS:.4f},ease:"steps(1)"}},{s});')
     if ls0:
         d = ls0 * fs  # px between neighbouring glyphs on frame 1
         for li, line in enumerate(text.split("\n")):
             n = len(line)
             c = 0 if kind == "name" else (n - 1) / 2
             for part in ("ink",):  # the sweep starts once the letters have (almost) settled
-                tweens.append(f'tl.fromTo("#{sid}-l{li} .{part} .ch",{{x:function(i){{return (i-{c})*{d:.2f};}}}},{{x:0,duration:0.75,ease:"expo.out"}},{s});')
-    tweens.append(f'tl.fromTo("#{sid}-b .ln",{{filter:"blur(18px)"}},{{filter:"blur(0px)",duration:0.08,ease:"power1.out"}},{s});')
+                tweens.append(f'tl.fromTo("#{sid}-l{li} .{part} .ch",{{x:function(i){{return (i-{c})*{d:.2f};}}}},{{x:0,duration:{1 / FPS:.4f},ease:"steps(1)"}},{s});')
+    tweens.append(f'tl.fromTo("#{sid}-b .ln",{{filter:"blur(18px)"}},{{filter:"blur(0px)",duration:{1 / FPS:.4f},ease:"steps(1)"}},{s});')
     if not has_p and not half and kind != "name":
         # text-only shots: the line steps ~21 px on every beat and back on the next
         d = 21 if i % 2 else -21
@@ -376,9 +412,8 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
             k += 1
     if shine:
         n = max(len(l) for l in text.split("\n"))
-        sweep = min(0.9, max(0.3, n * 2 / FPS))
-        if dur > 0.45:
-            tweens.append(f'tl.fromTo("#{sid} .shine",{{backgroundPosition:"108% 0"}},{{backgroundPosition:"-8% 0",duration:{sweep:.3f},ease:"none"}},{fr(s + 5 / FPS):.4f});')
+        sweep = 6.5 / FPS   # r04 F537-542, r09 F119-125, r08 F23-28
+        tweens.append(f'tl.fromTo("#{sid} .shine",{{backgroundPosition:"108% 0"}},{{backgroundPosition:"-8% 0",duration:{sweep:.3f},ease:"none"}},{fr(s + 6 / FPS):.4f});')
 
 # ---- eye strips (after the scene loop: they span scene cuts)
 for ei, (who_e, mode, after, nxt) in enumerate(EYES):
@@ -386,15 +421,15 @@ for ei, (who_e, mode, after, nxt) in enumerate(EYES):
     half = BEAT_P / 2
     if after is None:  # over the scene's own length (Mullen's name card)
         s, e = scene_start(nxt), scene_end(nxt)
-        t_first = s + 0.35
+        t_first = s + 1 / FPS
     else:
         s, e = after, scene_start(nxt)
         t_first = after + 1 / FPS
-    k = math.ceil((t_first - BEAT_0) / half - 1e-6)
+    k = math.ceil((t_first - BEAT_0) / BEAT_P - 1e-6)
     dur = e - s
-    order = [1, 0, 2] if mode == "h" else [0, 1, 2]  # columns: one face, left side first, then middle, then right
+    order = [0, 1, 2]   # refs r01 F165-173 top band alone, F174-183 all three  # columns: one face, left side first, then middle, then right
     for j, slot in enumerate(order):
-        t0 = fn(BEAT_0 + (k + j) * half)
+        t0 = fn(BEAT_0 + (k + min(j, 1)) * BEAT_P)
         if t0 > e - 3 / FPS:
             break
         bid = f"eye{ei}-{j}"
@@ -500,6 +535,15 @@ doc = f'''<!doctype html>
       .logo {{ position: absolute; left: 1120px; top: 250px; width: 520px; height: 520px; object-fit: contain; }}
       .logo.wide {{ left: 1130px; top: 340px; width: 720px; height: 174px; }}
       .person .cam {{ position: absolute; inset: 0; transform-origin: 23% 100%; }}
+      .duo .dh {{ position: absolute; top: 0; width: 957px; height: 1080px; overflow: hidden; }}
+      .duo .dh.l {{ left: 0; }}
+      .duo .dh.r {{ left: 963px; }}
+      .duo .cam {{ position: absolute; left: 38px; top: 0; width: 1920px; height: 1080px; transform-origin: 442px 1080px; }}
+      .duo .seam {{ position: absolute; left: 957px; top: 0; width: 6px; height: 1080px; background: #120004; }}
+      .bigword {{ position: absolute; left: -200px; right: -200px; top: 50%; transform-origin: 50% 50%; margin-top: -330px; text-align: center;
+        font-family: "Bebas Neue", sans-serif; font-size: 760px; line-height: 0.86; color: {INK}; white-space: nowrap; }}
+      .block .ln.old {{ font-size: 0.55em; align-self: center; }}
+      .block .ln.old .bar {{ position: absolute; left: -4%; right: -4%; top: 44%; height: 0.09em; background: {INK}; }}
       .person .plate {{ position: absolute; inset: 0; width: 1920px; height: 1080px; }}
       .cu {{ overflow: hidden; background: radial-gradient(ellipse 70% 80% at 32% 45%, #5c0012 0%, #33000a 60%, #1c0006 100%); }}
       .cu img {{ position: absolute; inset: 0; width: 1920px; height: 1080px; transform-origin: 80% 50%; }}

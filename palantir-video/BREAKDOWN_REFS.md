@@ -19,3 +19,18 @@ Gemessen mit probe.py / analyze_frames.py / audio.py / frames.py, Kontaktbögen 
 
 [unsicher] Schriftart: Bebas Neue wirkt gleich, ist aber nicht sicher bestimmbar.
 [unsicher] Musiklautstärke der Referenzen nicht getrennt messbar (Stimme und Musik gemischt).
+
+## Millisekunden-Scan aller 13 Referenzen (19 448 Bilder, jedes einzeln gemessen)
+
+| Was | Gemessen | Im Video umgesetzt |
+|---|---|---|
+| Schnittraster | 779 Abstände genau 10 Bilder = 417 ms (177× 9, 68× 11, 67× 20) | Takt 145 BPM = 414 ms |
+| Zoomsprünge der Person | 686 Sprünge, Median +4,0 % vor, −8,2 % zurück | STAIR 1.00 1.04 1.08 1.00 1.04 1.08 1.12 1.04 |
+| Wort-Einstieg | genau 1 Bild (41,7 ms) unscharf + gespreizt, ab Bild 2 scharf (r04 F451, F630; r09 F312) | 1 Bild Unschärfe/Spreizung |
+| Lichtstreifen über Wort | Start 5–8 Bilder nach dem Wort, Dauer 6–7 Bilder (r04 F537–542, r09 F119–125, r08 F23–28), etwa jedes 4. Wort | Start nach 6 Bildern, 6,5 Bilder lang, Wörter ab 0,8 s |
+| Schiebe-Übergang | 1 Bild (r02 F88) | noch nicht eingebaut |
+| Überblendung | 2 Bilder halbtransparent (r02 F46–47) | noch nicht eingebaut |
+| Zwei Personen | links allein mit Trennlinie, rechts kommt auf nächstem Takt, danach beide dunkel (r01 F234–263) | 7,54 s Thiel / Karp |
+| Durchgestrichene Zahl | hart, ohne Animation (r01 F224) | 31,18 s $10 → $175 |
+| Wort hinter Person | r01 CNEWS F403–422, r07 „2026“ | 25,10 s PALANTIR hinter Karp |
+| Augenstreifen | 1 Streifen (F165–173), dann alle 3 (F174–183) | 41,92 s: oben auf Takt 1, Rest auf Takt 2 |

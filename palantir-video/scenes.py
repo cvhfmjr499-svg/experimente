@@ -10,7 +10,7 @@ SCENES = [
     (4.76, "num", "FOUNDED", "", None),
     (5.46, "name", "PETER\nTHIEL", "co-founder, chairman", "thiel"),
     (6.34, "name", "ALEX\nKARP", "co-founder, CEO", "karp"),
-    (7.54, "num", "EARLY\nMONEY", "", "karp"),
+    (7.54, "duo", "", "", "thiel,karp"),   # refs r01 F234-263: left, then right on the next beat, then both dark
     (8.44, "plogo", "cia", "", "thiel"),
     (9.28, "card", "IN-Q-TEL|The CIA's venture fund was one of Palantir's first investors", "", "thiel"),
     (10.64, "num", "SOFTWARE", "", None),
@@ -26,11 +26,11 @@ SCENES = [
     (22.00, "pnum", "MAVEN", "", "pentagon"),
     (22.98, "pnum", "PENTAGON", "", "pentagon"),
     (23.56, "num", "AI\nTARGETING", "", None),
-    (25.10, "clogo", "palantir_logo", "runs on Palantir", None),
+    (25.10, "behind", "PALANTIR", "", "karp"),   # refs r01 CNEWS F403-422: giant word behind the person
     (26.57, "num", "2023", "", "karp"),
     (28.34, "num", "$10", "per share", "karp"),
     (30.40, "num", "TODAY", "", "thiel"),
-    (31.18, "num", "$175", "per share", "thiel"),
+    (31.18, "num", "$10|$175", "per share", "thiel"),   # refs r01 F224: old number struck, new below
     (33.60, "num", "COMPANY\nVALUE", "", "thiel"),
     (34.94, "num", "$400\nBILLION", "", "thiel"),
     (37.44, "name", "PATRIOTIC", "Alex Karp", "karp"),
