@@ -40,6 +40,7 @@ VARIANTS = {"thiel": ["thiel"], "karp": ["karp"]}  # one photo per person: same 
 # transitions (reference): eye bands or face columns of the next person slide in over the last ~0.45 s before a cut
 WIPES = []
 FLAGBG = {}
+STAIR = [1.00, 1.07, 1.10, 1.18, 1.00, 1.07, 1.01, 1.03, 1.07, 1.12]   # r04 F36-F133, measured
 FRAMES = [(0.84, 0), (0.86, -10), (0.83, 0), (0.87, -15), (0.85, -5)]  # person reframes: scale, x
 
 
@@ -107,7 +108,7 @@ seen = {}
 p3d_clock = {}
 
 prev_who = None
-pstate = {"n": 0, "next_lit": True}
+pstate = {"n": 0, "next_lit": True, "lv": 0}
 for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     s, e = scene_start(i), scene_end(i)
     dur = round(e - s, 4)
@@ -219,22 +220,27 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
             clips.append(f'''      <div id="{pid}" class="clip person" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="{pid}-cam"><img class="plate" id="{pid}-dk" src="assets/people/{who}_dark.png" alt="" /><img class="plate" id="{pid}-lit" src="assets/people/{who}_lit.png" alt="" /></div>
       </div>''')
-            # measured on the references (r01, ORB scale between frames): inside one beat the picture creeps
-            # ~+1 %; when the word changes while the same person stays, the framing jumps +17 % towards the face
-            # and back on the next word; lit and dark alternate hard on every beat (r01, r04, r06), no fades
+            # measured on the references from the person's outline against the red (area per frame, r04 F36-F193,
+            # r01 F105-F134 / F313-F343, r06 F186-F212): inside each beat the person creeps forward +0.15 % per frame;
+            # on every beat the framing jumps hard, a staircase forward and back again (r04 Macron, sqrt area):
+            # 1.00 1.07 1.10 1.18 | 1.00 1.07 1.01 1.03 1.07 1.12 | ... anchored at the bottom of the person.
+            # The staircase runs on across words while the same person stays; lit and dark alternate on every beat.
             same = prev_who == who
-            pstate["n"] = pstate["n"] + 1 if same else 0
-            z0 = 1.0   # framing stays the same across words (refs; an earlier +17 % reading was a mis-measurement)
+            if not same:
+                pstate["lv"] = 0
             k, t0 = beat_index(s), s
             lit = True if not same else pstate["next_lit"]
             first = True
             while t0 < e - 0.5 / FPS:
                 t1 = min(e, fn(beat_time(k + 1)))
+                z0 = STAIR[pstate["lv"] % len(STAIR)]
+                z1 = z0 * (1 + 0.0015 * (t1 - t0) * FPS)
                 ir = "" if first else ",immediateRender:false"
-                tweens.append(f'tl.fromTo("#{pid}-cam",{{scale:{z0:.4f}}},{{scale:{z0 * 1.01:.4f},duration:{t1 - t0:.4f},ease:"none"{ir}}},{t0:.4f});')
+                tweens.append(f'tl.fromTo("#{pid}-cam",{{scale:{z0:.4f}}},{{scale:{z1:.4f},duration:{t1 - t0:.4f},ease:"none"{ir}}},{t0:.4f});')
                 tweens.append(f'tl.set("#{pid}-lit",{{opacity:{1 if lit else 0}}},{t0:.4f});')
                 if t1 - t0 > 0.5 * BEAT_P:   # a sliver before the next beat keeps its state (no 1-frame flash)
                     lit = not lit
+                    pstate["lv"] += 1
                 first = False
                 k, t0 = k + 1, t1
             pstate["next_lit"] = lit
@@ -493,7 +499,7 @@ doc = f'''<!doctype html>
       .cuname.sub {{ top: 560px; font-size: 24px; }}
       .logo {{ position: absolute; left: 1120px; top: 250px; width: 520px; height: 520px; object-fit: contain; }}
       .logo.wide {{ left: 1130px; top: 340px; width: 720px; height: 174px; }}
-      .person .cam {{ position: absolute; inset: 0; transform-origin: 29% 30%; }}
+      .person .cam {{ position: absolute; inset: 0; transform-origin: 23% 100%; }}
       .person .plate {{ position: absolute; inset: 0; width: 1920px; height: 1080px; }}
       .cu {{ overflow: hidden; background: radial-gradient(ellipse 70% 80% at 32% 45%, #5c0012 0%, #33000a 60%, #1c0006 100%); }}
       .cu img {{ position: absolute; inset: 0; width: 1920px; height: 1080px; transform-origin: 80% 50%; }}
