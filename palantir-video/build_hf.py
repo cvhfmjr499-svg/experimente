@@ -222,7 +222,7 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
             # and back on the next word; lit and dark alternate hard on every beat (r01, r04, r06), no fades
             same = prev_who == who
             pstate["n"] = pstate["n"] + 1 if same else 0
-            z0 = 1.17 if pstate["n"] % 2 == 1 else 1.0
+            z0 = 1.0   # framing stays the same across words (refs; an earlier +17 % reading was a mis-measurement)
             k, t0 = beat_index(s), s
             lit = True if not same else pstate["next_lit"]
             first = True

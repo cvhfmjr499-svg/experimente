@@ -12,7 +12,7 @@ sess = new_session("u2net_human_seg")
 fc = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
 TINT = np.array([1.0, 0.40, 0.56])
 # name: source, head width on screen (px), head centre x, head top y, key light from the left (+1) / right (-1)
-PEOPLE = {"thiel": ("thiel_serious.jpg", 430, 560, 150, 1), "karp": ("karp.jpg", 400, 560, 150, 1)}
+PEOPLE = {"thiel": ("thiel_serious.jpg", 420, 450, 130, 1), "karp": ("karp.jpg", 360, 450, 150, 1)}   # measured: head centre 0.23 W, top 0.13 H, width 0.22 W
 
 
 def relight(rgb, a, fx0, fx1, fy0, fh, side):
@@ -20,10 +20,10 @@ def relight(rgb, a, fx0, fx1, fy0, fh, side):
     red channel = photo luminance ** 1.8 (median person pixel R 25-50, p90 ~110, white shirt ~240);
     green = 0.52 R, blue = 0.78 R in the highlights, both crushed towards 0 in the shadows
     (R 37 -> G 9 / B 15, R 112 -> G 51 / B 76, R 212 -> G 110 / B 166)."""
-    rgb = np.clip(rgb, 0, 255) / 255.0
+    rgb = cv2.bilateralFilter(np.clip(rgb, 0, 255).astype(np.float32), 9, 28, 7) / 255.0   # smooth portrait skin, edges stay sharp
     L = (0.299 * rgb[..., 0] + 0.587 * rgb[..., 1] + 0.114 * rgb[..., 2])
     y = (np.arange(H)[:, None] - fy0) / fh
-    body = np.clip(1.0 - 0.18 * np.clip(y - 1.2, 0, 3), 0.6, 1.0)        # body a touch darker than the face
+    body = np.clip(1.0 - 0.9 * np.clip(y - 1.1, 0, 3), 0.22, 1.0)       # suits fall to near black below the chin (refs)
     R = 255 * np.clip(0.86 * L * body, 0, 1) ** 1.8
     G = R * 0.52 * np.clip(R / 130, 0, 1) ** 0.6
     B = R * 0.78 * np.clip(R / 140, 0, 1) ** 0.5
@@ -47,7 +47,7 @@ for name, (src, headw, hcx, htop, side) in PEOPLE.items():
     n, lab, st, _ = cv2.connectedComponentsWithStats((al > 0.2).astype(np.uint8))
     al *= cv2.dilate((lab == 1 + np.argmax(st[1:, cv2.CC_STAT_AREA])).astype(np.uint8), np.ones((9, 9), np.uint8))
     al = np.clip((al - 0.45) / 0.35, 0, 1)                                          # drop half-transparent background
-    al = cv2.GaussianBlur(cv2.erode(al, np.ones((3, 3), np.uint8)), (0, 0), 1.6)   # soft edge, no halo
+    al = cv2.GaussianBlur(cv2.erode(al, np.ones((5, 5), np.uint8)), (0, 0), 1.6)   # soft edge, no halo
     rgb = cut[..., :3]
 
     def place(scale, cx, cy):   # face centre -> (cx, cy) at this scale
@@ -61,6 +61,8 @@ for name, (src, headw, hcx, htop, side) in PEOPLE.items():
         s *= 1.03
     P, A, M = place(s, hcx, htop + fh * s * 0.62)
     fx0, fy0 = M[0, 2] + x * s, M[1, 2] + y * s
+    if name == "karp":   # a stray strand of the photo's background beside the ear (left of the face, ear to chin)
+        A = A.copy(); A[int(fy0 + 0.55 * fh * s):int(fy0 + 1.1 * fh * s), :int(fx0 + 0.04 * fw * s)] = 0
     lit = relight(P, A, fx0, fx0 + fw * s, fy0, fh * s, side)
     dark = darken(lit)
     for tag, img in (("lit", lit), ("dark", dark)):
