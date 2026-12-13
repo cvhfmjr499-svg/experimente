@@ -34,9 +34,11 @@ BROLL_IMG = {2: "treasury_red.jpg", 39: "treasury_red.jpg"}
 # strips start on the first beat after the spoken date ends and hold through the name card, up to the number.
 # (person, mode, end of the spoken date in the voice track, scene index of the number that follows)
 NOCUT = set()  # photos that keep their full framing (people at the edges)
-EYES = [("thiel", "h", None, 20), ("karp", "v", None, 21)]   # surveillance: eye bands; watching: face columns
+EYES = [("thiel", "h", None, 24), ("karp", "v", None, 25)]   # surveillance: eye bands; watching: face columns
 # each person gets a different photo in each of their scenes (cycled per appearance)
 VARIANTS = {}
+# transitions (reference): eye bands or face columns of the next person slide in over the last ~0.45 s before a cut
+WIPES = [(5, "thiel", "h"), (12, "karp", "v"), (16, "thiel", "h"), (17, "karp", "v"), (23, "karp", "h")]
 FLAGBG = {}
 FRAMES = [(0.84, 0), (0.86, -10), (0.83, 0), (0.87, -15), (0.85, -5)]  # person reframes: scale, x
 
@@ -133,6 +135,14 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
       </div>''')
         for j in range(len(text)):
             tweens.append(f'tl.set("#{sid}-c{j}",{{opacity:1}},{fr(s + 0.12 + j * 0.125):.4f});')
+        continue
+
+    # ---- extreme close-up: the face huge on the right, cut by the frame, lit from one side; slow push
+    if kind == "cu":
+        clips.append(f'''      <div id="{sid}" class="clip cu" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <img id="{sid}-img" src="assets/people/{who}_cu.png" alt="" />
+      </div>''')
+        tweens.append(f'tl.fromTo("#{sid}-img",{{scale:1.0,x:0}},{{scale:1.06,x:-30,duration:{dur},ease:"none"}},{s});')
         continue
 
     # ---- black end card, the name small in red (reference: last seconds)
@@ -371,6 +381,28 @@ for ei, (who_e, mode, after, nxt) in enumerate(EYES):
             x0 = -14 + 28 * (t0 - s) / dur
             tweens.append(f'tl.fromTo("#{bid}-i",{{x:{x0:.2f}}},{{x:14,duration:{e - t0:.4f},ease:"none"}},{t0});')
 
+# ---- wipes into a cut: strips slide in from alternating sides, one every 3 frames, and stay until the cut
+for wi, (ci, who_w, mode) in enumerate(WIPES):
+    cut = scene_start(ci)
+    for j in range(3):
+        t0 = fr(cut - 0.45 + j * 0.15)
+        bid = f"wipe{wi}-{j}"
+        if mode == "h":
+            slot = [1, 0, 2][j]
+            box = f"left:0;top:{slot * 360}px;width:1920px;height:360px"
+            img = f"assets/eyes/{who_w}_h{slot}.jpg"
+            frm = -1920 if j % 2 == 0 else 1920
+            tw = f'tl.fromTo("#{bid}",{{x:{frm}}},{{x:0,duration:0.16,ease:"expo.out"}},{t0});'
+        else:
+            slot = [2, 1, 0][j]
+            box = f"left:{slot * 640}px;top:0;width:640px;height:1080px"
+            img = f"assets/eyes/{who_w}_v{slot}.jpg"
+            tw = f'tl.fromTo("#{bid}",{{x:{1920 - slot * 640}}},{{x:0,duration:0.16,ease:"expo.out"}},{t0});'
+        clips.append(f'''      <div id="{bid}" class="clip eyeband" data-start="{t0}" data-duration="{round(cut - t0, 4)}" data-track-index="6" data-track-kind="graphics" style="z-index:8;{box}">
+        <img src="{img}" alt="" />
+      </div>''')
+        tweens.append(tw)
+
 doc = f'''<!doctype html>
 <html lang="en" data-resolution="landscape">
   <head>
@@ -415,7 +447,7 @@ doc = f'''<!doctype html>
       .block.half {{ left: 980px; right: 60px; text-align: center; }}
       .block.half .shine {{ text-align: center; }}
       .block.name .ln {{ transform-origin: 0% 50%; }}
-      .block.name {{ left: 1010px; right: 60px; text-align: left; padding-bottom: 130px; transform-origin: 0% 45%; }}
+      .block.name {{ left: 1130px; right: 40px; text-align: left; padding-bottom: 130px; transform-origin: 0% 45%; }}
       .block.center .shine, .block.right .shine {{ text-align: center; }}
       .intro .icam {{ position: absolute; inset: 0; transform-origin: 50% 60%; }}
       .intro .iw {{ position: absolute; top: 205px; font-family: "Bebas Neue", sans-serif; font-size: 400px; line-height: 1; color: {INK}; }}
@@ -434,6 +466,8 @@ doc = f'''<!doctype html>
       .cuname.sub {{ top: 560px; font-size: 24px; }}
       .logo {{ position: absolute; left: 1120px; top: 250px; width: 520px; height: 520px; object-fit: contain; }}
       .logo.wide {{ left: 1060px; top: 330px; width: 760px; height: 184px; }}
+      .cu {{ overflow: hidden; }}
+      .cu img {{ position: absolute; inset: 0; width: 1920px; height: 1080px; transform-origin: 80% 50%; }}
       .typed {{ position: absolute; left: 0; right: 0; top: 505px; text-align: center; font-family: Inter, sans-serif; font-weight: 600; font-size: 44px; color: {INK}; }}
       .typed .tc {{ opacity: 0; }}
       .cuname.center {{ left: 0; right: 0; text-align: center; }}
@@ -449,7 +483,7 @@ doc = f'''<!doctype html>
       .split .seam {{ position: absolute; left: 957px; top: 0; width: 6px; height: 1080px; background: #120004; }}
       .split .cam {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0px 1080px; }}
       .broll .card {{ top: 690px; }}
-      .card.pc {{ left: 960px; top: 300px; width: 640px; }}
+      .card.pc {{ left: 1190px; top: 300px; width: 640px; }}
       .pair .ph {{ position: absolute; top: 0; width: 954px; height: 1080px; overflow: hidden; }}
       .pair .ph.l {{ left: 0; }}
       .pair .ph.r {{ left: 966px; }}

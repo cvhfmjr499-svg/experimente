@@ -13,4 +13,5 @@ Images (Wikimedia Commons):
 - servers: Wikimedia_Foundation_Servers-8055_35.jpg (Victor Grigas, CC BY-SA 3.0)
 
 Facts (as of December 2026): CNBC, Decrypt-style reporting checked via StockAnalysis (market cap ~$436B, Dec 10),
+Headline cards: In-Q-Tel early investment (widely reported); ICE $30M ImmigrationOS contract (Business Insider, April 2025); StockAnalysis market cap Dec 10, 2026.
 U.S. Army enterprise agreement up to $10B (2025), Project Maven (Wikipedia, Motley Fool), share price ~$175 (Dec 11).
