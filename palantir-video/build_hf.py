@@ -124,7 +124,7 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     # ---- cold open: black, a small red line in the middle (reference first second), ck under it
     if kind == "open":
         clips.append(f'''      <div id="{sid}" class="clip endcard" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:9">
-        <div class="cuname center">{esc(text)}</div><div class="cuname center sub">{esc("".join(CHANNEL))}</div>
+        <div class="cuname center">{esc(text)}</div><div class="cuname center sub">{esc(HANDLE)}</div>
       </div>''')
         continue
 
