@@ -7,6 +7,11 @@ from PIL import Image
 from rembg import remove, new_session
 
 PEOPLE = {"thiel": (0.0, 0.0, 1.0, 0.62), "karp": (0.0, 0.0, 1.0, 0.75)}   # crop to head and shoulders
+# more camera angles of the same people (plates only): crop, key light from the left (+1) or right (-1)
+ANGLES = {"thiel_34": ((0.22, 0.0, 0.78, 0.80), -1), "karp_34": ((0.08, 0.0, 0.66, 1.0), -1),
+          "karp_side": ((0.30, 0.05, 0.50, 0.40), -1)}
+if os.environ.get("ONLY"):
+    PEOPLE = {}
 TOP, CX = 150, 700
 sess = new_session("u2net_human_seg")
 fc = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
@@ -25,7 +30,7 @@ def grade(im):
 def crop(im, cx, cy, w, h, size):
     return grade(im.crop((int(cx - w / 2), int(cy - h / 2), int(cx + w / 2), int(cy + h / 2))).resize(size, Image.LANCZOS))
 
-for name, (x0, y0, x1, y1) in PEOPLE.items():
+def plates(name, x0, y0, x1, y1, light=1):
     src = Image.open(f"assets/src/{name}.jpg").convert("RGB")
     W, H = src.size
     im = src.crop((int(x0 * W), int(y0 * H), int(x1 * W), int(y1 * H)))
@@ -46,12 +51,20 @@ for name, (x0, y0, x1, y1) in PEOPLE.items():
     # key light from the left: full on the near cheek, ~25 % on the far side, so the face reads in 3D
     bx0, bx1 = CX - img.width // 2, CX + img.width // 2
     xx = (np.arange(1920)[None, :] - bx0) / max(1, bx1 - bx0)
-    side = np.clip(1.8 - 2.3 * xx, 0.08, 1.8)
-    rl = (3 + 140 * lum ** 1.45) * side
+    side = np.clip(1.8 - 2.3 * (xx if light > 0 else 1 - xx), 0.08, 1.8)
+    rl = (6 + 175 * lum ** 1.3) * side
     lit = np.dstack([rl, rl * 0.19, rl * 0.26, p[..., 3]])
     dark = np.dstack([r * 0.158, r * 0.158 * 0.19, r * 0.158 * 0.26, p[..., 3]])
     Image.fromarray(np.clip(lit + 0.5, 0, 255).astype(np.uint8), "RGBA").save(f"hf/assets/people/{name}_lit.png", optimize=True)
     Image.fromarray(np.clip(dark + 0.5, 0, 255).astype(np.uint8), "RGBA").save(f"hf/assets/people/{name}_dark.png", optimize=True)
+    return src, W, H
+
+
+for name, (x0, y0, x1, y1) in list(PEOPLE.items()) + [(k, v[0]) for k, v in ANGLES.items()]:
+    light = ANGLES[name][1] if name in ANGLES else 1
+    src, W, H = plates(name, x0, y0, x1, y1, light)
+    if name in ANGLES:
+        print(name, "plate"); continue
     # extreme close-up (reference: a face fills the right side, cut by the frame edge, lit from one side)
     cutfull = Image.fromarray(np.array(remove(src, session=sess)), "RGBA")
     g0 = cv2.cvtColor(np.asarray(src), cv2.COLOR_RGB2GRAY)
@@ -80,4 +93,4 @@ for name, (x0, y0, x1, y1) in PEOPLE.items():
     full = crop(src, x + 0.5 * fw, ey + 0.30 * fw, 3 * cw * 1952 / 1920, cw * 1080 / 640, (1952, 1080))
     for k in range(3):
         full.crop((k * 640, 0, k * 640 + 672, 1080)).save(f"hf/assets/eyes/{name}_v{k}.jpg", quality=90)
-    print(name, "plate", img.size, "face", x, y, fw, fh)
+    print(name, "face", x, y, fw, fh)

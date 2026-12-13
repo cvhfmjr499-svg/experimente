@@ -60,10 +60,13 @@
       .endcard { background: #000; }
       .cuname.sub { top: 560px; font-size: 24px; }
       .logo { position: absolute; left: 1120px; top: 250px; width: 520px; height: 520px; object-fit: contain; }
-      .logo.wide { left: 1060px; top: 330px; width: 760px; height: 184px; }
-      .p3dv { width: 1920px; height: 1080px; object-fit: cover; transform-origin: 40% 100%; }
+      .logo.wide { left: 1130px; top: 340px; width: 720px; height: 174px; }
+      .person .cam { position: absolute; inset: 0; transform-origin: 36% 100%; }
+      .person .plate { position: absolute; inset: 0; width: 1920px; height: 1080px; }
       .cu { overflow: hidden; }
       .cu img { position: absolute; inset: 0; width: 1920px; height: 1080px; transform-origin: 80% 50%; }
+      .openlogo { position: absolute; left: 460px; top: 400px; width: 1000px; height: 241px; object-fit: contain; }
+      .openhandle { position: absolute; left: 0; right: 0; top: 700px; text-align: center; font-family: Inter, sans-serif; font-weight: 600; font-size: 40px; color: #14000a; }
       .typed { position: absolute; left: 0; right: 0; top: 505px; text-align: center; font-family: Inter, sans-serif; font-weight: 600; font-size: 44px; color: #14000a; }
       .typed .tc { opacity: 0; }
       .cuname.center { left: 0; right: 0; text-align: center; }
@@ -92,54 +95,73 @@
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="46.375" data-width="1920" data-height="1080" data-fps="24">
       <div id="bg"></div>
-      <div id="s00" class="clip endcard" data-start="0.0" data-duration="1.1667" data-track-index="1" data-track-kind="graphics" style="z-index:9">
-        <div class="cuname center">Palantir</div><div class="cuname center sub">@ck</div>
+      <div id="s00" class="clip stage" data-start="0.0" data-duration="1.1667" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <img class="openlogo" id="s00-logo" src="assets/logos/palantir_logo.png" alt="Palantir" />
+        <div class="openhandle" id="s00-h">@ck</div>
       </div>
       <div id="s01" class="clip stage" data-start="1.1666666666666667" data-duration="3.5833" data-track-index="3" data-track-kind="graphics" style="z-index:5">
         <div class="block center" id="s01-b" style="font-size:394px"><div class="ln" id="s01-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>L</span><span class="ch" data-layout-allow-occlusion>L</span><span class="ch" data-layout-allow-occlusion>-</span><span class="ch" data-layout-allow-occlusion>S</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>N</span><span class="ch" data-layout-allow-occlusion>G</span></span><span class="shine" id="s01-sh0" aria-hidden="true" data-layout-allow-occlusion>ALL-SEEING</span></div><div class="cap" data-layout-allow-occlusion>named after the seeing stones of The Lord of the Rings</div></div>
       </div>
-      <video id="s02-p" class="clip p3dv" src="assets/p3d/thiel.webm" data-start="4.75" data-duration="0.7083" data-media-start="0.400" data-track-index="1" style="z-index:2" muted playsinline></video>
+      <div id="s02-p" class="clip person" data-start="4.75" data-duration="0.7083" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="cam" id="s02-p-cam"><img class="plate" src="assets/people/thiel_lit.png" alt="" /></div>
+      </div>
       <div id="s02-lg" class="clip stage" data-start="4.75" data-duration="0.7083" data-track-index="3" data-track-kind="graphics" style="z-index:5">
         <img class="logo wide" id="s02-logo" src="assets/logos/palantir_logo.png" alt="" />
       </div>
-      <video id="s03-p" class="clip p3dv" src="assets/p3d/thiel.webm" data-start="5.458333333333333" data-duration="0.875" data-media-start="1.108" data-track-index="1" style="z-index:2" muted playsinline></video>
+      <div id="s03-p" class="clip person" data-start="5.458333333333333" data-duration="0.875" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="cam" id="s03-p-cam"><img class="plate" src="assets/people/thiel_34_lit.png" alt="" /></div>
+      </div>
       <div id="s03" class="clip stage" data-start="5.458333333333333" data-duration="0.875" data-track-index="3" data-track-kind="graphics" style="z-index:5">
         <div class="block name" id="s03-b" style="font-size:205px"><div class="ln" id="s03-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>P</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>T</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>R</span></span></div><div class="ln" id="s03-l1"><span class="ink"><span class="ch" data-layout-allow-occlusion>T</span><span class="ch" data-layout-allow-occlusion>H</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>L</span></span></div><div class="cap" data-layout-allow-occlusion>co-founder, chairman</div></div>
       </div>
-      <video id="s04-p" class="clip p3dv" src="assets/p3d/karp.webm" data-start="6.333333333333333" data-duration="2.125" data-media-start="0.400" data-track-index="1" style="z-index:2" muted playsinline></video>
+      <div id="s04-p" class="clip person" data-start="6.333333333333333" data-duration="2.125" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="cam" id="s04-p-cam"><img class="plate" src="assets/people/karp_34_lit.png" alt="" /></div>
+      </div>
       <div id="s04" class="clip stage" data-start="6.333333333333333" data-duration="2.125" data-track-index="3" data-track-kind="graphics" style="z-index:5">
         <div class="block name" id="s04-b" style="font-size:205px"><div class="ln" id="s04-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>L</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>X</span></span></div><div class="ln" id="s04-l1"><span class="ink"><span class="ch" data-layout-allow-occlusion>K</span><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>P</span></span></div><div class="cap" data-layout-allow-occlusion>co-founder, CEO</div></div>
       </div>
-      <video id="s05-p" class="clip p3dv" src="assets/p3d/thiel.webm" data-start="8.458333333333334" data-duration="0.8333" data-media-start="1.983" data-track-index="1" style="z-index:2" muted playsinline></video>
+      <div id="s05-p" class="clip person" data-start="8.458333333333334" data-duration="0.8333" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="cam" id="s05-p-cam"><img class="plate" src="assets/people/thiel_lit.png" alt="" /></div>
+      </div>
       <div id="s05-lg" class="clip stage" data-start="8.458333333333334" data-duration="0.8333" data-track-index="3" data-track-kind="graphics" style="z-index:5">
         <img class="logo" id="s05-logo" src="assets/logos/cia.png" alt="" />
       </div>
-      <video id="s06-p" class="clip p3dv" src="assets/p3d/thiel.webm" data-start="9.291666666666666" data-duration="1.375" data-media-start="2.817" data-track-index="1" style="z-index:2" muted playsinline></video>
+      <div id="s06-p" class="clip person" data-start="9.291666666666666" data-duration="1.375" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="cam" id="s06-p-cam"><img class="plate" src="assets/people/thiel_34_lit.png" alt="" /></div>
+      </div>
       <div id="s06" class="clip stage" data-start="9.291666666666666" data-duration="1.375" data-track-index="3" data-track-kind="graphics" style="z-index:5">
         <div class="card pc" id="s06-card"><div class="src">IN-Q-TEL</div><div class="head">The CIA&#x27;s venture fund was one of Palantir&#x27;s first investors</div><div class="glare" id="s06-glare"></div></div>
       </div>
       <div id="s07" class="clip stage" data-start="10.666666666666666" data-duration="4.25" data-track-index="3" data-track-kind="graphics" style="z-index:5">
         <div class="block center" id="s07-b" style="font-size:490px"><div class="ln" id="s07-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>D</span><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>T</span><span class="ch" data-layout-allow-occlusion>A</span></span></div><div class="cap" data-layout-allow-occlusion>armies · spies · police</div></div>
       </div>
-      <video id="s08-p" class="clip p3dv" src="assets/p3d/karp.webm" data-start="14.916666666666666" data-duration="2.0833" data-media-start="2.525" data-track-index="1" style="z-index:2" muted playsinline></video>
+      <div id="s08-p" class="clip person" data-start="14.916666666666666" data-duration="2.0833" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="cam" id="s08-p-cam"><img class="plate" src="assets/people/karp_lit.png" alt="" /></div>
+      </div>
       <div id="s08-lg" class="clip stage" data-start="14.916666666666666" data-duration="2.0833" data-track-index="3" data-track-kind="graphics" style="z-index:5">
         <img class="logo" id="s08-logo" src="assets/logos/army.png" alt="" />
       </div>
       <div id="s09" class="clip stage" data-start="17.0" data-duration="1.9583" data-track-index="3" data-track-kind="graphics" style="z-index:5">
         <div class="block center" id="s09-b" style="font-size:358px"><div class="ln" id="s09-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>$</span><span class="ch" data-layout-allow-occlusion>1</span><span class="ch" data-layout-allow-occlusion>0</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>B</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>L</span><span class="ch" data-layout-allow-occlusion>L</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>O</span><span class="ch" data-layout-allow-occlusion>N</span></span><span class="shine" id="s09-sh0" aria-hidden="true" data-layout-allow-occlusion>$10 BILLION</span></div><div class="cap" data-layout-allow-occlusion>U.S. Army enterprise agreement, 10 years</div></div>
       </div>
-      <video id="s10-p" class="clip p3dv" src="assets/p3d/karp.webm" data-start="18.958333333333332" data-duration="1.4583" data-media-start="4.608" data-track-index="1" style="z-index:2" muted playsinline></video>
+      <div id="s10-p" class="clip person" data-start="18.958333333333332" data-duration="1.4583" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="cam" id="s10-p-cam"><img class="plate" src="assets/people/karp_side_lit.png" alt="" /></div>
+      </div>
       <div id="s10-lg" class="clip stage" data-start="18.958333333333332" data-duration="1.4583" data-track-index="3" data-track-kind="graphics" style="z-index:5">
         <img class="logo" id="s10-logo" src="assets/logos/ice.png" alt="" />
       </div>
-      <video id="s11-p" class="clip p3dv" src="assets/p3d/karp.webm" data-start="20.416666666666668" data-duration="1.5833" data-media-start="6.067" data-track-index="1" style="z-index:2" muted playsinline></video>
+      <div id="s11-p" class="clip person" data-start="20.416666666666668" data-duration="1.5833" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="cam" id="s11-p-cam"><img class="plate" src="assets/people/karp_34_lit.png" alt="" /></div>
+      </div>
       <div id="s11" class="clip stage" data-start="20.416666666666668" data-duration="1.5833" data-track-index="3" data-track-kind="graphics" style="z-index:5">
         <div class="card pc" id="s11-card"><div class="src">ICE · 2025</div><div class="head">ICE pays Palantir $30 million to build “ImmigrationOS”</div><div class="glare" id="s11-glare"></div></div>
       </div>
       <div id="s12" class="clip stage" data-start="22.0" data-duration="3.1667" data-track-index="3" data-track-kind="graphics" style="z-index:5">
         <div class="block center" id="s12-b" style="font-size:490px"><div class="ln" id="s12-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>M</span><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>V</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>N</span></span><span class="shine" id="s12-sh0" aria-hidden="true" data-layout-allow-occlusion>MAVEN</span></div><div class="cap" data-layout-allow-occlusion>the Pentagon&#x27;s AI targeting system</div></div>
       </div>
-      <video id="s13-p" class="clip p3dv" src="assets/p3d/thiel.webm" data-start="25.166666666666668" data-duration="1.4167" data-media-start="4.192" data-track-index="1" style="z-index:2" muted playsinline></video>
+      <div id="s13-p" class="clip person" data-start="25.166666666666668" data-duration="1.4167" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="cam" id="s13-p-cam"><img class="plate" src="assets/people/thiel_lit.png" alt="" /></div>
+      </div>
       <div id="s13-lg" class="clip stage" data-start="25.166666666666668" data-duration="1.4167" data-track-index="3" data-track-kind="graphics" style="z-index:5">
         <img class="logo wide" id="s13-logo" src="assets/logos/palantir_logo.png" alt="" />
       </div>
@@ -152,7 +174,9 @@
       <div id="s16" class="clip stage" data-start="33.583333333333336" data-duration="3.875" data-track-index="3" data-track-kind="graphics" style="z-index:5">
         <div class="block center" id="s16-b" style="font-size:328px"><div class="ln" id="s16-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>$</span><span class="ch" data-layout-allow-occlusion>4</span><span class="ch" data-layout-allow-occlusion>0</span><span class="ch" data-layout-allow-occlusion>0</span><span class="ch" data-layout-allow-occlusion>&nbsp;</span><span class="ch" data-layout-allow-occlusion>B</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>L</span><span class="ch" data-layout-allow-occlusion>L</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>O</span><span class="ch" data-layout-allow-occlusion>N</span></span><span class="shine" id="s16-sh0" aria-hidden="true" data-layout-allow-occlusion>$400 BILLION</span></div><div class="cap" data-layout-allow-occlusion>company value</div></div>
       </div>
-      <video id="s17-p" class="clip p3dv" src="assets/p3d/karp.webm" data-start="37.458333333333336" data-duration="2.2917" data-media-start="0.400" data-track-index="1" style="z-index:2" muted playsinline></video>
+      <div id="s17-p" class="clip person" data-start="37.458333333333336" data-duration="2.2917" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="cam" id="s17-p-cam"><img class="plate" src="assets/people/karp_lit.png" alt="" /></div>
+      </div>
       <div id="s17" class="clip stage" data-start="37.458333333333336" data-duration="2.2917" data-track-index="3" data-track-kind="graphics" style="z-index:5">
         <div class="block name" id="s17-b" style="font-size:205px"><div class="ln" id="s17-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>P</span><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>T</span><span class="ch" data-layout-allow-occlusion>R</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>O</span><span class="ch" data-layout-allow-occlusion>T</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>C</span></span></div><div class="cap" data-layout-allow-occlusion>Alex Karp</div></div>
       </div>
@@ -209,6 +233,9 @@
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s00-logo",{opacity:0.4,scale:1.12,filter:"blur(12px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.25,ease:"expo.out"},0.0);
+      tl.fromTo("#s00-logo",{y:0},{y:-6,duration:1.1667,ease:"none",immediateRender:false},0.2500);
+      tl.fromTo("#s00-h",{opacity:0},{opacity:1,duration:0.12,ease:"none"},0.3333);
       tl.fromTo("#s01-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},1.1666666666666667);
       tl.fromTo("#s01-l0 .ink .ch",{x:function(i){return (i-4.5)*26.70;}},{x:0,duration:0.75,ease:"expo.out"},1.1666666666666667);
       tl.fromTo("#s01-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},1.1666666666666667);
@@ -221,21 +248,21 @@
       tl.set("#s01-b",{y:21},4.0833);
       tl.set("#s01-b",{y:0},4.4583);
       tl.fromTo("#s01 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.833,ease:"none"},1.3750);
-      tl.fromTo("#s02-p",{scale:1.06},{scale:1.095,duration:0.7083,ease:"none"},4.75);
+      tl.fromTo("#s02-p-cam",{scale:1.05},{scale:1.080,duration:0.7083,ease:"none"},4.75);
       tl.fromTo("#s02-logo",{opacity:0.4,scale:1.16,filter:"blur(10px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.22,ease:"expo.out"},4.833333333333333);
-      tl.fromTo("#s03-p",{scale:1.03},{scale:1.065,duration:0.875,ease:"none"},5.458333333333333);
+      tl.fromTo("#s03-p-cam",{scale:1.02},{scale:1.050,duration:0.875,ease:"none"},5.458333333333333);
       tl.fromTo("#s03-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},5.458333333333333);
       tl.fromTo("#s03-l0 .ink .ch",{x:function(i){return (i-0)*15.63;}},{x:0,duration:0.75,ease:"expo.out"},5.458333333333333);
       tl.fromTo("#s03-l1 .ink .ch",{x:function(i){return (i-0)*15.63;}},{x:0,duration:0.75,ease:"expo.out"},5.458333333333333);
       tl.fromTo("#s03-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},5.458333333333333);
-      tl.fromTo("#s04-p",{scale:1.09},{scale:1.125,duration:2.125,ease:"none"},6.333333333333333);
+      tl.fromTo("#s04-p-cam",{scale:1.07},{scale:1.100,duration:2.125,ease:"none"},6.333333333333333);
       tl.fromTo("#s04-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},6.333333333333333);
       tl.fromTo("#s04-l0 .ink .ch",{x:function(i){return (i-0)*16.67;}},{x:0,duration:0.75,ease:"expo.out"},6.333333333333333);
       tl.fromTo("#s04-l1 .ink .ch",{x:function(i){return (i-0)*16.67;}},{x:0,duration:0.75,ease:"expo.out"},6.333333333333333);
       tl.fromTo("#s04-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},6.333333333333333);
-      tl.fromTo("#s05-p",{scale:1.0},{scale:1.035,duration:0.8333,ease:"none"},8.458333333333334);
+      tl.fromTo("#s05-p-cam",{scale:1.0},{scale:1.030,duration:0.8333,ease:"none"},8.458333333333334);
       tl.fromTo("#s05-logo",{opacity:0.4,scale:1.16,filter:"blur(10px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.22,ease:"expo.out"},8.541666666666666);
-      tl.fromTo("#s06-p",{scale:1.06},{scale:1.095,duration:1.375,ease:"none"},9.291666666666666);
+      tl.fromTo("#s06-p-cam",{scale:1.05},{scale:1.080,duration:1.375,ease:"none"},9.291666666666666);
       tl.fromTo("#s06-card",{opacity:0.45,scale:1.18,rotation:-2.5,filter:"blur(6px)"},{opacity:1,scale:1,rotation:0,filter:"blur(0px)",duration:0.2,ease:"expo.out"},9.375);
       tl.fromTo("#s06-glare",{xPercent:-160},{xPercent:260,duration:0.38,ease:"power1.inOut"},9.7083);
       tl.fromTo("#s07-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},10.666666666666666);
@@ -251,7 +278,7 @@
       tl.set("#s07-b",{y:21},14.0000);
       tl.set("#s07-b",{y:0},14.4167);
       tl.set("#s07-b",{y:21},14.8333);
-      tl.fromTo("#s08-p",{scale:1.03},{scale:1.065,duration:2.0833,ease:"none"},14.916666666666666);
+      tl.fromTo("#s08-p-cam",{scale:1.02},{scale:1.050,duration:2.0833,ease:"none"},14.916666666666666);
       tl.fromTo("#s08-logo",{opacity:0.4,scale:1.16,filter:"blur(10px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.22,ease:"expo.out"},15.0);
       tl.fromTo("#s09-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},17.0);
       tl.fromTo("#s09-l0 .ink .ch",{x:function(i){return (i-5.0)*24.02;}},{x:0,duration:0.75,ease:"expo.out"},17.0);
@@ -261,9 +288,9 @@
       tl.set("#s09-b",{y:21},18.1250);
       tl.set("#s09-b",{y:0},18.5417);
       tl.fromTo("#s09 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.900,ease:"none"},17.2083);
-      tl.fromTo("#s10-p",{scale:1.09},{scale:1.125,duration:1.4583,ease:"none"},18.958333333333332);
+      tl.fromTo("#s10-p-cam",{scale:1.07},{scale:1.100,duration:1.4583,ease:"none"},18.958333333333332);
       tl.fromTo("#s10-logo",{opacity:0.4,scale:1.16,filter:"blur(10px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.22,ease:"expo.out"},19.041666666666668);
-      tl.fromTo("#s11-p",{scale:1.0},{scale:1.035,duration:1.5833,ease:"none"},20.416666666666668);
+      tl.fromTo("#s11-p-cam",{scale:1.0},{scale:1.030,duration:1.5833,ease:"none"},20.416666666666668);
       tl.fromTo("#s11-card",{opacity:0.45,scale:1.18,rotation:-2.5,filter:"blur(6px)"},{opacity:1,scale:1,rotation:0,filter:"blur(0px)",duration:0.2,ease:"expo.out"},20.5);
       tl.fromTo("#s11-glare",{xPercent:-160},{xPercent:260,duration:0.38,ease:"power1.inOut"},20.8333);
       tl.fromTo("#s12-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},22.0);
@@ -277,7 +304,7 @@
       tl.set("#s12-b",{y:0},24.3333);
       tl.set("#s12-b",{y:-21},24.7500);
       tl.fromTo("#s12 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.417,ease:"none"},22.2083);
-      tl.fromTo("#s13-p",{scale:1.06},{scale:1.095,duration:1.4167,ease:"none"},25.166666666666668);
+      tl.fromTo("#s13-p-cam",{scale:1.05},{scale:1.080,duration:1.4167,ease:"none"},25.166666666666668);
       tl.fromTo("#s13-logo",{opacity:0.4,scale:1.16,filter:"blur(10px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.22,ease:"expo.out"},25.25);
       tl.fromTo("#s14-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},26.583333333333332);
       tl.fromTo("#s14-l0 .ink .ch",{x:function(i){return (i-1.0)*44.84;}},{x:0,duration:0.75,ease:"expo.out"},26.583333333333332);
@@ -315,7 +342,7 @@
       tl.set("#s16-b",{y:0},36.7500);
       tl.set("#s16-b",{y:-21},37.1667);
       tl.fromTo("#s16 .shine",{backgroundPosition:"108% 0"},{backgroundPosition:"-8% 0",duration:0.900,ease:"none"},33.7917);
-      tl.fromTo("#s17-p",{scale:1.03},{scale:1.065,duration:2.2917,ease:"none"},37.458333333333336);
+      tl.fromTo("#s17-p-cam",{scale:1.02},{scale:1.050,duration:2.2917,ease:"none"},37.458333333333336);
       tl.fromTo("#s17-b .ln",{scale:1.045},{scale:1,duration:0.75,ease:"expo.out"},37.458333333333336);
       tl.fromTo("#s17-l0 .ink .ch",{x:function(i){return (i-0)*14.07;}},{x:0,duration:0.75,ease:"expo.out"},37.458333333333336);
       tl.fromTo("#s17-b .ln",{filter:"blur(18px)"},{filter:"blur(0px)",duration:0.13,ease:"power1.out"},37.458333333333336);

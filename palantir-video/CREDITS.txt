@@ -15,3 +15,8 @@ Images (Wikimedia Commons):
 Facts (as of December 2026): CNBC, Decrypt-style reporting checked via StockAnalysis (market cap ~$436B, Dec 10),
 Headline cards: In-Q-Tel early investment (widely reported); ICE $30M ImmigrationOS contract (Business Insider, April 2025); StockAnalysis market cap Dec 10, 2026.
 U.S. Army enterprise agreement up to $10B (2025), Project Maven (Wikipedia, Motley Fool), share price ~$175 (Dec 11).
+
+More camera angles (v3):
+- assets/src/thiel_34.jpg: "Peter Thiel (51875328132).jpg", Gage Skidmore, Wikimedia Commons, CC BY-SA 2.0
+- assets/src/karp_side.jpg: "REUNIÓN CON ALEX KARP, CEO DE PALANTIR TECHNOLOGIES. DAVOS, 21 DE ENERO 2026. (55053421059).jpg", Wikimedia Commons, public domain (government work)
+- assets/src/karp_34.jpg: photo supplied by the channel owner (source/licence not verified here)

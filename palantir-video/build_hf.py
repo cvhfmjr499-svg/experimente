@@ -36,7 +36,7 @@ BROLL_IMG = {2: "treasury_red.jpg", 39: "treasury_red.jpg"}
 NOCUT = set()  # photos that keep their full framing (people at the edges)
 EYES = [("thiel", "h", None, 18), ("karp", "v", None, 19)]   # surveillance: eye bands; watching: face columns
 # each person gets a different photo in each of their scenes (cycled per appearance)
-VARIANTS = {}
+VARIANTS = {"thiel": ["thiel", "thiel_34"], "karp": ["karp_34", "karp", "karp_side"]}  # camera angle changes on every cut
 # transitions (reference): eye bands or face columns of the next person slide in over the last ~0.45 s before a cut
 WIPES = [(8, "karp", "v"), (13, "thiel", "h")]
 FLAGBG = {}
@@ -121,11 +121,15 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
         tweens.append(f'tl.fromTo("#{sid}-img",{{scale:1.0}},{{scale:1.035,duration:{dur},ease:"none"}},{s});')
         continue
 
-    # ---- cold open: black, a small red line in the middle (reference first second), ck under it
+    # ---- opening on the red stage: the Palantir mark, the channel handle under it
     if kind == "open":
-        clips.append(f'''      <div id="{sid}" class="clip endcard" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:9">
-        <div class="cuname center">{esc(text)}</div><div class="cuname center sub">{esc(HANDLE)}</div>
+        clips.append(f'''      <div id="{sid}" class="clip stage" data-start="{s}" data-duration="{dur}" data-track-index="3" data-track-kind="graphics" style="z-index:5">
+        <img class="openlogo" id="{sid}-logo" src="assets/logos/palantir_logo.png" alt="Palantir" />
+        <div class="openhandle" id="{sid}-h">{esc(HANDLE)}</div>
       </div>''')
+        tweens.append(f'tl.fromTo("#{sid}-logo",{{opacity:0.4,scale:1.12,filter:"blur(12px)"}},{{opacity:1,scale:1,filter:"blur(0px)",duration:0.25,ease:"expo.out"}},{s});')
+        tweens.append(f'tl.fromTo("#{sid}-logo",{{y:0}},{{y:-6,duration:{dur},ease:"none",immediateRender:false}},{s + 0.25:.4f});')
+        tweens.append(f'tl.fromTo("#{sid}-h",{{opacity:0}},{{opacity:1,duration:0.12,ease:"none"}},{fr(s + 0.35):.4f});')
         continue
 
     # ---- typed sign-off on the red stage (reference: "youngmajority.us" typed letter by letter)
@@ -200,13 +204,11 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
         vs = VARIANTS.get(who, [who])
         who = vs[n % len(vs)]
         pid = f"{sid}-p"
-        off = p3d_clock.get(who, 0.4)
-        if off + dur > 8.9:
-            off = 0.4
-        p3d_clock[who] = off + dur
-        clips.append(f'''      <video id="{pid}" class="clip p3dv" src="assets/p3d/{who}.webm" data-start="{s}" data-duration="{dur}" data-media-start="{off:.3f}" data-track-index="1" style="z-index:2" muted playsinline></video>''')
-        z0 = [1.0, 1.06, 1.03, 1.09][shot_no % 4]
-        tweens.append(f'tl.fromTo("#{pid}",{{scale:{z0}}},{{scale:{z0 + 0.035:.3f},duration:{dur},ease:"none"}},{s});')
+        clips.append(f'''      <div id="{pid}" class="clip person" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="cam" id="{pid}-cam"><img class="plate" src="assets/people/{who}_lit.png" alt="" /></div>
+      </div>''')
+        z0 = [1.0, 1.05, 1.02, 1.07][shot_no % 4]
+        tweens.append(f'tl.fromTo("#{pid}-cam",{{scale:{z0}}},{{scale:{z0 + 0.03:.3f},duration:{dur},ease:"none"}},{s});')
 
     # ---- logo beside the person (reference: VOA / Palantir / CIA marks next to the silhouette)
     if kind == "plogo":
@@ -454,10 +456,13 @@ doc = f'''<!doctype html>
       .endcard {{ background: #000; }}
       .cuname.sub {{ top: 560px; font-size: 24px; }}
       .logo {{ position: absolute; left: 1120px; top: 250px; width: 520px; height: 520px; object-fit: contain; }}
-      .logo.wide {{ left: 1060px; top: 330px; width: 760px; height: 184px; }}
-      .p3dv {{ width: 1920px; height: 1080px; object-fit: cover; transform-origin: 40% 100%; }}
+      .logo.wide {{ left: 1130px; top: 340px; width: 720px; height: 174px; }}
+      .person .cam {{ position: absolute; inset: 0; transform-origin: 36% 100%; }}
+      .person .plate {{ position: absolute; inset: 0; width: 1920px; height: 1080px; }}
       .cu {{ overflow: hidden; }}
       .cu img {{ position: absolute; inset: 0; width: 1920px; height: 1080px; transform-origin: 80% 50%; }}
+      .openlogo {{ position: absolute; left: 460px; top: 400px; width: 1000px; height: 241px; object-fit: contain; }}
+      .openhandle {{ position: absolute; left: 0; right: 0; top: 700px; text-align: center; font-family: Inter, sans-serif; font-weight: 600; font-size: 40px; color: {INK}; }}
       .typed {{ position: absolute; left: 0; right: 0; top: 505px; text-align: center; font-family: Inter, sans-serif; font-weight: 600; font-size: 44px; color: {INK}; }}
       .typed .tc {{ opacity: 0; }}
       .cuname.center {{ left: 0; right: 0; text-align: center; }}
