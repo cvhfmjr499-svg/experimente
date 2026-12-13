@@ -34,7 +34,7 @@ BROLL_IMG = {2: "treasury_red.jpg", 39: "treasury_red.jpg"}
 # strips start on the first beat after the spoken date ends and hold through the name card, up to the number.
 # (person, mode, end of the spoken date in the voice track, scene index of the number that follows)
 NOCUT = set()  # photos that keep their full framing (people at the edges)
-EYES = [("thiel", "h", None, 33)]   # surveillance: eye bands; watching: face columns
+EYES = [("thiel", "h", None, 33, 35)]   # EITHER WAY + WATCHING: ~2 s (user: 1 s was too short)   # surveillance: eye bands; watching: face columns
 # each person gets a different photo in each of their scenes (cycled per appearance)
 VARIANTS = {"thiel": ["thiel"], "karp": ["karp"]}  # one photo per person: same face every time  # camera angle changes on every cut
 # transitions (reference): eye bands or face columns of the next person slide in over the last ~0.45 s before a cut
@@ -88,7 +88,7 @@ def font_size(kind, text, has_person, half=False):
     longest = max(len(l) for l in text.split("\n"))
     if kind == "name":
         return min(205, int(820 / (longest * 0.37)))
-    area = 700 if half else (640 if has_person else 1460)
+    area = 700 if half else (640 if has_person else 1400)   # refs: a word alone ends at ~75 % of the width
     cap = 400 if has_person else 490
     if text.count("\n") and not has_person:
         cap = 360   # two lines alone on the stage must both fit inside the frame
@@ -390,18 +390,20 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     # reference (frame by frame): only the big line moves. Frame 1 is ~23 % wider but only ~4.5 % taller:
     # the letters stand apart and track in over ~8 frames (expo out); blur for 2-3 frames; caption is static.
     nmax = max(len(l) for l in text.split("\n"))
-    ls0 = 0.061 * nmax / (nmax - 1) if nmax > 1 else 0
+    ls0 = 0.0875 * nmax / (nmax - 1) if nmax > 1 else 0   # frame 1 = 1.20x final width (r04 F451/F531/F630)
     # refs frame by frame (r04 F451/F630, r09 F312): the new word is blurred and spread for exactly ONE frame (41.7 ms)
     t1f = fr(s + 1 / FPS)
-    tweens.append(f'tl.fromTo("#{sid}-b .ln",{{scale:1.045}},{{scale:1,duration:{1 / FPS:.4f},ease:"steps(1)"}},{s});')
     if ls0:
         d = ls0 * fs  # px between neighbouring glyphs on frame 1
         for li, line in enumerate(text.split("\n")):
             n = len(line)
             c = 0 if kind == "name" else (n - 1) / 2
             for part in ("ink",):  # the sweep starts once the letters have (almost) settled
-                tweens.append(f'tl.fromTo("#{sid}-l{li} .{part} .ch",{{x:function(i){{return (i-{c})*{d:.2f};}}}},{{x:0,duration:{1 / FPS:.4f},ease:"steps(1)"}},{s});')
-    tweens.append(f'tl.fromTo("#{sid}-b .ln",{{filter:"blur(18px)"}},{{filter:"blur(0px)",duration:{1 / FPS:.4f},ease:"steps(1)"}},{s});')
+                tweens.append(f'tl.fromTo("#{sid}-l{li} .{part} .ch",{{x:function(i){{return (i-{c})*{d:.2f};}}}},{{x:0,duration:{8 / FPS:.4f},ease:"power1.out"}},{s});')   # 8 frames, quad-out: 1.20 1.16 1.11 1.07 1.045 1.025 1.01 1.005 1.00
+    # blur: frame 1 strong, frame 2 about half, sharp from frame 3 (r04 F451-453, F531-533, F630-632)
+    tweens.append(f'tl.set("#{sid}-b .ln",{{filter:"blur(16px)"}},{s});')
+    tweens.append(f'tl.set("#{sid}-b .ln",{{filter:"blur(6px)"}},{fr(s + 1 / FPS):.4f});')
+    tweens.append(f'tl.set("#{sid}-b .ln",{{filter:"blur(0px)"}},{fr(s + 2 / FPS):.4f});')
     if not has_p and not half and kind != "name":
         # text-only shots: the line steps ~21 px on every beat and back on the next
         d = 21 if i % 2 else -21
@@ -412,15 +414,15 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
             k += 1
     if shine:
         n = max(len(l) for l in text.split("\n"))
-        sweep = 6.5 / FPS   # r04 F537-542, r09 F119-125, r08 F23-28
-        tweens.append(f'tl.fromTo("#{sid} .shine",{{backgroundPosition:"108% 0"}},{{backgroundPosition:"-8% 0",duration:{sweep:.3f},ease:"none"}},{fr(s + 6 / FPS):.4f});')
+        sweep = 6 / FPS   # r04 F537-542, r09 F119-125, r08 F23-28
+        tweens.append(f'tl.fromTo("#{sid} .shine",{{backgroundPosition:"81% 0"}},{{backgroundPosition:"16% 0",duration:{sweep:.3f},ease:"none",immediateRender:false}},{fr(s + 6 / FPS):.4f});')   # r04 F537-542: narrow soft band, on the first letter in frame 7, on the last in frame 12
 
 # ---- eye strips (after the scene loop: they span scene cuts)
-for ei, (who_e, mode, after, nxt) in enumerate(EYES):
+for ei, (who_e, mode, after, nxt, until) in enumerate(EYES):
     # strips land on the half-beat grid (8th notes), so all three are in quickly and the full face holds
     half = BEAT_P / 2
     if after is None:  # over the scene's own length (Mullen's name card)
-        s, e = scene_start(nxt), scene_end(nxt)
+        s, e = scene_start(nxt), scene_start(until)
         t_first = s + 1 / FPS
     else:
         s, e = after, scene_start(nxt)
@@ -508,7 +510,7 @@ doc = f'''<!doctype html>
       .eyeband img {{ position: absolute; left: -16px; top: 0; width: calc(100% + 32px); height: 100%; object-fit: cover; }}
       .block {{ font-kerning: none; }}
       .block .shine {{ position: absolute; left: 0; top: -0.15em; right: 0; padding-top: 0.15em; padding-bottom: 0.1em; color: transparent;
-        background-image: linear-gradient(100deg, rgba(255,240,242,0) 42%, rgba(255,240,242,0.97) 50%, rgba(255,240,242,0) 58%);
+        background-image: linear-gradient(100deg, rgba(235,225,228,0) 45.5%, rgba(235,225,228,0.85) 50%, rgba(235,225,228,0) 54.5%);
         background-size: 260% 100%; background-repeat: no-repeat; background-position: 130% 0;
         -webkit-background-clip: text; background-clip: text; -webkit-text-stroke: 0; }}
       .block.center {{ left: 0; right: 0; text-align: center; padding-bottom: 10px; }}

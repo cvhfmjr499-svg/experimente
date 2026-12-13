@@ -34,3 +34,11 @@ Gemessen mit probe.py / analyze_frames.py / audio.py / frames.py, Kontaktbögen 
 | Durchgestrichene Zahl | hart, ohne Animation (r01 F224) | 31,18 s $10 → $175 |
 | Wort hinter Person | r01 CNEWS F403–422, r07 „2026“ | 25,10 s PALANTIR hinter Karp |
 | Augenstreifen | 1 Streifen (F165–173), dann alle 3 (F174–183) | 41,92 s: oben auf Takt 1, Rest auf Takt 2 |
+
+## Wort-Einstieg, nachgemessen (Tintenbreite pro Bild, r04 F451 / F531 / F630)
+
+Breite relativ zur Endbreite: 1,20 · 1,16 · 1,11 · 1,07 · 1,045 · 1,025 · 1,01 · 1,005 · 1,00 (8 Bilder, quadratisch abbremsend).
+Höhe bleibt gleich → nur der Buchstabenabstand ändert sich. Unschärfe: Bild 1 stark, Bild 2 halb, ab Bild 3 scharf.
+Unser Nachbau (SOFTWARE, gleich gemessen): 1,204 · 1,164 · 1,124 · 1,087 · 1,056 · 1,031 · 1,014 · 1,004 · 1,00.
+Lichtstreifen (r04 F537–542): schmal (~1 Buchstabe), weich, grauweiß; Bild 7 auf dem ersten, Bild 12 auf dem letzten Buchstaben.
+Korrektur: Der Eintrag „Wort-Einstieg genau 1 Bild“ weiter oben war falsch. Nur die starke Unschärfe dauert 1 Bild, das Zusammenrücken dauert 8.

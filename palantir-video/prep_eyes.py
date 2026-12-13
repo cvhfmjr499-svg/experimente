@@ -13,7 +13,7 @@ def grade(im):
     a = cv2.bilateralFilter(np.asarray(im).astype(np.float32), 9, 28, 7) / 255.0
     L = 0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2]
     # measured on the reference eye bands (r01 F176): R p50 22 / p90 82 / p99 174, G/R ~0.3, B/R ~0.46
-    R = 255 * 0.7 * np.clip(0.86 * L, 0, 1) ** 4.1
+    R = 255 * 0.95 * np.clip(1.05 * L, 0, 1) ** 1.9   # user: eyes must be clearly visible (was ^4.1, too dark)
     G = R * 0.30 * np.clip(R / 120, 0, 1) ** 0.6
     B = R * 0.46 * np.clip(R / 120, 0, 1) ** 0.5
     return Image.fromarray(np.clip(np.dstack([R, G, B]), 0, 255).astype(np.uint8))
