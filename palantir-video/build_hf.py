@@ -36,7 +36,7 @@ BROLL_IMG = {2: "treasury_red.jpg", 39: "treasury_red.jpg"}
 NOCUT = set()  # photos that keep their full framing (people at the edges)
 EYES = [("thiel", "h", None, 21)]   # surveillance: eye bands; watching: face columns
 # each person gets a different photo in each of their scenes (cycled per appearance)
-VARIANTS = {"thiel": ["thiel_34"], "karp": ["karp_34"]}  # one photo per person: same face every time  # camera angle changes on every cut
+VARIANTS = {"thiel": ["thiel"], "karp": ["karp"]}  # one photo per person: same face every time  # camera angle changes on every cut
 # transitions (reference): eye bands or face columns of the next person slide in over the last ~0.45 s before a cut
 WIPES = []
 FLAGBG = {}
