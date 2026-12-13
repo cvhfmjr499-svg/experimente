@@ -1,0 +1,9 @@
+Quantum.
+Two years ago, Sundar Pichai showed off Google's quantum chip, Willow.
+Now Google's quantum team says one machine could crack a Bitcoin key in about five minutes.
+Link thirteen of them together. Twenty-one seconds.
+The catch? That machine doesn't exist yet. Most experts don't expect one before the 2030s.
+But the NSA is already telling companies to speed up the switch to quantum-proof encryption.
+Brian Armstrong's Coinbase declared a Code Red.
+And Bitcoin fell below fifty thousand dollars.
+The race has started.
