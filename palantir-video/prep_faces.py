@@ -21,12 +21,14 @@ def relight(rgb, a, fx0, fx1, fy0, fh, side):
     green = 0.52 R, blue = 0.78 R in the highlights, both crushed towards 0 in the shadows
     (R 37 -> G 9 / B 15, R 112 -> G 51 / B 76, R 212 -> G 110 / B 166)."""
     rgb = cv2.bilateralFilter(np.clip(rgb, 0, 255).astype(np.float32), 9, 28, 7) / 255.0   # smooth portrait skin, edges stay sharp
-    L = (0.299 * rgb[..., 0] + 0.587 * rgb[..., 1] + 0.114 * rgb[..., 2])
+    # colour is kept (refs: warm red skin, lavender-pink white shirt, bluish suits): every channel of the photo is lit
+    # by the same red light; gains from the measured white shirt (R 240 / G 118 / B 175 -> 1 : 0.49 : 0.73)
     y = (np.arange(H)[:, None] - fy0) / fh
-    body = np.clip(1.0 - 0.9 * np.clip(y - 1.1, 0, 3), 0.22, 1.0)       # suits fall to near black below the chin (refs)
-    R = 255 * np.clip(0.86 * L * body, 0, 1) ** 1.8
-    G = R * 0.52 * np.clip(R / 130, 0, 1) ** 0.6
-    B = R * 0.78 * np.clip(R / 140, 0, 1) ** 0.5
+    body = np.clip(1.0 - 0.9 * np.clip(y - 1.1, 0, 3), 0.22, 1.0)[..., None]
+    lin = np.clip(0.74 * rgb * body, 0, 1) ** 1.8
+    R = 255 * lin[..., 0]
+    G = 255 * lin[..., 1] * 0.49
+    B = 255 * lin[..., 2] * 0.73
     return np.dstack([R, G, B])
 
 
