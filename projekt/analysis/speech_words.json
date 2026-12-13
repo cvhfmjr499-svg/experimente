@@ -1,0 +1,882 @@
+[
+ {
+  "word": "Paris,",
+  "start_t": 0.0,
+  "end_t": 0.4,
+  "start_frame": 0,
+  "end_frame": 9,
+  "prob": 0.85
+ },
+ {
+  "word": "avenu",
+  "start_t": 0.88,
+  "end_t": 1.16,
+  "start_frame": 21,
+  "end_frame": 27,
+  "prob": 0.44
+ },
+ {
+  "word": "Foch,",
+  "start_t": 1.16,
+  "end_t": 1.5,
+  "start_frame": 27,
+  "end_frame": 36,
+  "prob": 0.77
+ },
+ {
+  "word": "l",
+  "start_t": 1.68,
+  "end_t": 1.82,
+  "start_frame": 40,
+  "end_frame": 43,
+  "prob": 0.97
+ },
+ {
+  "word": "'appartement",
+  "start_t": 1.82,
+  "end_t": 2.22,
+  "start_frame": 43,
+  "end_frame": 53,
+  "prob": 0.99
+ },
+ {
+  "word": "de",
+  "start_t": 2.22,
+  "end_t": 2.44,
+  "start_frame": 53,
+  "end_frame": 58,
+  "prob": 1.0
+ },
+ {
+  "word": "Jeffrey",
+  "start_t": 2.44,
+  "end_t": 2.72,
+  "start_frame": 58,
+  "end_frame": 65,
+  "prob": 0.81
+ },
+ {
+  "word": "Hepstein.",
+  "start_t": 2.72,
+  "end_t": 3.22,
+  "start_frame": 65,
+  "end_frame": 77,
+  "prob": 0.65
+ },
+ {
+  "word": "En",
+  "start_t": 3.54,
+  "end_t": 3.84,
+  "start_frame": 84,
+  "end_frame": 92,
+  "prob": 0.96
+ },
+ {
+  "word": "2026,",
+  "start_t": 3.84,
+  "end_t": 4.56,
+  "start_frame": 92,
+  "end_frame": 109,
+  "prob": 0.93
+ },
+ {
+  "word": "ces",
+  "start_t": 5.02,
+  "end_t": 5.02,
+  "start_frame": 120,
+  "end_frame": 120,
+  "prob": 0.79
+ },
+ {
+  "word": "fichiers",
+  "start_t": 5.02,
+  "end_t": 5.38,
+  "start_frame": 120,
+  "end_frame": 129,
+  "prob": 0.99
+ },
+ {
+  "word": "sont",
+  "start_t": 5.38,
+  "end_t": 5.56,
+  "start_frame": 129,
+  "end_frame": 133,
+  "prob": 0.99
+ },
+ {
+  "word": "publiés,",
+  "start_t": 5.56,
+  "end_t": 6.08,
+  "start_frame": 133,
+  "end_frame": 145,
+  "prob": 0.99
+ },
+ {
+  "word": "des",
+  "start_t": 6.46,
+  "end_t": 6.62,
+  "start_frame": 155,
+  "end_frame": 158,
+  "prob": 0.95
+ },
+ {
+  "word": "Français",
+  "start_t": 6.62,
+  "end_t": 6.9,
+  "start_frame": 158,
+  "end_frame": 165,
+  "prob": 0.55
+ },
+ {
+  "word": "y",
+  "start_t": 6.9,
+  "end_t": 7.18,
+  "start_frame": 165,
+  "end_frame": 172,
+  "prob": 0.66
+ },
+ {
+  "word": "figurent.",
+  "start_t": 7.18,
+  "end_t": 7.92,
+  "start_frame": 172,
+  "end_frame": 190,
+  "prob": 0.89
+ },
+ {
+  "word": "Jean",
+  "start_t": 7.94,
+  "end_t": 8.08,
+  "start_frame": 190,
+  "end_frame": 193,
+  "prob": 0.98
+ },
+ {
+  "word": "-Luc",
+  "start_t": 8.08,
+  "end_t": 8.2,
+  "start_frame": 193,
+  "end_frame": 196,
+  "prob": 0.97
+ },
+ {
+  "word": "Brunel,",
+  "start_t": 8.2,
+  "end_t": 8.66,
+  "start_frame": 196,
+  "end_frame": 207,
+  "prob": 0.91
+ },
+ {
+  "word": "agent",
+  "start_t": 8.94,
+  "end_t": 9.04,
+  "start_frame": 214,
+  "end_frame": 216,
+  "prob": 0.95
+ },
+ {
+  "word": "de",
+  "start_t": 9.04,
+  "end_t": 9.22,
+  "start_frame": 216,
+  "end_frame": 221,
+  "prob": 1.0
+ },
+ {
+  "word": "mannequin,",
+  "start_t": 9.22,
+  "end_t": 9.58,
+  "start_frame": 221,
+  "end_frame": 229,
+  "prob": 0.88
+ },
+ {
+  "word": "mis",
+  "start_t": 9.98,
+  "end_t": 10.14,
+  "start_frame": 239,
+  "end_frame": 243,
+  "prob": 0.7
+ },
+ {
+  "word": "en",
+  "start_t": 10.14,
+  "end_t": 10.26,
+  "start_frame": 243,
+  "end_frame": 246,
+  "prob": 1.0
+ },
+ {
+  "word": "examen",
+  "start_t": 10.26,
+  "end_t": 10.7,
+  "start_frame": 246,
+  "end_frame": 256,
+  "prob": 0.98
+ },
+ {
+  "word": "pour",
+  "start_t": 10.7,
+  "end_t": 10.92,
+  "start_frame": 256,
+  "end_frame": 262,
+  "prob": 0.99
+ },
+ {
+  "word": "vie,",
+  "start_t": 10.92,
+  "end_t": 11.1,
+  "start_frame": 262,
+  "end_frame": 266,
+  "prob": 0.57
+ },
+ {
+  "word": "surmise,",
+  "start_t": 11.2,
+  "end_t": 11.52,
+  "start_frame": 268,
+  "end_frame": 276,
+  "prob": 0.58
+ },
+ {
+  "word": "m***,",
+  "start_t": 11.7,
+  "end_t": 11.88,
+  "start_frame": 280,
+  "end_frame": 285,
+  "prob": 0.18
+ },
+ {
+  "word": "mort",
+  "start_t": 12.18,
+  "end_t": 12.34,
+  "start_frame": 292,
+  "end_frame": 296,
+  "prob": 0.88
+ },
+ {
+  "word": "en",
+  "start_t": 12.34,
+  "end_t": 12.48,
+  "start_frame": 296,
+  "end_frame": 299,
+  "prob": 0.95
+ },
+ {
+  "word": "prison.",
+  "start_t": 12.48,
+  "end_t": 12.74,
+  "start_frame": 299,
+  "end_frame": 305,
+  "prob": 1.0
+ },
+ {
+  "word": "Daniel",
+  "start_t": 13.32,
+  "end_t": 13.56,
+  "start_frame": 319,
+  "end_frame": 325,
+  "prob": 0.85
+ },
+ {
+  "word": "Siad,",
+  "start_t": 13.56,
+  "end_t": 13.94,
+  "start_frame": 325,
+  "end_frame": 334,
+  "prob": 0.34
+ },
+ {
+  "word": "recruteur,",
+  "start_t": 14.22,
+  "end_t": 14.84,
+  "start_frame": 341,
+  "end_frame": 356,
+  "prob": 0.79
+ },
+ {
+  "word": "des",
+  "start_t": 15.12,
+  "end_t": 15.2,
+  "start_frame": 362,
+  "end_frame": 364,
+  "prob": 0.92
+ },
+ {
+  "word": "plaintes",
+  "start_t": 15.2,
+  "end_t": 15.54,
+  "start_frame": 364,
+  "end_frame": 372,
+  "prob": 0.88
+ },
+ {
+  "word": "pour",
+  "start_t": 15.54,
+  "end_t": 15.7,
+  "start_frame": 372,
+  "end_frame": 376,
+  "prob": 0.29
+ },
+ {
+  "word": "traite,",
+  "start_t": 15.7,
+  "end_t": 15.94,
+  "start_frame": 376,
+  "end_frame": 382,
+  "prob": 0.66
+ },
+ {
+  "word": "mort",
+  "start_t": 16.34,
+  "end_t": 16.58,
+  "start_frame": 392,
+  "end_frame": 397,
+  "prob": 0.72
+ },
+ {
+  "word": "en",
+  "start_t": 16.58,
+  "end_t": 16.76,
+  "start_frame": 397,
+  "end_frame": 402,
+  "prob": 0.98
+ },
+ {
+  "word": "juillet.",
+  "start_t": 16.76,
+  "end_t": 17.1,
+  "start_frame": 402,
+  "end_frame": 410,
+  "prob": 0.93
+ },
+ {
+  "word": "Jacques",
+  "start_t": 17.48,
+  "end_t": 17.66,
+  "start_frame": 419,
+  "end_frame": 423,
+  "prob": 0.37
+ },
+ {
+  "word": "Lang,",
+  "start_t": 17.66,
+  "end_t": 17.92,
+  "start_frame": 423,
+  "end_frame": 430,
+  "prob": 0.76
+ },
+ {
+  "word": "ancien",
+  "start_t": 18.26,
+  "end_t": 18.54,
+  "start_frame": 438,
+  "end_frame": 444,
+  "prob": 0.99
+ },
+ {
+  "word": "ministre,",
+  "start_t": 18.54,
+  "end_t": 18.84,
+  "start_frame": 444,
+  "end_frame": 452,
+  "prob": 0.98
+ },
+ {
+  "word": "plus",
+  "start_t": 19.24,
+  "end_t": 19.34,
+  "start_frame": 461,
+  "end_frame": 464,
+  "prob": 0.99
+ },
+ {
+  "word": "de",
+  "start_t": 19.34,
+  "end_t": 19.5,
+  "start_frame": 464,
+  "end_frame": 468,
+  "prob": 1.0
+ },
+ {
+  "word": "600",
+  "start_t": 19.5,
+  "end_t": 19.9,
+  "start_frame": 468,
+  "end_frame": 477,
+  "prob": 0.98
+ },
+ {
+  "word": "mentions,",
+  "start_t": 19.9,
+  "end_t": 20.32,
+  "start_frame": 477,
+  "end_frame": 487,
+  "prob": 0.67
+ },
+ {
+  "word": "le",
+  "start_t": 20.78,
+  "end_t": 20.84,
+  "start_frame": 498,
+  "end_frame": 500,
+  "prob": 0.93
+ },
+ {
+  "word": "parquet",
+  "start_t": 20.84,
+  "end_t": 21.08,
+  "start_frame": 500,
+  "end_frame": 505,
+  "prob": 0.75
+ },
+ {
+  "word": "financier",
+  "start_t": 21.08,
+  "end_t": 21.56,
+  "start_frame": 505,
+  "end_frame": 517,
+  "prob": 0.96
+ },
+ {
+  "word": "en",
+  "start_t": 21.56,
+  "end_t": 21.72,
+  "start_frame": 517,
+  "end_frame": 521,
+  "prob": 0.66
+ },
+ {
+  "word": "quête.",
+  "start_t": 21.72,
+  "end_t": 22.0,
+  "start_frame": 521,
+  "end_frame": 528,
+  "prob": 0.98
+ },
+ {
+  "word": "Fabrice",
+  "start_t": 22.4,
+  "end_t": 22.68,
+  "start_frame": 537,
+  "end_frame": 544,
+  "prob": 0.91
+ },
+ {
+  "word": "Aydan,",
+  "start_t": 22.68,
+  "end_t": 23.04,
+  "start_frame": 544,
+  "end_frame": 552,
+  "prob": 0.62
+ },
+ {
+  "word": "diplomate,",
+  "start_t": 23.3,
+  "end_t": 23.78,
+  "start_frame": 559,
+  "end_frame": 570,
+  "prob": 0.96
+ },
+ {
+  "word": "signalé",
+  "start_t": 24.12,
+  "end_t": 24.38,
+  "start_frame": 578,
+  "end_frame": 585,
+  "prob": 0.76
+ },
+ {
+  "word": "à",
+  "start_t": 24.38,
+  "end_t": 24.54,
+  "start_frame": 585,
+  "end_frame": 588,
+  "prob": 1.0
+ },
+ {
+  "word": "la",
+  "start_t": 24.54,
+  "end_t": 24.6,
+  "start_frame": 588,
+  "end_frame": 590,
+  "prob": 1.0
+ },
+ {
+  "word": "justice",
+  "start_t": 24.6,
+  "end_t": 24.92,
+  "start_frame": 590,
+  "end_frame": 598,
+  "prob": 0.95
+ },
+ {
+  "word": "par",
+  "start_t": 24.92,
+  "end_t": 25.22,
+  "start_frame": 598,
+  "end_frame": 605,
+  "prob": 0.99
+ },
+ {
+  "word": "son",
+  "start_t": 25.22,
+  "end_t": 25.38,
+  "start_frame": 605,
+  "end_frame": 609,
+  "prob": 1.0
+ },
+ {
+  "word": "ministère.",
+  "start_t": 25.38,
+  "end_t": 25.96,
+  "start_frame": 609,
+  "end_frame": 623,
+  "prob": 0.96
+ },
+ {
+  "word": "Frédéric",
+  "start_t": 26.48,
+  "end_t": 26.86,
+  "start_frame": 635,
+  "end_frame": 644,
+  "prob": 0.81
+ },
+ {
+  "word": "Chalin,",
+  "start_t": 26.86,
+  "end_t": 27.2,
+  "start_frame": 644,
+  "end_frame": 652,
+  "prob": 0.71
+ },
+ {
+  "word": "chef",
+  "start_t": 27.42,
+  "end_t": 27.54,
+  "start_frame": 658,
+  "end_frame": 660,
+  "prob": 0.9
+ },
+ {
+  "word": "d",
+  "start_t": 27.54,
+  "end_t": 27.7,
+  "start_frame": 660,
+  "end_frame": 664,
+  "prob": 1.0
+ },
+ {
+  "word": "'orchestre,",
+  "start_t": 27.7,
+  "end_t": 28.18,
+  "start_frame": 664,
+  "end_frame": 676,
+  "prob": 0.98
+ },
+ {
+  "word": "le",
+  "start_t": 28.38,
+  "end_t": 28.48,
+  "start_frame": 681,
+  "end_frame": 683,
+  "prob": 0.95
+ },
+ {
+  "word": "parquet",
+  "start_t": 28.48,
+  "end_t": 28.86,
+  "start_frame": 683,
+  "end_frame": 692,
+  "prob": 0.97
+ },
+ {
+  "word": "examine",
+  "start_t": 28.86,
+  "end_t": 29.28,
+  "start_frame": 692,
+  "end_frame": 702,
+  "prob": 0.72
+ },
+ {
+  "word": "son",
+  "start_t": 29.28,
+  "end_t": 29.56,
+  "start_frame": 702,
+  "end_frame": 709,
+  "prob": 1.0
+ },
+ {
+  "word": "cas.",
+  "start_t": 29.56,
+  "end_t": 29.8,
+  "start_frame": 709,
+  "end_frame": 715,
+  "prob": 0.96
+ },
+ {
+  "word": "Dans",
+  "start_t": 30.22,
+  "end_t": 30.36,
+  "start_frame": 725,
+  "end_frame": 728,
+  "prob": 0.98
+ },
+ {
+  "word": "les",
+  "start_t": 30.36,
+  "end_t": 30.48,
+  "start_frame": 728,
+  "end_frame": 731,
+  "prob": 0.96
+ },
+ {
+  "word": "fichiers",
+  "start_t": 30.48,
+  "end_t": 30.8,
+  "start_frame": 731,
+  "end_frame": 739,
+  "prob": 0.98
+ },
+ {
+  "word": "aussi,",
+  "start_t": 30.8,
+  "end_t": 31.12,
+  "start_frame": 739,
+  "end_frame": 746,
+  "prob": 0.93
+ },
+ {
+  "word": "Ariane",
+  "start_t": 31.5,
+  "end_t": 31.84,
+  "start_frame": 756,
+  "end_frame": 764,
+  "prob": 0.77
+ },
+ {
+  "word": "de",
+  "start_t": 31.84,
+  "end_t": 31.96,
+  "start_frame": 764,
+  "end_frame": 767,
+  "prob": 0.97
+ },
+ {
+  "word": "Rothschild,",
+  "start_t": 31.96,
+  "end_t": 32.44,
+  "start_frame": 767,
+  "end_frame": 778,
+  "prob": 0.98
+ },
+ {
+  "word": "sa",
+  "start_t": 32.72,
+  "end_t": 32.9,
+  "start_frame": 785,
+  "end_frame": 789,
+  "prob": 0.97
+ },
+ {
+  "word": "banque",
+  "start_t": 32.9,
+  "end_t": 33.22,
+  "start_frame": 789,
+  "end_frame": 797,
+  "prob": 0.99
+ },
+ {
+  "word": "a",
+  "start_t": 33.22,
+  "end_t": 33.3,
+  "start_frame": 797,
+  "end_frame": 799,
+  "prob": 0.93
+ },
+ {
+  "word": "versé",
+  "start_t": 33.3,
+  "end_t": 33.64,
+  "start_frame": 799,
+  "end_frame": 807,
+  "prob": 0.98
+ },
+ {
+  "word": "25",
+  "start_t": 33.64,
+  "end_t": 34.12,
+  "start_frame": 807,
+  "end_frame": 818,
+  "prob": 0.96
+ },
+ {
+  "word": "millions",
+  "start_t": 34.12,
+  "end_t": 34.48,
+  "start_frame": 818,
+  "end_frame": 827,
+  "prob": 0.97
+ },
+ {
+  "word": "de",
+  "start_t": 34.48,
+  "end_t": 34.64,
+  "start_frame": 827,
+  "end_frame": 831,
+  "prob": 0.89
+ },
+ {
+  "word": "dollars",
+  "start_t": 34.64,
+  "end_t": 34.9,
+  "start_frame": 831,
+  "end_frame": 837,
+  "prob": 0.97
+ },
+ {
+  "word": "à",
+  "start_t": 34.9,
+  "end_t": 35.1,
+  "start_frame": 837,
+  "end_frame": 842,
+  "prob": 0.98
+ },
+ {
+  "word": "une",
+  "start_t": 35.1,
+  "end_t": 35.2,
+  "start_frame": 842,
+  "end_frame": 844,
+  "prob": 1.0
+ },
+ {
+  "word": "société",
+  "start_t": 35.2,
+  "end_t": 35.52,
+  "start_frame": 844,
+  "end_frame": 852,
+  "prob": 1.0
+ },
+ {
+  "word": "d",
+  "start_t": 35.52,
+  "end_t": 35.74,
+  "start_frame": 852,
+  "end_frame": 857,
+  "prob": 0.23
+ },
+ {
+  "word": "'Hepstein.",
+  "start_t": 35.74,
+  "end_t": 36.06,
+  "start_frame": 857,
+  "end_frame": 865,
+  "prob": 0.56
+ },
+ {
+  "word": "Michel",
+  "start_t": 36.46,
+  "end_t": 36.74,
+  "start_frame": 875,
+  "end_frame": 881,
+  "prob": 0.88
+ },
+ {
+  "word": "Azanavisius,",
+  "start_t": 36.74,
+  "end_t": 37.48,
+  "start_frame": 881,
+  "end_frame": 899,
+  "prob": 0.65
+ },
+ {
+  "word": "de",
+  "start_t": 37.78,
+  "end_t": 38.02,
+  "start_frame": 906,
+  "end_frame": 912,
+  "prob": 0.2
+ },
+ {
+  "word": "rencontre",
+  "start_t": 38.02,
+  "end_t": 38.5,
+  "start_frame": 912,
+  "end_frame": 924,
+  "prob": 0.9
+ },
+ {
+  "word": "avec",
+  "start_t": 38.5,
+  "end_t": 38.64,
+  "start_frame": 924,
+  "end_frame": 927,
+  "prob": 0.99
+ },
+ {
+  "word": "lui,",
+  "start_t": 38.64,
+  "end_t": 38.9,
+  "start_frame": 927,
+  "end_frame": 933,
+  "prob": 0.99
+ },
+ {
+  "word": "être",
+  "start_t": 39.36,
+  "end_t": 39.5,
+  "start_frame": 944,
+  "end_frame": 948,
+  "prob": 0.95
+ },
+ {
+  "word": "cité",
+  "start_t": 39.5,
+  "end_t": 40.0,
+  "start_frame": 948,
+  "end_frame": 960,
+  "prob": 0.97
+ },
+ {
+  "word": "n",
+  "start_t": 40.0,
+  "end_t": 40.2,
+  "start_frame": 960,
+  "end_frame": 964,
+  "prob": 0.82
+ },
+ {
+  "word": "'est",
+  "start_t": 40.2,
+  "end_t": 40.28,
+  "start_frame": 964,
+  "end_frame": 966,
+  "prob": 1.0
+ },
+ {
+  "word": "pas",
+  "start_t": 40.28,
+  "end_t": 40.42,
+  "start_frame": 966,
+  "end_frame": 970,
+  "prob": 1.0
+ },
+ {
+  "word": "être",
+  "start_t": 40.42,
+  "end_t": 40.62,
+  "start_frame": 970,
+  "end_frame": 974,
+  "prob": 0.99
+ },
+ {
+  "word": "coupable.",
+  "start_t": 40.62,
+  "end_t": 41.1,
+  "start_frame": 974,
+  "end_frame": 986,
+  "prob": 0.99
+ }
+]

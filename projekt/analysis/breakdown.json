@@ -1,0 +1,3919 @@
+{
+ "meta": {
+  "width": 1024,
+  "height": 576,
+  "fps": 24,
+  "frames": 1138,
+  "duration_s": 47.43,
+  "audio": true,
+  "edit_end_frame": 1041,
+  "note": "F1042–1137 = TikTok-Abspann (vom Download), nicht Teil des Edits"
+ },
+ "audio": {
+  "bpm": 143.55,
+  "beat_interval_frames": 10.03,
+  "beat_grid_frames": [
+   4,
+   14,
+   24,
+   34,
+   44,
+   54,
+   64,
+   74,
+   84,
+   94,
+   104,
+   115,
+   125,
+   135,
+   145,
+   155,
+   165,
+   175,
+   185,
+   195,
+   205,
+   215,
+   225,
+   235,
+   245,
+   255,
+   265,
+   275,
+   285,
+   295,
+   305,
+   315,
+   325,
+   335,
+   345,
+   355,
+   365,
+   375,
+   385,
+   395,
+   405,
+   415,
+   425,
+   436,
+   446,
+   456,
+   466,
+   476,
+   486,
+   496,
+   506,
+   516,
+   526,
+   536,
+   546,
+   556,
+   566,
+   576,
+   586,
+   596,
+   606,
+   616,
+   626,
+   636,
+   646,
+   656,
+   666,
+   676,
+   686,
+   696,
+   706,
+   716,
+   726,
+   736,
+   746,
+   757,
+   767,
+   777,
+   787,
+   797,
+   807,
+   817,
+   827,
+   837,
+   847,
+   857,
+   867,
+   877,
+   887,
+   897,
+   907,
+   917,
+   927,
+   937,
+   947,
+   957,
+   967,
+   977,
+   987,
+   997,
+   1007,
+   1017,
+   1027,
+   1037,
+   1047,
+   1057,
+   1067,
+   1077,
+   1088,
+   1098,
+   1108,
+   1118,
+   1128,
+   1138
+  ],
+  "note": "Bildwechsel liegen im 10-Frame-Raster (F20, 30, 40 …), 1–2 Frames vor dem gemessenen Beat-Raster; Onsets meist ±1 Frame",
+  "pauses": [
+   {
+    "start_t": 0.662,
+    "end_t": 0.813,
+    "start_frame": 16,
+    "end_frame": 20
+   },
+   {
+    "start_t": 41.517,
+    "end_t": 43.375,
+    "start_frame": 996,
+    "end_frame": 1041
+   },
+   {
+    "start_t": 44.315,
+    "end_t": 47.438,
+    "start_frame": 1064,
+    "end_frame": 1139
+   }
+  ],
+  "speech_language": "Französisch (Sprecher, Voice-over)",
+  "speech": [
+   {
+    "word": "Paris,",
+    "start_frame": 0,
+    "end_frame": 9
+   },
+   {
+    "word": "avenu",
+    "start_frame": 21,
+    "end_frame": 27
+   },
+   {
+    "word": "Foch,",
+    "start_frame": 27,
+    "end_frame": 36
+   },
+   {
+    "word": "l",
+    "start_frame": 40,
+    "end_frame": 43
+   },
+   {
+    "word": "'appartement",
+    "start_frame": 43,
+    "end_frame": 53
+   },
+   {
+    "word": "de",
+    "start_frame": 53,
+    "end_frame": 58
+   },
+   {
+    "word": "Jeffrey",
+    "start_frame": 58,
+    "end_frame": 65
+   },
+   {
+    "word": "Hepstein.",
+    "start_frame": 65,
+    "end_frame": 77
+   },
+   {
+    "word": "En",
+    "start_frame": 84,
+    "end_frame": 92
+   },
+   {
+    "word": "2026,",
+    "start_frame": 92,
+    "end_frame": 109
+   },
+   {
+    "word": "ces",
+    "start_frame": 120,
+    "end_frame": 120
+   },
+   {
+    "word": "fichiers",
+    "start_frame": 120,
+    "end_frame": 129
+   },
+   {
+    "word": "sont",
+    "start_frame": 129,
+    "end_frame": 133
+   },
+   {
+    "word": "publiés,",
+    "start_frame": 133,
+    "end_frame": 145
+   },
+   {
+    "word": "des",
+    "start_frame": 155,
+    "end_frame": 158
+   },
+   {
+    "word": "Français",
+    "start_frame": 158,
+    "end_frame": 165
+   },
+   {
+    "word": "y",
+    "start_frame": 165,
+    "end_frame": 172
+   },
+   {
+    "word": "figurent.",
+    "start_frame": 172,
+    "end_frame": 190
+   },
+   {
+    "word": "Jean",
+    "start_frame": 190,
+    "end_frame": 193
+   },
+   {
+    "word": "-Luc",
+    "start_frame": 193,
+    "end_frame": 196
+   },
+   {
+    "word": "Brunel,",
+    "start_frame": 196,
+    "end_frame": 207
+   },
+   {
+    "word": "agent",
+    "start_frame": 214,
+    "end_frame": 216
+   },
+   {
+    "word": "de",
+    "start_frame": 216,
+    "end_frame": 221
+   },
+   {
+    "word": "mannequin,",
+    "start_frame": 221,
+    "end_frame": 229
+   },
+   {
+    "word": "mis",
+    "start_frame": 239,
+    "end_frame": 243
+   },
+   {
+    "word": "en",
+    "start_frame": 243,
+    "end_frame": 246
+   },
+   {
+    "word": "examen",
+    "start_frame": 246,
+    "end_frame": 256
+   },
+   {
+    "word": "pour",
+    "start_frame": 256,
+    "end_frame": 262
+   },
+   {
+    "word": "vie,",
+    "start_frame": 262,
+    "end_frame": 266
+   },
+   {
+    "word": "surmise,",
+    "start_frame": 268,
+    "end_frame": 276
+   },
+   {
+    "word": "m***,",
+    "start_frame": 280,
+    "end_frame": 285
+   },
+   {
+    "word": "mort",
+    "start_frame": 292,
+    "end_frame": 296
+   },
+   {
+    "word": "en",
+    "start_frame": 296,
+    "end_frame": 299
+   },
+   {
+    "word": "prison.",
+    "start_frame": 299,
+    "end_frame": 305
+   },
+   {
+    "word": "Daniel",
+    "start_frame": 319,
+    "end_frame": 325
+   },
+   {
+    "word": "Siad,",
+    "start_frame": 325,
+    "end_frame": 334
+   },
+   {
+    "word": "recruteur,",
+    "start_frame": 341,
+    "end_frame": 356
+   },
+   {
+    "word": "des",
+    "start_frame": 362,
+    "end_frame": 364
+   },
+   {
+    "word": "plaintes",
+    "start_frame": 364,
+    "end_frame": 372
+   },
+   {
+    "word": "pour",
+    "start_frame": 372,
+    "end_frame": 376
+   },
+   {
+    "word": "traite,",
+    "start_frame": 376,
+    "end_frame": 382
+   },
+   {
+    "word": "mort",
+    "start_frame": 392,
+    "end_frame": 397
+   },
+   {
+    "word": "en",
+    "start_frame": 397,
+    "end_frame": 402
+   },
+   {
+    "word": "juillet.",
+    "start_frame": 402,
+    "end_frame": 410
+   },
+   {
+    "word": "Jacques",
+    "start_frame": 419,
+    "end_frame": 423
+   },
+   {
+    "word": "Lang,",
+    "start_frame": 423,
+    "end_frame": 430
+   },
+   {
+    "word": "ancien",
+    "start_frame": 438,
+    "end_frame": 444
+   },
+   {
+    "word": "ministre,",
+    "start_frame": 444,
+    "end_frame": 452
+   },
+   {
+    "word": "plus",
+    "start_frame": 461,
+    "end_frame": 464
+   },
+   {
+    "word": "de",
+    "start_frame": 464,
+    "end_frame": 468
+   },
+   {
+    "word": "600",
+    "start_frame": 468,
+    "end_frame": 477
+   },
+   {
+    "word": "mentions,",
+    "start_frame": 477,
+    "end_frame": 487
+   },
+   {
+    "word": "le",
+    "start_frame": 498,
+    "end_frame": 500
+   },
+   {
+    "word": "parquet",
+    "start_frame": 500,
+    "end_frame": 505
+   },
+   {
+    "word": "financier",
+    "start_frame": 505,
+    "end_frame": 517
+   },
+   {
+    "word": "en",
+    "start_frame": 517,
+    "end_frame": 521
+   },
+   {
+    "word": "quête.",
+    "start_frame": 521,
+    "end_frame": 528
+   },
+   {
+    "word": "Fabrice",
+    "start_frame": 537,
+    "end_frame": 544
+   },
+   {
+    "word": "Aydan,",
+    "start_frame": 544,
+    "end_frame": 552
+   },
+   {
+    "word": "diplomate,",
+    "start_frame": 559,
+    "end_frame": 570
+   },
+   {
+    "word": "signalé",
+    "start_frame": 578,
+    "end_frame": 585
+   },
+   {
+    "word": "à",
+    "start_frame": 585,
+    "end_frame": 588
+   },
+   {
+    "word": "la",
+    "start_frame": 588,
+    "end_frame": 590
+   },
+   {
+    "word": "justice",
+    "start_frame": 590,
+    "end_frame": 598
+   },
+   {
+    "word": "par",
+    "start_frame": 598,
+    "end_frame": 605
+   },
+   {
+    "word": "son",
+    "start_frame": 605,
+    "end_frame": 609
+   },
+   {
+    "word": "ministère.",
+    "start_frame": 609,
+    "end_frame": 623
+   },
+   {
+    "word": "Frédéric",
+    "start_frame": 635,
+    "end_frame": 644
+   },
+   {
+    "word": "Chalin,",
+    "start_frame": 644,
+    "end_frame": 652
+   },
+   {
+    "word": "chef",
+    "start_frame": 658,
+    "end_frame": 660
+   },
+   {
+    "word": "d",
+    "start_frame": 660,
+    "end_frame": 664
+   },
+   {
+    "word": "'orchestre,",
+    "start_frame": 664,
+    "end_frame": 676
+   },
+   {
+    "word": "le",
+    "start_frame": 681,
+    "end_frame": 683
+   },
+   {
+    "word": "parquet",
+    "start_frame": 683,
+    "end_frame": 692
+   },
+   {
+    "word": "examine",
+    "start_frame": 692,
+    "end_frame": 702
+   },
+   {
+    "word": "son",
+    "start_frame": 702,
+    "end_frame": 709
+   },
+   {
+    "word": "cas.",
+    "start_frame": 709,
+    "end_frame": 715
+   },
+   {
+    "word": "Dans",
+    "start_frame": 725,
+    "end_frame": 728
+   },
+   {
+    "word": "les",
+    "start_frame": 728,
+    "end_frame": 731
+   },
+   {
+    "word": "fichiers",
+    "start_frame": 731,
+    "end_frame": 739
+   },
+   {
+    "word": "aussi,",
+    "start_frame": 739,
+    "end_frame": 746
+   },
+   {
+    "word": "Ariane",
+    "start_frame": 756,
+    "end_frame": 764
+   },
+   {
+    "word": "de",
+    "start_frame": 764,
+    "end_frame": 767
+   },
+   {
+    "word": "Rothschild,",
+    "start_frame": 767,
+    "end_frame": 778
+   },
+   {
+    "word": "sa",
+    "start_frame": 785,
+    "end_frame": 789
+   },
+   {
+    "word": "banque",
+    "start_frame": 789,
+    "end_frame": 797
+   },
+   {
+    "word": "a",
+    "start_frame": 797,
+    "end_frame": 799
+   },
+   {
+    "word": "versé",
+    "start_frame": 799,
+    "end_frame": 807
+   },
+   {
+    "word": "25",
+    "start_frame": 807,
+    "end_frame": 818
+   },
+   {
+    "word": "millions",
+    "start_frame": 818,
+    "end_frame": 827
+   },
+   {
+    "word": "de",
+    "start_frame": 827,
+    "end_frame": 831
+   },
+   {
+    "word": "dollars",
+    "start_frame": 831,
+    "end_frame": 837
+   },
+   {
+    "word": "à",
+    "start_frame": 837,
+    "end_frame": 842
+   },
+   {
+    "word": "une",
+    "start_frame": 842,
+    "end_frame": 844
+   },
+   {
+    "word": "société",
+    "start_frame": 844,
+    "end_frame": 852
+   },
+   {
+    "word": "d",
+    "start_frame": 852,
+    "end_frame": 857
+   },
+   {
+    "word": "'Hepstein.",
+    "start_frame": 857,
+    "end_frame": 865
+   },
+   {
+    "word": "Michel",
+    "start_frame": 875,
+    "end_frame": 881
+   },
+   {
+    "word": "Azanavisius,",
+    "start_frame": 881,
+    "end_frame": 899
+   },
+   {
+    "word": "de",
+    "start_frame": 906,
+    "end_frame": 912
+   },
+   {
+    "word": "rencontre",
+    "start_frame": 912,
+    "end_frame": 924
+   },
+   {
+    "word": "avec",
+    "start_frame": 924,
+    "end_frame": 927
+   },
+   {
+    "word": "lui,",
+    "start_frame": 927,
+    "end_frame": 933
+   },
+   {
+    "word": "être",
+    "start_frame": 944,
+    "end_frame": 948
+   },
+   {
+    "word": "cité",
+    "start_frame": 948,
+    "end_frame": 960
+   },
+   {
+    "word": "n",
+    "start_frame": 960,
+    "end_frame": 964
+   },
+   {
+    "word": "'est",
+    "start_frame": 964,
+    "end_frame": 966
+   },
+   {
+    "word": "pas",
+    "start_frame": 966,
+    "end_frame": 970
+   },
+   {
+    "word": "être",
+    "start_frame": 970,
+    "end_frame": 974
+   },
+   {
+    "word": "coupable.",
+    "start_frame": 974,
+    "end_frame": 986
+   }
+  ]
+ },
+ "segments": [
+  {
+   "id": 1,
+   "block": "Intro",
+   "start_frame": 0,
+   "end_frame": 19,
+   "start_t": 0.0,
+   "end_t": 0.833,
+   "length_frames": 20,
+   "content": "Epstein Porträt nah, Gesicht rechte Bildhälfte, dunkelroter Hintergrund",
+   "you_need": "Porträt nah, Gesicht rechts, Hintergrund dunkel/leer",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": -0.73,
+    "pan_px": [
+     -2.9,
+     -4.3
+    ],
+    "rotation_deg": -0.43,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 19.6,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "label"
+   ],
+   "on_beat": "nächster Ton-Onset +4 Frames"
+  },
+  {
+   "id": 2,
+   "block": "Intro",
+   "start_frame": 20,
+   "end_frame": 29,
+   "start_t": 0.833,
+   "end_t": 1.25,
+   "length_frames": 10,
+   "content": "Pariser Altbau-Fassade (Haussmann), von schräg unten",
+   "you_need": "Foto/Clip Gebäudefassade",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 3.4,
+    "pan_px": [
+     0.4,
+     0.1
+    ],
+    "rotation_deg": -0.01,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 33.6,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [
+    {
+     "type": "Push-in +3,4 % gleichmäßig"
+    }
+   ],
+   "texts": [],
+   "on_beat": "nächster Ton-Onset +1 Frames"
+  },
+  {
+   "id": 3,
+   "block": "Intro",
+   "start_frame": 30,
+   "end_frame": 39,
+   "start_t": 1.25,
+   "end_t": 1.667,
+   "length_frames": 10,
+   "content": "gleiche Fassade, näher/anderer Winkel",
+   "you_need": "2. Foto Fassade, näher",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 3.31,
+    "pan_px": [
+     0.6,
+     0.3
+    ],
+    "rotation_deg": -0.01,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 39.6,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [
+    {
+     "type": "Push-in +3,3 % gleichmäßig"
+    }
+   ],
+   "texts": [],
+   "on_beat": "nächster Ton-Onset -4 Frames"
+  },
+  {
+   "id": 4,
+   "block": "Epstein",
+   "start_frame": 40,
+   "end_frame": 49,
+   "start_t": 1.667,
+   "end_t": 2.083,
+   "length_frames": 10,
+   "content": "Büste der Person auf Sockel, mittig, halbtotal",
+   "you_need": "Person mittig (Büste/Oberkörper), viel roter Rand",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.79,
+    "pan_px": [
+     1.4,
+     2.3
+    ],
+    "rotation_deg": 0.15,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 59.1,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [],
+   "on_beat": "nächster Ton-Onset +2 Frames"
+  },
+  {
+   "id": 5,
+   "block": "Epstein",
+   "start_frame": 50,
+   "end_frame": 59,
+   "start_t": 2.083,
+   "end_t": 2.5,
+   "length_frames": 10,
+   "content": "gleiche Person, etwas näher (Sockel aus dem Bild)",
+   "you_need": "gleiche Einstellung etwas näher",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.73,
+    "pan_px": [
+     1.3,
+     2.2
+    ],
+    "rotation_deg": 0.15,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 57.3,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [],
+   "on_beat": "nächster Ton-Onset +0 Frames"
+  },
+  {
+   "id": 6,
+   "block": "Epstein",
+   "start_frame": 60,
+   "end_frame": 69,
+   "start_t": 2.5,
+   "end_t": 2.917,
+   "length_frames": 10,
+   "content": "wie davor",
+   "you_need": "(wie davor)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.13,
+    "pan_px": [
+     0.1,
+     0.2
+    ],
+    "rotation_deg": -0.02,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 60.3,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [
+    {
+     "type": "Schlagzeilen-Kasten hart rein"
+    }
+   ],
+   "texts": [
+    "card1"
+   ],
+   "on_beat": "nächster Ton-Onset +1 Frames"
+  },
+  {
+   "id": 7,
+   "block": "Epstein",
+   "start_frame": 70,
+   "end_frame": 70,
+   "start_t": 2.917,
+   "end_t": 2.958,
+   "length_frames": 1,
+   "content": "1 Bild: Kopf-Silhouette schwarz auf Rot (Blitzbild)",
+   "you_need": "Silhouette Kopf (1 Frame)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.0,
+    "pan_px": [
+     0,
+     0
+    ],
+    "rotation_deg": 0,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 59.2,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [
+    {
+     "type": "1-Frame-Zwischenbild"
+    }
+   ],
+   "texts": [],
+   "on_beat": "nächster Ton-Onset +0 Frames"
+  },
+  {
+   "id": 8,
+   "block": "Epstein",
+   "start_frame": 71,
+   "end_frame": 79,
+   "start_t": 2.958,
+   "end_t": 3.333,
+   "length_frames": 9,
+   "content": "Porträt nah, Gesicht linke Hälfte, dunkel",
+   "you_need": "Porträt nah, Gesicht links, dunkel",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": -0.53,
+    "pan_px": [
+     1.2,
+     -0.5
+    ],
+    "rotation_deg": 0.02,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 22.9,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "card1"
+   ],
+   "on_beat": "nächster Ton-Onset -1 Frames"
+  },
+  {
+   "id": 9,
+   "block": "Epstein",
+   "start_frame": 80,
+   "end_frame": 89,
+   "start_t": 3.333,
+   "end_t": 3.75,
+   "length_frames": 10,
+   "content": "gleiches Porträt, minimal anders [Bildwechsel im Takt]",
+   "you_need": "(gleiches Bild reicht)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": -0.59,
+    "pan_px": [
+     1.2,
+     -0.7
+    ],
+    "rotation_deg": 0.07,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 22.1,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "card1"
+   ],
+   "on_beat": "nächster Ton-Onset +2 Frames"
+  },
+  {
+   "id": 10,
+   "block": "Epstein",
+   "start_frame": 90,
+   "end_frame": 109,
+   "start_t": 3.75,
+   "end_t": 4.583,
+   "length_frames": 20,
+   "content": "Büste auf Sockel, riesige Zahl \"2026\" HINTER der Person",
+   "you_need": "Büste wie F40 + freigestellte Version (PNG ohne Hintergrund)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.76,
+    "pan_px": [
+     1.2,
+     0.4
+    ],
+    "rotation_deg": -0.02,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 39.9,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [
+    {
+     "type": "Text hinter Person"
+    }
+   ],
+   "texts": [
+    "n2026"
+   ],
+   "on_beat": "nächster Ton-Onset +1 Frames"
+  },
+  {
+   "id": 11,
+   "block": "Kanal-Logo",
+   "start_frame": 110,
+   "end_frame": 119,
+   "start_t": 4.583,
+   "end_t": 5.0,
+   "length_frames": 10,
+   "content": "\"TAC\" + Siegel + \"TIX\" (Kanalname, Siegel ersetzt die 4), kein Bild",
+   "you_need": "dein Logo / Kanalname + Siegel-Bild",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.0,
+    "pan_px": [
+     0.0,
+     0.0
+    ],
+    "rotation_deg": 0.0,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 63.7,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "tactix"
+   ],
+   "on_beat": "nächster Ton-Onset +2 Frames"
+  },
+  {
+   "id": 12,
+   "block": "Epstein",
+   "start_frame": 120,
+   "end_frame": 129,
+   "start_t": 5.0,
+   "end_t": 5.417,
+   "length_frames": 10,
+   "content": "Silhouette links + Justizministeriums-Siegel rechts",
+   "you_need": "Silhouette Oberkörper links + Siegel-PNG",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.13,
+    "pan_px": [
+     -0.1,
+     0.5
+    ],
+    "rotation_deg": -0.09,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 53.3,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [],
+   "on_beat": "nächster Ton-Onset +3 Frames"
+  },
+  {
+   "id": 13,
+   "block": "Epstein",
+   "start_frame": 130,
+   "end_frame": 139,
+   "start_t": 5.417,
+   "end_t": 5.833,
+   "length_frames": 10,
+   "content": "Silhouette links (Siegel weg)",
+   "you_need": "(wie davor ohne Siegel)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.13,
+    "pan_px": [
+     -0.1,
+     0.4
+    ],
+    "rotation_deg": -0.09,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 59.4,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "card2"
+   ],
+   "on_beat": "nächster Ton-Onset +2 Frames"
+  },
+  {
+   "id": 14,
+   "block": "Epstein",
+   "start_frame": 140,
+   "end_frame": 149,
+   "start_t": 5.833,
+   "end_t": 6.25,
+   "length_frames": 10,
+   "content": "Porträt nah dunkel (wie F71)",
+   "you_need": "Porträt nah, dunkel",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": -0.96,
+    "pan_px": [
+     3.4,
+     -1.5
+    ],
+    "rotation_deg": 0.34,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 22.4,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "card2"
+   ],
+   "on_beat": "nächster Ton-Onset +2 Frames"
+  },
+  {
+   "id": 15,
+   "block": "Augen-Streifen 1",
+   "start_frame": 150,
+   "end_frame": 154,
+   "start_t": 6.25,
+   "end_t": 6.458,
+   "length_frames": 5,
+   "content": "Kopf-Silhouette rechts auf hellem Rot",
+   "you_need": "Silhouette Kopf",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.0,
+    "pan_px": [
+     0.0,
+     0.0
+    ],
+    "rotation_deg": 0.0,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 58.6,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [],
+   "on_beat": "nächster Ton-Onset +1 Frames"
+  },
+  {
+   "id": 16,
+   "block": "Augen-Streifen 1",
+   "start_frame": 155,
+   "end_frame": 159,
+   "start_t": 6.458,
+   "end_t": 6.667,
+   "length_frames": 5,
+   "content": "+ Streifen 2 (y 144–287): Augenpartie",
+   "you_need": "Nahaufnahme Augen (wird in Streifen geschnitten)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.42,
+    "pan_px": [
+     -2.1,
+     -0.2
+    ],
+    "rotation_deg": -0.11,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 49.2,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [
+    {
+     "type": "Streifen 2 hart rein"
+    }
+   ],
+   "texts": [],
+   "on_beat": "nächster Ton-Onset +1 Frames"
+  },
+  {
+   "id": 17,
+   "block": "Augen-Streifen 1",
+   "start_frame": 160,
+   "end_frame": 164,
+   "start_t": 6.667,
+   "end_t": 6.875,
+   "length_frames": 5,
+   "content": "+ Streifen 3 (y 288–431)",
+   "you_need": "(gleiche Nahaufnahme)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.7,
+    "pan_px": [
+     -0.2,
+     -0.4
+    ],
+    "rotation_deg": -0.13,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 39.5,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [
+    {
+     "type": "Streifen 3 hart rein"
+    }
+   ],
+   "texts": [],
+   "on_beat": "nächster Ton-Onset +1 Frames"
+  },
+  {
+   "id": 18,
+   "block": "Augen-Streifen 1",
+   "start_frame": 165,
+   "end_frame": 169,
+   "start_t": 6.875,
+   "end_t": 7.083,
+   "length_frames": 5,
+   "content": "+ Streifen 1 (y 0–143), Hintergrund wird dunkel",
+   "you_need": "(gleiche Nahaufnahme)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.71,
+    "pan_px": [
+     -0.6,
+     -0.2
+    ],
+    "rotation_deg": -0.2,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 24.5,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [
+    {
+     "type": "Streifen 1 hart rein"
+    }
+   ],
+   "texts": [],
+   "on_beat": "nächster Ton-Onset +0 Frames"
+  },
+  {
+   "id": 19,
+   "block": "Augen-Streifen 1",
+   "start_frame": 170,
+   "end_frame": 188,
+   "start_t": 7.083,
+   "end_t": 7.875,
+   "length_frames": 19,
+   "content": "+ Streifen 4 (y 432–575), ganzes Bild aus 4 Streifen",
+   "you_need": "(gleiche Nahaufnahme)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 1.74,
+    "pan_px": [
+     0.1,
+     -1.1
+    ],
+    "rotation_deg": -0.91,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 12.8,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [
+    {
+     "type": "Streifen 4 hart rein"
+    }
+   ],
+   "texts": [],
+   "on_beat": "nächster Ton-Onset -4 Frames"
+  },
+  {
+   "id": 20,
+   "block": "Brunel",
+   "start_frame": 189,
+   "end_frame": 208,
+   "start_t": 7.875,
+   "end_t": 8.708,
+   "length_frames": 20,
+   "content": "Silhouette Profil links, roter Hintergrund",
+   "you_need": "Silhouette Person (Profil) links",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.1,
+    "pan_px": [
+     0.1,
+     -3.1
+    ],
+    "rotation_deg": 0.64,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 60.4,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "name_brunel"
+   ],
+   "on_beat": "nächster Ton-Onset +2 Frames"
+  },
+  {
+   "id": 21,
+   "block": "Brunel",
+   "start_frame": 209,
+   "end_frame": 228,
+   "start_t": 8.708,
+   "end_t": 9.542,
+   "length_frames": 20,
+   "content": "andere Pose, Silhouette",
+   "you_need": "2. Silhouette",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.01,
+    "pan_px": [
+     0.1,
+     -2.0
+    ],
+    "rotation_deg": 0.43,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 58.8,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "name_brunel"
+   ],
+   "on_beat": "nächster Ton-Onset -4 Frames"
+  },
+  {
+   "id": 22,
+   "block": "Brunel",
+   "start_frame": 229,
+   "end_frame": 238,
+   "start_t": 9.542,
+   "end_t": 9.958,
+   "length_frames": 10,
+   "content": "näher, Silhouette",
+   "you_need": "3. Silhouette näher",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.27,
+    "pan_px": [
+     -0.3,
+     -2.5
+    ],
+    "rotation_deg": 0.52,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 52.2,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "name_brunel"
+   ],
+   "on_beat": "nächster Ton-Onset -3 Frames"
+  },
+  {
+   "id": 23,
+   "block": "Brunel",
+   "start_frame": 239,
+   "end_frame": 258,
+   "start_t": 9.958,
+   "end_t": 10.792,
+   "length_frames": 20,
+   "content": "Silhouette (wie F209)",
+   "you_need": "(Silhouette)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.04,
+    "pan_px": [
+     0.2,
+     -2.4
+    ],
+    "rotation_deg": 0.47,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 61.6,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "card3"
+   ],
+   "on_beat": "nächster Ton-Onset +2 Frames"
+  },
+  {
+   "id": 24,
+   "block": "Brunel",
+   "start_frame": 259,
+   "end_frame": 278,
+   "start_t": 10.792,
+   "end_t": 11.625,
+   "length_frames": 20,
+   "content": "großer Kopf im Profil, Silhouette",
+   "you_need": "Kopf-Profil groß",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.45,
+    "pan_px": [
+     0.2,
+     -9.8
+    ],
+    "rotation_deg": 1.5,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 48.3,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "card3"
+   ],
+   "on_beat": "nächster Ton-Onset +1 Frames"
+  },
+  {
+   "id": 25,
+   "block": "Brunel",
+   "start_frame": 279,
+   "end_frame": 288,
+   "start_t": 11.625,
+   "end_t": 12.042,
+   "length_frames": 10,
+   "content": "Kopf-Profil näher/dunkler",
+   "you_need": "Kopf-Profil näher",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": -0.34,
+    "pan_px": [
+     2.1,
+     -8.3
+    ],
+    "rotation_deg": 1.29,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 41.6,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "card3"
+   ],
+   "on_beat": "nächster Ton-Onset +1 Frames"
+  },
+  {
+   "id": 26,
+   "block": "Siad",
+   "start_frame": 289,
+   "end_frame": 317,
+   "start_t": 12.042,
+   "end_t": 13.25,
+   "length_frames": 29,
+   "content": "kleine Ganzkörper-Silhouette weit weg, rechts der Mitte",
+   "you_need": "kleine Figur in leerem Raum",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.16,
+    "pan_px": [
+     2.4,
+     -6.3
+    ],
+    "rotation_deg": 0.71,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 72.0,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [],
+   "on_beat": "nächster Ton-Onset +1 Frames"
+  },
+  {
+   "id": 27,
+   "block": "Siad",
+   "start_frame": 318,
+   "end_frame": 337,
+   "start_t": 13.25,
+   "end_t": 14.083,
+   "length_frames": 20,
+   "content": "Silhouette Oberkörper links",
+   "you_need": "Silhouette links",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.08,
+    "pan_px": [
+     0.2,
+     -2.5
+    ],
+    "rotation_deg": 0.48,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 59.6,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "name_siad"
+   ],
+   "on_beat": "nächster Ton-Onset +2 Frames"
+  },
+  {
+   "id": 28,
+   "block": "Siad",
+   "start_frame": 338,
+   "end_frame": 357,
+   "start_t": 14.083,
+   "end_t": 14.917,
+   "length_frames": 20,
+   "content": "andere Pose",
+   "you_need": "2. Silhouette",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.19,
+    "pan_px": [
+     0.3,
+     -3.7
+    ],
+    "rotation_deg": 0.68,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 61.2,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "name_siad"
+   ],
+   "on_beat": "nächster Ton-Onset +2 Frames"
+  },
+  {
+   "id": 29,
+   "block": "Siad",
+   "start_frame": 358,
+   "end_frame": 377,
+   "start_t": 14.917,
+   "end_t": 15.75,
+   "length_frames": 20,
+   "content": "Silhouette",
+   "you_need": "(Silhouette)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.13,
+    "pan_px": [
+     0.3,
+     -3.8
+    ],
+    "rotation_deg": 0.71,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 63.3,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "card4"
+   ],
+   "on_beat": "nächster Ton-Onset +2 Frames"
+  },
+  {
+   "id": 30,
+   "block": "Siad",
+   "start_frame": 378,
+   "end_frame": 392,
+   "start_t": 15.75,
+   "end_t": 16.375,
+   "length_frames": 15,
+   "content": "Kopf näher",
+   "you_need": "Kopf näher",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": -0.03,
+    "pan_px": [
+     0.7,
+     -6.8
+    ],
+    "rotation_deg": 1.12,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 50.8,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "card4"
+   ],
+   "on_beat": "nächster Ton-Onset +2 Frames"
+  },
+  {
+   "id": 31,
+   "block": "Lang",
+   "start_frame": 393,
+   "end_frame": 417,
+   "start_t": 16.375,
+   "end_t": 17.417,
+   "length_frames": 25,
+   "content": "kleine Figur weit weg, rechts",
+   "you_need": "kleine Figur in leerem Raum",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.18,
+    "pan_px": [
+     1.3,
+     -4.5
+    ],
+    "rotation_deg": 0.49,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 71.5,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [],
+   "on_beat": "nächster Ton-Onset +2 Frames"
+  },
+  {
+   "id": 32,
+   "block": "Lang",
+   "start_frame": 418,
+   "end_frame": 437,
+   "start_t": 17.417,
+   "end_t": 18.25,
+   "length_frames": 20,
+   "content": "Porträt (Locken), links, beleuchtet",
+   "you_need": "Porträt links",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.52,
+    "pan_px": [
+     0.5,
+     -0.4
+    ],
+    "rotation_deg": 0.07,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 54.8,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "name_lang"
+   ],
+   "on_beat": "nächster Ton-Onset +1 Frames"
+  },
+  {
+   "id": 33,
+   "block": "Lang",
+   "start_frame": 438,
+   "end_frame": 457,
+   "start_t": 18.25,
+   "end_t": 19.083,
+   "length_frames": 20,
+   "content": "gleiche Person dunkler",
+   "you_need": "Variante dunkler",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.19,
+    "pan_px": [
+     0.9,
+     -1.0
+    ],
+    "rotation_deg": 0.22,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 52.5,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "name_lang"
+   ],
+   "on_beat": "nächster Ton-Onset -4 Frames"
+  },
+  {
+   "id": 34,
+   "block": "Lang",
+   "start_frame": 458,
+   "end_frame": 467,
+   "start_t": 19.083,
+   "end_t": 19.5,
+   "length_frames": 10,
+   "content": "fast Silhouette",
+   "you_need": "Variante Silhouette",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.31,
+    "pan_px": [
+     0.7,
+     -1.2
+    ],
+    "rotation_deg": 0.26,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 47.8,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "name_lang"
+   ],
+   "on_beat": "nächster Ton-Onset +1 Frames"
+  },
+  {
+   "id": 35,
+   "block": "Lang",
+   "start_frame": 468,
+   "end_frame": 476,
+   "start_t": 19.5,
+   "end_t": 19.875,
+   "length_frames": 9,
+   "content": "Porträt + riesige \"600\" HINTER dem Kopf",
+   "you_need": "Porträt + freigestellte Version",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.56,
+    "pan_px": [
+     0.7,
+     -0.6
+    ],
+    "rotation_deg": 0.09,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 44.8,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [
+    {
+     "type": "Text hinter Person"
+    }
+   ],
+   "texts": [
+    "n600"
+   ],
+   "on_beat": "nächster Ton-Onset +1 Frames"
+  },
+  {
+   "id": 36,
+   "block": "Lang",
+   "start_frame": 477,
+   "end_frame": 496,
+   "start_t": 19.875,
+   "end_t": 20.708,
+   "length_frames": 20,
+   "content": "wie davor, minimal anders",
+   "you_need": "(gleiches Bild reicht)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.72,
+    "pan_px": [
+     0.8,
+     -1.0
+    ],
+    "rotation_deg": 0.09,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 43.6,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [
+    {
+     "type": "Text hinter Person"
+    }
+   ],
+   "texts": [
+    "n600"
+   ],
+   "on_beat": "nächster Ton-Onset +2 Frames"
+  },
+  {
+   "id": 37,
+   "block": "Lang",
+   "start_frame": 497,
+   "end_frame": 516,
+   "start_t": 20.708,
+   "end_t": 21.542,
+   "length_frames": 20,
+   "content": "Porträt beleuchtet",
+   "you_need": "Porträt",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.42,
+    "pan_px": [
+     0.4,
+     -0.5
+    ],
+    "rotation_deg": 0.09,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 56.8,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "card5"
+   ],
+   "on_beat": "nächster Ton-Onset +2 Frames"
+  },
+  {
+   "id": 38,
+   "block": "Lang",
+   "start_frame": 517,
+   "end_frame": 536,
+   "start_t": 21.542,
+   "end_t": 22.375,
+   "length_frames": 20,
+   "content": "Nahaufnahme Gesicht dunkel",
+   "you_need": "Porträt nah, dunkel",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": -1.3,
+    "pan_px": [
+     4.0,
+     -1.2
+    ],
+    "rotation_deg": 0.28,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 21.2,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "card5"
+   ],
+   "on_beat": "nächster Ton-Onset -3 Frames"
+  },
+  {
+   "id": 39,
+   "block": "Aidan",
+   "start_frame": 537,
+   "end_frame": 556,
+   "start_t": 22.375,
+   "end_t": 23.208,
+   "length_frames": 20,
+   "content": "Silhouette Profil links",
+   "you_need": "Silhouette",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.11,
+    "pan_px": [
+     0.1,
+     -3.1
+    ],
+    "rotation_deg": 0.63,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 60.7,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "name_aidan"
+   ],
+   "on_beat": "nächster Ton-Onset +1 Frames"
+  },
+  {
+   "id": 40,
+   "block": "Aidan",
+   "start_frame": 557,
+   "end_frame": 576,
+   "start_t": 23.208,
+   "end_t": 24.042,
+   "length_frames": 20,
+   "content": "andere Pose",
+   "you_need": "2. Silhouette",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.01,
+    "pan_px": [
+     0.1,
+     -2.0
+    ],
+    "rotation_deg": 0.43,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 59.0,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "name_aidan"
+   ],
+   "on_beat": "nächster Ton-Onset +1 Frames"
+  },
+  {
+   "id": 41,
+   "block": "Aidan",
+   "start_frame": 577,
+   "end_frame": 595,
+   "start_t": 24.042,
+   "end_t": 24.833,
+   "length_frames": 19,
+   "content": "Silhouette",
+   "you_need": "(Silhouette)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.06,
+    "pan_px": [
+     0.2,
+     -2.3
+    ],
+    "rotation_deg": 0.45,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 61.5,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "card6"
+   ],
+   "on_beat": "nächster Ton-Onset +1 Frames"
+  },
+  {
+   "id": 42,
+   "block": "Aidan",
+   "start_frame": 596,
+   "end_frame": 615,
+   "start_t": 24.833,
+   "end_t": 25.667,
+   "length_frames": 20,
+   "content": "großer Kopf Profil",
+   "you_need": "Kopf-Profil groß",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.1,
+    "pan_px": [
+     0.8,
+     -8.8
+    ],
+    "rotation_deg": 1.45,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 48.3,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "card6"
+   ],
+   "on_beat": "nächster Ton-Onset +2 Frames"
+  },
+  {
+   "id": 43,
+   "block": "Aidan",
+   "start_frame": 616,
+   "end_frame": 635,
+   "start_t": 25.667,
+   "end_t": 26.5,
+   "length_frames": 20,
+   "content": "dunkler/näher",
+   "you_need": "Kopf-Profil dunkler",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": -0.28,
+    "pan_px": [
+     1.8,
+     -9.3
+    ],
+    "rotation_deg": 1.54,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 42.6,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "card6"
+   ],
+   "on_beat": "nächster Ton-Onset +2 Frames"
+  },
+  {
+   "id": 44,
+   "block": "Chaslin",
+   "start_frame": 636,
+   "end_frame": 655,
+   "start_t": 26.5,
+   "end_t": 27.333,
+   "length_frames": 20,
+   "content": "Porträt beleuchtet, links",
+   "you_need": "Porträt",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": -0.04,
+    "pan_px": [
+     0.5,
+     -0.6
+    ],
+    "rotation_deg": 0.12,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 53.6,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "name_chaslin"
+   ],
+   "on_beat": "nächster Ton-Onset +1 Frames"
+  },
+  {
+   "id": 45,
+   "block": "Chaslin",
+   "start_frame": 656,
+   "end_frame": 675,
+   "start_t": 27.333,
+   "end_t": 28.167,
+   "length_frames": 20,
+   "content": "Silhouette-Variante",
+   "you_need": "Variante dunkel",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": -0.19,
+    "pan_px": [
+     1.0,
+     -0.6
+    ],
+    "rotation_deg": 0.12,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 50.5,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "name_chaslin"
+   ],
+   "on_beat": "nächster Ton-Onset +2 Frames"
+  },
+  {
+   "id": 46,
+   "block": "Chaslin",
+   "start_frame": 676,
+   "end_frame": 695,
+   "start_t": 28.167,
+   "end_t": 29.0,
+   "length_frames": 20,
+   "content": "Silhouette",
+   "you_need": "(Silhouette)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": -0.17,
+    "pan_px": [
+     1.2,
+     -0.6
+    ],
+    "rotation_deg": 0.12,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 53.5,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "card7"
+   ],
+   "on_beat": "nächster Ton-Onset +2 Frames"
+  },
+  {
+   "id": 47,
+   "block": "Chaslin",
+   "start_frame": 696,
+   "end_frame": 715,
+   "start_t": 29.0,
+   "end_t": 29.833,
+   "length_frames": 20,
+   "content": "extreme Nahaufnahme Augen, dunkel",
+   "you_need": "Augen-Nahaufnahme",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": -2.91,
+    "pan_px": [
+     10.6,
+     0.9
+    ],
+    "rotation_deg": -0.09,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 18.7,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [
+    {
+     "type": "leichter Zoom-out −2,9 %, Schwenk +11 px"
+    }
+   ],
+   "texts": [
+    "card7"
+   ],
+   "on_beat": "nächster Ton-Onset +0 Frames"
+  },
+  {
+   "id": 48,
+   "block": "Chaslin",
+   "start_frame": 716,
+   "end_frame": 725,
+   "start_t": 29.833,
+   "end_t": 30.25,
+   "length_frames": 10,
+   "content": "wie davor",
+   "you_need": "(gleiches Bild)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": -2.37,
+    "pan_px": [
+     10.6,
+     1.9
+    ],
+    "rotation_deg": -0.29,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 19.3,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [
+    {
+     "type": "leichter Zoom-out −2,4 %, Schwenk +11 px"
+    }
+   ],
+   "texts": [
+    "card7"
+   ],
+   "on_beat": "nächster Ton-Onset +1 Frames"
+  },
+  {
+   "id": 49,
+   "block": "Siegel",
+   "start_frame": 726,
+   "end_frame": 735,
+   "start_t": 30.25,
+   "end_t": 30.667,
+   "length_frames": 10,
+   "content": "Justiz-Siegel mittig auf Rot",
+   "you_need": "Siegel-PNG",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.0,
+    "pan_px": [
+     0.0,
+     0.0
+    ],
+    "rotation_deg": 0.0,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 66.5,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [],
+   "on_beat": "nächster Ton-Onset +2 Frames"
+  },
+  {
+   "id": 50,
+   "block": "Augen-Streifen 2",
+   "start_frame": 736,
+   "end_frame": 740,
+   "start_t": 30.667,
+   "end_t": 30.875,
+   "length_frames": 5,
+   "content": "obere Hälfte (y 0–287): Augen Frau, untere Hälfte leer rot",
+   "you_need": "Augen-Nahaufnahme (Person A)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": -0.69,
+    "pan_px": [
+     4.4,
+     0.2
+    ],
+    "rotation_deg": 0.18,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 44.8,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [
+    {
+     "type": "Halb-Streifen hart rein"
+    }
+   ],
+   "texts": [],
+   "on_beat": "nächster Ton-Onset +6 Frames"
+  },
+  {
+   "id": 51,
+   "block": "Augen-Streifen 2",
+   "start_frame": 741,
+   "end_frame": 755,
+   "start_t": 30.875,
+   "end_t": 31.5,
+   "length_frames": 15,
+   "content": "+ untere Hälfte (y 288–575): Augen mit Brille",
+   "you_need": "Augen-Nahaufnahme (Person B)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": -0.16,
+    "pan_px": [
+     -5.8,
+     2.2
+    ],
+    "rotation_deg": 1.08,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 17.9,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [
+    {
+     "type": "Halb-Streifen hart rein"
+    }
+   ],
+   "texts": [],
+   "on_beat": "nächster Ton-Onset +1 Frames"
+  },
+  {
+   "id": 52,
+   "block": "Rothschild",
+   "start_frame": 756,
+   "end_frame": 774,
+   "start_t": 31.5,
+   "end_t": 32.292,
+   "length_frames": 19,
+   "content": "Porträt Frau beleuchtet, links",
+   "you_need": "Porträt",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.04,
+    "pan_px": [
+     0.0,
+     0.2
+    ],
+    "rotation_deg": -0.04,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 57.7,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "name_rothschild"
+   ],
+   "on_beat": "nächster Ton-Onset +1 Frames"
+  },
+  {
+   "id": 53,
+   "block": "Rothschild",
+   "start_frame": 775,
+   "end_frame": 784,
+   "start_t": 32.292,
+   "end_t": 32.708,
+   "length_frames": 10,
+   "content": "dunkler",
+   "you_need": "Variante dunkler",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": -0.01,
+    "pan_px": [
+     0.2,
+     0.6
+    ],
+    "rotation_deg": -0.1,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 51.3,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "name_rothschild"
+   ],
+   "on_beat": "nächster Ton-Onset -3 Frames"
+  },
+  {
+   "id": 54,
+   "block": "Rothschild",
+   "start_frame": 785,
+   "end_frame": 804,
+   "start_t": 32.708,
+   "end_t": 33.542,
+   "length_frames": 20,
+   "content": "Silhouette",
+   "you_need": "Variante Silhouette",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": -0.05,
+    "pan_px": [
+     0.4,
+     1.0
+    ],
+    "rotation_deg": -0.18,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 44.8,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "name_rothschild"
+   ],
+   "on_beat": "nächster Ton-Onset +2 Frames"
+  },
+  {
+   "id": 55,
+   "block": "Rothschild",
+   "start_frame": 805,
+   "end_frame": 824,
+   "start_t": 33.542,
+   "end_t": 34.375,
+   "length_frames": 20,
+   "content": "Porträt + \"25 M$\"",
+   "you_need": "(Porträt)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.0,
+    "pan_px": [
+     0.2,
+     0.3
+    ],
+    "rotation_deg": -0.05,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 54.3,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "n25m"
+   ],
+   "on_beat": "nächster Ton-Onset +2 Frames"
+  },
+  {
+   "id": 56,
+   "block": "Rothschild",
+   "start_frame": 825,
+   "end_frame": 844,
+   "start_t": 34.375,
+   "end_t": 35.208,
+   "length_frames": 20,
+   "content": "Silhouette + \"25 M$\"",
+   "you_need": "(Silhouette)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": -0.0,
+    "pan_px": [
+     0.2,
+     0.5
+    ],
+    "rotation_deg": -0.08,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 47.8,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "n25m"
+   ],
+   "on_beat": "nächster Ton-Onset +2 Frames"
+  },
+  {
+   "id": 57,
+   "block": "Rothschild",
+   "start_frame": 845,
+   "end_frame": 854,
+   "start_t": 35.208,
+   "end_t": 35.625,
+   "length_frames": 10,
+   "content": "Porträt",
+   "you_need": "(Porträt)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.07,
+    "pan_px": [
+     0.0,
+     0.2
+    ],
+    "rotation_deg": -0.04,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 60.6,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "card8"
+   ],
+   "on_beat": "nächster Ton-Onset +1 Frames"
+  },
+  {
+   "id": 58,
+   "block": "Rothschild",
+   "start_frame": 855,
+   "end_frame": 874,
+   "start_t": 35.625,
+   "end_t": 36.458,
+   "length_frames": 20,
+   "content": "Augen-Nahaufnahme dunkel",
+   "you_need": "Augen-Nahaufnahme",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": -1.58,
+    "pan_px": [
+     5.4,
+     -0.8
+    ],
+    "rotation_deg": 0.12,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 25.5,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "card8"
+   ],
+   "on_beat": "nächster Ton-Onset +5 Frames"
+  },
+  {
+   "id": 59,
+   "block": "Hazanavicius",
+   "start_frame": 875,
+   "end_frame": 893,
+   "start_t": 36.458,
+   "end_t": 37.25,
+   "length_frames": 19,
+   "content": "Porträt mit Brille, links",
+   "you_need": "Porträt",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.36,
+    "pan_px": [
+     -0.4,
+     -0.4
+    ],
+    "rotation_deg": 0.07,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 52.6,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "name_hazana"
+   ],
+   "on_beat": "nächster Ton-Onset +1 Frames"
+  },
+  {
+   "id": 60,
+   "block": "Hazanavicius",
+   "start_frame": 894,
+   "end_frame": 903,
+   "start_t": 37.25,
+   "end_t": 37.667,
+   "length_frames": 10,
+   "content": "dunkler",
+   "you_need": "Variante dunkler",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.16,
+    "pan_px": [
+     -0.0,
+     -0.9
+    ],
+    "rotation_deg": 0.16,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 50.3,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "name_hazana"
+   ],
+   "on_beat": "nächster Ton-Onset +2 Frames"
+  },
+  {
+   "id": 61,
+   "block": "Hazanavicius",
+   "start_frame": 904,
+   "end_frame": 923,
+   "start_t": 37.667,
+   "end_t": 38.5,
+   "length_frames": 20,
+   "content": "Silhouette",
+   "you_need": "Variante Silhouette",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.22,
+    "pan_px": [
+     0.1,
+     -1.0
+    ],
+    "rotation_deg": 0.16,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 53.3,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "card9"
+   ],
+   "on_beat": "nächster Ton-Onset +2 Frames"
+  },
+  {
+   "id": 62,
+   "block": "Hazanavicius",
+   "start_frame": 924,
+   "end_frame": 943,
+   "start_t": 38.5,
+   "end_t": 39.333,
+   "length_frames": 20,
+   "content": "Nahaufnahme dunkel",
+   "you_need": "Porträt nah dunkel",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": -1.52,
+    "pan_px": [
+     5.4,
+     -2.0
+    ],
+    "rotation_deg": 0.43,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 23.7,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "card9"
+   ],
+   "on_beat": "nächster Ton-Onset -3 Frames"
+  },
+  {
+   "id": 63,
+   "block": "Namens-Montage",
+   "start_frame": 944,
+   "end_frame": 948,
+   "start_t": 39.333,
+   "end_t": 39.542,
+   "length_frames": 5,
+   "content": "nur Text \"BRUNEL\" mittig auf Rot",
+   "you_need": "– (nur Text)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": -0.0,
+    "pan_px": [
+     0.0,
+     0.0
+    ],
+    "rotation_deg": 0.0,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 71.0,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [
+    {
+     "type": "Wortwechsel alle 5 Frames"
+    }
+   ],
+   "texts": [
+    "mont0"
+   ],
+   "on_beat": "nächster Ton-Onset +1 Frames"
+  },
+  {
+   "id": 64,
+   "block": "Namens-Montage",
+   "start_frame": 949,
+   "end_frame": 953,
+   "start_t": 39.542,
+   "end_t": 39.75,
+   "length_frames": 5,
+   "content": "nur Text \"SIAD\" mittig auf Rot",
+   "you_need": "– (nur Text)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": -0.0,
+    "pan_px": [
+     0.0,
+     0.0
+    ],
+    "rotation_deg": 0.0,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 72.5,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [
+    {
+     "type": "Wortwechsel alle 5 Frames"
+    }
+   ],
+   "texts": [
+    "mont1"
+   ],
+   "on_beat": "nächster Ton-Onset -1 Frames"
+  },
+  {
+   "id": 65,
+   "block": "Namens-Montage",
+   "start_frame": 954,
+   "end_frame": 958,
+   "start_t": 39.75,
+   "end_t": 39.958,
+   "length_frames": 5,
+   "content": "nur Text \"LANG\" mittig auf Rot",
+   "you_need": "– (nur Text)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.0,
+    "pan_px": [
+     0.0,
+     0.0
+    ],
+    "rotation_deg": 0.0,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 72.3,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [
+    {
+     "type": "Wortwechsel alle 5 Frames"
+    }
+   ],
+   "texts": [
+    "mont2"
+   ],
+   "on_beat": "nächster Ton-Onset +2 Frames"
+  },
+  {
+   "id": 66,
+   "block": "Namens-Montage",
+   "start_frame": 959,
+   "end_frame": 963,
+   "start_t": 39.958,
+   "end_t": 40.167,
+   "length_frames": 5,
+   "content": "nur Text \"AIDAN\" mittig auf Rot",
+   "you_need": "– (nur Text)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": -0.0,
+    "pan_px": [
+     0.0,
+     0.0
+    ],
+    "rotation_deg": 0.0,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 71.7,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [
+    {
+     "type": "Wortwechsel alle 5 Frames"
+    }
+   ],
+   "texts": [
+    "mont3"
+   ],
+   "on_beat": "nächster Ton-Onset -2 Frames"
+  },
+  {
+   "id": 67,
+   "block": "Namens-Montage",
+   "start_frame": 964,
+   "end_frame": 968,
+   "start_t": 40.167,
+   "end_t": 40.375,
+   "length_frames": 5,
+   "content": "nur Text \"CHASLIN\" mittig auf Rot",
+   "you_need": "– (nur Text)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.0,
+    "pan_px": [
+     0.0,
+     0.0
+    ],
+    "rotation_deg": 0.0,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 70.8,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [
+    {
+     "type": "Wortwechsel alle 5 Frames"
+    }
+   ],
+   "texts": [
+    "mont4"
+   ],
+   "on_beat": "nächster Ton-Onset +1 Frames"
+  },
+  {
+   "id": 68,
+   "block": "Namens-Montage",
+   "start_frame": 969,
+   "end_frame": 973,
+   "start_t": 40.375,
+   "end_t": 40.583,
+   "length_frames": 5,
+   "content": "nur Text \"ROTHSCHILD\" mittig auf Rot",
+   "you_need": "– (nur Text)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.0,
+    "pan_px": [
+     0.0,
+     0.0
+    ],
+    "rotation_deg": 0.0,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 69.1,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [
+    {
+     "type": "Wortwechsel alle 5 Frames"
+    }
+   ],
+   "texts": [
+    "mont5"
+   ],
+   "on_beat": "nächster Ton-Onset +0 Frames"
+  },
+  {
+   "id": 69,
+   "block": "Namens-Montage",
+   "start_frame": 974,
+   "end_frame": 978,
+   "start_t": 40.583,
+   "end_t": 40.792,
+   "length_frames": 5,
+   "content": "nur Text \"HAZANAVICIUS\" mittig auf Rot",
+   "you_need": "– (nur Text)",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.0,
+    "pan_px": [
+     0.0,
+     -0.0
+    ],
+    "rotation_deg": 0.0,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 68.1,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [
+    {
+     "type": "Wortwechsel alle 5 Frames"
+    }
+   ],
+   "texts": [
+    "mont6"
+   ],
+   "on_beat": "nächster Ton-Onset -5 Frames"
+  },
+  {
+   "id": 70,
+   "block": "Siegel",
+   "start_frame": 979,
+   "end_frame": 993,
+   "start_t": 40.792,
+   "end_t": 41.417,
+   "length_frames": 15,
+   "content": "Justiz-Siegel mittig auf Rot",
+   "you_need": "Siegel-PNG",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.0,
+    "pan_px": [
+     0.0,
+     0.0
+    ],
+    "rotation_deg": 0.0,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 66.4,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [],
+   "on_beat": "nächster Ton-Onset +2 Frames"
+  },
+  {
+   "id": 71,
+   "block": "Schluss",
+   "start_frame": 994,
+   "end_frame": 1002,
+   "start_t": 41.417,
+   "end_t": 41.792,
+   "length_frames": 9,
+   "content": "Schwarz",
+   "you_need": "–",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": 0.0,
+    "pan_px": [
+     0.0,
+     0.0
+    ],
+    "rotation_deg": 0.0,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 1.8,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [],
+   "on_beat": "nächster Ton-Onset +1 Frames"
+  },
+  {
+   "id": 72,
+   "block": "Schluss",
+   "start_frame": 1003,
+   "end_frame": 1041,
+   "start_t": 41.792,
+   "end_t": 43.417,
+   "length_frames": 39,
+   "content": "Schwarz + \"Présumés innocents.\"",
+   "you_need": "–",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": null,
+    "pan_px": [
+     null,
+     null
+    ],
+    "rotation_deg": null,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": null,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [],
+   "texts": [
+    "presumes"
+   ],
+   "on_beat": "nächster Ton-Onset -8 Frames"
+  },
+  {
+   "id": 73,
+   "block": "TikTok-Abspann",
+   "start_frame": 1042,
+   "end_frame": 1137,
+   "start_t": 43.417,
+   "end_t": 47.417,
+   "length_frames": 96,
+   "content": "TikTok-Logo-Animation (fügt TikTok beim Download selbst an)",
+   "you_need": "– nicht nachbauen",
+   "transition_in": {
+    "type": "cut"
+   },
+   "motion": {
+    "zoom_pct": -2.07,
+    "pan_px": [
+     -0.2,
+     0.6
+    ],
+    "rotation_deg": -0.01,
+    "source": "gemessen (frames.csv); Bewegungen <1 % sind vermutlich Bewegung im Bild selbst [unsicher]"
+   },
+   "color": {
+    "avg_luma": 20.4,
+    "look": "Rot-Monochrom: Schwarz → Rot (#E8000F) bzw. in dunklen Nahaufnahmen Hintergrund #420006"
+   },
+   "effects": [
+    {
+     "type": "nicht Teil des Edits"
+    }
+   ],
+   "texts": [],
+   "on_beat": "nächster Ton-Onset +0 Frames"
+  }
+ ],
+ "texts": {
+  "label": {
+   "text": "Jeffrey Epstein",
+   "start_frame": 0,
+   "end_frame": 19,
+   "box_px": [
+    208,
+    282,
+    157,
+    22
+   ],
+   "font": "Inter SemiBold [unsicher: ähnlich]",
+   "color": "#D50014",
+   "anim_in": "hart",
+   "anim_out": "hart"
+  },
+  "card1": {
+   "text": "Europe 1 · 24 septembre 2019 | Affaire Epstein : des perquisitions menées dans l'appartement parisien du financier américain",
+   "start_frame": 60,
+   "end_frame": 89,
+   "kind": "Schlagzeilen-Kasten",
+   "positions": [
+    {
+     "start_frame": 60,
+     "end_frame": 69,
+     "text_box_px": [
+      550,
+      198,
+      298,
+      84
+     ],
+     "card_box_px": [
+      534,
+      180,
+      342,
+      null
+     ]
+    },
+    {
+     "start_frame": 71,
+     "end_frame": 79,
+     "text_box_px": [
+      570,
+      198,
+      298,
+      84
+     ],
+     "card_box_px": [
+      554,
+      180,
+      342,
+      null
+     ]
+    },
+    {
+     "start_frame": 80,
+     "end_frame": 89,
+     "text_box_px": [
+      570,
+      198,
+      298,
+      84
+     ],
+     "card_box_px": [
+      554,
+      180,
+      342,
+      null
+     ]
+    }
+   ],
+   "style": "roter Kasten #ED0D2D, 1-px hellerer Rand, Breite 342 px (Karte 9: 374), Innenabstand links 16 / oben 18 px; Zeile 1 Quelle · Datum klein (Roboto Regular, #7B0000); darunter Titel fett dunkelrot (#200000, [unsicher: Ubuntu Bold/ähnlich]), Zeilenabstand ~21 px",
+   "anim_in": "hart",
+   "anim_out": "hart",
+   "note": "Kasten springt bei jedem Bildwechsel an eine neue Position (siehe positions)"
+  },
+  "card2": {
+   "text": "NPR · 30 janvier 2026 | DOJ releases tranche of Epstein files, says it has met its legal obligations",
+   "start_frame": 130,
+   "end_frame": 149,
+   "kind": "Schlagzeilen-Kasten",
+   "positions": [
+    {
+     "start_frame": 130,
+     "end_frame": 139,
+     "text_box_px": [
+      499,
+      220,
+      301,
+      67
+     ],
+     "card_box_px": [
+      483,
+      202,
+      342,
+      null
+     ]
+    },
+    {
+     "start_frame": 140,
+     "end_frame": 149,
+     "text_box_px": [
+      570,
+      208,
+      302,
+      68
+     ],
+     "card_box_px": [
+      554,
+      190,
+      342,
+      null
+     ]
+    }
+   ],
+   "style": "roter Kasten #ED0D2D, 1-px hellerer Rand, Breite 342 px (Karte 9: 374), Innenabstand links 16 / oben 18 px; Zeile 1 Quelle · Datum klein (Roboto Regular, #7B0000); darunter Titel fett dunkelrot (#200000, [unsicher: Ubuntu Bold/ähnlich]), Zeilenabstand ~21 px",
+   "anim_in": "hart",
+   "anim_out": "hart",
+   "note": "Kasten springt bei jedem Bildwechsel an eine neue Position (siehe positions)"
+  },
+  "card3": {
+   "text": "France 24 · 17 février 2026 | Affaire Epstein : Jack Lang, Jean-Luc Brunel... qui sont les Français dans le viseur de la justice ?",
+   "start_frame": 239,
+   "end_frame": 288,
+   "kind": "Schlagzeilen-Kasten",
+   "positions": [
+    {
+     "start_frame": 239,
+     "end_frame": 258,
+     "text_box_px": [
+      519,
+      210,
+      301,
+      87
+     ],
+     "card_box_px": [
+      503,
+      192,
+      342,
+      null
+     ]
+    },
+    {
+     "start_frame": 259,
+     "end_frame": 278,
+     "text_box_px": [
+      611,
+      210,
+      301,
+      87
+     ],
+     "card_box_px": [
+      595,
+      192,
+      342,
+      null
+     ]
+    },
+    {
+     "start_frame": 279,
+     "end_frame": 288,
+     "text_box_px": [
+      611,
+      210,
+      301,
+      87
+     ],
+     "card_box_px": [
+      595,
+      192,
+      342,
+      null
+     ]
+    }
+   ],
+   "style": "roter Kasten #ED0D2D, 1-px hellerer Rand, Breite 342 px (Karte 9: 374), Innenabstand links 16 / oben 18 px; Zeile 1 Quelle · Datum klein (Roboto Regular, #7B0000); darunter Titel fett dunkelrot (#200000, [unsicher: Ubuntu Bold/ähnlich]), Zeilenabstand ~21 px",
+   "anim_in": "hart",
+   "anim_out": "hart",
+   "note": "Kasten springt bei jedem Bildwechsel an eine neue Position (siehe positions)"
+  },
+  "card4": {
+   "text": "Euronews · 23 juillet 2026 | Daniel Siad, rab****ur présumé de Jeffrey Epstein, retrouvé mort à son domicile près de Paris",
+   "start_frame": 358,
+   "end_frame": 392,
+   "kind": "Schlagzeilen-Kasten",
+   "positions": [
+    {
+     "start_frame": 358,
+     "end_frame": 377,
+     "text_box_px": [
+      519,
+      210,
+      295,
+      87
+     ],
+     "card_box_px": [
+      503,
+      192,
+      342,
+      null
+     ]
+    },
+    {
+     "start_frame": 378,
+     "end_frame": 392,
+     "text_box_px": [
+      611,
+      210,
+      296,
+      87
+     ],
+     "card_box_px": [
+      595,
+      192,
+      342,
+      null
+     ]
+    }
+   ],
+   "style": "roter Kasten #ED0D2D, 1-px hellerer Rand, Breite 342 px (Karte 9: 374), Innenabstand links 16 / oben 18 px; Zeile 1 Quelle · Datum klein (Roboto Regular, #7B0000); darunter Titel fett dunkelrot (#200000, [unsicher: Ubuntu Bold/ähnlich]), Zeilenabstand ~21 px",
+   "anim_in": "hart",
+   "anim_out": "hart",
+   "note": "Kasten springt bei jedem Bildwechsel an eine neue Position (siehe positions)"
+  },
+  "card5": {
+   "text": "France 24 · 7 février 2026 | France opens financial probe into ex-minister Jack Lang after Epstein revelations",
+   "start_frame": 497,
+   "end_frame": 536,
+   "kind": "Schlagzeilen-Kasten",
+   "positions": [
+    {
+     "start_frame": 497,
+     "end_frame": 516,
+     "text_box_px": [
+      580,
+      198,
+      288,
+      84
+     ],
+     "card_box_px": [
+      564,
+      180,
+      342,
+      null
+     ]
+    },
+    {
+     "start_frame": 517,
+     "end_frame": 536,
+     "text_box_px": [
+      570,
+      198,
+      288,
+      84
+     ],
+     "card_box_px": [
+      554,
+      180,
+      342,
+      null
+     ]
+    }
+   ],
+   "style": "roter Kasten #ED0D2D, 1-px hellerer Rand, Breite 342 px (Karte 9: 374), Innenabstand links 16 / oben 18 px; Zeile 1 Quelle · Datum klein (Roboto Regular, #7B0000); darunter Titel fett dunkelrot (#200000, [unsicher: Ubuntu Bold/ähnlich]), Zeilenabstand ~21 px",
+   "anim_in": "hart",
+   "anim_out": "hart",
+   "note": "Kasten springt bei jedem Bildwechsel an eine neue Position (siehe positions)"
+  },
+  "card6": {
+   "text": "franceinfo · 11 février 2026 | Affaire Epstein : qui est Fabrice Aidan, le diplomate français cité 211 fois dans les fichiers publiés du péd******nel ?",
+   "start_frame": 577,
+   "end_frame": 635,
+   "kind": "Schlagzeilen-Kasten",
+   "positions": [
+    {
+     "start_frame": 577,
+     "end_frame": 595,
+     "text_box_px": [
+      488,
+      210,
+      332,
+      87
+     ],
+     "card_box_px": [
+      472,
+      192,
+      374,
+      null
+     ]
+    },
+    {
+     "start_frame": 596,
+     "end_frame": 615,
+     "text_box_px": [
+      580,
+      210,
+      332,
+      87
+     ],
+     "card_box_px": [
+      564,
+      192,
+      374,
+      null
+     ]
+    },
+    {
+     "start_frame": 616,
+     "end_frame": 635,
+     "text_box_px": [
+      580,
+      210,
+      332,
+      87
+     ],
+     "card_box_px": [
+      564,
+      192,
+      374,
+      null
+     ]
+    }
+   ],
+   "style": "roter Kasten #ED0D2D, 1-px hellerer Rand, Breite 342 px (Karte 9: 374), Innenabstand links 16 / oben 18 px; Zeile 1 Quelle · Datum klein (Roboto Regular, #7B0000); darunter Titel fett dunkelrot (#200000, [unsicher: Ubuntu Bold/ähnlich]), Zeilenabstand ~21 px",
+   "anim_in": "hart",
+   "anim_out": "hart",
+   "note": "Kasten springt bei jedem Bildwechsel an eine neue Position (siehe positions)"
+  },
+  "card7": {
+   "text": "France 24 · 14 février 2026 | Affaire Epstein : des magistrats enquêtent sur d'éventuelles infractions liées à des Français",
+   "start_frame": 676,
+   "end_frame": 725,
+   "kind": "Schlagzeilen-Kasten",
+   "positions": [
+    {
+     "start_frame": 676,
+     "end_frame": 695,
+     "text_box_px": [
+      570,
+      210,
+      256,
+      86
+     ],
+     "card_box_px": [
+      554,
+      192,
+      342,
+      null
+     ]
+    },
+    {
+     "start_frame": 696,
+     "end_frame": 715,
+     "text_box_px": [
+      570,
+      198,
+      256,
+      87
+     ],
+     "card_box_px": [
+      554,
+      180,
+      342,
+      null
+     ]
+    },
+    {
+     "start_frame": 716,
+     "end_frame": 725,
+     "text_box_px": [
+      570,
+      198,
+      256,
+      87
+     ],
+     "card_box_px": [
+      554,
+      180,
+      342,
+      null
+     ]
+    }
+   ],
+   "style": "roter Kasten #ED0D2D, 1-px hellerer Rand, Breite 342 px (Karte 9: 374), Innenabstand links 16 / oben 18 px; Zeile 1 Quelle · Datum klein (Roboto Regular, #7B0000); darunter Titel fett dunkelrot (#200000, [unsicher: Ubuntu Bold/ähnlich]), Zeilenabstand ~21 px",
+   "anim_in": "hart",
+   "anim_out": "hart",
+   "note": "Kasten springt bei jedem Bildwechsel an eine neue Position (siehe positions)"
+  },
+  "card8": {
+   "text": "Anadolu · 1er février 2026 | Epstein signed $25M agreement with Rothschild Group in 2015, documents show",
+   "start_frame": 845,
+   "end_frame": 874,
+   "kind": "Schlagzeilen-Kasten",
+   "positions": [
+    {
+     "start_frame": 845,
+     "end_frame": 854,
+     "text_box_px": [
+      550,
+      198,
+      309,
+      84
+     ],
+     "card_box_px": [
+      534,
+      180,
+      342,
+      null
+     ]
+    },
+    {
+     "start_frame": 855,
+     "end_frame": 874,
+     "text_box_px": [
+      612,
+      198,
+      308,
+      84
+     ],
+     "card_box_px": [
+      596,
+      180,
+      342,
+      null
+     ]
+    }
+   ],
+   "style": "roter Kasten #ED0D2D, 1-px hellerer Rand, Breite 342 px (Karte 9: 374), Innenabstand links 16 / oben 18 px; Zeile 1 Quelle · Datum klein (Roboto Regular, #7B0000); darunter Titel fett dunkelrot (#200000, [unsicher: Ubuntu Bold/ähnlich]), Zeilenabstand ~21 px",
+   "anim_in": "hart",
+   "anim_out": "hart",
+   "note": "Kasten springt bei jedem Bildwechsel an eine neue Position (siehe positions)"
+  },
+  "card9": {
+   "text": "Public Sénat · 5 février 2026 | Ces personnalités françaises dont les noms sont cités dans les documents révélés sur l'affaire Epstein",
+   "start_frame": 904,
+   "end_frame": 943,
+   "kind": "Schlagzeilen-Kasten",
+   "positions": [
+    {
+     "start_frame": 904,
+     "end_frame": 923,
+     "text_box_px": [
+      550,
+      210,
+      302,
+      87
+     ],
+     "card_box_px": [
+      534,
+      192,
+      374,
+      null
+     ]
+    },
+    {
+     "start_frame": 924,
+     "end_frame": 943,
+     "text_box_px": [
+      570,
+      198,
+      302,
+      88
+     ],
+     "card_box_px": [
+      554,
+      180,
+      374,
+      null
+     ]
+    }
+   ],
+   "style": "roter Kasten #ED0D2D, 1-px hellerer Rand, Breite 342 px (Karte 9: 374), Innenabstand links 16 / oben 18 px; Zeile 1 Quelle · Datum klein (Roboto Regular, #7B0000); darunter Titel fett dunkelrot (#200000, [unsicher: Ubuntu Bold/ähnlich]), Zeilenabstand ~21 px",
+   "anim_in": "hart",
+   "anim_out": "hart",
+   "note": "Kasten springt bei jedem Bildwechsel an eine neue Position (siehe positions)"
+  },
+  "n2026": {
+   "text": "2026",
+   "start_frame": 90,
+   "end_frame": 109,
+   "box_px": [
+    72,
+    0,
+    884,
+    576
+   ],
+   "font": "Bebas Neue",
+   "color": "#030000",
+   "note": "hinter der Person, oben angeschnitten [Höhe unsicher, Ziffern laufen bis Bildrand]"
+  },
+  "tactix": {
+   "text": "TAC [Siegel] TIX",
+   "start_frame": 110,
+   "end_frame": 119,
+   "box_px": [
+    56,
+    119,
+    870,
+    338
+   ],
+   "font": "Bebas Neue",
+   "color": "#080000"
+  },
+  "name_brunel": {
+   "text": "JEAN-LUC\nBRUNEL",
+   "start_frame": 189,
+   "end_frame": 238,
+   "lines_px": [
+    [
+     515,
+     168,
+     303,
+     78
+    ],
+    [
+     518,
+     262,
+     246,
+     76
+    ]
+   ],
+   "font": "Bebas Neue",
+   "color": "#040000"
+  },
+  "name_siad": {
+   "text": "DANIEL\nSIAD",
+   "start_frame": 318,
+   "end_frame": 357,
+   "lines_px": [
+    [
+     518,
+     170,
+     224,
+     76
+    ],
+    [
+     516,
+     262,
+     141,
+     76
+    ]
+   ],
+   "font": "Bebas Neue",
+   "color": "#030000"
+  },
+  "name_lang": {
+   "text": "JACK\nLANG",
+   "start_frame": 418,
+   "end_frame": 467,
+   "lines_px": [
+    [
+     566,
+     169,
+     154,
+     77
+    ],
+    [
+     568,
+     262,
+     161,
+     76
+    ]
+   ],
+   "font": "Bebas Neue",
+   "color": "#030000",
+   "note": "x springt pro Einstellung: 566 / 546 / 566"
+  },
+  "n600": {
+   "text": "600",
+   "start_frame": 468,
+   "end_frame": 496,
+   "box_px": [
+    561,
+    36,
+    369,
+    362
+   ],
+   "font": "Bebas Neue",
+   "color": "#0A0000",
+   "note": "\"6\" teilweise hinter dem Kopf"
+  },
+  "name_aidan": {
+   "text": "FABRICE\nAIDAN",
+   "start_frame": 537,
+   "end_frame": 576,
+   "lines_px": [
+    [
+     518,
+     169,
+     261,
+     77
+    ],
+    [
+     515,
+     262,
+     191,
+     76
+    ]
+   ],
+   "font": "Bebas Neue",
+   "color": "#040000"
+  },
+  "name_chaslin": {
+   "text": "FRÉDÉRIC\nCHASLIN",
+   "start_frame": 636,
+   "end_frame": 675,
+   "lines_px": [
+    [
+     579,
+     168,
+     301,
+     78
+    ],
+    [
+     578,
+     262,
+     266,
+     76
+    ]
+   ],
+   "font": "Bebas Neue",
+   "color": "#020000",
+   "note": "Akzente É ragen bis y=152"
+  },
+  "name_rothschild": {
+   "text": "ARIANE\nDE ROTHSCHILD",
+   "start_frame": 756,
+   "end_frame": 804,
+   "lines_px": [
+    [
+     566,
+     183,
+     196,
+     65
+    ],
+    [
+     568,
+     261,
+     418,
+     66
+    ]
+   ],
+   "font": "Bebas Neue",
+   "color": "#040000",
+   "note": "kleiner gesetzt (Zeile 2 max. 418 px breit); x 566 → 586 ab F785"
+  },
+  "n25m": {
+   "text": "25 M$",
+   "start_frame": 805,
+   "end_frame": 844,
+   "box_px": [
+    474,
+    128,
+    394,
+    200
+   ],
+   "font": "Bebas Neue",
+   "color": "#0A0000"
+  },
+  "name_hazana": {
+   "text": "MICHEL\nHAZANAVICIUS",
+   "start_frame": 875,
+   "end_frame": 903,
+   "lines_px": [
+    [
+     568,
+     177,
+     214,
+     71
+    ],
+    [
+     568,
+     262,
+     418,
+     70
+    ]
+   ],
+   "font": "Bebas Neue",
+   "color": "#020000"
+  },
+  "presumes": {
+   "text": "Présumés innocents.",
+   "start_frame": 1003,
+   "end_frame": 1041,
+   "box_px": [
+    404,
+    282,
+    215,
+    18
+   ],
+   "font": "Inter SemiBold [unsicher: ähnlich]",
+   "color": "#D50014"
+  },
+  "mont0": {
+   "text": "BRUNEL",
+   "start_frame": 944,
+   "end_frame": 948,
+   "box_px": [
+    304,
+    214,
+    422,
+    131
+   ],
+   "font": "Bebas Neue",
+   "color": "#030000"
+  },
+  "mont1": {
+   "text": "SIAD",
+   "start_frame": 949,
+   "end_frame": 953,
+   "box_px": [
+    390,
+    212,
+    242,
+    133
+   ],
+   "font": "Bebas Neue",
+   "color": "#030000"
+  },
+  "mont2": {
+   "text": "LANG",
+   "start_frame": 954,
+   "end_frame": 958,
+   "box_px": [
+    376,
+    212,
+    274,
+    133
+   ],
+   "font": "Bebas Neue",
+   "color": "#030000"
+  },
+  "mont3": {
+   "text": "AIDAN",
+   "start_frame": 959,
+   "end_frame": 963,
+   "box_px": [
+    346,
+    214,
+    326,
+    130
+   ],
+   "font": "Bebas Neue",
+   "color": "#030000"
+  },
+  "mont4": {
+   "text": "CHASLIN",
+   "start_frame": 964,
+   "end_frame": 968,
+   "box_px": [
+    286,
+    212,
+    452,
+    133
+   ],
+   "font": "Bebas Neue",
+   "color": "#030000"
+  },
+  "mont5": {
+   "text": "ROTHSCHILD",
+   "start_frame": 969,
+   "end_frame": 973,
+   "box_px": [
+    180,
+    212,
+    666,
+    133
+   ],
+   "font": "Bebas Neue",
+   "color": "#030000"
+  },
+  "mont6": {
+   "text": "HAZANAVICIUS",
+   "start_frame": 974,
+   "end_frame": 978,
+   "box_px": [
+    122,
+    212,
+    784,
+    134
+   ],
+   "font": "Bebas Neue",
+   "color": "#030000"
+  }
+ },
+ "overlays": [
+  {
+   "name": "Justiz-Siegel",
+   "frames": [
+    [
+     110,
+     119
+    ],
+    [
+     120,
+     129
+    ],
+    [
+     726,
+     735
+    ],
+    [
+     979,
+     993
+    ]
+   ],
+   "note": "rund, dunkelrot/schwarz auf Rot"
+  }
+ ],
+ "watermarks": "TikTok-Logo + @-Name stammen vom TikTok-Download, nicht nachbauen",
+ "rejected": [
+  "Analyse-Skript meldete 6 'Flashes' (F150, 189, 537, 726, 756, 944): im Kontaktbogen geprüft = nur Schnitt von dunklem auf hellen Hintergrund, kein Flash"
+ ],
+ "uncertain": [
+  "Schrift Titel in den Schlagzeilen-Kästen nicht sicher bestimmbar (ähnlich Ubuntu Bold)",
+  "Schrift 'Jeffrey Epstein'/'Présumés innocents.' ähnlich Inter SemiBold",
+  "Bebas Neue für große Texte: sehr ähnlich, nicht garantiert",
+  "kleine Bewegungen (<1 %, wenige px) in den Bildern = vermutlich im Ausgangsmaterial (KI-animierte Porträts?), nicht als Edit-Effekt gewertet",
+  "Transkription automatisch (Whisper): Stelle F238–306 ('mis en examen pour …') und 'Michel Hazanavicius, …' nicht sicher verstanden",
+  "Höhe der Zahl '2026' (läuft über Bildrand)"
+ ]
+}

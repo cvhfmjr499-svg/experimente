@@ -1,0 +1,20 @@
+{
+  "file": "/home/user/experimente/projekt/ref.mp4",
+  "width": 1024,
+  "height": 576,
+  "aspect": "1024:576",
+  "rotation": 0,
+  "fps": 24.0,
+  "fps_fraction": "24/1",
+  "r_frame_rate": "24/1",
+  "variable_framerate": false,
+  "frames": 1138,
+  "duration_s": 47.43,
+  "video_codec": "h264",
+  "pix_fmt": "yuv420p",
+  "bitrate": "301392",
+  "audio": true,
+  "audio_codec": "aac",
+  "audio_sample_rate": 44100,
+  "audio_channels": 2
+}
