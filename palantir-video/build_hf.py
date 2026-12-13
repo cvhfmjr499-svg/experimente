@@ -21,7 +21,7 @@ FPS = 24
 VOICE = 43.89
 END = math.floor(46.4 * FPS) / FPS
 INK = "#14000a"
-SHINE = {"ALL-SEEING", "MAVEN", "SURVEILLANCE"}
+SHINE = {"ALL-SEEING", "MAVEN"}
 ZOOM = [1.0, 1.045, 1.09, 1.13]  # per-beat punch levels inside a bar
 # more pictures, as in the reference: photo on the left half with the line on the right
 HALF = {}
@@ -34,11 +34,11 @@ BROLL_IMG = {2: "treasury_red.jpg", 39: "treasury_red.jpg"}
 # strips start on the first beat after the spoken date ends and hold through the name card, up to the number.
 # (person, mode, end of the spoken date in the voice track, scene index of the number that follows)
 NOCUT = set()  # photos that keep their full framing (people at the edges)
-EYES = [("thiel", "h", None, 24), ("karp", "v", None, 25)]   # surveillance: eye bands; watching: face columns
+EYES = [("thiel", "h", None, 18), ("karp", "v", None, 19)]   # surveillance: eye bands; watching: face columns
 # each person gets a different photo in each of their scenes (cycled per appearance)
 VARIANTS = {}
 # transitions (reference): eye bands or face columns of the next person slide in over the last ~0.45 s before a cut
-WIPES = [(5, "thiel", "h"), (12, "karp", "v"), (16, "thiel", "h"), (17, "karp", "v"), (23, "karp", "h")]
+WIPES = [(8, "karp", "v"), (13, "thiel", "h")]
 FLAGBG = {}
 FRAMES = [(0.84, 0), (0.86, -10), (0.83, 0), (0.87, -15), (0.85, -5)]  # person reframes: scale, x
 
@@ -102,6 +102,7 @@ def lcg(seed):
 clips, tweens = [], []
 shot_no = 0
 seen = {}
+p3d_clock = {}
 
 for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     s, e = scene_start(i), scene_end(i)
@@ -199,25 +200,13 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
         vs = VARIANTS.get(who, [who])
         who = vs[n % len(vs)]
         pid = f"{sid}-p"
-        clips.append(f'''      <div id="{pid}" class="clip person" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:2">
-        <div class="cam" id="{pid}-cam"><img class="plate" src="assets/people/{who}_dark.png" alt="" /><img class="plate" id="{pid}-lit" src="assets/people/{who}_lit.png" alt="" /></div>
-      </div>''')
-        # camera punches in one hard step on every beat (1.0, 1.045, 1.084, 1.13), resets each bar,
-        # and creeps ~1% inside every beat; anchored at the person's feet (measured from the reference)
-        k, t0 = beat_index(s), s
-        while t0 < e - 0.5 / FPS:
-            t1 = min(e, fn(beat_time(k + 1)))
-            z = sc * ZOOM[k % 4]
-            ir = "" if t0 == s else ",immediateRender:false"
-            tweens.append(f'tl.fromTo("#{pid}-cam",{{scale:{z:.4f},x:{dx}}},{{scale:{z * 1.01:.4f},x:{dx},duration:{t1 - t0:.4f},ease:"none"{ir}}},{t0:.4f});')
-            k, t0 = k + 1, t1
-        # light flips exactly on every beat of the music, with one global parity across cuts
-        k = beat_index(s)
-        tweens.append(f'tl.set("#{pid}-lit",{{opacity:{1 if k % 2 == 0 else 0}}},{s});')
-        k += 1
-        while beat_time(k) < e - 0.5 / FPS:
-            tweens.append(f'tl.set("#{pid}-lit",{{opacity:{1 if k % 2 == 0 else 0}}},{fn(beat_time(k)):.4f});')
-            k += 1
+        off = p3d_clock.get(who, 0.4)
+        if off + dur > 8.9:
+            off = 0.4
+        p3d_clock[who] = off + dur
+        clips.append(f'''      <video id="{pid}" class="clip p3dv" src="assets/p3d/{who}.webm" data-start="{s}" data-duration="{dur}" data-media-start="{off:.3f}" data-track-index="1" style="z-index:2" muted playsinline></video>''')
+        z0 = [1.0, 1.06, 1.03, 1.09][shot_no % 4]
+        tweens.append(f'tl.fromTo("#{pid}",{{scale:{z0}}},{{scale:{z0 + 0.035:.3f},duration:{dur},ease:"none"}},{s});')
 
     # ---- logo beside the person (reference: VOA / Palantir / CIA marks next to the silhouette)
     if kind == "plogo":
@@ -447,7 +436,7 @@ doc = f'''<!doctype html>
       .block.half {{ left: 980px; right: 60px; text-align: center; }}
       .block.half .shine {{ text-align: center; }}
       .block.name .ln {{ transform-origin: 0% 50%; }}
-      .block.name {{ left: 1130px; right: 40px; text-align: left; padding-bottom: 130px; transform-origin: 0% 45%; }}
+      .block.name {{ left: 1200px; right: 30px; text-align: left; padding-bottom: 130px; transform-origin: 0% 45%; }}
       .block.center .shine, .block.right .shine {{ text-align: center; }}
       .intro .icam {{ position: absolute; inset: 0; transform-origin: 50% 60%; }}
       .intro .iw {{ position: absolute; top: 205px; font-family: "Bebas Neue", sans-serif; font-size: 400px; line-height: 1; color: {INK}; }}
@@ -466,6 +455,7 @@ doc = f'''<!doctype html>
       .cuname.sub {{ top: 560px; font-size: 24px; }}
       .logo {{ position: absolute; left: 1120px; top: 250px; width: 520px; height: 520px; object-fit: contain; }}
       .logo.wide {{ left: 1060px; top: 330px; width: 760px; height: 184px; }}
+      .p3dv {{ width: 1920px; height: 1080px; object-fit: cover; transform-origin: 40% 100%; }}
       .cu {{ overflow: hidden; }}
       .cu img {{ position: absolute; inset: 0; width: 1920px; height: 1080px; transform-origin: 80% 50%; }}
       .typed {{ position: absolute; left: 0; right: 0; top: 505px; text-align: center; font-family: Inter, sans-serif; font-weight: 600; font-size: 44px; color: {INK}; }}
