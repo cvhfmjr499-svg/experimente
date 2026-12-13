@@ -37,7 +37,7 @@ SCENES = [
     (39.76, "num", "CRITICS", "", None),
     (40.62, "num", "SURVEILLANCE", "", None),
     (41.92, "num", "EITHER\nWAY", "", None),
-    (43.12, "num", "WATCHING", "", None),
+    (43.12, "num", "WATCHING", "", "karp"),
     (43.92, "type", "@ck", "", None),
     (45.20, "end", "", "", None),
 ]

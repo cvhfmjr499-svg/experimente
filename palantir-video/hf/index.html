@@ -278,23 +278,17 @@
       <div id="s33" class="clip stage" data-start="41.708333333333336" data-duration="1.25" data-track-index="3" data-track-kind="graphics" style="z-index:5">
         <div class="block center" id="s33-b" style="font-size:360px"><div class="ln" id="s33-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>T</span><span class="ch" data-layout-allow-occlusion>H</span><span class="ch" data-layout-allow-occlusion>E</span><span class="ch" data-layout-allow-occlusion>R</span></span><span class="shine" id="s33-sh0" aria-hidden="true" data-layout-allow-occlusion>EITHER</span></div><div class="ln" id="s33-l1"><span class="ink"><span class="ch" data-layout-allow-occlusion>W</span><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>Y</span></span><span class="shine" id="s33-sh1" aria-hidden="true" data-layout-allow-occlusion>WAY</span></div></div>
       </div>
+      <div id="s34-p" class="clip person" data-start="42.958333333333336" data-duration="0.8333" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div class="cam" id="s34-p-cam"><img class="plate" id="s34-p-dk" src="assets/people/karp_dark.png" alt="" /><img class="plate" id="s34-p-lit" src="assets/people/karp_lit.png" alt="" /></div>
+      </div>
       <div id="s34" class="clip stage" data-start="42.958333333333336" data-duration="0.8333" data-track-index="3" data-track-kind="graphics" style="z-index:5">
-        <div class="block center" id="s34-b" style="font-size:472px"><div class="ln" id="s34-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>W</span><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>T</span><span class="ch" data-layout-allow-occlusion>C</span><span class="ch" data-layout-allow-occlusion>H</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>N</span><span class="ch" data-layout-allow-occlusion>G</span></span><span class="shine" id="s34-sh0" aria-hidden="true" data-layout-allow-occlusion>WATCHING</span></div></div>
+        <div class="block right" id="s34-b" style="font-size:216px"><div class="ln" id="s34-l0"><span class="ink"><span class="ch" data-layout-allow-occlusion>W</span><span class="ch" data-layout-allow-occlusion>A</span><span class="ch" data-layout-allow-occlusion>T</span><span class="ch" data-layout-allow-occlusion>C</span><span class="ch" data-layout-allow-occlusion>H</span><span class="ch" data-layout-allow-occlusion>I</span><span class="ch" data-layout-allow-occlusion>N</span><span class="ch" data-layout-allow-occlusion>G</span></span><span class="shine" id="s34-sh0" aria-hidden="true" data-layout-allow-occlusion>WATCHING</span></div></div>
       </div>
       <div id="s35" class="clip stage endcard" data-start="43.791666666666664" data-duration="1.25" data-track-index="3" data-track-kind="graphics" style="z-index:5">
         <div class="typed"><span class="tc" id="s35-c0">@</span><span class="tc" id="s35-c1">c</span><span class="tc" id="s35-c2">k</span></div>
       </div>
       <div id="s36" class="clip endcard" data-start="45.041666666666664" data-duration="1.3333" data-track-index="1" data-track-kind="graphics" style="z-index:9">
         <div class="typed" style="opacity:1">@ck</div>
-      </div>
-      <div id="eye0-0" class="clip eyeband" data-start="42.125" data-duration="1.6667" data-track-index="4" data-track-kind="graphics" style="z-index:7;left:0;top:0px;width:1920px;height:360px">
-        <img id="eye0-0-i" src="assets/eyes/thiel_h0.jpg" alt="" />
-      </div>
-      <div id="eye0-1" class="clip eyeband" data-start="42.541666666666664" data-duration="1.25" data-track-index="4" data-track-kind="graphics" style="z-index:7;left:0;top:360px;width:1920px;height:360px">
-        <img id="eye0-1-i" src="assets/eyes/thiel_h1.jpg" alt="" />
-      </div>
-      <div id="eye0-2" class="clip eyeband" data-start="42.541666666666664" data-duration="1.25" data-track-index="4" data-track-kind="graphics" style="z-index:7;left:0;top:720px;width:1920px;height:360px">
-        <img id="eye0-2-i" src="assets/eyes/thiel_h2.jpg" alt="" />
       </div>
       <audio id="voice" src="voice_lola.mp3" data-start="0" data-duration="43.89" data-track-index="5" data-volume="1"></audio>
     </div>
@@ -593,20 +587,20 @@
       tl.set("#s33-b",{y:21},42.1250);
       tl.set("#s33-b",{y:0},42.5417);
       tl.fromTo("#s33 .shine",{backgroundPosition:"81% 0"},{backgroundPosition:"16% 0",duration:0.250,ease:"none",immediateRender:false},41.9583);
-      tl.fromTo("#s34-l0 .ink .ch",{x:function(i){return (i-3.5)*47.20;}},{x:0,duration:0.3333,ease:"power1.out"},42.958333333333336);
+      tl.fromTo("#s34-p-cam",{scale:1.0000},{scale:1.0000,duration:0.0000,ease:"none"},42.9583);
+      tl.set("#s34-p-lit",{opacity:1},42.9583);
+      tl.fromTo("#s34-p-cam",{scale:1.0000},{scale:1.0150,duration:0.4167,ease:"none",immediateRender:false},42.9583);
+      tl.set("#s34-p-lit",{opacity:1},42.9583);
+      tl.fromTo("#s34-p-cam",{scale:1.0400},{scale:1.0556,duration:0.4167,ease:"none",immediateRender:false},43.3750);
+      tl.set("#s34-p-lit",{opacity:0},43.3750);
+      tl.fromTo("#s34-l0 .ink .ch",{x:function(i){return (i-3.5)*21.60;}},{x:0,duration:0.3333,ease:"power1.out"},42.958333333333336);
       tl.set("#s34-b .ln",{filter:"blur(16px)"},42.958333333333336);
       tl.set("#s34-b .ln",{filter:"blur(6px)"},43.0000);
       tl.set("#s34-b .ln",{filter:"blur(0px)"},43.0417);
-      tl.set("#s34-b",{y:0},43.3750);
       tl.fromTo("#s34 .shine",{backgroundPosition:"81% 0"},{backgroundPosition:"16% 0",duration:0.250,ease:"none",immediateRender:false},43.2083);
       tl.set("#s35-c0",{opacity:1},43.8750);
       tl.set("#s35-c1",{opacity:1},44.0000);
       tl.set("#s35-c2",{opacity:1},44.1250);
-      tl.set("#s33-b",{opacity:0},42.1250);
-      tl.set("#s34-b",{opacity:0},42.9583);
-      tl.fromTo("#eye0-0-i",{scale:1.03,x:-18},{scale:1.06,x:18,duration:1.6667,ease:"none"},42.125);
-      tl.fromTo("#eye0-1-i",{scale:1.03,x:18},{scale:1.06,x:-18,duration:1.2500,ease:"none"},42.541666666666664);
-      tl.fromTo("#eye0-2-i",{scale:1.03,x:-18},{scale:1.06,x:18,duration:1.2500,ease:"none"},42.541666666666664);
       tl.set({}, {}, 46.375);
       window.__timelines["main"] = tl;
     </script>

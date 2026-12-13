@@ -34,7 +34,7 @@ BROLL_IMG = {2: "treasury_red.jpg", 39: "treasury_red.jpg"}
 # strips start on the first beat after the spoken date ends and hold through the name card, up to the number.
 # (person, mode, end of the spoken date in the voice track, scene index of the number that follows)
 NOCUT = set()  # photos that keep their full framing (people at the edges)
-EYES = [("thiel", "h", None, 33, 35)]   # EITHER WAY + WATCHING: ~2 s (user: 1 s was too short)   # surveillance: eye bands; watching: face columns
+EYES = []   # user: eye bands at the end did not fit; removed (refs use them mid-video)   # surveillance: eye bands; watching: face columns
 # each person gets a different photo in each of their scenes (cycled per appearance)
 VARIANTS = {"thiel": ["thiel", "thiel_b", "thiel_c"], "karp": ["karp", "karp_b"]}  # user: a different photo on each new appearance
 # transitions (reference): eye bands or face columns of the next person slide in over the last ~0.45 s before a cut
