@@ -34,7 +34,7 @@ BROLL_IMG = {2: "treasury_red.jpg", 39: "treasury_red.jpg"}
 # strips start on the first beat after the spoken date ends and hold through the name card, up to the number.
 # (person, mode, end of the spoken date in the voice track, scene index of the number that follows)
 NOCUT = set()  # photos that keep their full framing (people at the edges)
-EYES = [("thiel", "h", None, 21)]   # surveillance: eye bands; watching: face columns
+EYES = [("thiel", "h", None, 33)]   # surveillance: eye bands; watching: face columns
 # each person gets a different photo in each of their scenes (cycled per appearance)
 VARIANTS = {"thiel": ["thiel"], "karp": ["karp"]}  # one photo per person: same face every time  # camera angle changes on every cut
 # transitions (reference): eye bands or face columns of the next person slide in over the last ~0.45 s before a cut
@@ -217,7 +217,12 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
         <div class="cam" id="{pid}-cam"><img class="plate" id="{pid}-dk" src="assets/people/{who}_dark.png" alt="" /><img class="plate" id="{pid}-lit" src="assets/people/{who}_lit.png" alt="" /></div>
       </div>''')
             # same framing every time, slow push; hard cut in (references)
-            tweens.append(f'tl.fromTo("#{pid}-cam",{{scale:1.0}},{{scale:1.03,duration:{dur},ease:"none"}},{s});')
+            k, t0, z = beat_index(s), s, 1.0
+            while t0 < e - 0.5 / FPS:
+                t1 = min(e, fn(beat_time(k + 1)))
+                ir = "" if t0 == s else ",immediateRender:false"
+                tweens.append(f'tl.fromTo("#{pid}-cam",{{scale:{z:.4f}}},{{scale:{z + 0.006:.4f},duration:{t1 - t0:.4f},ease:"none"{ir}}},{t0:.4f});')
+                k, t0, z = k + 1, t1, min(z + 0.03, 1.06)
             # lit / silhouette (references): lit when the person is named or comes on screen, a silhouette while
             # the story stays with them; it only changes at a cut, or once on a beat in the middle of a long shot
             lit = kind == "name" or prev_who != who
