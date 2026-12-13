@@ -231,7 +231,9 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
                 ir = "" if first else ",immediateRender:false"
                 tweens.append(f'tl.fromTo("#{pid}-cam",{{scale:{z0:.4f}}},{{scale:{z0 * 1.01:.4f},duration:{t1 - t0:.4f},ease:"none"{ir}}},{t0:.4f});')
                 tweens.append(f'tl.set("#{pid}-lit",{{opacity:{1 if lit else 0}}},{t0:.4f});')
-                lit, first = not lit, False
+                if t1 - t0 > 0.5 * BEAT_P:   # a sliver before the next beat keeps its state (no 1-frame flash)
+                    lit = not lit
+                first = False
                 k, t0 = k + 1, t1
             pstate["next_lit"] = lit
     prev_who = who if who else None
