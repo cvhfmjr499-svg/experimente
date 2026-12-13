@@ -26,3 +26,5 @@ Photos behind ARMIES / SPIES / POLICE (v6):
 - assets/src/nsa.jpg: "National Security Agency headquarters, Fort Meade, Maryland.jpg", U.S. government, Wikimedia Commons, public domain
 - assets/src/police.jpg: "New York City Police Officers In Riot Gear Black Lives Matter Protests.jpg", Wikimedia Commons, CC BY 2.0
 - assets/src/thiel_serious.jpg (v7 person plate): "Peter Thiel (51876289196).jpg", Gage Skidmore, Wikimedia Commons, CC BY-SA 2.0
+
+- thiel_h0-2.jpg eye bands (v10): now made by prep_eyes.py from assets/src/thiel_serious.jpg ("Peter Thiel (51876289196).jpg", Gage Skidmore, CC BY-SA 2.0).

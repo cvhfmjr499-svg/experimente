@@ -13,7 +13,7 @@ Gemessen mit probe.py / analyze_frames.py / audio.py / frames.py, Kontaktbögen 
 | Hell/dunkel-Wechsel | hart, ohne Blende, auf jedem Beat abwechselnd, solange die Person steht | p90-Verlauf r01 F100–560; r04/r06 Kontaktbögen | jeder Beat abwechselnd |
 | Kamera innerhalb Beat | ca. +1 % Zoom pro Beat | ORB-Skalierung r01 F105→114, F313→322 | +1 % pro Beat |
 | Wortwechsel bei gleicher Person | Bildausschnitt bleibt gleich (frühere Messung +17 % war ein Messfehler: zu wenige Vergleichspunkte zwischen hell und dunkel) | Kontaktbogen r01 F108–F132 | gleich |
-| Personen-Ausschnitt | Kopfmitte 0,23 B, Kopfoberkante 0,13 H, Kopfbreite 0,22 B, Anzug fast schwarz | Vergleichsbogen r01/r04/r06 | prep_faces.py PEOPLE |
+| Personen-Ausschnitt | [geschätzt aus Kontaktbogen, nicht gemessen] Kopfmitte ~0,23 B, Kopfoberkante ~0,13 H, Kopfbreite ~0,22 B, Anzug fast schwarz | Vergleichsbogen r01/r04/r06 | prep_faces.py PEOPLE |
 | Wort-Einblendung | 1–2 Bilder unscharf, dann scharf | r04 F104–105 | 2 Bilder |
 | Wort neben Person | Mitte bei ca. 70–72 % der Breite, Versalhöhe ca. 18 % der Höhe | textbox r01 F120, r04 F100 | Textblock 990–1690 px |
 

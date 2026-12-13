@@ -89,6 +89,8 @@ def font_size(kind, text, has_person, half=False):
         return min(205, int(820 / (longest * 0.37)))
     area = 700 if half else (640 if has_person else 1460)
     cap = 400 if has_person else 490
+    if text.count("\n") and not has_person:
+        cap = 360   # two lines alone on the stage must both fit inside the frame
     return min(cap, int(area / (longest * 0.37)))
 
 
