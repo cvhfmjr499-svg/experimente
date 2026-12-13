@@ -154,7 +154,7 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     # ---- black end card, the name small in red (reference: last seconds)
     if kind == "end":
         clips.append(f'''      <div id="{sid}" class="clip endcard" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:9">
-        <div class="cuname center">{esc(HANDLE)}</div>
+        <div class="typed" style="opacity:1">{esc(HANDLE)}</div>
       </div>''')
         continue
 
@@ -205,20 +205,27 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
         vs = VARIANTS.get(who, [who])
         who = vs[n % len(vs)]
         pid = f"{sid}-p"
-        clips.append(f'''      <div id="{pid}" class="clip person" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        if kind == "card":   # reference: the headline card sits next to a dark close-up of the face
+            base = who.split("_")[0]
+            clips.append(f'''      <div id="{pid}" class="clip cu" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <img id="{pid}-img" src="assets/people/{base}_cu.png" alt="" />
+      </div>''')
+            tweens.append(f'tl.fromTo("#{pid}-img",{{scale:1.0}},{{scale:1.04,duration:{dur},ease:"none"}},{s});')
+            prev_who = None
+        else:
+            clips.append(f'''      <div id="{pid}" class="clip person" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="{pid}-cam"><img class="plate" id="{pid}-dk" src="assets/people/{who}_dark.png" alt="" /><img class="plate" id="{pid}-lit" src="assets/people/{who}_lit.png" alt="" /></div>
       </div>''')
-        # same framing every time, slow push; soft entrance only when the person is new on screen
-        tweens.append(f'tl.fromTo("#{pid}-cam",{{scale:1.0}},{{scale:1.03,duration:{dur},ease:"none"}},{s});')
-        if prev_who != who:
-            tweens.append(f'tl.fromTo("#{pid}-cam",{{opacity:0,filter:"blur(14px)"}},{{opacity:1,filter:"blur(0px)",duration:0.25,ease:"power2.out"}},{s});')
-        # lit / silhouette flip on every beat of the music, one parity across cuts (reference)
-        k = beat_index(s)
-        tweens.append(f'tl.set("#{pid}-lit",{{opacity:{1 if k % 2 == 0 else 0}}},{s});')
-        k += 1
-        while beat_time(k) < e - 0.5 / FPS:
-            tweens.append(f'tl.set("#{pid}-lit",{{opacity:{1 if k % 2 == 0 else 0}}},{fn(beat_time(k)):.4f});')
-            k += 1
+            # same framing every time, slow push; hard cut in (references)
+            tweens.append(f'tl.fromTo("#{pid}-cam",{{scale:1.0}},{{scale:1.03,duration:{dur},ease:"none"}},{s});')
+            # lit / silhouette (references): lit when the person is named or comes on screen, a silhouette while
+            # the story stays with them; it only changes at a cut, or once on a beat in the middle of a long shot
+            lit = kind == "name" or prev_who != who
+            tweens.append(f'tl.set("#{pid}-lit",{{opacity:{1 if lit else 0}}},{s});')
+            k0, k1 = beat_index(s) + 1, beat_index(e - 0.5 / FPS)
+            if k1 - k0 >= 3:
+                km = (k0 + k1 + 1) // 2
+                tweens.append(f'tl.set("#{pid}-lit",{{opacity:{0 if lit else 1}}},{fn(beat_time(km)):.4f});')
     prev_who = who if who else None
 
     # ---- logo alone, centred, with one line under it (who pays / who uses it)
@@ -287,14 +294,8 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
         clips.append(f'''      <div id="{sid}-ph" class="clip broll pnum" data-start="{s}" data-duration="{dur}" data-track-index="0" data-track-kind="graphics" style="z-index:1">
         <div class="kb" id="{sid}-kb"><img src="assets/broll/{photo}_hi.jpg" alt="" /></div><div class="flick" id="{sid}-fk"></div>
       </div>''')
-        k, t0 = beat_index(s), s
-        while t0 < e - 0.5 / FPS:
-            t1 = min(e, fn(beat_time(k + 1)))
-            z = 1.02 * ZOOM[k % 4]
-            ir = "" if t0 == s else ",immediateRender:false"
-            tweens.append(f'tl.fromTo("#{sid}-kb",{{scale:{z:.4f}}},{{scale:{z * 1.01:.4f},duration:{t1 - t0:.4f},ease:"none"{ir}}},{t0:.4f});')
-            tweens.append(f'tl.set("#{sid}-fk",{{opacity:{0 if k % 2 == 0 else 1}}},{t0:.4f});')
-            k, t0 = k + 1, t1
+        # photo: one slow, smooth push (no flicker)
+        tweens.append(f'tl.fromTo("#{sid}-kb",{{scale:1.03}},{{scale:1.08,duration:{dur},ease:"none"}},{s});')
 
     # ---- live counter
     if kind == "counter":
@@ -323,7 +324,7 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     cls = "name" if kind == "name" else ("half" if half else ("right" if has_p else "center"))
     if onph:
         cls += " onph"
-    shine = text.startswith("$") or text in SHINE
+    shine = False  # references: plain black words, no glint
     lines = []
     for li, line in enumerate(text.split("\n")):
         chars = "".join(f'<span class="ch" data-layout-allow-occlusion>{"&nbsp;" if c == " " else esc(c)}</span>' for c in line)
@@ -482,7 +483,7 @@ doc = f'''<!doctype html>
       .logo.wide {{ left: 1130px; top: 340px; width: 720px; height: 174px; }}
       .person .cam {{ position: absolute; inset: 0; transform-origin: 36% 100%; }}
       .person .plate {{ position: absolute; inset: 0; width: 1920px; height: 1080px; }}
-      .cu {{ overflow: hidden; }}
+      .cu {{ overflow: hidden; background: radial-gradient(ellipse 70% 80% at 32% 45%, #5c0012 0%, #33000a 60%, #1c0006 100%); }}
       .cu img {{ position: absolute; inset: 0; width: 1920px; height: 1080px; transform-origin: 80% 50%; }}
       .openlogo {{ position: absolute; left: 460px; top: 400px; width: 1000px; height: 241px; object-fit: contain; }}
       .openhandle {{ position: absolute; left: 0; right: 0; top: 700px; text-align: center; font-family: Inter, sans-serif; font-weight: 600; font-size: 40px; color: {INK}; }}
@@ -491,6 +492,7 @@ doc = f'''<!doctype html>
       .clogo.wide {{ left: 410px; top: 330px; width: 1100px; height: 266px; }}
       .clcap {{ position: absolute; left: 260px; right: 260px; top: 770px; text-align: center; font-family: Inter, sans-serif; font-weight: 600; font-size: 38px; line-height: 1.25; color: #1e0006; }}
       .typed .tc {{ opacity: 0; }}
+      .endcard .typed {{ color: #d3002a; }}
       .cuname.center {{ left: 0; right: 0; text-align: center; }}
       .split .half {{ position: absolute; top: 0; width: 960px; height: 1080px; overflow: hidden; }}
       .split .half.l {{ left: 0; }}
@@ -504,7 +506,7 @@ doc = f'''<!doctype html>
       .split .seam {{ position: absolute; left: 957px; top: 0; width: 6px; height: 1080px; background: #120004; }}
       .split .cam {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0px 1080px; }}
       .broll .card {{ top: 690px; }}
-      .card.pc {{ left: 1190px; top: 300px; width: 640px; }}
+      .card.pc {{ left: 1040px; top: 360px; width: 640px; }}
       .pair .ph {{ position: absolute; top: 0; width: 954px; height: 1080px; overflow: hidden; }}
       .pair .ph.l {{ left: 0; }}
       .pair .ph.r {{ left: 966px; }}

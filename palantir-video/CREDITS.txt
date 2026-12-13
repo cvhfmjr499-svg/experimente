@@ -20,3 +20,8 @@ More camera angles (v3):
 - assets/src/thiel_34.jpg: "Peter Thiel (51875328132).jpg", Gage Skidmore, Wikimedia Commons, CC BY-SA 2.0
 - assets/src/karp_side.jpg: "REUNIÓN CON ALEX KARP, CEO DE PALANTIR TECHNOLOGIES. DAVOS, 21 DE ENERO 2026. (55053421059).jpg", Wikimedia Commons, public domain (government work)
 - assets/src/karp_34.jpg: photo supplied by the channel owner (source/licence not verified here)
+
+Photos behind ARMIES / SPIES / POLICE (v6):
+- assets/src/army_soldiers.jpg: "U S Army Soldiers stand in a line formation (9912975).jpg", U.S. Army / DVIDS, Wikimedia Commons, public domain
+- assets/src/nsa.jpg: "National Security Agency headquarters, Fort Meade, Maryland.jpg", U.S. government, Wikimedia Commons, public domain
+- assets/src/police.jpg: "New York City Police Officers In Riot Gear Black Lives Matter Protests.jpg", Wikimedia Commons, CC BY 2.0

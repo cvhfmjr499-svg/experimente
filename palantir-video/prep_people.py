@@ -52,8 +52,9 @@ def plates(name, x0, y0, x1, y1, light=1):
     bx0, bx1 = CX - img.width // 2, CX + img.width // 2
     xx = (np.arange(1920)[None, :] - bx0) / max(1, bx1 - bx0)
     side = np.clip(1.8 - 2.3 * (xx if light > 0 else 1 - xx), 0.08, 1.8)
-    rl = (6 + 175 * lum ** 1.3) * side
-    lit = np.dstack([rl, rl * 0.19, rl * 0.26, p[..., 3]])
+    # red-lit studio look (references): shadows near black, skin deep magenta, whites pink-lavender
+    v = np.clip(lum ** 1.45 * side * 0.55, 0, 1)
+    lit = np.dstack([245 * np.clip(1.4 * v, 0, 1), 150 * v ** 2.2, 200 * v ** 1.5, p[..., 3]])
     dark = np.dstack([r * 0.158, r * 0.158 * 0.19, r * 0.158 * 0.26, p[..., 3]])
     Image.fromarray(np.clip(lit + 0.5, 0, 255).astype(np.uint8), "RGBA").save(f"hf/assets/people/{name}_lit.png", optimize=True)
     Image.fromarray(np.clip(dark + 0.5, 0, 255).astype(np.uint8), "RGBA").save(f"hf/assets/people/{name}_dark.png", optimize=True)
@@ -70,18 +71,18 @@ for name, (x0, y0, x1, y1) in list(PEOPLE.items()) + [(k, v[0]) for k, v in ANGL
     g0 = cv2.cvtColor(np.asarray(src), cv2.COLOR_RGB2GRAY)
     f0 = fc.detectMultiScale(g0, 1.1, 6, minSize=(g0.shape[1] // 6, g0.shape[1] // 6))
     fx, fy, fw0, fh0 = max(f0, key=lambda f: f[2] * f[3])
-    k = 1250 / fw0                         # face ~1250 px wide
+    k = 820 / fw0                          # face ~820 px wide (reference: head fills the left half)
     big = cutfull.resize((round(W * k), round(H * k)), Image.LANCZOS)
     cu = Image.new("RGBA", (1920, 1080), (0, 0, 0, 0))
     cx_, cy_ = (fx + fw0 * 0.5) * k, (fy + fh0 * 0.45) * k
-    cu.paste(big, (int(1560 - cx_), int(560 - cy_)), big)
+    cu.paste(big, (int(470 - cx_), int(600 - cy_)), big)
     q = np.array(cu).astype(np.float32)
     lq = (0.299 * q[..., 0] + 0.587 * q[..., 1] + 0.114 * q[..., 2]) / 255
     xx = np.arange(1920)[None, :] / 1920
-    fl = (1560 - 625) / 1920                                     # left edge of the face
+    fl = (470 - 410) / 1920                                     # left edge of the face
     sideq = np.clip(1.8 - 4.0 * (xx - fl), 0.06, 1.8)          # light from the left, deep shadow on the right
-    rq = (2 + 165 * lq ** 1.6) * sideq
-    Image.fromarray(np.clip(np.dstack([rq, rq * 0.17, rq * 0.24, q[..., 3]]), 0, 255).astype(np.uint8), "RGBA").save(f"hf/assets/people/{name}_cu.png", optimize=True)
+    vq = np.clip(lq ** 1.4 * sideq * 0.6, 0, 1)
+    Image.fromarray(np.clip(np.dstack([245 * np.clip(1.4 * vq, 0, 1), 150 * vq ** 2.2, 200 * vq ** 1.5, q[..., 3]]), 0, 255).astype(np.uint8), "RGBA").save(f"hf/assets/people/{name}_cu.png", optimize=True)
     # eyes from the full photo
     g = cv2.cvtColor(np.asarray(src), cv2.COLOR_RGB2GRAY)
     faces = fc.detectMultiScale(g, 1.1, 6, minSize=(g.shape[1] // 6, g.shape[1] // 6))
