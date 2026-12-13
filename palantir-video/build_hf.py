@@ -105,6 +105,7 @@ seen = {}
 p3d_clock = {}
 
 prev_who = None
+pstate = {"n": 0, "next_lit": True}
 for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     s, e = scene_start(i), scene_end(i)
     dur = round(e - s, 4)
@@ -216,21 +217,23 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
             clips.append(f'''      <div id="{pid}" class="clip person" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:2">
         <div class="cam" id="{pid}-cam"><img class="plate" id="{pid}-dk" src="assets/people/{who}_dark.png" alt="" /><img class="plate" id="{pid}-lit" src="assets/people/{who}_lit.png" alt="" /></div>
       </div>''')
-            # same framing every time, slow push; hard cut in (references)
-            k, t0, z = beat_index(s), s, 1.0
+            # measured on the references (r01, ORB scale between frames): inside one beat the picture creeps
+            # ~+1 %; when the word changes while the same person stays, the framing jumps +17 % towards the face
+            # and back on the next word; lit and dark alternate hard on every beat (r01, r04, r06), no fades
+            same = prev_who == who
+            pstate["n"] = pstate["n"] + 1 if same else 0
+            z0 = 1.17 if pstate["n"] % 2 == 1 else 1.0
+            k, t0 = beat_index(s), s
+            lit = True if not same else pstate["next_lit"]
+            first = True
             while t0 < e - 0.5 / FPS:
                 t1 = min(e, fn(beat_time(k + 1)))
-                ir = "" if t0 == s else ",immediateRender:false"
-                tweens.append(f'tl.fromTo("#{pid}-cam",{{scale:{z:.4f}}},{{scale:{z + 0.006:.4f},duration:{t1 - t0:.4f},ease:"none"{ir}}},{t0:.4f});')
-                k, t0, z = k + 1, t1, min(z + 0.03, 1.06)
-            # lit / silhouette (references): lit when the person is named or comes on screen, a silhouette while
-            # the story stays with them; it only changes at a cut, or once on a beat in the middle of a long shot
-            lit = kind == "name" or prev_who != who
-            tweens.append(f'tl.set("#{pid}-lit",{{opacity:{1 if lit else 0}}},{s});')
-            k0, k1 = beat_index(s) + 1, beat_index(e - 0.5 / FPS)
-            if k1 - k0 >= 3:
-                km = (k0 + k1 + 1) // 2
-                tweens.append(f'tl.set("#{pid}-lit",{{opacity:{0 if lit else 1}}},{fn(beat_time(km)):.4f});')
+                ir = "" if first else ",immediateRender:false"
+                tweens.append(f'tl.fromTo("#{pid}-cam",{{scale:{z0:.4f}}},{{scale:{z0 * 1.01:.4f},duration:{t1 - t0:.4f},ease:"none"{ir}}},{t0:.4f});')
+                tweens.append(f'tl.set("#{pid}-lit",{{opacity:{1 if lit else 0}}},{t0:.4f});')
+                lit, first = not lit, False
+                k, t0 = k + 1, t1
+            pstate["next_lit"] = lit
     prev_who = who if who else None
 
     # ---- logo alone, centred, with one line under it (who pays / who uses it)
@@ -352,7 +355,7 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
             c = 0 if kind == "name" else (n - 1) / 2
             for part in ("ink",):  # the sweep starts once the letters have (almost) settled
                 tweens.append(f'tl.fromTo("#{sid}-l{li} .{part} .ch",{{x:function(i){{return (i-{c})*{d:.2f};}}}},{{x:0,duration:0.75,ease:"expo.out"}},{s});')
-    tweens.append(f'tl.fromTo("#{sid}-b .ln",{{filter:"blur(18px)"}},{{filter:"blur(0px)",duration:0.13,ease:"power1.out"}},{s});')
+    tweens.append(f'tl.fromTo("#{sid}-b .ln",{{filter:"blur(18px)"}},{{filter:"blur(0px)",duration:0.08,ease:"power1.out"}},{s});')
     if not has_p and not half and kind != "name":
         # text-only shots: the line steps ~21 px on every beat and back on the next
         d = 21 if i % 2 else -21
@@ -432,7 +435,7 @@ doc = f'''<!doctype html>
     <style>
       @font-face {{ font-family: "Bebas Neue"; src: url("assets/fonts/BebasNeue.ttf"); }}
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-      html, body {{ width: 1920px; height: 1080px; overflow: hidden; background: #e2001f; }}
+      html, body {{ width: 1920px; height: 1080px; overflow: hidden; background: #e9001c; }}
       #bg {{ position: absolute; inset: 0; z-index: 0;
         background: radial-gradient(ellipse 80% 75% at 50% 40%, #ec0a2b 0%, #dc0022 55%, #b20019 100%); }}
       .clip {{ position: absolute; inset: 0; }}
@@ -460,7 +463,7 @@ doc = f'''<!doctype html>
         background-size: 260% 100%; background-repeat: no-repeat; background-position: 130% 0;
         -webkit-background-clip: text; background-clip: text; -webkit-text-stroke: 0; }}
       .block.center {{ left: 0; right: 0; text-align: center; padding-bottom: 10px; }}
-      .block.right {{ left: 1170px; right: 40px; text-align: center; padding-bottom: 170px; }}
+      .block.right {{ left: 990px; right: 230px; text-align: center; padding-bottom: 170px; }}
       .halfph {{ overflow: hidden; }}
       .halfph .kb {{ position: absolute; left: 0; top: 0; width: 960px; height: 1080px; overflow: hidden; }}
       .halfph .kb img {{ position: absolute; left: 0; top: -20px; width: 960px; height: 1120px; object-fit: cover; }}
@@ -486,7 +489,7 @@ doc = f'''<!doctype html>
       .cuname.sub {{ top: 560px; font-size: 24px; }}
       .logo {{ position: absolute; left: 1120px; top: 250px; width: 520px; height: 520px; object-fit: contain; }}
       .logo.wide {{ left: 1130px; top: 340px; width: 720px; height: 174px; }}
-      .person .cam {{ position: absolute; inset: 0; transform-origin: 36% 100%; }}
+      .person .cam {{ position: absolute; inset: 0; transform-origin: 29% 30%; }}
       .person .plate {{ position: absolute; inset: 0; width: 1920px; height: 1080px; }}
       .cu {{ overflow: hidden; background: radial-gradient(ellipse 70% 80% at 32% 45%, #5c0012 0%, #33000a 60%, #1c0006 100%); }}
       .cu img {{ position: absolute; inset: 0; width: 1920px; height: 1080px; transform-origin: 80% 50%; }}
@@ -507,7 +510,7 @@ doc = f'''<!doctype html>
       .flagbg img {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }}
       .pnum .flick {{ position: absolute; inset: 0; background: rgba(40, 0, 8, 0.22); opacity: 0; }}
       .block.onph {{ align-items: center; }}
-      .block.onph .cap {{ display: inline-block; background: #e2001f; padding: 8px 18px 10px; }}
+      .block.onph .cap {{ display: inline-block; background: #e9001c; padding: 8px 18px 10px; }}
       .split .seam {{ position: absolute; left: 957px; top: 0; width: 6px; height: 1080px; background: #120004; }}
       .split .cam {{ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0px 1080px; }}
       .broll .card {{ top: 690px; }}

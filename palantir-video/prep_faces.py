@@ -16,18 +16,26 @@ PEOPLE = {"thiel": ("thiel_serious.jpg", 430, 560, 150, 1), "karp": ("karp.jpg",
 
 
 def relight(rgb, a, fx0, fx1, fy0, fh, side):
-    x = (np.arange(W)[None, :] - fx0) / max(1, fx1 - fx0)
-    t = np.clip(x if side > 0 else 1 - x, -0.3, 1.3)
-    u = np.clip((t + 0.05) / 0.9, 0, 1)
-    key = 1.12 - 1.08 * u * u * (3 - 2 * u)                              # smooth fall-off across the face          # lit cheek -> near black on the far side
+    """Grade measured on the reference frames (refs r01/r04, frames.py pick + per-bin medians):
+    red channel = photo luminance ** 1.8 (median person pixel R 25-50, p90 ~110, white shirt ~240);
+    green = 0.52 R, blue = 0.78 R in the highlights, both crushed towards 0 in the shadows
+    (R 37 -> G 9 / B 15, R 112 -> G 51 / B 76, R 212 -> G 110 / B 166)."""
+    rgb = np.clip(rgb, 0, 255) / 255.0
+    L = (0.299 * rgb[..., 0] + 0.587 * rgb[..., 1] + 0.114 * rgb[..., 2])
     y = (np.arange(H)[:, None] - fy0) / fh
-    key = key * np.clip(1.15 - 0.30 * np.clip(y - 1.0, 0, 3), 0.35, 1.15)   # body falls off below the face
-    rgb = np.clip(rgb, 0, 255)
-    grey = rgb.mean(axis=2, keepdims=True)
-    rgb = grey + 0.55 * (rgb - grey)                                 # half the colour: lanyards, ties stay quiet
-    lin = (rgb / 255.0) ** 1.15
-    out = 255 * np.clip(lin * TINT * key[..., None] * 1.25, 0, 1) ** 0.95
-    return out
+    body = np.clip(1.0 - 0.18 * np.clip(y - 1.2, 0, 3), 0.6, 1.0)        # body a touch darker than the face
+    R = 255 * np.clip(0.86 * L * body, 0, 1) ** 1.8
+    G = R * 0.52 * np.clip(R / 130, 0, 1) ** 0.6
+    B = R * 0.78 * np.clip(R / 140, 0, 1) ** 0.5
+    return np.dstack([R, G, B])
+
+
+def darken(img):
+    """Dark state measured on the same person lit vs dark (r01 F426/F444, F336/F324): p90 R 100-125 -> ~20,
+    p99 151 -> 58: the face keeps a faint readable rim, it is never a flat black cut-out."""
+    R = np.maximum(img[..., 0], 1)
+    k = 0.34 * (R / 255.0) ** 0.75
+    return img * k[..., None]
 
 
 for name, (src, headw, hcx, htop, side) in PEOPLE.items():
@@ -54,7 +62,7 @@ for name, (src, headw, hcx, htop, side) in PEOPLE.items():
     P, A, M = place(s, hcx, htop + fh * s * 0.62)
     fx0, fy0 = M[0, 2] + x * s, M[1, 2] + y * s
     lit = relight(P, A, fx0, fx0 + fw * s, fy0, fh * s, side)
-    dark = lit * 0.32                    # dimmed, the face stays readable (references), never a black cut-out
+    dark = darken(lit)
     for tag, img in (("lit", lit), ("dark", dark)):
         Image.fromarray(np.dstack([np.clip(img, 0, 255), 255 * A]).astype(np.uint8), "RGBA").save(f"hf/assets/people/{name}_{tag}.png", optimize=True)
     # close-up: face ~900 px wide, centred at x 520, eyes ~40 % down
