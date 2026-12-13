@@ -433,6 +433,10 @@ for ei, (who_e, mode, after, nxt) in enumerate(EYES):
         if t0 > e - 3 / FPS:
             break
         bid = f"eye{ei}-{j}"
+        if j == 0:   # user rule: once the eye bands come in, no word stays visible behind them
+            for si in range(len(SCENES)):
+                if scene_start(si) < e and scene_end(si) > t0:
+                    tweens.append(f'tl.set("#s{si:02d}-b",{{opacity:0}},{max(t0, scene_start(si)):.4f});')
         if mode == "h":
             box = f"left:0;top:{slot * 360}px;width:1920px;height:360px"
             img = f"assets/eyes/{who_e}_h{slot}.jpg"
