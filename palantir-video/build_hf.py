@@ -34,7 +34,7 @@ BROLL_IMG = {2: "treasury_red.jpg", 39: "treasury_red.jpg"}
 # strips start on the first beat after the spoken date ends and hold through the name card, up to the number.
 # (person, mode, end of the spoken date in the voice track, scene index of the number that follows)
 NOCUT = set()  # photos that keep their full framing (people at the edges)
-EYES = [("thiel", "h", None, 16)]   # surveillance: eye bands; watching: face columns
+EYES = [("thiel", "h", None, 21)]   # surveillance: eye bands; watching: face columns
 # each person gets a different photo in each of their scenes (cycled per appearance)
 VARIANTS = {"thiel": ["thiel_34"], "karp": ["karp_34"]}  # one photo per person: same face every time  # camera angle changes on every cut
 # transitions (reference): eye bands or face columns of the next person slide in over the last ~0.45 s before a cut
@@ -55,8 +55,8 @@ def beat_time(k):
     return BEAT_0 + k * BEAT_P
 
 
-def snap_beat(t, tol=2.2 / 24):
-    """Snap a cut to the nearest beat when it is within ~2 frames (keeps the voice in sync)."""
+def snap_beat(t, tol=60 / 145.0 / 2 + 0.01):
+    """Every cut on the nearest beat (reference: all cuts on the beat grid)."""
     k = round((t - BEAT_0) / BEAT_P)
     b = beat_time(k)
     return b if abs(b - t) <= tol else t
@@ -87,7 +87,7 @@ def font_size(kind, text, has_person, half=False):
     longest = max(len(l) for l in text.split("\n"))
     if kind == "name":
         return min(205, int(820 / (longest * 0.37)))
-    area = 700 if half else (930 if has_person else 1460)
+    area = 700 if half else (640 if has_person else 1460)
     cap = 400 if has_person else 490
     return min(cap, int(area / (longest * 0.37)))
 
@@ -104,6 +104,7 @@ shot_no = 0
 seen = {}
 p3d_clock = {}
 
+prev_who = None
 for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     s, e = scene_start(i), scene_end(i)
     dur = round(e - s, 4)
@@ -205,11 +206,20 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
         who = vs[n % len(vs)]
         pid = f"{sid}-p"
         clips.append(f'''      <div id="{pid}" class="clip person" data-start="{s}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" style="z-index:2">
-        <div class="cam" id="{pid}-cam"><img class="plate" src="assets/people/{who}_lit.png" alt="" /></div>
+        <div class="cam" id="{pid}-cam"><img class="plate" id="{pid}-dk" src="assets/people/{who}_dark.png" alt="" /><img class="plate" id="{pid}-lit" src="assets/people/{who}_lit.png" alt="" /></div>
       </div>''')
-        # same framing every time; the person comes in softly (blur + fade), then a slow push
+        # same framing every time, slow push; soft entrance only when the person is new on screen
         tweens.append(f'tl.fromTo("#{pid}-cam",{{scale:1.0}},{{scale:1.03,duration:{dur},ease:"none"}},{s});')
-        tweens.append(f'tl.fromTo("#{pid}-cam img",{{opacity:0,filter:"blur(14px)"}},{{opacity:1,filter:"blur(0px)",duration:0.28,ease:"power2.out"}},{s});')
+        if prev_who != who:
+            tweens.append(f'tl.fromTo("#{pid}-cam",{{opacity:0,filter:"blur(14px)"}},{{opacity:1,filter:"blur(0px)",duration:0.25,ease:"power2.out"}},{s});')
+        # lit / silhouette flip on every beat of the music, one parity across cuts (reference)
+        k = beat_index(s)
+        tweens.append(f'tl.set("#{pid}-lit",{{opacity:{1 if k % 2 == 0 else 0}}},{s});')
+        k += 1
+        while beat_time(k) < e - 0.5 / FPS:
+            tweens.append(f'tl.set("#{pid}-lit",{{opacity:{1 if k % 2 == 0 else 0}}},{fn(beat_time(k)):.4f});')
+            k += 1
+    prev_who = who if who else None
 
     # ---- logo alone, centred, with one line under it (who pays / who uses it)
     if kind == "clogo":
@@ -444,7 +454,7 @@ doc = f'''<!doctype html>
         background-size: 260% 100%; background-repeat: no-repeat; background-position: 130% 0;
         -webkit-background-clip: text; background-clip: text; -webkit-text-stroke: 0; }}
       .block.center {{ left: 0; right: 0; text-align: center; padding-bottom: 10px; }}
-      .block.right {{ left: 830px; right: 50px; text-align: center; padding-bottom: 170px; }}
+      .block.right {{ left: 1170px; right: 40px; text-align: center; padding-bottom: 170px; }}
       .halfph {{ overflow: hidden; }}
       .halfph .kb {{ position: absolute; left: 0; top: 0; width: 960px; height: 1080px; overflow: hidden; }}
       .halfph .kb img {{ position: absolute; left: 0; top: -20px; width: 960px; height: 1120px; object-fit: cover; }}
@@ -465,7 +475,7 @@ doc = f'''<!doctype html>
         mask-image: linear-gradient(90deg, transparent 40px, #000 150px, #000 790px, transparent 900px); }}
       .closeup {{ overflow: hidden; background: #34030c; }}
       .closeup img {{ position: absolute; inset: 0; width: 1920px; height: 1080px; transform-origin: 66% 50%; }}
-      .cuname {{ position: absolute; left: 330px; top: 520px; font-family: Inter, sans-serif; font-weight: 700; font-size: 30px; color: #fff; }}
+      .cuname {{ position: absolute; left: 330px; top: 520px; font-family: Inter, sans-serif; font-weight: 700; font-size: 30px; color: #d3002a; }}
       .endcard {{ background: #000; }}
       .cuname.sub {{ top: 560px; font-size: 24px; }}
       .logo {{ position: absolute; left: 1120px; top: 250px; width: 520px; height: 520px; object-fit: contain; }}
@@ -476,7 +486,7 @@ doc = f'''<!doctype html>
       .cu img {{ position: absolute; inset: 0; width: 1920px; height: 1080px; transform-origin: 80% 50%; }}
       .openlogo {{ position: absolute; left: 460px; top: 400px; width: 1000px; height: 241px; object-fit: contain; }}
       .openhandle {{ position: absolute; left: 0; right: 0; top: 700px; text-align: center; font-family: Inter, sans-serif; font-weight: 600; font-size: 40px; color: {INK}; }}
-      .typed {{ position: absolute; left: 0; right: 0; top: 505px; text-align: center; font-family: Inter, sans-serif; font-weight: 600; font-size: 44px; color: #fff; }}
+      .typed {{ position: absolute; left: 0; right: 0; top: 505px; text-align: center; font-family: Inter, sans-serif; font-weight: 600; font-size: 44px; color: #d3002a; }}
       .clogo {{ position: absolute; left: 660px; top: 230px; width: 600px; height: 480px; object-fit: contain; }}
       .clogo.wide {{ left: 410px; top: 330px; width: 1100px; height: 266px; }}
       .clcap {{ position: absolute; left: 260px; right: 260px; top: 770px; text-align: center; font-family: Inter, sans-serif; font-weight: 600; font-size: 38px; line-height: 1.25; color: #1e0006; }}
