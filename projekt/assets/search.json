@@ -2370,5 +2370,86 @@
    "thumb": "https://api.openverse.org/v1/images/19dd017c-0336-463f-ba42-c66c969118de/thumb/",
    "landing": "https://www.flickr.com/photos/49734171@N00/7885732558"
   }
+ ],
+ "Sam Bankman-Fried": [
+  {
+   "title": "Sam Bankman-Fried",
+   "license": "by",
+   "lv": "3.0",
+   "creator": "Cointelegraph",
+   "w": 1516,
+   "h": 1554,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Sam_Bankman-Fried.png",
+   "thumb": "https://api.openverse.org/v1/images/f67fa52d-a4df-4d78-8402-33dd8b62c1d5/thumb/",
+   "landing": "https://commons.wikimedia.org/w/index.php?curid=117330237"
+  },
+  {
+   "title": "Sam Bankman-Fried (cropped)",
+   "license": "by",
+   "lv": "3.0",
+   "creator": "Cointelegraph",
+   "w": 1080,
+   "h": 1439,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Sam_Bankman-Fried_%28cropped%29.png",
+   "thumb": "https://api.openverse.org/v1/images/60839820-90db-4e5c-ba3f-b6bddf78eee8/thumb/",
+   "landing": "https://commons.wikimedia.org/w/index.php?curid=146870877"
+  },
+  {
+   "title": "Sam Bankman-Fried is a french businessman",
+   "license": "by-sa",
+   "lv": "4.0",
+   "creator": "Mercatus Center",
+   "w": 465,
+   "h": 503,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Sam_Bankman-Fried_is_a_french_businessman.jpg",
+   "thumb": "https://api.openverse.org/v1/images/4a523ff7-f69f-4a15-9e9c-66176298904b/thumb/",
+   "landing": "https://commons.wikimedia.org/w/index.php?curid=125470998"
+  },
+  {
+   "title": "Barbara Fried",
+   "license": "by",
+   "lv": "4.0",
+   "creator": "GorillaWarfare",
+   "w": 327,
+   "h": 436,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Barbara_Fried.jpg",
+   "thumb": "https://api.openverse.org/v1/images/f3996151-c8aa-4575-9757-56236faaaf76/thumb/",
+   "landing": "https://commons.wikimedia.org/w/index.php?curid=141493068"
+  },
+  {
+   "title": "MIT Bitcoin Expo 2022 - Sam Bankman",
+   "license": "by",
+   "lv": "3.0",
+   "creator": "MIT Bitcoin Club",
+   "w": 1053,
+   "h": 1023,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/MIT_Bitcoin_Expo_2022_-_Sam_Bankman.png",
+   "thumb": "https://api.openverse.org/v1/images/85679131-feaf-41e5-8b14-672dfe72e467/thumb/",
+   "landing": "https://commons.wikimedia.org/w/index.php?curid=125376936"
+  },
+  {
+   "title": "Barbara Fried and Joseph Bankman",
+   "license": "by",
+   "lv": "4.0",
+   "creator": "GorillaWarfare",
+   "w": 2268,
+   "h": 4032,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Barbara_Fried_and_Joseph_Bankman.jpg",
+   "thumb": "https://api.openverse.org/v1/images/d8f02a95-17bd-4f74-8097-e65b5bbb24f5/thumb/",
+   "landing": "https://commons.wikimedia.org/w/index.php?curid=141493016"
+  }
+ ],
+ "Markus Braun Wirecard": [
+  {
+   "title": "Markus Braun",
+   "license": "by-sa",
+   "lv": "2.0",
+   "creator": "Leo Molatore",
+   "w": 196,
+   "h": 242,
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Markus_Braun.png",
+   "thumb": "https://api.openverse.org/v1/images/1eddeae0-5c6e-4e43-9768-b69d482a4619/thumb/",
+   "landing": "https://commons.wikimedia.org/w/index.php?curid=74138666"
+  }
  ]
 }
