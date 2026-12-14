@@ -48,6 +48,23 @@ FRAMES = [(0.84, 0), (0.86, -10), (0.83, 0), (0.87, -15), (0.85, -5)]  # person 
 BEAT_P, BEAT_0 = 60 / 145.0, 0.3388
 
 
+def fit_clip(name, dur):
+    """Footage exactly as long as its slot: short source shots are slowed down with motion-interpolated
+    in-between frames (user: clips froze on their last frame)."""
+    import subprocess
+    src = f"clips/{name}.mp4"
+    out = f"{name}_{int(round(dur * 1000))}.mp4"
+    path = f"hf/assets/clips/{out}"
+    if not os.path.exists(path):
+        n = int(subprocess.check_output(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0",
+                                         "-show_entries", "stream=nb_read_frames", "-of", "csv=p=0", src]).strip())
+        k = max(1.0, dur / (n / FPS))
+        vf = f"setpts={k:.4f}*PTS" + (",minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:vsbmc=1" if k > 1 else "")
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", src, "-vf", vf, "-t", f"{dur + 0.1:.3f}",
+                        "-r", "24", "-an", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", path], check=True)
+    return out
+
+
 def beat_index(t):
     return math.floor((t - BEAT_0) / BEAT_P + 1e-6)
 
@@ -344,7 +361,7 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
         for j, c in enumerate(parts):
             t0, t1 = cuts[j], cuts[j + 1]
             clips.append(f'''      <div id="{sid}-v{j}" class="vwrap" style="z-index:1">
-        <video id="{sid}-vid{j}" class="clip" src="assets/clips/{c}.mp4" data-start="{t0:.4f}" data-duration="{t1 - t0:.4f}" data-track-index="0" muted playsinline></video>
+        <video id="{sid}-vid{j}" class="clip" src="assets/clips/{fit_clip(c, t1 - t0)}" data-start="{t0:.4f}" data-duration="{t1 - t0:.4f}" data-track-index="0" muted playsinline></video>
       </div>''')
             tweens.append(f'tl.fromTo("#{sid}-vid{j}",{{scale:1.03}},{{scale:1.08,duration:{t1 - t0:.4f},ease:"none"}},{t0:.4f});')
     elif onph:
