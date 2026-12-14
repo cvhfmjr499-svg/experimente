@@ -194,9 +194,25 @@ if __name__ == '__main__':
     P['s894'] = full_plate('elb_cranes', 'dark', cx=0.4, cy=0.5)
     P['s904'] = full_plate('elb_river', 'key', cx=0.6, cy=0.55)
     P['s924'] = full_plate('elb_site2', 'close', cx=0.35, cy=0.45, zoom=1.4)
+    # --- Firmenchefs als Freisteller links neben dem Namen (wie die Personen im Original), nur wenn Foto+Maske da
+    CEO = {'ceo_fuld': ['s189', 's209', 's229'], 'ceo_braun': ['s318', 's338', 's393'], 'ceo_sbf': ['s418', 's438', 's458'],
+           'ceo_hui': ['s756', 's775', 's785'], 'ceo_benko': ['s875', 's894']}
+    LOOK = [('lit', 520, 250, 600), ('dark', 640, 210, 700), ('lit', 560, 240, 620)]
+    ceo_used = set()
+    for name, keys in CEO.items():
+        if not (os.path.exists(R + name + '.jpg') and os.path.exists(M + name + '.png')): continue
+        for k, (mode, h_, cx_, bot) in zip(keys, LOOK):
+            if k == 's393': cx_ = 120  # Platz fuer die durchgestrichene Zahl
+            P[k], _ = cut_plate(name, mode, h_, cx_, bot); ceo_used.add(k)
+    if 's393' not in ceo_used:  # Wirecard-Gebaeude dunkel, rechts Rot fuer die durchgestrichene Zahl
+        P['s393'] = full_plate('wire_hq2', 'dark', cx=0.3, cy=0.5)
+        r2 = np.clip((np.arange(W) - 110) / 170, 0, 1).astype(np.float32)[None, :, None]
+        P['s393'] = (P['s393'].astype(np.float32) * (1 - r2) + red_bg().astype(np.float32) * r2).astype(np.uint8)
+        ceo_used.add('s393')  # kein zweites Ausblenden
     # --- Namens-Einstellungen mit Vollbild-Foto: rechte Seite laeuft in Rot aus (Text muss lesbar sein wie im Original)
     ramp = np.clip((np.arange(W) - 430) / 220, 0, 1).astype(np.float32)[None, :, None]
-    for k in ['s318', 's338', 's418', 's438', 's458', 's537', 's557', 's875', 's894']:
+    for k in ['s318', 's338', 's393', 's418', 's438', 's458', 's537', 's557', 's875', 's894']:
+        if k in ceo_used: continue
         P[k] = (P[k].astype(np.float32) * (1 - ramp) + red_bg().astype(np.float32) * ramp).astype(np.uint8)
     # --- Flaechen
     P['red'] = red_bg()

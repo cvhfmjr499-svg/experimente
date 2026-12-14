@@ -68,7 +68,7 @@ C_TXT = '#030000'
 lab = size_for_w(INTER, 'Jeffrey Epstein', 157)
 texts.append(dict(text='Wall Street', font=INTER, size=lab, color='#D50014', anchor='lt', x=208, y=282, start_frame=0, end_frame=19))
 pres = size_for_w(INTER, 'Présumés innocents.', 215)
-texts.append(dict(text='Keine Anlageberatung.', font=INTER, size=pres, color='#D50014', anchor='mm', x=511, y=291, start_frame=1003, end_frame=END))
+texts.append(dict(text='Es gilt die Unschuldsvermutung.', font=INTER, size=pres, color='#D50014', anchor='mm', x=511, y=291, start_frame=1003, end_frame=END))
 
 # Namen (2 Zeilen, Bebas Neue, Zeile 1 Unterkante y=246, Zeile 2 Oberkante y=262, max. Breite 418 px)
 NAMES = [  # (Zeile1, Zeile2, [(start,end,x)])
@@ -167,7 +167,97 @@ for r in raw:
     if key == 'card2' and r['start'] == 130: y0 = ty - 18  # rote Variante
     overlays.append(dict(path=p, x=x0 + w / 2, y=y0 + h / 2, start_frame=r['start'], end_frame=r['end'], z=3))
 
+
+# ================= Neue Effekte aus den Referenzvideos v2-v6 (gemessen) =================
+import numpy as np, cv2
+SUBS = {189: 'Investmentbank, New York', 318: 'Zahlungsdienstleister, Aschheim', 418: 'Kryptobörse, Bahamas',
+        537: 'Bank der Start-ups, Kalifornien', 636: 'Großbank, Zürich', 756: 'Immobilienkonzern, Shenzhen',
+        875: 'Immobilien und Handel, René Benko'}
+# Unterzeile unter dem Namen (v6 F210: Inter SemiBold, ~#3F0000, Oberkante 52 px unter Zeile 2, links buendig)
+ssub = size_for_w(INTER, 'président du Togo en 2010', 233)
+for l1, l2, spans in NAMES:
+    a0 = spans[0][0]
+    for a, b, x in spans:
+        texts.append(dict(text=SUBS[a0], font=INTER, size=ssub, color='#3F0000', anchor='lt', x=x + 1, y=392,
+                          start_frame=a, end_frame=b, z=1))
+
+def text_rgba(txt, path, size, color=(10, 0, 0)):
+    f = ImageFont.truetype(path, int(size)); bb = f.getbbox(txt)
+    im = Image.new('RGBA', (bb[2] - bb[0] + 4, bb[3] - bb[1] + 4), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((2 - bb[0], 2 - bb[1]), txt, font=f, fill=color + (255,))
+    return np.array(im)
+
+# Wort fliegt verschwommen rein (v3 F819 "CRISE", v4 F352): horizontale Bewegungsunschaerfe,
+# Ueberstand je Seite gemessen 72,50,34,22,13,7,2,0 px ueber 8 Frames; Unterzeile bleibt scharf
+BLUR_EXT = [72, 50, 34, 22, 13, 7, 2]
+def blur_word(word, sub, a, b, maxw=760, hcap=300):
+    sz = min(size_for_w(BEBAS, word, maxw), size_for_h(BEBAS, word, hcap))
+    base = text_rgba(word, BEBAS, sz)
+    h, w = base.shape[:2]
+    for t, ext in enumerate(BLUR_EXT):
+        # gemessen: Wort startet ~21 % groesser und unscharf (v3 F819 Breite 836 statt 690), wird in 8 Frames scharf
+        sc = 1 + 0.21 * ext / 72; sig = 7.0 * ext / 72
+        nw, nh = int(w * sc), int(h * sc)
+        im = cv2.resize(base, (nw, nh), interpolation=cv2.INTER_LINEAR)
+        pad = int(sig * 3) + 2
+        big = np.zeros((nh + 2 * pad, nw + 2 * pad, 4), np.uint8); big[pad:pad + nh, pad:pad + nw] = im
+        al = big[..., 3].astype(np.float32)
+        if sig > 0.3: al = cv2.GaussianBlur(al, (0, 0), sig)
+        out = big.copy(); out[..., :3] = (10, 0, 0); out[..., 3] = al.clip(0, 255).astype(np.uint8)
+        fn = f'plates/blur_{word}_{t}.png'; Image.fromarray(out).save(fn)
+        overlays.append(dict(path=fn, x=512, y=88 + h / 2, start_frame=a + t, end_frame=a + t, z=1))
+    fn = f'plates/blur_{word}_s.png'; Image.fromarray(base).save(fn)
+    overlays.append(dict(path=fn, x=512, y=88 + h / 2, start_frame=a + len(BLUR_EXT), end_frame=b, z=1))
+    texts.append(dict(text=sub, font=INTER, size=size_for_w(INTER, 'financière de 2008', 193), color='#3F0000',
+                      anchor='mt', x=511, y=88 + h + 6, start_frame=a, end_frame=b, z=1))
+blur_word('INSOLVENZ', '15. September 2008', 289, 317)
+PLATES_RED = {289}
+
+# Durchgestrichene Zahl (v6 F214/F224): Zahl rechts buendig x=873, Oberkante 143, Hoehe 93;
+# nach 10 Frames Strich (12 px, 19 px Ueberstand links / 21 rechts, y 194-206) und zweite Zeile Oberkante 316
+s93 = size_for_h(BEBAS, '400 000 €', 93)
+z1, z2 = '1,9 MRD €', 'UNAUFFINDBAR'
+texts.append(dict(text=z1, font=BEBAS, size=s93, color='#0A0000', anchor='rt', x=873, y=143, start_frame=393, end_frame=417, z=1))
+texts.append(dict(text=z2, font=BEBAS, size=s93, color='#0A0000', anchor='rt', x=873, y=316, start_frame=403, end_frame=417, z=1))
+wz = ink_w(BEBAS, s93, z1)[0]
+bar = np.zeros((12, wz + 40, 4), np.uint8); bar[..., :3] = (10, 0, 0); bar[..., 3] = 255
+Image.fromarray(bar).save('plates/strike.png')
+overlays.append(dict(path='plates/strike.png', x=873 - wz - 19 + (wz + 40) / 2, y=200, start_frame=403, end_frame=417, z=2))
+print('strike widths', wz, ink_w(BEBAS, s93, z2)[0])
+
+# ================= Zeiten an die Sprachaufnahme anpassen (Schnitte bleiben auf dem Takt) =================
+FPS = 24; HB = 24 * 60 / 143.55 / 2  # halber Beat = 5.015 Frames
+ANCH = [(0, 0.0), (90, 4.26), (189, 9.12), (318, 16.74), (418, 22.52), (468, 24.56), (537, 29.74), (636, 36.18),
+        (756, 42.18), (805, 46.46), (875, 51.28), (944, 55.6), (1003, 59.1), (1042, 60.7)]
+ANCH = [(a, t * FPS) for a, t in ANCH]
+def lin(f):
+    for (a0, t0), (a1, t1) in zip(ANCH, ANCH[1:]):
+        if a0 <= f <= a1: return t0 + (f - a0) * (t1 - t0) / (a1 - a0)
+    return ANCH[-1][1]
+starts = sorted({sg['start_frame'] for sg in segs} | {1042})
+NEW = {}
+prev = -1
+for a in starts:
+    n = int(round(round(lin(a) / HB) * HB)) if a not in (0, 1042) else int(round(lin(a)))
+    if a == 71: n = NEW[70] + 1  # 1-Frame-Silhouette bleibt 1 Frame
+    n = max(n, prev + 1); NEW[a] = n; prev = n
+def mp(f, end=False):
+    if f in NEW and not end: return NEW[f]
+    if end and (f + 1) in NEW: return NEW[f + 1] - 1
+    # Frame innerhalb einer Einstellung: relativer Abstand zum Einstellungs-Beginn bleibt (Effekte: Blur, Strich)
+    a = max(x for x in starts if x <= f); return NEW[a] + (f - a)
+for sg in segs:
+    a, b = sg['start_frame'], sg['end_frame']
+    sg['start_frame'], sg['end_frame'] = mp(a), mp(b, True)
+    if a in PLATES_RED: sg['source']['path'] = 'plates/red.png'; sg.pop('transform', None)
+    for k in sg.get('transform', []):
+        k['frame'] = sg['start_frame'] if k['frame'] == a else sg['end_frame']
+for it in texts + overlays:
+    a, b = it['start_frame'], it['end_frame']
+    it['start_frame'] = mp(a); it['end_frame'] = mp(b, True) if (b + 1) in NEW else mp(b)
+END = NEW[1042] - 1
+
 tl = {"width": 1024, "height": 576, "fps": 24, "fps_fraction": "24/1", "frames": END + 1, "background": "#000000",
-      "audio": "analysis/clicktrack.wav", "segments": segs, "texts": texts, "overlays": overlays}
+      "audio": "out/mix.wav", "segments": segs, "texts": texts, "overlays": overlays}
 json.dump(tl, open('timeline.json', 'w'), ensure_ascii=False, indent=1)
 print('segments', len(segs), 'texts', len(texts), 'overlays', len(overlays), 'name size', sz, 's2008', s2008, 's8', s8, 's300', s300)
