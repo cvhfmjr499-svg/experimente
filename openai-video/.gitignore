@@ -3,3 +3,5 @@
 __pycache__/
 .*.hf-transaction-*/
 work-*/
+voice_lola.mp3
+hf/voice_lola.mp3
