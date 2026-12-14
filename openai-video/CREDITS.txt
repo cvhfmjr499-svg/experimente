@@ -14,3 +14,9 @@ Facts (as of December 14, 2026; media reports, not official OpenAI statements):
 - $15B raised at a $1.25T valuation (CNBC, David Faber); FT reports a round of up to $20B at $1.25T.
 - Original ask: up to $30B at $1.4T.
 - Two investors warned it may list below $1.25T if sentiment toward AI does not improve.
+
+More photos (v2), Wikimedia Commons:
+- wallst: "New York City (New York, USA), Wall Street -- 2012 -- 6614.jpg", CC BY-SA 4.0
+- hq: "Pioneer Building, San Francisco (2019) -1.jpg", CC BY-SA 4.0
+- tickers: "Tickers (8085342806).jpg", CC BY 2.0
+- stage: "TechCrunch Disrupt SF 2017 - Day 2 (36522989073).jpg", TechCrunch (Flickr), CC BY 2.0
