@@ -130,7 +130,7 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     if kind == "open":
         clips.append(f'''      <div id="{sid}" class="clip stage" data-start="{s}" data-duration="{dur}" data-track-index="3" data-track-kind="graphics" style="z-index:5">
         <img class="openlogo" id="{sid}-logo" src="assets/logos/openai_logo.png" alt="OpenAI" />
-        <div class="openhandle" id="{sid}-h">{esc(HANDLE)}</div>
+        <div class="openhandle" id="{sid}-h">{esc("".join(CHANNEL))}</div>
       </div>''')
         tweens.append(f'tl.fromTo("#{sid}-logo",{{opacity:0.4,scale:1.12,filter:"blur(12px)"}},{{opacity:1,scale:1,filter:"blur(0px)",duration:0.25,ease:"expo.out"}},{s});')
         tweens.append(f'tl.fromTo("#{sid}-logo",{{y:0}},{{y:-6,duration:{dur},ease:"none",immediateRender:false}},{s + 0.25:.4f});')
