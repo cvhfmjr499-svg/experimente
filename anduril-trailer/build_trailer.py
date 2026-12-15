@@ -19,8 +19,10 @@ PUNCH = 1.5
 
 # media: (word time, kind, source). kinds: 3d (pre-rendered clip), jet, video, img, person
 MEDIA = [
-    (0.00, "3d", "intro"),
-    (1.10, "jet", "fury"),
+    (0.00, "none", ""),        # opener: logo beside the word on the red stage (as in the Palantir / OpenAI videos)
+    (1.10, "video", "fury"),
+    (2.36, "video", "jet"),
+    (3.60, "video", "vtol"),
     (5.18, "3d", "sword"),
     (9.24, "person", "luckey"),
     (17.00, "person", "luckey_b"),
@@ -43,7 +45,8 @@ MEDIA = [
     (53.26, "person", "karp"),
     (54.80, "video", "blast"),
     (55.72, "video", "jet"),
-    (58.12, "3d", "outro"),
+    (58.12, "video", "blast"),
+    (59.60, "none", ""),       # ending as in the earlier Anduril video: @ck typed on red, then black
 ]
 # titles: (word time, text, small grey line)
 TITLES = [
@@ -85,6 +88,8 @@ TITLES = [
     (54.80, "ANDURIL STRIKES", ""),
     (55.72, "THE FUTURE OF WAR", ""),
     (58.12, "IS ALREADY FLYING", ""),
+    (59.60, "@TYPE", ""),
+    (60.50, "@END", ""),
 ]
 
 
@@ -136,6 +141,8 @@ def main():
         d = round(e - s, 4)
         mid = f"m{i:02d}"
         bts = [b for b in beats_in(s + 0.01, e)]
+        if kind == "none":
+            continue
         if kind in ("3d", "video", "jet"):
             if kind == "3d":
                 durs3d[src] = d
@@ -152,7 +159,7 @@ def main():
                 last = bts[-1] if bts else s
                 tw.append(f'tl.fromTo("#{mid}",{{scale:{stair[min(len(bts), len(stair) - 1)]}}},{{scale:9,duration:{e - last - 1 / FPS:.4f},ease:"power2.in"}},{last});')
                 els.append(f'      <div id="{mid}-k" class="clip" data-start="{round(e - 1 / FPS, 4)}" data-duration="{round(1 / FPS, 4)}" data-track-index="6" style="z-index:7;background:#000"></div>')
-            elif src not in ("intro", "outro"):
+            elif src not in ("intro", "outro", "dive"):   # dive: one continuous rise and approach, no punch-ins
                 # whole and small on the first beat, hard punch-in on the next (reference weapon grammar)
                 tw.append(f'tl.set("#{mid}",{{scale:1}},{s});')
                 for j, b in enumerate(bts):
@@ -181,14 +188,43 @@ def main():
         size = 200 if len(text) <= 12 else int(200 * 12 / len(text) * 1.05)
         if onp:
             size = min(size, int(1000 / (len(text) * 0.42)))
+        if text == "@TYPE":   # earlier Anduril video: the handle is typed letter by letter on the red stage
+            chars = "".join(f'<span class="tc" id="{tid}-c{j}">{esc(c)}</span>' for j, c in enumerate("@ck"))
+            els.append(f'      <div id="{tid}" class="clip" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:5"><div class="typed">{chars}</div></div>')
+            for j in range(3):
+                tw.append(f'tl.set("#{tid}-c{j}",{{opacity:1}},{round(s + 0.12 + j * 0.125, 4)});')
+            continue
+        if text == "@END":
+            els.append(f'      <div id="{tid}" class="clip" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:9;background:#000"><div class="typed" style="color:#d3002a">@ck</div></div>')
+            continue
+        if i == 0:   # opener: the Anduril mark beside the word, both land together
+            size = 330
+        chars = "".join(f'<span class="ch" data-layout-allow-occlusion>{"&nbsp;" if c == " " else esc(c)}</span>' for c in text)
+        shine = d >= 0.8
+        sh = f'<span class="shine" aria-hidden="true" data-layout-allow-occlusion>{esc(text)}</span>' if shine else ""
+        word = f'<span class="w"><span class="ink">{chars}</span>{sh}</span>'
         capdiv = f'<div class="cap">{esc(cap)}</div>' if cap else ""
-        hand = '<div class="hand">ck</div>' if i == 0 else ('<div class="hand">@ck</div>' if i == len(TITLES) - 1 else "")
-        els.append(f'      <div id="{tid}" class="clip ttl" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:5">'
-                   f'<div class="t" id="{tid}-t"{' hidden' if i == 0 else ''} style="font-size:{size}px{';left:900px' if onp else ''}">{esc(text)}</div>{capdiv}{hand}</div>')
-        # blurred on the first frame, sharp after two (reference: 42-83 ms), then still
-        tw.append(f'tl.set("#{tid}-t",{{filter:"blur(10px)"}},{s});')
-        tw.append(f'tl.set("#{tid}-t",{{filter:"blur(3px)"}},{round(s + 1 / FPS, 4)});')
+        if i == 0:
+            inner = f'<div class="t open" id="{tid}-t" style="font-size:{size}px"><img id="{tid}-logo" src="assets/logos/anduril_mark.png" alt="" />{word}</div><div class="hand">ck</div>'
+        else:
+            inner = f'<div class="t" id="{tid}-t" style="font-size:{size}px{';left:900px' if onp else ''}">{word}</div>{capdiv}'
+        els.append(f'      <div id="{tid}" class="clip ttl" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:5">{inner}</div>')
+        # Palantir word entrance (measured): letters spread 1.20x on frame 1 and track in over 8 frames (power1.out),
+        # blur 16 px -> 6 px -> sharp from frame 3; a soft light band crosses the word in frames 7-12
+        n = len(text)
+        if n > 1:
+            gap = 0.0875 * n / (n - 1) * size
+            tw.append(f'tl.fromTo("#{tid}-t .ch",{{x:function(i){{return (i-{(n - 1) / 2})*{gap:.2f};}}}},{{x:0,duration:{8 / FPS:.4f},ease:"power1.out"}},{s});')
+        tw.append(f'tl.set("#{tid}-t",{{filter:"blur(16px)"}},{s});')
+        tw.append(f'tl.set("#{tid}-t",{{filter:"blur(6px)"}},{round(s + 1 / FPS, 4)});')
         tw.append(f'tl.set("#{tid}-t",{{filter:"blur(0px)"}},{round(s + 2 / FPS, 4)});')
+        if i == 0:
+            tw.append(f'tl.fromTo("#{tid}-logo",{{scale:1.25,rotation:-6}},{{scale:1,rotation:0,duration:{8 / FPS:.4f},ease:"power1.out"}},{s});')
+        if shine:
+            tw.append(f'tl.set("#{tid}-t .shine",{{opacity:0}},{s});')
+            tw.append(f'tl.set("#{tid}-t .shine",{{opacity:1}},{round(s + 6 / FPS, 4)});')
+            tw.append(f'tl.fromTo("#{tid}-t .shine",{{backgroundPosition:"81% 0"}},{{backgroundPosition:"16% 0",duration:{6 / FPS:.4f},ease:"none",immediateRender:false}},{round(s + 6 / FPS, 4)});')
+            tw.append(f'tl.set("#{tid}-t .shine",{{opacity:0}},{round(s + 12 / FPS, 4)});')   # the band must not stay on the word
 
     page = f'''<!doctype html>
 <html lang="en" data-resolution="landscape">
@@ -210,6 +246,16 @@ def main():
         color: {INK}; line-height: 0.9; white-space: nowrap; }}
       .ttl .cap {{ position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; font-family: Inter, sans-serif;
         font-size: 30px; font-weight: 600; color: rgba(20,0,10,0.75); }}
+      .ttl .t .w {{ position: relative; display: inline-block; }}
+      .ttl .t .ch {{ display: inline-block; }}
+      .ttl .t .shine {{ position: absolute; left: 0; top: -0.15em; right: 0; padding-top: 0.15em; padding-bottom: 0.1em; color: transparent;
+        background-image: linear-gradient(100deg, rgba(235,225,228,0) 45.5%, rgba(235,225,228,0.85) 50%, rgba(235,225,228,0) 54.5%);
+        background-size: 260% 100%; background-repeat: no-repeat; background-position: 130% 0;
+        -webkit-background-clip: text; background-clip: text; white-space: nowrap; }}
+      .ttl .t.open {{ display: flex; align-items: center; justify-content: center; gap: 50px; }}
+      .ttl .t.open img {{ height: 300px; }}
+      .typed {{ position: absolute; left: 0; right: 0; top: 505px; text-align: center; font-family: Inter, sans-serif; font-weight: 600; font-size: 44px; color: {INK}; }}
+      .typed .tc {{ opacity: 0; }}
       .ttl .hand {{ position: absolute; left: 0; right: 0; bottom: 30px; text-align: center; font-family: Inter, sans-serif;
         font-size: 34px; font-weight: 700; color: {INK}; }}
     </style>
