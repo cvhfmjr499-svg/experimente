@@ -168,7 +168,7 @@ def main():
                 last = bts[-1] if bts else s
                 tw.append(f'tl.fromTo("#{mid}",{{scale:{stair[min(len(bts), len(stair) - 1)]}}},{{scale:9,duration:{e - last - 1 / FPS:.4f},ease:"power2.in"}},{last});')
                 els.append(f'      <div id="{mid}-k" class="clip" data-start="{round(e - 1 / FPS, 4)}" data-duration="{round(1 / FPS, 4)}" data-track-index="6" style="z-index:7;background:#000"></div>')
-            elif src not in ("intro", "outro", "dive") and not src.startswith("sword"):   # dive: one continuous rise and approach, no punch-ins
+            elif src not in ("intro", "outro") and not src.startswith("sword"):
                 # whole and small on the first beat, hard punch-in on the next (reference weapon grammar)
                 tw.append(f'tl.set("#{mid}",{{scale:1}},{s});')
                 for j, b in enumerate(bts):
@@ -195,9 +195,11 @@ def main():
 
     pspans = [sp for m, sp in zip(MEDIA, spans(MEDIA)) if m[1] == "person"]
     for i, ((_, text, cap), (s, e)) in enumerate(zip(TITLES, spans(TITLES))):
+        e = min([e] + [a for a, b in pspans if s < a < e])
         d = round(e - s, 4)
         tid = f"t{i:02d}"
-        onp = any(a <= s < b for a, b in pspans)   # person on the left: title centred in the free right half
+        onp = any(a <= s < b for a, b in pspans)
+        cy = 270 if text in ("GHOST SHARK", "ROBOT SUBMARINE") else 540   # reference: weapon name above the object   # person on the left: title centred in the free right half
         size = 200 if len(text) <= 12 else int(200 * 12 / len(text) * 1.05)
         if onp:
             size = min(size, int(1000 / (len(text) * 0.42)))
@@ -216,12 +218,12 @@ def main():
         shine = d >= 0.8
         sh = f'<span class="shine" aria-hidden="true" data-layout-allow-occlusion>{esc(text)}</span>' if shine else ""
         word = f'<span class="w"><span class="ink">{chars}</span>{sh}</span>'
-        capdiv = (f'<div class="cap" style="top:{540 + int(size * 0.45) + 18}px{";left:900px" if onp else ""}">{esc(cap)}</div>' if cap else "")
+        capdiv = (f'<div class="cap" style="top:{cy + int(size * 0.45) + 18}px{";left:900px" if onp else ""}">{esc(cap)}</div>' if cap else "")
         if i == 0:
-            inner = (f'<img id="{tid}-logo" class="logo" src="assets/logos/anduril_mark_white.png" alt="" />'
-                     f'<div class="t" id="{tid}-t" style="font-size:{size}px">{word}</div><div class="hand" style="top:{540 + int(size * 0.45) + 18}px">ck</div>')
+            inner = (f'<img id="{tid}-logo" class="logo" src="assets/logos/anduril_mark.png" alt="" />'
+                     f'<div class="t" id="{tid}-t" style="font-size:{size}px">{word}</div><div class="hand" id="{tid}-h" style="top:{540 + int(size * 0.45) + 18}px"><span class="ch">c</span><span class="ch">k</span></div>')
         else:
-            inner = f'<div class="t" id="{tid}-t" style="font-size:{size}px{';left:900px' if onp else ''}">{word}</div>{capdiv}'
+            inner = f'<div class="t" id="{tid}-t" style="font-size:{size}px;top:{cy}px{';left:900px' if onp else ''}">{word}</div>{capdiv}'
         els.append(f'      <div id="{tid}" class="clip ttl" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:5">{inner}</div>')
         # Palantir word entrance (measured): letters spread 1.20x on frame 1 and track in over 8 frames (power1.out),
         # blur 16 px -> 6 px -> sharp from frame 3; a soft light band crosses the word in frames 7-12
@@ -233,8 +235,11 @@ def main():
         tw.append(f'tl.set("#{tid}-t",{{filter:"blur(6px)"}},{round(s + 1 / FPS, 4)});')
         tw.append(f'tl.set("#{tid}-t",{{filter:"blur(0px)"}},{round(s + 2 / FPS, 4)});')
         if i == 0:
-            tw.append(f'tl.fromTo("#{tid}-logo",{{scale:1.3,opacity:0}},{{scale:1,opacity:1,duration:{8 / FPS:.4f},ease:"power1.out"}},{s});')
-        org = "1410px 50%" if onp else "50% 50%"
+            tw.append(f'tl.fromTo("#{tid}-h .ch",{{x:function(i){{return (i-0.5)*{0.175 * 44:.2f};}}}},{{x:0,duration:{8 / FPS:.4f},ease:"power1.out"}},{s});')
+            for k, bl in enumerate((8, 3, 0)):
+                tw.append(f'tl.set("#{tid}-h",{{filter:"blur({bl}px)"}},{round(s + k / FPS, 4)});')
+            tw.append(f'tl.fromTo("#{tid}-logo",{{scale:1.3,opacity:0}},{{scale:1,opacity:0.38,duration:{8 / FPS:.4f},ease:"power1.out"}},{s});')
+        org = f"{'1410px' if onp else '50%'} {cy}px"
         tw.append(f'tl.set("#{tid}",{{scale:1,transformOrigin:"{org}"}},{s});')
         for j, b in enumerate(beats_in(s + 0.01, e)):
             tw.append(f'tl.set("#{tid}",{{scale:{TPUNCH if punch.get(b, j % 2 == 0) else 1}}},{b});')
@@ -263,15 +268,15 @@ def main():
       .ttl .t {{ position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font-family: "Bebas Neue", sans-serif;
         color: {INK}; line-height: 0.9; white-space: nowrap; }}
       .ttl .cap {{ position: absolute; left: 0; right: 0; text-align: center; font-family: Inter, sans-serif;
-        font-size: 36px; font-weight: 700; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.45); }}
+        font-size: 36px; font-weight: 700; color: {INK}; text-shadow: 0 0 14px rgba(255,70,80,0.55); }}
       .ttl .t .w {{ position: relative; display: inline-block; }}
-      .ttl .t .ch {{ display: inline-block; }}
+      .ttl .t .ch, .ttl .hand .ch {{ display: inline-block; }}
       .ttl .t .shine {{ position: absolute; left: 0; top: -0.15em; right: 0; padding-top: 0.15em; padding-bottom: 0.1em; color: transparent;
         background-image: linear-gradient(100deg, rgba(235,225,228,0) 45.5%, rgba(235,225,228,0.85) 50%, rgba(235,225,228,0) 54.5%);
         background-size: 260% 100%; background-repeat: no-repeat; background-position: 130% 0;
         -webkit-background-clip: text; background-clip: text; white-space: nowrap; }}
       .ttl .logo {{ position: absolute; left: 50%; top: 50%; height: 760px; margin: -380px 0 0 -408px;
-        filter: drop-shadow(0 0 40px rgba(255,255,255,0.75)) drop-shadow(0 0 90px rgba(255,200,205,0.6)); }}
+        opacity: 0.38; }}
       .typed {{ position: absolute; left: 0; right: 0; top: 505px; text-align: center; font-family: Inter, sans-serif; font-weight: 600; font-size: 44px; color: {INK}; }}
       .typed .tc {{ opacity: 0; }}
       .ttl .hand {{ position: absolute; left: 0; right: 0; text-align: center; font-family: Inter, sans-serif;
