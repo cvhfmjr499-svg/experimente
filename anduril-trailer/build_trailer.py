@@ -216,7 +216,7 @@ def main():
         if i == 0:
             inner = f'<div class="t open" id="{tid}-t" style="font-size:{size}px"><img id="{tid}-logo" src="assets/logos/anduril_mark.png" alt="" />{word}</div><div class="hand">ck</div>'
         else:
-            inner = f'<div class="t" id="{tid}-t" style="font-size:{size}px{';left:900px' if onp else ''}{';color:#fff' if text == 'THE SWORD' else ''}">{word}</div>{capdiv}'
+            inner = f'<div class="t" id="{tid}-t" style="font-size:{size}px{';left:900px' if onp else ''}">{word}</div>{capdiv}'
         els.append(f'      <div id="{tid}" class="clip ttl" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:5">{inner}</div>')
         # Palantir word entrance (measured): letters spread 1.20x on frame 1 and track in over 8 frames (power1.out),
         # blur 16 px -> 6 px -> sharp from frame 3; a soft light band crosses the word in frames 7-12
