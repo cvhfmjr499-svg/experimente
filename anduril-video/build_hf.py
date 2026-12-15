@@ -134,6 +134,8 @@ for i, (s0, kind, text, caption, who) in enumerate(SCENES):
     photo = None
     if kind in ("pnum", "vnum"):   # the 5th field names the photo / clips, not a person
         photo, who = who, None
+    if i == 0 and kind != "open":   # user: the channel name "ck" belongs on the first shot
+        clips.append(f'''      <div id="{sid}-hd" class="clip" data-start="{s}" data-duration="{dur}" data-track-index="4" style="z-index:8"><div class="openhandle" style="top:800px">{esc("".join(CHANNEL))}</div></div>''')
 
     # ---- cold open: dark close-up, the person's name small in red (reference: first second)
     if kind == "closeup":

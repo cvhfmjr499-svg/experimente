@@ -1,7 +1,7 @@
 # Anduril v3 (user: viewers left at 0:01 on text-only openers -> picture or person on every early beat), ~51 s: same grammar as Palantir / OpenAI, plus footage behind the words (vnum: clips "a+b", cut on beats).
 CHANNEL = ("c", "k"); HANDLE = "@ck"
 SCENES = [
-    (0.00, "behind", "ANDURIL", "", "luckey"),
+    (0.00, "vnum", "ANDURIL", "", "jet"),
     (1.12, "pnum", "THE LORD\nOF THE RINGS", "", "elf"),
     (3.26, "vnum", "BROKEN", "", "blast"),
     (4.56, "pnum", "FORGED\nAGAIN", "", "forge"),
