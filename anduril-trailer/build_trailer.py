@@ -47,7 +47,7 @@ MEDIA = [
 ]
 # titles: (word time, text, small grey line)
 TITLES = [
-    (0.00, "ANDURIL", ""),
+    (0.00, "ANDURIL", ""),   # spoken word; on screen the 3D logo (mark + wordmark) is the title
     (1.10, "NO PILOTS", ""),
     (2.36, "NO MERCY", ""),
     (3.60, "JUST MACHINES", ""),
@@ -173,14 +173,18 @@ def main():
                 tw.append(f'tl.set("#{mid}-c",{{opacity:{1 if j % 2 == 0 else 0}}},{b});')
     json.dump(durs3d, open("hf_3d_durations.json", "w"), indent=1)
 
+    pspans = [sp for m, sp in zip(MEDIA, spans(MEDIA)) if m[1] == "person"]
     for i, ((_, text, cap), (s, e)) in enumerate(zip(TITLES, spans(TITLES))):
         d = round(e - s, 4)
         tid = f"t{i:02d}"
+        onp = any(a <= s < b for a, b in pspans)   # person on the left: title centred in the free right half
         size = 200 if len(text) <= 12 else int(200 * 12 / len(text) * 1.05)
+        if onp:
+            size = min(size, int(1000 / (len(text) * 0.42)))
         capdiv = f'<div class="cap">{esc(cap)}</div>' if cap else ""
         hand = '<div class="hand">ck</div>' if i == 0 else ('<div class="hand">@ck</div>' if i == len(TITLES) - 1 else "")
         els.append(f'      <div id="{tid}" class="clip ttl" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:5">'
-                   f'<div class="t" id="{tid}-t" style="font-size:{size}px">{esc(text)}</div>{capdiv}{hand}</div>')
+                   f'<div class="t" id="{tid}-t"{' hidden' if i == 0 else ''} style="font-size:{size}px{';left:900px' if onp else ''}">{esc(text)}</div>{capdiv}{hand}</div>')
         # blurred on the first frame, sharp after two (reference: 42-83 ms), then still
         tw.append(f'tl.set("#{tid}-t",{{filter:"blur(10px)"}},{s});')
         tw.append(f'tl.set("#{tid}-t",{{filter:"blur(3px)"}},{round(s + 1 / FPS, 4)});')
@@ -202,7 +206,7 @@ def main():
       .ph {{ overflow: hidden; }}
       .ph img {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }}
       .ph img.cut {{ transform: scale(1.08); transform-origin: 40% 30%; }}
-      .ttl .t {{ position: absolute; left: 0; right: 0; top: 30px; text-align: center; font-family: "Bebas Neue", sans-serif;
+      .ttl .t {{ position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font-family: "Bebas Neue", sans-serif;
         color: {INK}; line-height: 0.9; white-space: nowrap; }}
       .ttl .cap {{ position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; font-family: Inter, sans-serif;
         font-size: 30px; font-weight: 600; color: rgba(20,0,10,0.75); }}
