@@ -16,6 +16,7 @@ VOICE = 59.40
 END = math.floor(61.0 * FPS) / FPS
 INK = "#14000a"
 PUNCH = 1.5
+TPUNCH = 1.15
 FLASH = [6.5417, 8.2083]
 
 # media: (word time, kind, source). kinds: 3d (pre-rendered clip), jet, video, img, person
@@ -33,7 +34,7 @@ MEDIA = [
     (7.375, "3d", "sword_forge"),
     (9.24, "person", "luckey"),
     (17.00, "person", "luckey_b"),
-    (18.98, "3d", "altius"),
+    (18.98, "video", "launch"),
     (20.62, "video", "fury"),
     (24.76, "video", "vtol"),
     (25.76, "video", "rocket"),
@@ -144,6 +145,7 @@ def main():
     os.makedirs("hf/assets/clips", exist_ok=True)
     els, tw = [], []
     durs3d = {}
+    punch = {}
     for i, ((_, kind, src), (s, e)) in enumerate(zip(MEDIA, spans(MEDIA))):
         d = round(e - s, 4)
         mid = f"m{i:02d}"
@@ -171,6 +173,7 @@ def main():
                 tw.append(f'tl.set("#{mid}",{{scale:1}},{s});')
                 for j, b in enumerate(bts):
                     tw.append(f'tl.set("#{mid}",{{scale:{PUNCH if (j % 2 == 0) else 1}}},{b});')
+                    punch[b] = j % 2 == 0
                 tw.append(f'tl.fromTo("#{mid}-w",{{scale:1}},{{scale:1.05,duration:{d},ease:"none"}},{s});')
         elif kind == "img":
             els.append(f'      <div id="{mid}" class="clip ph" data-start="{s}" data-duration="{d}" data-track-index="0" style="z-index:1">'
@@ -178,6 +181,7 @@ def main():
             tw.append(f'tl.set("#{mid}-i",{{scale:1}},{s});')
             for j, b in enumerate(bts):
                 tw.append(f'tl.set("#{mid}-i",{{scale:{PUNCH if (j % 2 == 0) else 1}}},{b});')
+                punch[b] = j % 2 == 0
         elif kind == "person":
             # flips every beat: background (darker) <-> cut out on plain red (brighter, a touch closer)
             els.append(f'      <div id="{mid}" class="clip ph" data-start="{s}" data-duration="{d}" data-track-index="0" style="z-index:1">'
@@ -199,7 +203,7 @@ def main():
             size = min(size, int(1000 / (len(text) * 0.42)))
         if text == "@TYPE":   # earlier Anduril video: the handle is typed letter by letter on the red stage
             chars = "".join(f'<span class="tc" id="{tid}-c{j}">{esc(c)}</span>' for j, c in enumerate("@ck"))
-            els.append(f'      <div id="{tid}" class="clip" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:5"><div class="typed">{chars}</div></div>')
+            els.append(f'      <div id="{tid}" class="clip" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:9;background:#000"><div class="typed" style="color:#d3002a">{chars}</div></div>')
             for j in range(3):
                 tw.append(f'tl.set("#{tid}-c{j}",{{opacity:1}},{round(s + 0.12 + j * 0.125, 4)});')
             continue
@@ -212,9 +216,10 @@ def main():
         shine = d >= 0.8
         sh = f'<span class="shine" aria-hidden="true" data-layout-allow-occlusion>{esc(text)}</span>' if shine else ""
         word = f'<span class="w"><span class="ink">{chars}</span>{sh}</span>'
-        capdiv = f'<div class="cap">{esc(cap)}</div>' if cap else ""
+        capdiv = (f'<div class="cap" style="top:{540 + int(size * 0.45) + 18}px{";left:900px" if onp else ""}">{esc(cap)}</div>' if cap else "")
         if i == 0:
-            inner = f'<div class="t open" id="{tid}-t" style="font-size:{size}px"><img id="{tid}-logo" src="assets/logos/anduril_mark.png" alt="" />{word}</div><div class="hand">ck</div>'
+            inner = (f'<img id="{tid}-logo" class="logo" src="assets/logos/anduril_mark_white.png" alt="" />'
+                     f'<div class="t" id="{tid}-t" style="font-size:{size}px">{word}</div><div class="hand" style="top:{540 + int(size * 0.45) + 18}px">ck</div>')
         else:
             inner = f'<div class="t" id="{tid}-t" style="font-size:{size}px{';left:900px' if onp else ''}">{word}</div>{capdiv}'
         els.append(f'      <div id="{tid}" class="clip ttl" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:5">{inner}</div>')
@@ -228,7 +233,11 @@ def main():
         tw.append(f'tl.set("#{tid}-t",{{filter:"blur(6px)"}},{round(s + 1 / FPS, 4)});')
         tw.append(f'tl.set("#{tid}-t",{{filter:"blur(0px)"}},{round(s + 2 / FPS, 4)});')
         if i == 0:
-            tw.append(f'tl.fromTo("#{tid}-logo",{{scale:1.25,rotation:-6}},{{scale:1,rotation:0,duration:{8 / FPS:.4f},ease:"power1.out"}},{s});')
+            tw.append(f'tl.fromTo("#{tid}-logo",{{scale:1.3,opacity:0}},{{scale:1,opacity:1,duration:{8 / FPS:.4f},ease:"power1.out"}},{s});')
+        org = "1410px 50%" if onp else "50% 50%"
+        tw.append(f'tl.set("#{tid}",{{scale:1,transformOrigin:"{org}"}},{s});')
+        for j, b in enumerate(beats_in(s + 0.01, e)):
+            tw.append(f'tl.set("#{tid}",{{scale:{TPUNCH if punch.get(b, j % 2 == 0) else 1}}},{b});')
         if shine:
             tw.append(f'tl.set("#{tid}-t .shine",{{opacity:0}},{s});')
             tw.append(f'tl.set("#{tid}-t .shine",{{opacity:1}},{round(s + 6 / FPS, 4)});')
@@ -253,20 +262,20 @@ def main():
       .ph img.cut {{ transform: scale(1.08); transform-origin: 40% 30%; }}
       .ttl .t {{ position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font-family: "Bebas Neue", sans-serif;
         color: {INK}; line-height: 0.9; white-space: nowrap; }}
-      .ttl .cap {{ position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; font-family: Inter, sans-serif;
-        font-size: 30px; font-weight: 600; color: rgba(20,0,10,0.75); }}
+      .ttl .cap {{ position: absolute; left: 0; right: 0; text-align: center; font-family: Inter, sans-serif;
+        font-size: 36px; font-weight: 700; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.45); }}
       .ttl .t .w {{ position: relative; display: inline-block; }}
       .ttl .t .ch {{ display: inline-block; }}
       .ttl .t .shine {{ position: absolute; left: 0; top: -0.15em; right: 0; padding-top: 0.15em; padding-bottom: 0.1em; color: transparent;
         background-image: linear-gradient(100deg, rgba(235,225,228,0) 45.5%, rgba(235,225,228,0.85) 50%, rgba(235,225,228,0) 54.5%);
         background-size: 260% 100%; background-repeat: no-repeat; background-position: 130% 0;
         -webkit-background-clip: text; background-clip: text; white-space: nowrap; }}
-      .ttl .t.open {{ display: flex; align-items: center; justify-content: center; gap: 50px; }}
-      .ttl .t.open img {{ height: 300px; }}
+      .ttl .logo {{ position: absolute; left: 50%; top: 50%; height: 760px; margin: -380px 0 0 -408px;
+        filter: drop-shadow(0 0 40px rgba(255,255,255,0.75)) drop-shadow(0 0 90px rgba(255,200,205,0.6)); }}
       .typed {{ position: absolute; left: 0; right: 0; top: 505px; text-align: center; font-family: Inter, sans-serif; font-weight: 600; font-size: 44px; color: {INK}; }}
       .typed .tc {{ opacity: 0; }}
-      .ttl .hand {{ position: absolute; left: 0; right: 0; bottom: 30px; text-align: center; font-family: Inter, sans-serif;
-        font-size: 34px; font-weight: 700; color: {INK}; }}
+      .ttl .hand {{ position: absolute; left: 0; right: 0; text-align: center; font-family: Inter, sans-serif;
+        font-size: 44px; font-weight: 800; color: {INK}; }}
     </style>
   </head>
   <body>
