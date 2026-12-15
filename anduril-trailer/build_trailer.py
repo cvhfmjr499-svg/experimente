@@ -16,6 +16,7 @@ VOICE = 59.40
 END = math.floor(61.0 * FPS) / FPS
 INK = "#14000a"
 PUNCH = 1.5
+FLASH = [6.5417, 8.2083]
 
 # media: (word time, kind, source). kinds: 3d (pre-rendered clip), jet, video, img, person
 MEDIA = [
@@ -23,7 +24,13 @@ MEDIA = [
     (1.10, "video", "fury"),
     (2.36, "video", "jet"),
     (3.60, "video", "vtol"),
-    (5.18, "3d", "sword"),
+    # the sword, one new shot per beat (reference grammar): whole, hilt close-up, along the blade,
+    # it breaks (white flash), the halves fly back together glowing like hot metal and it rises upright
+    (5.2917, "3d", "sword_wide"),
+    (5.7083, "3d", "sword_hilt"),
+    (6.125, "3d", "sword_track"),
+    (6.5417, "3d", "sword_break"),
+    (7.375, "3d", "sword_forge"),
     (9.24, "person", "luckey"),
     (17.00, "person", "luckey_b"),
     (18.98, "3d", "altius"),
@@ -159,7 +166,7 @@ def main():
                 last = bts[-1] if bts else s
                 tw.append(f'tl.fromTo("#{mid}",{{scale:{stair[min(len(bts), len(stair) - 1)]}}},{{scale:9,duration:{e - last - 1 / FPS:.4f},ease:"power2.in"}},{last});')
                 els.append(f'      <div id="{mid}-k" class="clip" data-start="{round(e - 1 / FPS, 4)}" data-duration="{round(1 / FPS, 4)}" data-track-index="6" style="z-index:7;background:#000"></div>')
-            elif src not in ("intro", "outro", "dive"):   # dive: one continuous rise and approach, no punch-ins
+            elif src not in ("intro", "outro", "dive") and not src.startswith("sword"):   # dive: one continuous rise and approach, no punch-ins
                 # whole and small on the first beat, hard punch-in on the next (reference weapon grammar)
                 tw.append(f'tl.set("#{mid}",{{scale:1}},{s});')
                 for j, b in enumerate(bts):
@@ -178,6 +185,8 @@ def main():
             tw.append(f'tl.set("#{mid}-c",{{opacity:0}},{s});')
             for j, b in enumerate(bts):
                 tw.append(f'tl.set("#{mid}-c",{{opacity:{1 if j % 2 == 0 else 0}}},{b});')
+    for t in FLASH:   # one white frame: the blade snaps / the halves meet
+        els.append(f'      <div class="clip" id="fl{int(t * 1000)}" data-start="{t}" data-duration="{round(1 / FPS, 4)}" data-track-index="6" style="z-index:7;background:#fff"></div>')
     json.dump(durs3d, open("hf_3d_durations.json", "w"), indent=1)
 
     pspans = [sp for m, sp in zip(MEDIA, spans(MEDIA)) if m[1] == "person"]
@@ -207,7 +216,7 @@ def main():
         if i == 0:
             inner = f'<div class="t open" id="{tid}-t" style="font-size:{size}px"><img id="{tid}-logo" src="assets/logos/anduril_mark.png" alt="" />{word}</div><div class="hand">ck</div>'
         else:
-            inner = f'<div class="t" id="{tid}-t" style="font-size:{size}px{';left:900px' if onp else ''}">{word}</div>{capdiv}'
+            inner = f'<div class="t" id="{tid}-t" style="font-size:{size}px{';left:900px' if onp else ''}{';color:#fff' if text == 'THE SWORD' else ''}">{word}</div>{capdiv}'
         els.append(f'      <div id="{tid}" class="clip ttl" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:5">{inner}</div>')
         # Palantir word entrance (measured): letters spread 1.20x on frame 1 and track in over 8 frames (power1.out),
         # blur 16 px -> 6 px -> sharp from frame 3; a soft light band crosses the word in frames 7-12
