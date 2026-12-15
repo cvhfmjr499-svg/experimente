@@ -1,0 +1,10 @@
+*.glb
+*.mp3
+*.mp4
+*.obj
+*.wav
+.*.hf-transaction-*/
+__pycache__/
+clips/
+hf/assets/clips/
+work-*/

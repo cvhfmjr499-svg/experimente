@@ -1,0 +1,234 @@
+"""Anduril trailer (~61 s): the motion grammar measured in the t4ctix 'Top 5 militaries' reference.
+
+Measured in the reference (24 fps): one cut or jump per beat (417 ms at 143.5 BPM; our music is 145 BPM = 414 ms).
+- weapons: first beat whole and small, next beat a hard punch-in (~1.5-2x), title stays put; small grey line under it
+- people: every beat flips between 'with background' (darker) and 'cut out on plain red' (brighter, slightly larger)
+- titles: top centre, first frame blurred, sharp after 1-2 frames, then dead still; no slides
+- opener and ending: jets fly around the big title
+
+Run: python3 build_trailer.py   then   cd hf && npx hyperframes render --fps 24
+"""
+import html, json, math, os, subprocess
+
+FPS = 24
+BEAT_P, BEAT_0 = 60 / 145.0, 0.3388      # Matryoshka II, measured earlier with librosa
+VOICE = 59.40
+END = math.floor(61.0 * FPS) / FPS
+INK = "#14000a"
+PUNCH = 1.5
+
+# media: (word time, kind, source). kinds: 3d (pre-rendered clip), jet, video, img, person
+MEDIA = [
+    (0.00, "3d", "intro"),
+    (1.10, "jet", "fury"),
+    (5.18, "3d", "sword"),
+    (9.24, "person", "luckey"),
+    (17.00, "person", "luckey_b"),
+    (18.98, "3d", "altius"),
+    (20.62, "video", "fury"),
+    (24.76, "video", "vtol"),
+    (25.76, "video", "rocket"),
+    (26.76, "video", "missile"),
+    (27.74, "video", "vtol"),
+    (29.16, "3d", "dive"),
+    (32.10, "img", "army_hi.jpg"),
+    (35.08, "video", "tower"),
+    (38.26, "video", "globe"),
+    (40.72, "video", "map"),
+    (41.74, "person", "luckey"),
+    (44.22, "person", "luckey_b"),
+    (46.56, "video", "launch"),
+    (49.80, "img", "uk_hi.jpg"),
+    (50.70, "video", "apache"),
+    (53.26, "person", "karp"),
+    (54.80, "video", "blast"),
+    (55.72, "video", "jet"),
+    (58.12, "3d", "outro"),
+]
+# titles: (word time, text, small grey line)
+TITLES = [
+    (0.00, "ANDURIL", ""),
+    (1.10, "NO PILOTS", ""),
+    (2.36, "NO MERCY", ""),
+    (3.60, "JUST MACHINES", ""),
+    (5.18, "THE SWORD", ""),
+    (6.58, "BROKEN", ""),
+    (7.58, "FORGED AGAIN", ""),
+    (9.88, "SILICON VALLEY", ""),
+    (10.78, "THREW AWAY", ""),
+    (12.06, "PALMER LUCKEY", "founder of Anduril"),
+    (13.42, "OCULUS", ""),
+    (14.68, "FACEBOOK", ""),
+    (15.24, "$2 BILLION", ""),
+    (17.00, "PUSHED OUT", ""),
+    (18.98, "SOMETHING ELSE", ""),
+    (20.62, "FURY", "AI fighter jet"),
+    (23.50, "NO PILOT", "AI fighter jet"),
+    (24.76, "ROADRUNNER", "reusable interceptor"),
+    (25.76, "LAUNCHES", ""),
+    (26.76, "HUNTS", ""),
+    (27.74, "COMES BACK", ""),
+    (29.16, "GHOST SHARK", "shown: Anduril Dive-LD"),
+    (30.30, "ROBOT SUBMARINE", "shown: Anduril Dive-LD"),
+    (32.10, "BOLT", "backpack drone"),
+    (35.08, "SENTRY", "autonomous tower"),
+    (36.16, "NEVER SLEEPS", ""),
+    (38.26, "ONE BRAIN", ""),
+    (40.72, "LATTICE", "AI software"),
+    (41.74, "$60 BILLION", "valuation"),
+    (44.22, "$90 BILLION", "reportedly"),
+    (46.56, "U.S. ARMY", ""),
+    (47.80, "$1.8 BILLION", "up to"),
+    (49.80, "BRITAIN", ""),
+    (50.70, "APACHE", "drones fly alongside"),
+    (53.26, "PALANTIR SEES", ""),
+    (54.80, "ANDURIL STRIKES", ""),
+    (55.72, "THE FUTURE OF WAR", ""),
+    (58.12, "IS ALREADY FLYING", ""),
+]
+
+
+def snap(t):
+    """Nearest beat; the opener stays at 0."""
+    if t == 0:
+        return 0.0
+    k = round((t - BEAT_0) / BEAT_P)
+    return round(math.floor((BEAT_0 + k * BEAT_P) * FPS + 0.5) / FPS, 4)
+
+
+def beats_in(s, e):
+    k = math.ceil((s - BEAT_0) / BEAT_P - 1e-6)
+    out = []
+    while BEAT_0 + k * BEAT_P < e - 0.05:
+        out.append(round(math.floor((BEAT_0 + k * BEAT_P) * FPS + 0.5) / FPS, 4))
+        k += 1
+    return out
+
+
+def spans(items):
+    st = [snap(x[0]) for x in items]
+    return [(st[i], (st[i + 1] if i + 1 < len(st) else END)) for i in range(len(items))]
+
+
+def fit_clip(name, dur):
+    """Footage exactly as long as its slot; short shots are slowed with interpolated frames (no freezing)."""
+    src, out = f"clips/{name}.mp4", f"{name}_{int(round(dur * 1000))}.mp4"
+    path = f"hf/assets/clips/{out}"
+    if not os.path.exists(path):
+        n = int(subprocess.check_output(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0",
+                                         "-show_entries", "stream=nb_read_frames", "-of", "csv=p=0", src]).strip())
+        k = max(1.0, dur / (n / FPS))
+        vf = f"setpts={k:.4f}*PTS" + (",minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:vsbmc=1" if k > 1 else "")
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", src, "-vf", vf, "-t", f"{dur + 0.1:.3f}",
+                        "-r", "24", "-an", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", path], check=True)
+    return out
+
+
+def esc(s):
+    return html.escape(s)
+
+
+def main():
+    os.makedirs("hf/assets/clips", exist_ok=True)
+    els, tw = [], []
+    durs3d = {}
+    for i, ((_, kind, src), (s, e)) in enumerate(zip(MEDIA, spans(MEDIA))):
+        d = round(e - s, 4)
+        mid = f"m{i:02d}"
+        bts = [b for b in beats_in(s + 0.01, e)]
+        if kind in ("3d", "video", "jet"):
+            if kind == "3d":
+                durs3d[src] = d
+                f = f"3d_{src}.mp4"
+            else:
+                f = fit_clip(src, d)
+            els.append(f'      <div class="vwrap" id="{mid}-w" style="z-index:1"><video id="{mid}" class="clip" src="assets/clips/{f}" '
+                       f'data-start="{s}" data-duration="{d}" data-track-index="0" muted playsinline></video></div>')
+            if kind == "jet":   # flies at the viewer: one step bigger on every beat, the last beat rushes into the lens
+                stair = [1.0, 1.12, 1.26, 1.42, 1.62, 1.88, 2.2, 2.6, 3.1, 3.7, 4.4]
+                tw.append(f'tl.set("#{mid}",{{scale:1,transformOrigin:"50% 55%"}},{s});')
+                for j, b in enumerate(bts[:-1]):
+                    tw.append(f'tl.set("#{mid}",{{scale:{stair[min(j + 1, len(stair) - 1)]}}},{b});')
+                last = bts[-1] if bts else s
+                tw.append(f'tl.fromTo("#{mid}",{{scale:{stair[min(len(bts), len(stair) - 1)]}}},{{scale:9,duration:{e - last - 1 / FPS:.4f},ease:"power2.in"}},{last});')
+                els.append(f'      <div id="{mid}-k" class="clip" data-start="{round(e - 1 / FPS, 4)}" data-duration="{round(1 / FPS, 4)}" data-track-index="6" style="z-index:7;background:#000"></div>')
+            elif src not in ("intro", "outro"):
+                # whole and small on the first beat, hard punch-in on the next (reference weapon grammar)
+                tw.append(f'tl.set("#{mid}",{{scale:1}},{s});')
+                for j, b in enumerate(bts):
+                    tw.append(f'tl.set("#{mid}",{{scale:{PUNCH if (j % 2 == 0) else 1}}},{b});')
+                tw.append(f'tl.fromTo("#{mid}-w",{{scale:1}},{{scale:1.05,duration:{d},ease:"none"}},{s});')
+        elif kind == "img":
+            els.append(f'      <div id="{mid}" class="clip ph" data-start="{s}" data-duration="{d}" data-track-index="0" style="z-index:1">'
+                       f'<img id="{mid}-i" src="assets/broll/{src}" alt="" /></div>')
+            tw.append(f'tl.set("#{mid}-i",{{scale:1}},{s});')
+            for j, b in enumerate(bts):
+                tw.append(f'tl.set("#{mid}-i",{{scale:{PUNCH if (j % 2 == 0) else 1}}},{b});')
+        elif kind == "person":
+            # flips every beat: background (darker) <-> cut out on plain red (brighter, a touch closer)
+            els.append(f'      <div id="{mid}" class="clip ph" data-start="{s}" data-duration="{d}" data-track-index="0" style="z-index:1">'
+                       f'<img src="assets/people/{src}_bg.jpg" alt="" /><img id="{mid}-c" class="cut" src="assets/people/{src}_cut.jpg" alt="" /></div>')
+            tw.append(f'tl.set("#{mid}-c",{{opacity:0}},{s});')
+            for j, b in enumerate(bts):
+                tw.append(f'tl.set("#{mid}-c",{{opacity:{1 if j % 2 == 0 else 0}}},{b});')
+    json.dump(durs3d, open("hf_3d_durations.json", "w"), indent=1)
+
+    for i, ((_, text, cap), (s, e)) in enumerate(zip(TITLES, spans(TITLES))):
+        d = round(e - s, 4)
+        tid = f"t{i:02d}"
+        size = 200 if len(text) <= 12 else int(200 * 12 / len(text) * 1.05)
+        capdiv = f'<div class="cap">{esc(cap)}</div>' if cap else ""
+        hand = '<div class="hand">ck</div>' if i == 0 else ('<div class="hand">@ck</div>' if i == len(TITLES) - 1 else "")
+        els.append(f'      <div id="{tid}" class="clip ttl" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:5">'
+                   f'<div class="t" id="{tid}-t" style="font-size:{size}px">{esc(text)}</div>{capdiv}{hand}</div>')
+        # blurred on the first frame, sharp after two (reference: 42-83 ms), then still
+        tw.append(f'tl.set("#{tid}-t",{{filter:"blur(10px)"}},{s});')
+        tw.append(f'tl.set("#{tid}-t",{{filter:"blur(3px)"}},{round(s + 1 / FPS, 4)});')
+        tw.append(f'tl.set("#{tid}-t",{{filter:"blur(0px)"}},{round(s + 2 / FPS, 4)});')
+
+    page = f'''<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {{ font-family: "Bebas Neue"; src: url("assets/fonts/BebasNeue.ttf"); }}
+      * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+      html, body {{ width: 1920px; height: 1080px; overflow: hidden; background: #e0001b; }}
+      .clip {{ position: absolute; inset: 0; }}
+      .vwrap {{ position: absolute; inset: 0; overflow: hidden; }}
+      .vwrap video {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }}
+      .ph {{ overflow: hidden; }}
+      .ph img {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }}
+      .ph img.cut {{ transform: scale(1.08); transform-origin: 40% 30%; }}
+      .ttl .t {{ position: absolute; left: 0; right: 0; top: 30px; text-align: center; font-family: "Bebas Neue", sans-serif;
+        color: {INK}; line-height: 0.9; white-space: nowrap; }}
+      .ttl .cap {{ position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; font-family: Inter, sans-serif;
+        font-size: 30px; font-weight: 600; color: rgba(20,0,10,0.75); }}
+      .ttl .hand {{ position: absolute; left: 0; right: 0; bottom: 30px; text-align: center; font-family: Inter, sans-serif;
+        font-size: 34px; font-weight: 700; color: {INK}; }}
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{END}" data-width="1920" data-height="1080" data-fps="24">
+{chr(10).join(els)}
+      <audio id="voice" src="voice_lola.mp3" data-start="0" data-duration="{VOICE}" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {{}};
+      const tl = gsap.timeline({{ paused: true }});
+      {(chr(10) + "      ").join(tw)}
+      tl.set({{}}, {{}}, {END});
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
+'''
+    open("hf/index.html", "w").write(page)
+    print(len(els), "elements,", len(tw), "tweens, end", END)
+    print("3d durations:", durs3d)
+
+
+if __name__ == "__main__":
+    main()
