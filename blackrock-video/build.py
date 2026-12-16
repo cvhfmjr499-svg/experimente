@@ -1,4 +1,4 @@
-"""BlackRock video (~27.6 s), same grammar as the Anduril trailer: the motion grammar measured in the t4ctix 'Top 5 militaries' reference.
+"""BlackRock video (~52 s), same grammar as the Anduril trailer: the motion grammar measured in the t4ctix 'Top 5 militaries' reference.
 
 Measured in the reference (24 fps): one cut or jump per beat (417 ms at 143.5 BPM; our music is 145 BPM = 414 ms).
 - weapons: first beat whole and small, next beat a hard punch-in (~1.5-2x), title stays put; small grey line under it
@@ -12,8 +12,8 @@ import html, json, math, os, subprocess
 
 FPS = 24
 BEAT_P, BEAT_0 = 60 / 145.0, 0.3388      # Matryoshka II, measured earlier with librosa
-VOICE = 25.81
-END = math.floor(27.6 * FPS) / FPS
+VOICE = 50.05
+END = math.floor(52.0 * FPS) / FPS
 INK = "#14000a"
 PUNCH = 1.5
 TPUNCH = 1.15
@@ -22,46 +22,68 @@ FLASH = []
 # media: (word time, kind, source). kinds: 3d (pre-rendered clip), jet, video, img, person
 MEDIA = [
     (0.00, "none", ""),        # opener: the name on the red stage, ck under it
-    (1.06, "img", "wallst_hi.jpg"),
-    (3.52, "img", "nyse_hi.jpg"),
-    (5.30, "person", "fink"),
-    (7.18, "person", "fink2"),
-    (10.32, "img", "hq_hi.jpg"),
-    (14.84, "img", "apple_hi.jpg"),
-    (15.46, "img", "ms_hi.jpg"),
-    (16.36, "img", "amazon_hi.jpg"),
-    (17.06, "img", "earth_hi.jpg"),
-    (21.68, "img", "whitehouse_hi.jpg"),
-    (22.60, "img", "fed_hi.jpg"),
-    (23.40, "person", "fink"),
-    (25.90, "none", ""),       # ending: @ck typed on black
+    (1.02, "img", "wallst_hi.jpg"),
+    (3.88, "img", "nyse_hi.jpg"),
+    (5.68, "person", "fink"),
+    (7.38, "person", "fink2"),
+    (10.88, "person", "fink"),
+    (13.62, "img", "servers_hi.jpg"),
+    (17.02, "img", "tradingfloor_hi.jpg"),
+    (20.98, "img", "wallst_hi.jpg"),
+    (23.66, "img", "hq_hi.jpg"),
+    (28.50, "img", "apple_hi.jpg"),
+    (29.24, "img", "ms_hi.jpg"),
+    (30.12, "img", "amazon_hi.jpg"),
+    (30.94, "img", "earth_hi.jpg"),
+    (33.28, "img", "lehman_hi.jpg"),
+    (36.14, "img", "fed_hi.jpg"),
+    (38.86, "img", "covid_hi.jpg"),
+    (41.48, "person", "fink2"),
+    (43.32, "img", "earth_hi.jpg"),
+    (45.72, "img", "whitehouse_hi.jpg"),
+    (46.56, "img", "wallst_hi.jpg"),
+    (47.36, "person", "fink"),
+    (50.30, "none", ""),       # ending: @ck typed on black
 ]
 # titles: (word time, text, small line under it)
 TITLES = [
     (0.00, "BLACKROCK", ""),
-    (1.22, "THE LARGEST", "money manager"),
-    (2.36, "IN HISTORY", ""),
-    (3.52, "FOUNDED", ""),
-    (4.12, "1988", ""),
-    (5.30, "LARRY FINK", "founder & CEO"),
-    (7.18, "$100 MILLION", "lost at First Boston, 1986"),
-    (8.88, "ONE BAD BET", ""),
-    (10.32, "TODAY", ""),
-    (11.32, "$15.5 TRILLION", "assets under management"),
-    (13.88, "OWNS A PIECE", ""),
-    (14.84, "@NONE", ""),   # the logo is the title
-    (15.46, "@NONE", ""),   # the logo is the title
-    (16.36, "@NONE", ""),   # the logo is the title
-    (17.06, "ALMOST EVERY", "big company you know"),
-    (19.66, "WHO REALLY", ""),
-    (20.44, "RUNS THE WORLD?", ""),
-    (21.68, "PRESIDENTS?", ""),
-    (22.60, "BANKS?", ""),
-    (23.68, "OR THE MAN", ""),
-    (24.08, "WHO OWNS", ""),
-    (24.86, "ALL OF THEM?", ""),
-    (25.90, "@TYPE", ""),
-    (26.80, "@END", ""),
+    (1.20, "THE LARGEST", "money manager"),
+    (2.74, "IN HISTORY", ""),
+    (3.88, "FOUNDED", ""),
+    (4.56, "1988", ""),
+    (5.68, "LARRY FINK", "founder & CEO"),
+    (7.64, "$100 MILLION", "lost at First Boston, 1986"),
+    (9.44, "ONE BAD BET", ""),
+    (11.04, "NEVER AGAIN", ""),
+    (14.26, "A MACHINE", ""),
+    (15.50, "EVERY RISK", ""),
+    (17.02, "ALADDIN", "BlackRock's risk system"),
+    (19.54, "TRILLIONS", "tracked by Aladdin"),
+    (20.98, "BANKS", ""),
+    (21.68, "PENSION FUNDS", ""),
+    (22.66, "RIVALS", ""),
+    (23.66, "TODAY", ""),
+    (24.76, "$15.5 TRILLION", "assets under management"),
+    (27.56, "OWNS A PIECE", ""),
+    (28.50, "@NONE", ""),   # the logos are the titles
+    (30.94, "ALMOST EVERY", "big company you know"),
+    (33.52, "2008", ""),
+    (34.64, "BANKS COLLAPSE", ""),
+    (36.14, "FEDERAL RESERVE", ""),
+    (37.28, "CALLS BLACKROCK", ""),
+    (39.02, "2020", ""),
+    (40.02, "WORLD SHUTS DOWN", ""),
+    (41.48, "CALLED AGAIN", ""),
+    (43.58, "WHO REALLY", ""),
+    (44.44, "RUNS THE WORLD?", ""),
+    (45.72, "PRESIDENTS?", ""),
+    (46.56, "BANKS?", ""),
+    (47.76, "OR THE MAN", ""),
+    (48.26, "WHO OWNS", ""),
+    (49.08, "ALL OF THEM?", ""),
+    (50.30, "@TYPE", ""),
+    (51.20, "@END", ""),
 ]
 
 

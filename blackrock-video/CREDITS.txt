@@ -11,3 +11,6 @@ Images (Wikimedia Commons):
 
 Facts: $15.5T AUM at Sep 30, 2026 (BlackRock 10-Q Q3 2026); founded 1988 by eight partners incl. Larry Fink (BlackRock history page);
 ~$100M loss at First Boston in 1986 (Wikipedia, Euromoney, Moneywise).
+v2 images (Wikimedia Commons): "Lehman Brothers Times Square by David Shankbone.jpg"; "MCO covid19 Penang Malaysia (49687038551).jpg";
+"Deutsche-boerse-parkett-ffm008.jpg"; servers.jpg = "Wikimedia Foundation Servers-8055 35.jpg" (Victor Grigas, CC BY-SA 3.0).
+Facts v2: Fed hired BlackRock 2008 (Bear Stearns/AIG assets) and 2020 (bond-buying programs) (Bloomberg, Federal Reserve); Aladdin sold to other firms since ~1999 (BlackRock history page).
