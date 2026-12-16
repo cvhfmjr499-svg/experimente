@@ -1,0 +1,797 @@
+{
+ "meta": {
+  "width": 1024,
+  "height": 576,
+  "fps": 30,
+  "frames": 964,
+  "duration_s": 32.158,
+  "audio": true,
+  "background": "#0D0D0D",
+  "note": "Ab F844 (28,13 s) TikTok-eigener Abspann (Logo + Suchleiste) bis F963; TikTok-Wasserzeichen unten rechts ab ca. F145. Beides fügt TikTok beim Speichern selbst hinzu -> nicht nachgebaut."
+ },
+ "audio": {
+  "bpm": 117.45,
+  "beat_interval_frames": 15.33,
+  "beat_grid_frames": [
+   3,
+   18,
+   33,
+   49,
+   64,
+   79,
+   95,
+   110,
+   125,
+   141,
+   156,
+   171,
+   187,
+   202,
+   217,
+   233,
+   248,
+   263,
+   279,
+   294,
+   309,
+   325,
+   340,
+   355,
+   371,
+   386,
+   401,
+   417,
+   432,
+   447,
+   463,
+   478,
+   493,
+   509,
+   524,
+   539,
+   554,
+   570,
+   585,
+   600,
+   616,
+   631,
+   646,
+   662,
+   677,
+   692,
+   708,
+   723,
+   738,
+   754,
+   769,
+   784,
+   800,
+   815,
+   830,
+   846,
+   861,
+   876,
+   892,
+   907,
+   922,
+   938,
+   953
+  ],
+  "drops": [
+   {
+    "t": 10.507,
+    "frame": 315,
+    "energy_ratio": 1.94
+   }
+  ],
+  "music_ends_frame": 871,
+  "speech": "nicht transkribiert; im Bild keine Untertitel/Texte"
+ },
+ "segments": [
+  {
+   "id": 1,
+   "start_frame": 6,
+   "end_frame": 85,
+   "start_t": 0.2,
+   "end_t": 2.867,
+   "content": "Blonde Frau, Hollywood-Look, Perlenkette, Kopf leicht geneigt, Brustbild mittig [Beschreibung aus Kontaktbogen]",
+   "shot": "Querformat 16:9, Schwarzweiß, Porträt vor dunklem Hintergrund, leicht animiert (Kopf/Lächeln/Blinzeln = Inhalt)",
+   "you_need": "S/W-Porträt (Bild oder kurzer animierter Clip, mind. 2.7 s), Querformat 16:9, dunkler Hintergrund",
+   "transition_in": {
+    "type": "Einblendung aus Dunkelgrau #0D0D0D",
+    "first_visible": 6,
+    "full_at": 23,
+    "frames": 18,
+    "alpha_curve": [
+     0.035,
+     0.068,
+     0.14,
+     0.28,
+     0.395,
+     0.534,
+     0.585,
+     0.63,
+     0.693,
+     0.735,
+     0.781,
+     0.821,
+     0.86,
+     0.901,
+     0.934,
+     0.961,
+     0.986,
+     1
+    ]
+   },
+   "transition_out": {
+    "type": "Ausblendung zu #0D0D0D",
+    "start": 57,
+    "last_visible": 85,
+    "frames": 29,
+    "alpha_curve": [
+     1,
+     1,
+     0.999,
+     0.996,
+     0.982,
+     0.964,
+     0.942,
+     0.916,
+     0.89,
+     0.864,
+     0.834,
+     0.807,
+     0.768,
+     0.727,
+     0.677,
+     0.618,
+     0.555,
+     0.481,
+     0.418,
+     0.354,
+     0.3,
+     0.243,
+     0.169,
+     0.123,
+     0.094,
+     0.073,
+     0.047,
+     0.024,
+     0.014
+    ]
+   },
+   "hold": {
+    "from": 23,
+    "to": 57,
+    "frames": 35
+   },
+   "motion": {
+    "zoom_pct": 0,
+    "pan_px": [
+     0,
+     0
+    ],
+    "source": "Keine Kamera-/Edit-Bewegung erkennbar; gemessene Bewegung ist Inhalt (animiertes Porträt) [aus Kontaktbogen]"
+   },
+   "color": {
+    "look": "Schwarzweiß",
+    "plateau_luma": 89.7
+   },
+   "on_beat": "Einblendung beginnt +3 Frames neben Beat (F3)"
+  },
+  {
+   "id": 2,
+   "start_frame": 114,
+   "end_frame": 192,
+   "start_t": 3.8,
+   "end_t": 6.433,
+   "content": "Dunkelhaarige Frau, Blick nach links oben, lange Wellen, Schultern frei [Beschreibung aus Kontaktbogen]",
+   "shot": "Querformat 16:9, Schwarzweiß, Porträt vor dunklem Hintergrund, leicht animiert (Kopf/Lächeln/Blinzeln = Inhalt)",
+   "you_need": "S/W-Porträt (Bild oder kurzer animierter Clip, mind. 2.6 s), Querformat 16:9, dunkler Hintergrund",
+   "transition_in": {
+    "type": "Einblendung aus Dunkelgrau #0D0D0D",
+    "first_visible": 114,
+    "full_at": 131,
+    "frames": 18,
+    "alpha_curve": [
+     0.023,
+     0.041,
+     0.075,
+     0.113,
+     0.163,
+     0.249,
+     0.333,
+     0.401,
+     0.482,
+     0.552,
+     0.66,
+     0.746,
+     0.809,
+     0.85,
+     0.895,
+     0.944,
+     0.979,
+     1
+    ]
+   },
+   "transition_out": {
+    "type": "Ausblendung zu #0D0D0D",
+    "start": 172,
+    "last_visible": 192,
+    "frames": 21,
+    "alpha_curve": [
+     1,
+     0.997,
+     0.993,
+     0.979,
+     0.949,
+     0.916,
+     0.873,
+     0.817,
+     0.771,
+     0.716,
+     0.635,
+     0.545,
+     0.439,
+     0.35,
+     0.284,
+     0.221,
+     0.155,
+     0.094,
+     0.062,
+     0.031,
+     0.021
+    ]
+   },
+   "hold": {
+    "from": 131,
+    "to": 172,
+    "frames": 42
+   },
+   "motion": {
+    "zoom_pct": 0,
+    "pan_px": [
+     0,
+     0
+    ],
+    "source": "Keine Kamera-/Edit-Bewegung erkennbar; gemessene Bewegung ist Inhalt (animiertes Porträt) [aus Kontaktbogen]"
+   },
+   "color": {
+    "look": "Schwarzweiß",
+    "plateau_luma": 42.0
+   },
+   "on_beat": "Einblendung beginnt +4 Frames neben Beat (F110)"
+  },
+  {
+   "id": 3,
+   "start_frame": 217,
+   "end_frame": 296,
+   "start_t": 7.233,
+   "end_t": 9.9,
+   "content": "Dunkelhaarige Frau, Kopf nach hinten geneigt, Augen halb zu, Halskette [Beschreibung aus Kontaktbogen]",
+   "shot": "Querformat 16:9, Schwarzweiß, Porträt vor dunklem Hintergrund, leicht animiert (Kopf/Lächeln/Blinzeln = Inhalt)",
+   "you_need": "S/W-Porträt (Bild oder kurzer animierter Clip, mind. 2.7 s), Querformat 16:9, dunkler Hintergrund",
+   "transition_in": {
+    "type": "Einblendung aus Dunkelgrau #0D0D0D",
+    "first_visible": 217,
+    "full_at": 240,
+    "frames": 24,
+    "alpha_curve": [
+     0.034,
+     0.067,
+     0.125,
+     0.165,
+     0.209,
+     0.26,
+     0.308,
+     0.365,
+     0.41,
+     0.459,
+     0.504,
+     0.546,
+     0.598,
+     0.641,
+     0.677,
+     0.714,
+     0.747,
+     0.8,
+     0.835,
+     0.873,
+     0.903,
+     0.94,
+     0.974,
+     1
+    ]
+   },
+   "transition_out": {
+    "type": "Ausblendung zu #0D0D0D",
+    "start": 272,
+    "last_visible": 296,
+    "frames": 25,
+    "alpha_curve": [
+     1,
+     0.997,
+     0.995,
+     0.985,
+     0.957,
+     0.92,
+     0.884,
+     0.836,
+     0.795,
+     0.75,
+     0.709,
+     0.661,
+     0.606,
+     0.556,
+     0.51,
+     0.46,
+     0.415,
+     0.349,
+     0.302,
+     0.253,
+     0.204,
+     0.153,
+     0.098,
+     0.047,
+     0.015
+    ]
+   },
+   "hold": {
+    "from": 240,
+    "to": 272,
+    "frames": 33
+   },
+   "motion": {
+    "zoom_pct": 0,
+    "pan_px": [
+     0,
+     0
+    ],
+    "source": "Keine Kamera-/Edit-Bewegung erkennbar; gemessene Bewegung ist Inhalt (animiertes Porträt) [aus Kontaktbogen]"
+   },
+   "color": {
+    "look": "Schwarzweiß",
+    "plateau_luma": 47.0
+   },
+   "on_beat": "Einblendung beginnt +0 Frames neben Beat (F217)"
+  },
+  {
+   "id": 4,
+   "start_frame": 320,
+   "end_frame": 405,
+   "start_t": 10.667,
+   "end_t": 13.533,
+   "content": "Dunkelhaarige Frau, lächelt in die Kamera, Kinn auf der Hand [Beschreibung aus Kontaktbogen]",
+   "shot": "Querformat 16:9, Schwarzweiß, Porträt vor dunklem Hintergrund, leicht animiert (Kopf/Lächeln/Blinzeln = Inhalt)",
+   "you_need": "S/W-Porträt (Bild oder kurzer animierter Clip, mind. 2.9 s), Querformat 16:9, dunkler Hintergrund",
+   "transition_in": {
+    "type": "Einblendung aus Dunkelgrau #0D0D0D",
+    "first_visible": 320,
+    "full_at": 340,
+    "frames": 21,
+    "alpha_curve": [
+     0.042,
+     0.081,
+     0.126,
+     0.173,
+     0.248,
+     0.299,
+     0.347,
+     0.395,
+     0.444,
+     0.513,
+     0.568,
+     0.618,
+     0.661,
+     0.705,
+     0.756,
+     0.804,
+     0.841,
+     0.881,
+     0.915,
+     0.969,
+     1
+    ]
+   },
+   "transition_out": {
+    "type": "Ausblendung zu #0D0D0D",
+    "start": 381,
+    "last_visible": 405,
+    "frames": 25,
+    "alpha_curve": [
+     1,
+     0.989,
+     0.985,
+     0.973,
+     0.955,
+     0.921,
+     0.886,
+     0.844,
+     0.797,
+     0.75,
+     0.707,
+     0.665,
+     0.611,
+     0.563,
+     0.52,
+     0.477,
+     0.42,
+     0.38,
+     0.325,
+     0.278,
+     0.223,
+     0.182,
+     0.136,
+     0.077,
+     0.041
+    ]
+   },
+   "hold": {
+    "from": 340,
+    "to": 381,
+    "frames": 42
+   },
+   "motion": {
+    "zoom_pct": 0,
+    "pan_px": [
+     0,
+     0
+    ],
+    "source": "Keine Kamera-/Edit-Bewegung erkennbar; gemessene Bewegung ist Inhalt (animiertes Porträt) [aus Kontaktbogen]"
+   },
+   "color": {
+    "look": "Schwarzweiß",
+    "plateau_luma": 48.7
+   },
+   "on_beat": "Einblendung beginnt -5 Frames neben Beat (F325)"
+  },
+  {
+   "id": 5,
+   "start_frame": 432,
+   "end_frame": 515,
+   "start_t": 14.4,
+   "end_t": 17.2,
+   "content": "Dunkelhaarige Frau, Mittelscheitel, Blick seitlich, Gesicht im rechten Bilddrittel [Beschreibung aus Kontaktbogen]",
+   "shot": "Querformat 16:9, Schwarzweiß, Porträt vor dunklem Hintergrund, leicht animiert (Kopf/Lächeln/Blinzeln = Inhalt)",
+   "you_need": "S/W-Porträt (Bild oder kurzer animierter Clip, mind. 2.8 s), Querformat 16:9, dunkler Hintergrund",
+   "transition_in": {
+    "type": "Einblendung aus Dunkelgrau #0D0D0D",
+    "first_visible": 432,
+    "full_at": 445,
+    "frames": 14,
+    "alpha_curve": [
+     0.024,
+     0.058,
+     0.128,
+     0.189,
+     0.27,
+     0.36,
+     0.457,
+     0.574,
+     0.665,
+     0.766,
+     0.853,
+     0.917,
+     0.966,
+     1
+    ]
+   },
+   "transition_out": {
+    "type": "Ausblendung zu #0D0D0D",
+    "start": 496,
+    "last_visible": 515,
+    "frames": 20,
+    "alpha_curve": [
+     1,
+     1,
+     0.997,
+     0.991,
+     0.963,
+     0.936,
+     0.894,
+     0.818,
+     0.689,
+     0.602,
+     0.507,
+     0.419,
+     0.336,
+     0.23,
+     0.184,
+     0.13,
+     0.085,
+     0.045,
+     0.017,
+     0.013
+    ]
+   },
+   "hold": {
+    "from": 445,
+    "to": 496,
+    "frames": 52
+   },
+   "motion": {
+    "zoom_pct": 0,
+    "pan_px": [
+     0,
+     0
+    ],
+    "source": "Keine Kamera-/Edit-Bewegung erkennbar; gemessene Bewegung ist Inhalt (animiertes Porträt) [aus Kontaktbogen]"
+   },
+   "color": {
+    "look": "Schwarzweiß",
+    "plateau_luma": 44.6
+   },
+   "on_beat": "Einblendung beginnt +0 Frames neben Beat (F432)"
+  },
+  {
+   "id": 6,
+   "start_frame": 544,
+   "end_frame": 628,
+   "start_t": 18.133,
+   "end_t": 20.967,
+   "content": "Dunkelhaarige Frau, Haare zurück, Blick nach links, Gesicht oben mittig [Beschreibung aus Kontaktbogen]",
+   "shot": "Querformat 16:9, Schwarzweiß, Porträt vor dunklem Hintergrund, leicht animiert (Kopf/Lächeln/Blinzeln = Inhalt)",
+   "you_need": "S/W-Porträt (Bild oder kurzer animierter Clip, mind. 2.8 s), Querformat 16:9, dunkler Hintergrund",
+   "transition_in": {
+    "type": "Einblendung aus Dunkelgrau #0D0D0D",
+    "first_visible": 544,
+    "full_at": 564,
+    "frames": 21,
+    "alpha_curve": [
+     0.021,
+     0.032,
+     0.057,
+     0.083,
+     0.115,
+     0.174,
+     0.217,
+     0.265,
+     0.315,
+     0.378,
+     0.454,
+     0.518,
+     0.577,
+     0.643,
+     0.708,
+     0.788,
+     0.849,
+     0.904,
+     0.948,
+     0.975,
+     1
+    ]
+   },
+   "transition_out": {
+    "type": "Ausblendung zu #0D0D0D",
+    "start": 605,
+    "last_visible": 628,
+    "frames": 24,
+    "alpha_curve": [
+     1,
+     0.996,
+     0.99,
+     0.973,
+     0.947,
+     0.913,
+     0.866,
+     0.815,
+     0.753,
+     0.671,
+     0.606,
+     0.541,
+     0.48,
+     0.417,
+     0.345,
+     0.284,
+     0.238,
+     0.194,
+     0.147,
+     0.095,
+     0.069,
+     0.048,
+     0.032,
+     0.023
+    ]
+   },
+   "hold": {
+    "from": 564,
+    "to": 605,
+    "frames": 42
+   },
+   "motion": {
+    "zoom_pct": 0,
+    "pan_px": [
+     0,
+     0
+    ],
+    "source": "Keine Kamera-/Edit-Bewegung erkennbar; gemessene Bewegung ist Inhalt (animiertes Porträt) [aus Kontaktbogen]"
+   },
+   "color": {
+    "look": "Schwarzweiß",
+    "plateau_luma": 47.4
+   },
+   "on_beat": "Einblendung beginnt +5 Frames neben Beat (F539)"
+  },
+  {
+   "id": 7,
+   "start_frame": 665,
+   "end_frame": 745,
+   "start_t": 22.167,
+   "end_t": 24.867,
+   "content": "Dunkelhaarige Frau, lange Haare, lächelt breit, leicht von unten [Beschreibung aus Kontaktbogen]",
+   "shot": "Querformat 16:9, Schwarzweiß, Porträt vor dunklem Hintergrund, leicht animiert (Kopf/Lächeln/Blinzeln = Inhalt)",
+   "you_need": "S/W-Porträt (Bild oder kurzer animierter Clip, mind. 2.7 s), Querformat 16:9, dunkler Hintergrund",
+   "transition_in": {
+    "type": "Einblendung aus Dunkelgrau #0D0D0D",
+    "first_visible": 665,
+    "full_at": 684,
+    "frames": 20,
+    "alpha_curve": [
+     0.025,
+     0.043,
+     0.065,
+     0.09,
+     0.137,
+     0.177,
+     0.219,
+     0.264,
+     0.312,
+     0.392,
+     0.446,
+     0.511,
+     0.572,
+     0.636,
+     0.719,
+     0.786,
+     0.846,
+     0.906,
+     0.96,
+     1
+    ]
+   },
+   "transition_out": {
+    "type": "Ausblendung zu #0D0D0D",
+    "start": 720,
+    "last_visible": 745,
+    "frames": 26,
+    "alpha_curve": [
+     1,
+     0.99,
+     0.986,
+     0.977,
+     0.952,
+     0.923,
+     0.888,
+     0.824,
+     0.767,
+     0.668,
+     0.612,
+     0.553,
+     0.498,
+     0.433,
+     0.361,
+     0.312,
+     0.264,
+     0.213,
+     0.17,
+     0.118,
+     0.091,
+     0.067,
+     0.048,
+     0.032,
+     0.017,
+     0.014
+    ]
+   },
+   "hold": {
+    "from": 684,
+    "to": 720,
+    "frames": 37
+   },
+   "motion": {
+    "zoom_pct": 0,
+    "pan_px": [
+     0,
+     0
+    ],
+    "source": "Keine Kamera-/Edit-Bewegung erkennbar; gemessene Bewegung ist Inhalt (animiertes Porträt) [aus Kontaktbogen]"
+   },
+   "color": {
+    "look": "Schwarzweiß",
+    "plateau_luma": 44.5
+   },
+   "on_beat": "Einblendung beginnt +3 Frames neben Beat (F662)"
+  },
+  {
+   "id": 8,
+   "start_frame": 773,
+   "end_frame": 843,
+   "start_t": 25.767,
+   "end_t": 28.133,
+   "content": "Frau mit glatten Haaren und Pony, Arme vorne auf dem Tisch, Armreif, Blick in Kamera [Beschreibung aus Kontaktbogen]",
+   "shot": "Querformat 16:9, Schwarzweiß, Porträt vor dunklem Hintergrund, leicht animiert (Kopf/Lächeln/Blinzeln = Inhalt)",
+   "you_need": "S/W-Porträt (Bild oder kurzer animierter Clip, mind. 2.2 s), Querformat 16:9, dunkler Hintergrund",
+   "transition_in": {
+    "type": "Einblendung aus Dunkelgrau #0D0D0D",
+    "first_visible": 773,
+    "full_at": 790,
+    "frames": 18,
+    "alpha_curve": [
+     0.014,
+     0.047,
+     0.077,
+     0.116,
+     0.167,
+     0.228,
+     0.325,
+     0.403,
+     0.476,
+     0.552,
+     0.624,
+     0.737,
+     0.808,
+     0.872,
+     0.931,
+     0.954,
+     0.978,
+     1
+    ]
+   },
+   "transition_out": {
+    "type": "Ausblendung zu reinem Schwarz #000000 (endet F843)",
+    "start": 820,
+    "last_visible": 839,
+    "frames": 20,
+    "alpha_curve": [
+     1,
+     1,
+     1,
+     0.998,
+     0.984,
+     0.97,
+     0.957,
+     0.937,
+     0.925,
+     0.831,
+     0.745,
+     0.65,
+     0.562,
+     0.474,
+     0.378,
+     0.296,
+     0.227,
+     0.148,
+     0.086,
+     0.026
+    ]
+   },
+   "hold": {
+    "from": 790,
+    "to": 820,
+    "frames": 31
+   },
+   "motion": {
+    "zoom_pct": 0,
+    "pan_px": [
+     0,
+     0
+    ],
+    "source": "Keine Kamera-/Edit-Bewegung erkennbar; gemessene Bewegung ist Inhalt (animiertes Porträt) [aus Kontaktbogen]"
+   },
+   "color": {
+    "look": "Schwarzweiß",
+    "plateau_luma": 77.0
+   },
+   "on_beat": "Einblendung beginnt +4 Frames neben Beat (F769)"
+  }
+ ],
+ "gaps": "Zwischen den Bildern nur Dunkelgrau #0D0D0D (Luma 12,8), keine Inhalte",
+ "texts": [],
+ "overlays": [],
+ "uncertain": [
+  "Bildbeschreibungen nur aus Kontaktbogen",
+  "Ob die Porträts Fotos mit KI-Animation oder Videos sind [unsicher]; Bewegung = Inhalt",
+  "Blendenkurve aus Helligkeit berechnet; da sich der Inhalt leicht bewegt, kann sie um ca. 1 Frame abweichen",
+  "Letzte Ausblendung auf reines Schwarz (F840-843) gehört evtl. schon zum TikTok-Export [unsicher]"
+ ]
+}
