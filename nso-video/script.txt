@@ -1,14 +1,14 @@
-NSO Group.
-An Israeli company that sells one product: Pegasus.
-It can break into a phone... without a single click.
-Your messages. Your camera. Your microphone. Your location.
-All of it, sent to someone else.
-They say they only sell to governments, to fight terror and crime.
-But in 2021, a leak of over fifty thousand phone numbers showed who might be on the list.
-Journalists. Activists. Lawyers. Even presidents.
-Pegasus was found on the phone of Jamal Khashoggi's fiancée, days after he was murdered.
-The United States put NSO on a blacklist.
+[confident] NSO Group.
+[slowly] An Israeli company that sells one product... [whispers] Pegasus.
+[mischievously] It can break into a phone... without a single click. [chuckles]
+[cold] Your messages. Your camera. Your microphone. Your location.
+[whispers] All of it... sent to someone else.
+[sarcastic] They say they only sell to governments... to fight terror and crime. [laughs]
+[serious] But in 2021, a leak of over fifty thousand phone numbers showed who might be on the list.
+[slowly] Journalists. Activists. Lawyers. [pause] Even presidents.
+[cold] Pegasus was found on the phone of Jamal Khashoggi's fiancée, days after he was murdered.
+[confident] The United States put NSO on a blacklist.
 WhatsApp took them to court, and a jury ordered them to pay one hundred sixty-seven million dollars.
-And yet... Pegasus is still out there.
-Somewhere, a phone is lighting up.
-And its owner has no idea.
+[chuckles] And yet... [menacing] Pegasus is still out there.
+[whispers] Somewhere, a phone is lighting up.
+[slowly] And its owner... has no idea. [laughs softly]
