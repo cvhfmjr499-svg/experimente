@@ -5,13 +5,13 @@
   "lint": {
     "ok": true,
     "errorCount": 0,
-    "warningCount": 93,
+    "warningCount": 94,
     "infoCount": 0,
     "findings": [
       {
         "code": "duplicate_media_discovery_risk",
         "severity": "warning",
-        "message": "Detected 5 matching img entries with the same source/start/duration (src=\"assets/broll/servers_hi.jpg\", data-start=\"\", data-duration=\"\").",
+        "message": "Detected 4 matching img entries with the same source/start/duration (src=\"assets/broll/servers_hi.jpg\", data-start=\"\", data-duration=\"\").",
         "selector": "[data-composition-id]",
         "dataAttributes": {},
         "sourceFile": "/home/user/experimente/nso-video/hf/index.html",
@@ -43,7 +43,7 @@
       {
         "code": "duplicate_media_discovery_risk",
         "severity": "warning",
-        "message": "Detected 4 matching img entries with the same source/start/duration (src=\"assets/broll/smartphone_hi.jpg\", data-start=\"\", data-duration=\"\").",
+        "message": "Detected 3 matching img entries with the same source/start/duration (src=\"assets/broll/smartphone_hi.jpg\", data-start=\"\", data-duration=\"\").",
         "selector": "[data-composition-id]",
         "dataAttributes": {},
         "sourceFile": "/home/user/experimente/nso-video/hf/index.html",
@@ -59,7 +59,7 @@
       {
         "code": "duplicate_media_discovery_risk",
         "severity": "warning",
-        "message": "Detected 2 matching img entries with the same source/start/duration (src=\"assets/broll/sms_hi.jpg\", data-start=\"\", data-duration=\"\").",
+        "message": "Detected 2 matching img entries with the same source/start/duration (src=\"assets/broll/cameraphone_hi.jpg\", data-start=\"\", data-duration=\"\").",
         "selector": "[data-composition-id]",
         "dataAttributes": {},
         "sourceFile": "/home/user/experimente/nso-video/hf/index.html",
@@ -105,25 +105,9 @@
         "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
       },
       {
-        "code": "duplicate_media_discovery_risk",
-        "severity": "warning",
-        "message": "Detected 2 matching img entries with the same source/start/duration (src=\"assets/broll/courthouse_hi.jpg\", data-start=\"\", data-duration=\"\").",
-        "selector": "[data-composition-id]",
-        "dataAttributes": {},
-        "sourceFile": "/home/user/experimente/nso-video/hf/index.html",
-        "bbox": {
-          "x": 0,
-          "y": 0,
-          "width": 0,
-          "height": 0
-        },
-        "time": 0,
-        "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
-      },
-      {
         "code": "composition_file_too_large",
         "severity": "warning",
-        "message": "This HTML composition file has 767 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "message": "This HTML composition file has 769 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
         "selector": "[data-composition-id]",
         "dataAttributes": {},
         "sourceFile": "/home/user/experimente/nso-video/hf/index.html",
@@ -139,7 +123,7 @@
       {
         "code": "timeline_track_too_dense",
         "severity": "warning",
-        "message": "This HTML file has 84 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "message": "This HTML file has 86 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
         "selector": "[data-composition-id]",
         "dataAttributes": {},
         "sourceFile": "/home/user/experimente/nso-video/hf/index.html",
@@ -443,7 +427,7 @@
       {
         "code": "nested_structure_needs_subcomposition",
         "severity": "warning",
-        "message": "<div id=\"m19\"> is a timeline element that contains nested <img>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "message": "<div id=\"m19\"> is a timeline element that contains nested <img id=\"m19-i\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
         "selector": "#m19",
         "dataAttributes": {},
         "sourceFile": "/home/user/experimente/nso-video/hf/index.html",
@@ -459,7 +443,7 @@
       {
         "code": "nested_structure_needs_subcomposition",
         "severity": "warning",
-        "message": "<div id=\"m20\"> is a timeline element that contains nested <img id=\"m20-i\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "message": "<div id=\"m20\"> is a timeline element that contains nested <img>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
         "selector": "#m20",
         "dataAttributes": {},
         "sourceFile": "/home/user/experimente/nso-video/hf/index.html",
@@ -475,7 +459,7 @@
       {
         "code": "nested_structure_needs_subcomposition",
         "severity": "warning",
-        "message": "<div id=\"m21\"> is a timeline element that contains nested <img>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "message": "<div id=\"m21\"> is a timeline element that contains nested <img id=\"m21-i\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
         "selector": "#m21",
         "dataAttributes": {},
         "sourceFile": "/home/user/experimente/nso-video/hf/index.html",
@@ -491,7 +475,7 @@
       {
         "code": "nested_structure_needs_subcomposition",
         "severity": "warning",
-        "message": "<div id=\"m22\"> is a timeline element that contains nested <img id=\"m22-i\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "message": "<div id=\"m22\"> is a timeline element that contains nested <img>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
         "selector": "#m22",
         "dataAttributes": {},
         "sourceFile": "/home/user/experimente/nso-video/hf/index.html",
@@ -651,7 +635,39 @@
       {
         "code": "nested_structure_needs_subcomposition",
         "severity": "warning",
-        "message": "<div id=\"t00\"> is a timeline element that contains nested <div id=\"t00-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "message": "<div id=\"m32\"> is a timeline element that contains nested <img id=\"m32-i\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#m32",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/nso-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"m32\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"m33\"> is a timeline element that contains nested <img id=\"m33-i\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#m33",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/nso-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"m33\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t00\"> is a timeline element that contains nested <img>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
         "selector": "#t00",
         "dataAttributes": {},
         "sourceFile": "/home/user/experimente/nso-video/hf/index.html",
@@ -1663,7 +1679,7 @@
         "code": "container_overflow",
         "severity": "info",
         "time": 29.5,
-        "selector": "#m16-i",
+        "selector": "#m17-i",
         "message": "Element extends outside a clipping layout container.",
         "rect": {
           "left": -480,
@@ -1673,7 +1689,7 @@
           "width": 2880,
           "height": 1620
         },
-        "containerSelector": "#m16",
+        "containerSelector": "#m17",
         "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
         "containerRect": {
           "left": 0,
@@ -1690,7 +1706,7 @@
           "bottom": 270
         },
         "dataAttributes": {
-          "data-hf-render-id": "m16-i",
+          "data-hf-render-id": "m17-i",
           "data-hf-authored-opacity": ""
         },
         "sourceFile": "index.html",
@@ -1712,7 +1728,7 @@
         "code": "container_overflow",
         "severity": "info",
         "time": 36.056,
-        "selector": "#m21-c",
+        "selector": "#m22-c",
         "message": "Element extends outside a clipping layout container.",
         "rect": {
           "left": -61.44,
@@ -1722,7 +1738,7 @@
           "width": 2073.6,
           "height": 1166.4
         },
-        "containerSelector": "#m21",
+        "containerSelector": "#m22",
         "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
         "containerRect": {
           "left": 0,
@@ -1739,7 +1755,7 @@
           "bottom": 60.48
         },
         "dataAttributes": {
-          "data-hf-render-id": "m21-c",
+          "data-hf-render-id": "m22-c",
           "data-hf-authored-opacity": ""
         },
         "sourceFile": "index.html",
@@ -1808,7 +1824,7 @@
         "requiredRatio": 3,
         "suggestedColor": "rgb(165,157,161)",
         "large": true,
-        "selector": "div > div:nth-of-type(45) > div > span > span > span:nth-of-type(1)",
+        "selector": "div > div:nth-of-type(47) > div > span > span > span:nth-of-type(1)",
         "dataAttributes": {
           "data-layout-allow-occlusion": ""
         },
@@ -1835,7 +1851,7 @@
         "requiredRatio": 3,
         "suggestedColor": "rgb(169,162,166)",
         "large": true,
-        "selector": "div > div:nth-of-type(45) > div > span > span > span:nth-of-type(2)",
+        "selector": "div > div:nth-of-type(47) > div > span > span > span:nth-of-type(2)",
         "dataAttributes": {
           "data-layout-allow-occlusion": ""
         },
@@ -1862,7 +1878,7 @@
         "requiredRatio": 3,
         "suggestedColor": "rgb(169,162,166)",
         "large": true,
-        "selector": "div > div:nth-of-type(45) > div > span > span > span:nth-of-type(3)",
+        "selector": "div > div:nth-of-type(47) > div > span > span > span:nth-of-type(3)",
         "dataAttributes": {
           "data-layout-allow-occlusion": ""
         },
@@ -1889,7 +1905,7 @@
         "requiredRatio": 3,
         "suggestedColor": "rgb(165,157,161)",
         "large": true,
-        "selector": "div > div:nth-of-type(45) > div > span > span > span:nth-of-type(4)",
+        "selector": "div > div:nth-of-type(47) > div > span > span > span:nth-of-type(4)",
         "dataAttributes": {
           "data-layout-allow-occlusion": ""
         },
@@ -1916,7 +1932,7 @@
         "requiredRatio": 3,
         "suggestedColor": "rgb(161,153,157)",
         "large": true,
-        "selector": "div > div:nth-of-type(70) > div > span > span > span:nth-of-type(1)",
+        "selector": "div > div:nth-of-type(72) > div > span > span > span:nth-of-type(1)",
         "dataAttributes": {
           "data-layout-allow-occlusion": ""
         },
@@ -1943,7 +1959,7 @@
         "requiredRatio": 3,
         "suggestedColor": "rgb(151,142,146)",
         "large": true,
-        "selector": "div > div:nth-of-type(70) > div > span > span > span:nth-of-type(2)",
+        "selector": "div > div:nth-of-type(72) > div > span > span > span:nth-of-type(2)",
         "dataAttributes": {
           "data-layout-allow-occlusion": ""
         },
@@ -1970,7 +1986,7 @@
         "requiredRatio": 3,
         "suggestedColor": "rgb(158,150,154)",
         "large": true,
-        "selector": "div > div:nth-of-type(70) > div > span > span > span:nth-of-type(3)",
+        "selector": "div > div:nth-of-type(72) > div > span > span > span:nth-of-type(3)",
         "dataAttributes": {
           "data-layout-allow-occlusion": ""
         },
@@ -1997,7 +2013,7 @@
         "requiredRatio": 3,
         "suggestedColor": "rgb(160,152,156)",
         "large": true,
-        "selector": "div > div:nth-of-type(70) > div > span > span > span:nth-of-type(4)",
+        "selector": "div > div:nth-of-type(72) > div > span > span > span:nth-of-type(4)",
         "dataAttributes": {
           "data-layout-allow-occlusion": ""
         },
@@ -2024,7 +2040,7 @@
         "requiredRatio": 3,
         "suggestedColor": "rgb(175,168,171)",
         "large": true,
-        "selector": "div > div:nth-of-type(70) > div > span > span > span:nth-of-type(5)",
+        "selector": "div > div:nth-of-type(72) > div > span > span > span:nth-of-type(5)",
         "dataAttributes": {
           "data-layout-allow-occlusion": ""
         },
@@ -2051,7 +2067,7 @@
         "requiredRatio": 3,
         "suggestedColor": "rgb(174,167,170)",
         "large": true,
-        "selector": "div > div:nth-of-type(70) > div > span > span > span:nth-of-type(7)",
+        "selector": "div > div:nth-of-type(72) > div > span > span > span:nth-of-type(7)",
         "dataAttributes": {
           "data-layout-allow-occlusion": ""
         },
@@ -2078,7 +2094,7 @@
         "requiredRatio": 3,
         "suggestedColor": "rgb(177,170,173)",
         "large": true,
-        "selector": "div > div:nth-of-type(70) > div > span > span > span:nth-of-type(8)",
+        "selector": "div > div:nth-of-type(72) > div > span > span > span:nth-of-type(8)",
         "dataAttributes": {
           "data-layout-allow-occlusion": ""
         },
@@ -2105,7 +2121,7 @@
         "requiredRatio": 3,
         "suggestedColor": "rgb(163,155,159)",
         "large": true,
-        "selector": "div > div:nth-of-type(70) > div > span > span > span:nth-of-type(10)",
+        "selector": "div > div:nth-of-type(72) > div > span > span > span:nth-of-type(10)",
         "dataAttributes": {
           "data-layout-allow-occlusion": ""
         },

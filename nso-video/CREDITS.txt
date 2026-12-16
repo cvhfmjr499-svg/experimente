@@ -18,7 +18,12 @@ Images (Wikimedia Commons, red duotone applied):
 - Shure_mikrofon_55S.jpg (symbolic "microphone")
 - GPS_Block_IIIA.jpg (symbolic "location")
 - Phoenix_Heinz_Abel_1.jpg (symbolic "journalists")
-- Demonstration_against_Ahmadinejad_in_Rio.jpg (symbolic "activists"; unrelated protest)
+- 1963_march_on_washington.jpg (symbolic "activists"; historic US civil-rights march)
+- Handyaufnahme_des_Sonnenuntergangs_als_Zeitraffer_20200909_DSC3277.jpg (symbolic "camera" / "phone lights up")
+- PI2G_2F.jpg (police tactical unit; symbolic "fight terror and crime")
+- Waehlscheibe-kurzwahlnummern.jpg (rotary dial; symbolic "phone numbers")
+- CourtGavel.JPG (symbolic "lawyers")
+- Series_2025_USD_100.jpg (US $100 note; "$167 million")
 - servers, earth (Meteosat), White House — reused from the BlackRock project
 - stage.jpg (blurred backdrop for person shots)
 Licences: Commons files, not individually re-verified.
