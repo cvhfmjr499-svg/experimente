@@ -237,7 +237,7 @@ def main():
         word = f'<span class="w"><span class="ink">{chars}</span>{sh}</span>'
         capdiv = (f'<div class="cap" style="top:{cy + int(size * 0.45) + 18}px{";left:900px" if onp else ""}">{esc(cap)}</div>' if cap else "")
         if i == 0:
-            inner = (f''
+            inner = (f'<img class="logo" src="assets/logos/nso_mark.png" alt="" />'
                      f'<div class="t" id="{tid}-t" style="font-size:{size}px">{word}</div><div class="hand" id="{tid}-h" style="top:{540 + int(size * 0.45) + 18}px"><span class="ch">c</span><span class="ch">k</span></div>')
         else:
             inner = f'<div class="t" id="{tid}-t" style="font-size:{size}px;top:{cy}px{';left:900px' if onp else ''}">{word}</div>{capdiv}'
@@ -291,8 +291,7 @@ def main():
         background-image: linear-gradient(100deg, rgba(235,225,228,0) 45.5%, rgba(235,225,228,0.85) 50%, rgba(235,225,228,0) 54.5%);
         background-size: 260% 100%; background-repeat: no-repeat; background-position: 130% 0;
         -webkit-background-clip: text; background-clip: text; white-space: nowrap; }}
-      .ttl .logo {{ position: absolute; left: 50%; top: 50%; height: 760px; margin: -380px 0 0 -408px;
-        opacity: 0.38; }}
+      .ttl .logo {{ position: absolute; left: 330px; top: 244px; width: 1260px; opacity: 0.38; }}
       .typed {{ position: absolute; left: 0; right: 0; top: 505px; text-align: center; font-family: Inter, sans-serif; font-weight: 600; font-size: 44px; color: {INK}; }}
       .typed .tc {{ opacity: 0; }}
       .ttl .hand {{ position: absolute; left: 0; right: 0; text-align: center; font-family: Inter, sans-serif;
