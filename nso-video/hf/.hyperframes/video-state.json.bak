@@ -1,0 +1,265 @@
+{
+  "version": 1,
+  "historyId": "5505e7d2-ba94-4b96-af0f-1039a572c957",
+  "currentRevision": "b196dc11-6fdc-4f92-8897-88dd13d49ec9",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "41f39587f3f57f27b0752585b841600d7536c80ec39fe29d3c5bd2c051fe8d00",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/41/41f39587f3f57f27b0752585b841600d7536c80ec39fe29d3c5bd2c051fe8d00"
+    },
+    "CLAUDE.md": {
+      "hash": "a51de3a9cf393a2a2b9b1912982cca014ca8f01a6e957fdb073ef1c2a9ade812",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/a5/a51de3a9cf393a2a2b9b1912982cca014ca8f01a6e957fdb073ef1c2a9ade812"
+    },
+    "assets/broll/commerce_hi.jpg": {
+      "hash": "e807a0c5fa0ddcc34bf97b28affc59747d591b4bdef1de4453eb5f3b995dc515",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/e8/e807a0c5fa0ddcc34bf97b28affc59747d591b4bdef1de4453eb5f3b995dc515"
+    },
+    "assets/broll/courthouse_hi.jpg": {
+      "hash": "8af0caf357758cc8adf6807efd8c01e86b5486356314683cb018ab8d88f0332f",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/8a/8af0caf357758cc8adf6807efd8c01e86b5486356314683cb018ab8d88f0332f"
+    },
+    "assets/broll/earth_hi.jpg": {
+      "hash": "815383fcd6556096122c0646fc4467028c124bd76644697f8f60f87fb64b8a6a",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/81/815383fcd6556096122c0646fc4467028c124bd76644697f8f60f87fb64b8a6a"
+    },
+    "assets/broll/funeral_hi.jpg": {
+      "hash": "d2a88346e4f96f2c6056c2be96f41444ec562c0e7b46b091addb5a30c0871d10",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/d2/d2a88346e4f96f2c6056c2be96f41444ec562c0e7b46b091addb5a30c0871d10"
+    },
+    "assets/broll/gps_hi.jpg": {
+      "hash": "3526ff8dceeddee381916f5d7be2d08600c1491f918214ed6c1356a0721b192d",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/35/3526ff8dceeddee381916f5d7be2d08600c1491f918214ed6c1356a0721b192d"
+    },
+    "assets/broll/herzliya_hi.jpg": {
+      "hash": "773ae6edaaf55ee997b760185a3829e5335c9c8389a6ce547597ff2c22c4cb15",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/77/773ae6edaaf55ee997b760185a3829e5335c9c8389a6ce547597ff2c22c4cb15"
+    },
+    "assets/broll/journalist_hi.jpg": {
+      "hash": "a96e1bf23a1c41aa5e3da5d2b9405e674dade2c4365eb461e137aac0435e2959",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/a9/a96e1bf23a1c41aa5e3da5d2b9405e674dade2c4365eb461e137aac0435e2959"
+    },
+    "assets/broll/microphone_hi.jpg": {
+      "hash": "5ee18c2db04dd3b276835f3ec28c03032f82daf5502182cb08570deb1bf4e733",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/5e/5ee18c2db04dd3b276835f3ec28c03032f82daf5502182cb08570deb1bf4e733"
+    },
+    "assets/broll/nsologo_hi.jpg": {
+      "hash": "5639f4f781f1918721b455788891abe2da6db823db1a5fd1a6b56c4449994945",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/56/5639f4f781f1918721b455788891abe2da6db823db1a5fd1a6b56c4449994945"
+    },
+    "assets/broll/protest_hi.jpg": {
+      "hash": "aa355a27f8916c4ea0861f08e2b988040a158c8875c5a0628104b1ba159645fc",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/aa/aa355a27f8916c4ea0861f08e2b988040a158c8875c5a0628104b1ba159645fc"
+    },
+    "assets/broll/servers_hi.jpg": {
+      "hash": "6900d69186aa59fe07fbfa10459f17c064541d5a4e065f263d5ec9bdd902798f",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/69/6900d69186aa59fe07fbfa10459f17c064541d5a4e065f263d5ec9bdd902798f"
+    },
+    "assets/broll/smartphone_hi.jpg": {
+      "hash": "836708db0686e7ac2d528f0a06580407f1947d997a1231118875a49e1f1c7136",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/83/836708db0686e7ac2d528f0a06580407f1947d997a1231118875a49e1f1c7136"
+    },
+    "assets/broll/sms_hi.jpg": {
+      "hash": "f2addc86dccea6630374b907f32165ca6b3ab2c6507685b7785da5cff8bf8b47",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/f2/f2addc86dccea6630374b907f32165ca6b3ab2c6507685b7785da5cff8bf8b47"
+    },
+    "assets/broll/walogo_hi.jpg": {
+      "hash": "32be98e49da9612e4e0f2ed7b2ae4b5e4570233b1daef7b353c487eeb6d66dfe",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/32/32be98e49da9612e4e0f2ed7b2ae4b5e4570233b1daef7b353c487eeb6d66dfe"
+    },
+    "assets/broll/whitehouse_hi.jpg": {
+      "hash": "38d9a3c9ef522e4ac78ee08c27d95f304f4044ae7a213067d892f1b1a625baaa",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/38/38d9a3c9ef522e4ac78ee08c27d95f304f4044ae7a213067d892f1b1a625baaa"
+    },
+    "assets/fonts/BebasNeue.ttf": {
+      "hash": "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/08/08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73"
+    },
+    "assets/logos/nso.png": {
+      "hash": "43f78b87403c47ca2e3147341a7968d0c30f0ec9f9002a92b9654c0b356c2a8d",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/43/43f78b87403c47ca2e3147341a7968d0c30f0ec9f9002a92b9654c0b356c2a8d"
+    },
+    "assets/people/khashoggi_bg.jpg": {
+      "hash": "d0e3b5f9715d11c50d27d4d5cf06cc46d85b8cd385f5ead2532a60b7495576cb",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/d0/d0e3b5f9715d11c50d27d4d5cf06cc46d85b8cd385f5ead2532a60b7495576cb"
+    },
+    "assets/people/khashoggi_cu.png": {
+      "hash": "3c021fb5de3f9feefb17520cc84c0ed9d34893379087c3f5b5d605b2d627f3a0",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/3c/3c021fb5de3f9feefb17520cc84c0ed9d34893379087c3f5b5d605b2d627f3a0"
+    },
+    "assets/people/khashoggi_cut.jpg": {
+      "hash": "07193cb657963b1af0f66ef01ce6f548c9a0d09f70ffdcda7389e34f6d558589",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/07/07193cb657963b1af0f66ef01ce6f548c9a0d09f70ffdcda7389e34f6d558589"
+    },
+    "assets/people/khashoggi_dark.png": {
+      "hash": "be23e528b3d8c2838bbac56a95641d50d11e31930b81628fe7d536063de90cb6",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/be/be23e528b3d8c2838bbac56a95641d50d11e31930b81628fe7d536063de90cb6"
+    },
+    "assets/people/khashoggi_lit.png": {
+      "hash": "8ab74ee9fea5d4ebc11e97a4c34b8107aa2274180173d6211043106b36be9f22",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/8a/8ab74ee9fea5d4ebc11e97a4c34b8107aa2274180173d6211043106b36be9f22"
+    },
+    "assets/people/macron_bg.jpg": {
+      "hash": "862566ec3cc370a18f87f4c422b734e6c5abc260d3f4335c3ad4eba5aa9f81c6",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/86/862566ec3cc370a18f87f4c422b734e6c5abc260d3f4335c3ad4eba5aa9f81c6"
+    },
+    "assets/people/macron_cu.png": {
+      "hash": "b4ff0ed7fee9ea85feedd26844f88d6af0a4b2dd2ba978da4aa528123c94e452",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/b4/b4ff0ed7fee9ea85feedd26844f88d6af0a4b2dd2ba978da4aa528123c94e452"
+    },
+    "assets/people/macron_cut.jpg": {
+      "hash": "6040f569e2f7b58f76554f437f0efe276e1d4db130202e7c91be1351f4ce81d5",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/60/6040f569e2f7b58f76554f437f0efe276e1d4db130202e7c91be1351f4ce81d5"
+    },
+    "assets/people/macron_dark.png": {
+      "hash": "5ca47ffd21f799b4d379f88f68d1846766d140412698fb4f04d00ab4c26c25f9",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/5c/5ca47ffd21f799b4d379f88f68d1846766d140412698fb4f04d00ab4c26c25f9"
+    },
+    "assets/people/macron_lit.png": {
+      "hash": "f75a7eae7b4793b593904c972a00f0bcf52fa2d723a6c643c3c6b9e0ca7520a2",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/f7/f75a7eae7b4793b593904c972a00f0bcf52fa2d723a6c643c3c6b9e0ca7520a2"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "5885dd0b934defead96227e1fe52cba80c4b0e0f827f15dd99c93278548dfdce",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/58/5885dd0b934defead96227e1fe52cba80c4b0e0f827f15dd99c93278548dfdce"
+    },
+    "meta.json": {
+      "hash": "d42e9a05c9cc32ca34d816a7fc1052962d9ecaa46ba63c6aa54938b27f25a479",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/d4/d42e9a05c9cc32ca34d816a7fc1052962d9ecaa46ba63c6aa54938b27f25a479"
+    },
+    "package.json": {
+      "hash": "3964221c62861861ea0c714c32b9b370daedcb5078397462b571b006c9a3a190",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/39/3964221c62861861ea0c714c32b9b370daedcb5078397462b571b006c9a3a190"
+    },
+    "voice_lola.mp3": {
+      "hash": "f89b897babfdbb13b8a1d3eddb9ec65f99596741814a7b78bd1cfeecc70d9d2c",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/f8/f89b897babfdbb13b8a1d3eddb9ec65f99596741814a7b78bd1cfeecc70d9d2c"
+    },
+    "assets/music/matryoshka.mp3": {
+      "hash": "6a01c2fc84654a9ae1f0e6933e829fbe952bdb1f115cf9042df0658eace94355",
+      "content": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/6a/6a01c2fc84654a9ae1f0e6933e829fbe952bdb1f115cf9042df0658eace94355"
+    }
+  },
+  "revisions": {
+    "b196dc11-6fdc-4f92-8897-88dd13d49ec9": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797451772356,
+      "endedAt": 1797451772358,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/ec/ec2494216ac78bfa348b4ebfd9992cf8efc7fc76be8f62f2a93ea897f9f58ec4",
+          "after": "/root/.cache/hyperframes/history/5505e7d2-ba94-4b96-af0f-1039a572c957/blobs/58/5885dd0b934defead96227e1fe52cba80c4b0e0f827f15dd99c93278548dfdce"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "b196dc11-6fdc-4f92-8897-88dd13d49ec9",
+      "id": "5d1686a1-5ec8-41d7-af51-6aa15f331e95"
+    },
+    "revisions": {
+      "b196dc11-6fdc-4f92-8897-88dd13d49ec9": [
+        {
+          "id": "5d1686a1-5ec8-41d7-af51-6aa15f331e95",
+          "scope": "project",
+          "report": "/home/user/experimente/nso-video/hf/.hyperframes/artifacts/checks/5d1686a1-5ec8-41d7-af51-6aa15f331e95.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797451783771,
+          "contentHash": "229cbc74e47f5787be12981a3c544ef1b040ee2d3ab8c79a29b7ecb9fc450e8b",
+          "revision": "b196dc11-6fdc-4f92-8897-88dd13d49ec9",
+          "inputFingerprint": "b13646a984509eb8cef675d15962fe486db5c4d05827af3e1ffabf7e16bb7a6b",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "93cd68fb-5137-4efc-a51d-be493e164616",
+        "scope": "project",
+        "report": "/home/user/experimente/nso-video/hf/.hyperframes/artifacts/checks/93cd68fb-5137-4efc-a51d-be493e164616.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1797451475438,
+        "contentHash": "36d69bd65c6602f739bbd69834fd48948a55766894908a51d52701f4f2c47cbb",
+        "revision": null,
+        "inputFingerprint": "bcfca1f3fbfba65010f325b38df8b8993aaaca50e872ffae7cdd089f4e8b9419",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "b78c07fd-db35-48fd-ac54-f673f9acbc4e",
+      "completedAt": 1797451935787,
+      "output": "/home/user/experimente/nso-video/nso_v2.mp4",
+      "status": "completed",
+      "revision": "b196dc11-6fdc-4f92-8897-88dd13d49ec9"
+    },
+    "retainedRevisions": [
+      "b196dc11-6fdc-4f92-8897-88dd13d49ec9"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

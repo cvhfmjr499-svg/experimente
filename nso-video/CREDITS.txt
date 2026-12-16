@@ -1,0 +1,38 @@
+NSO Group video — sources and credits
+
+Voice: ElevenLabs "Lola" (user's own generation, Eleven v3 audio tags)
+Music: "Matryoshka II" by drenchrome
+Font: Bebas Neue (SIL OFL)
+
+Images (Wikimedia Commons, red duotone applied):
+- Logo_of_NSO_Group.svg (NSO Group logo)
+- WhatsApp_Logo_green.svg (WhatsApp logo)
+- Emmanuel_Macron_2025_(cropped).jpg
+- Jamal_Khashoggi_in_March_2018_(cropped).jpg
+- Funeral_for_Kashoggi_in_Istanbul,_November_16,_2018.jpg
+- Herzliya aerial photo (צילום_מהאויר_של_הרצליה_23.jpg) — NSO is based in Herzliya
+- Commerce_Building_aerial_view_from_14th_Street.jpg (US Dept of Commerce)
+- Ronald_Dellums_Federal_Building.jpg (Oakland federal court; WhatsApp v. NSO was tried in N.D. Cal.)
+- Wikipedia_homepage_on_a_large_Android_phone,_2015-04-16.jpg (symbolic phone)
+- Party_SMS.jpg (symbolic "messages")
+- Shure_mikrofon_55S.jpg (symbolic "microphone")
+- GPS_Block_IIIA.jpg (symbolic "location")
+- Phoenix_Heinz_Abel_1.jpg (symbolic "journalists")
+- Demonstration_against_Ahmadinejad_in_Rio.jpg (symbolic "activists"; unrelated protest)
+- servers, earth (Meteosat), White House — reused from the BlackRock project
+- stage.jpg (blurred backdrop for person shots)
+Licences: Commons files, not individually re-verified.
+
+Facts:
+- Pegasus Project, July 2021: leak of 50,000+ numbers of potential targets (Amnesty, Forbidden Stories, 17 outlets).
+  A number on the list does not prove a hack. https://www.amnesty.org/en/latest/press-release/2021/07/the-pegasus-project/
+- Macron's number among those selected (Le Monde / Amnesty, July 2021; NSO denies).
+  https://www.amnesty.org/en/latest/press-release/2021/07/world-leaders-potential-targets-of-nso-group-pegasus-spyware/
+- Zero-click: Citizen Lab, FORCEDENTRY iMessage zero-click exploit (Sept 2021).
+  https://citizenlab.ca/2021/09/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/
+- Pegasus found on Hatice Cengiz's phone days after Khashoggi's murder (Amnesty forensics; NSO denies any link to the murder).
+- US Commerce Entity List, Nov 3/4 2021.
+  https://www.commerce.gov/news/press-releases/2021/11/commerce-adds-nso-group-and-other-foreign-companies-entity-list
+- WhatsApp v. NSO: May 2025 jury awarded $167.25M punitive (+$444,719 compensatory); later reduced by the judge, under appeal.
+- June 2026: WhatsApp reported new NSO-linked campaigns.
+  https://gvwire.com/2026/06/08/meta-says-israeli-spyware-firm-targeted-whatsapp-users-again/
