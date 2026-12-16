@@ -24,8 +24,7 @@ MEDIA = [
     (0.00, "none", ""),        # opener: the name on the red stage, ck under it
     (1.52, "img", "herzliya_hi.jpg"),     # NSO is based in Herzliya
     (3.02, "img", "servers_hi.jpg"),
-    (5.00, "img", "nsologo_hi.jpg"),
-    (5.40, "img", "smartphone_hi.jpg"),
+    (5.00, "img", "smartphone_hi.jpg"),
     (10.54, "img", "sms_hi.jpg"),
     (11.68, "img", "cameraphone_hi.jpg"),
     (12.68, "img", "microphone_hi.jpg"),
@@ -63,8 +62,7 @@ TITLES = [
     (1.52, "ISRAELI", "based in Herzliya"),
     (2.14, "COMPANY", ""),
     (3.02, "ONE PRODUCT", ""),
-    (5.00, "@NONE", ""),   # the logo is the title
-    (5.40, "PEGASUS", "NSO's spyware"),
+    (5.00, "PEGASUS", "NSO's spyware"),
     (6.58, "BREAKS INTO", ""),
     (7.24, "A PHONE", ""),
     (8.06, "ZERO CLICKS", "no tap needed"),
