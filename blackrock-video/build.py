@@ -26,7 +26,6 @@ MEDIA = [
     (3.88, "img", "nyse_hi.jpg"),
     (5.68, "person", "fink"),
     (7.38, "person", "fink2"),
-    (10.88, "person", "fink"),
     (13.62, "img", "servers_hi.jpg"),
     (17.02, "img", "tradingfloor_hi.jpg"),
     (20.98, "img", "wallst_hi.jpg"),
@@ -56,6 +55,7 @@ TITLES = [
     (7.64, "$100 MILLION", "lost at First Boston, 1986"),
     (9.44, "ONE BAD BET", ""),
     (11.04, "NEVER AGAIN", ""),
+    (13.62, "SO HE BUILT", ""),
     (14.26, "A MACHINE", ""),
     (15.50, "EVERY RISK", ""),
     (17.02, "ALADDIN", "BlackRock's risk system"),
@@ -79,7 +79,7 @@ TITLES = [
     (44.44, "RUNS THE WORLD?", ""),
     (45.72, "PRESIDENTS?", ""),
     (46.56, "BANKS?", ""),
-    (47.76, "OR THE MAN", ""),
+    (47.36, "OR THE MAN", ""),
     (48.26, "WHO OWNS", ""),
     (49.08, "ALL OF THEM?", ""),
     (50.30, "@TYPE", ""),
@@ -188,7 +188,7 @@ def main():
         cy = 270 if text in ("GHOST SHARK", "ROBOT SUBMARINE") else 540   # reference: weapon name above the object   # person on the left: title centred in the free right half
         size = 200 if len(text) <= 12 else int(200 * 12 / len(text) * 1.05)
         if onp:
-            size = min(size, int(1000 / (len(text) * 0.42)))
+            size = min(size, int(860 / (len(text) * 0.42)))
         if text == "@TYPE":   # earlier Anduril video: the handle is typed letter by letter on the red stage
             chars = "".join(f'<span class="tc" id="{tid}-c{j}">{esc(c)}</span>' for j, c in enumerate("@ck"))
             els.append(f'      <div id="{tid}" class="clip" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:9;background:#000"><div class="typed" style="color:#d3002a">{chars}</div></div>')
