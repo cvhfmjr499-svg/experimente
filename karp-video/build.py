@@ -22,10 +22,10 @@ FLASH = []
 # media: (word time, kind, source). kinds: 3d (pre-rendered clip), jet, video, img, person
 MEDIA = [
     (0.00, "none", ""),
-    (1.36, "person", "karp_evil"),
-    (3.52, "person", "karp_c_evil"),
+    (1.36, "person", "karp"),
+    (3.52, "person", "karp_c"),
     (5.12, "img", "army_soldiers_hi.jpg"),
-    (6.64, "person", "karp_b_evil"),
+    (6.64, "person", "karp_b"),
     (8.80, "person", "thiel"),
     (10.88, "img", "earth_hi.jpg"),
     (13.84, "img", "goethe_hi.jpg"),
@@ -35,14 +35,14 @@ MEDIA = [
     (23.44, "img", "army_soldiers_hi.jpg"),
     (24.16, "img", "police_hi.jpg"),
     (25.12, "img", "usd100_hi.jpg"),
-    (28.80, "person", "karp_evil"),
+    (28.80, "person", "karp"),
     (32.40, "video", "karpquote"),   # his own words, his own voice
     (37.00, "img", "nsa_hi.jpg"),
     (38.10, "img", "servers_hi.jpg"),
     (39.22, "img", "pentagon_hi.jpg"),
     (41.54, "img", "earth_hi.jpg"),
-    (43.30, "person", "karp_c_evil"),
-    (45.38, "person", "karp_b_evil"),
+    (43.30, "person", "karp_c"),
+    (45.38, "person", "karp_b"),
     (47.00, "none", ""),
 ]
 TITLES = [
