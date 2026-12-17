@@ -2,7 +2,7 @@ import cv2, numpy as np, json, glob, subprocess, sys
 W,H,N=1024,576,844; BG=13.2; XF=6
 sl=json.load(open('analysis/slides.json'))
 names=['1_musk','2_huang','3_altman','4_karp','5_thiel','6_luckey','7_hassabis','8_zuckerberg']
-imgs=[[cv2.imread(f,0).astype(np.float32) for f in sorted(glob.glob(f'clips/frames/{n}_*.png'))] for n in names]
+imgs=[[cv2.imread(f,0).astype(np.float32) for f in sorted(glob.glob(f'clips/frames2/{n}_*.png'))] for n in names]
 def alpha(s,f):
     a,b,ie,os_=s['first_visible'],s['last_visible'],s['fade_in_end'],s['fade_out_start']
     if f<a: return 0
