@@ -3,7 +3,7 @@
 import numpy as np
 from PIL import Image, ImageOps, ImageFilter
 RED = (233, 0, 28)
-LINE, W = (255, 70, 60), 7   # moderate red outline around the person
+LINE, W = (10, 0, 4), 7   # moderate black outline around the person
 
 def outline(plate):
     """Red ring just outside the person's alpha, plus a soft glow, as its own layer behind the person."""
