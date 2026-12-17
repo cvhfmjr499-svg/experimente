@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "11500284-ab70-43e6-bb80-d1d92edaa100",
-  "currentRevision": "1eb0bf68-e5aa-486e-92e5-60be325df6a9",
+  "currentRevision": "186173fd-bd98-4768-9bee-b0fbbbad1d90",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -201,8 +201,8 @@
       "content": "/root/.cache/hyperframes/history/11500284-ab70-43e6-bb80-d1d92edaa100/blobs/6a/6a01c2fc84654a9ae1f0e6933e829fbe952bdb1f115cf9042df0658eace94355"
     },
     "assets/clips/karpquote_4750.mp4": {
-      "hash": "f6d21242302d12bd9b585c665edf37e1d7e13848f2ec066a49a9ab61d5218420",
-      "content": "/root/.cache/hyperframes/history/11500284-ab70-43e6-bb80-d1d92edaa100/blobs/f6/f6d21242302d12bd9b585c665edf37e1d7e13848f2ec066a49a9ab61d5218420"
+      "hash": "a564a76fffb19be45d16dfb35ed3e0259235d17a075a199009d1612eaaeebcf3",
+      "content": "/root/.cache/hyperframes/history/11500284-ab70-43e6-bb80-d1d92edaa100/blobs/a5/a564a76fffb19be45d16dfb35ed3e0259235d17a075a199009d1612eaaeebcf3"
     },
     "assets/people/karp_d_bg.jpg": {
       "hash": "55b9d313428e6b14df956ddc828e9860292b8aac3230340fb106ad4bd51a540d",
@@ -755,6 +755,21 @@
         "assets/people/thiel_cut.jpg": {
           "before": "/root/.cache/hyperframes/history/11500284-ab70-43e6-bb80-d1d92edaa100/blobs/b7/b71ab4a7905e86a799cadad8e7ff76f1b2369e4a87323de0aede0f1ffc8f4033",
           "after": "/root/.cache/hyperframes/history/11500284-ab70-43e6-bb80-d1d92edaa100/blobs/93/934a616aed02ec17644a2f39a08fd97de80067776585830e1bdcc35cbe9be308"
+        }
+      }
+    },
+    "186173fd-bd98-4768-9bee-b0fbbbad1d90": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797530397563,
+      "endedAt": 1797530397565,
+      "files": {
+        "assets/clips/karpquote_4750.mp4": {
+          "before": "/root/.cache/hyperframes/history/11500284-ab70-43e6-bb80-d1d92edaa100/blobs/f6/f6d21242302d12bd9b585c665edf37e1d7e13848f2ec066a49a9ab61d5218420",
+          "after": "/root/.cache/hyperframes/history/11500284-ab70-43e6-bb80-d1d92edaa100/blobs/a5/a564a76fffb19be45d16dfb35ed3e0259235d17a075a199009d1612eaaeebcf3"
         }
       }
     }
