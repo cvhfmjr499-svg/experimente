@@ -22,10 +22,10 @@ FLASH = []
 # media: (word time, kind, source). kinds: 3d (pre-rendered clip), jet, video, img, person
 MEDIA = [
     (0.00, "none", ""),
-    (1.36, "person", "karp"),
-    (3.52, "person", "karp_c"),
+    (1.36, "person", "karp_d"),
+    (3.52, "person", "karp_f"),
     (5.12, "img", "army_soldiers_hi.jpg"),
-    (6.64, "person", "karp_b"),
+    (6.64, "person", "karp_e"),
     (8.80, "person", "thiel"),
     (10.88, "img", "earth_hi.jpg"),
     (13.84, "img", "goethe_hi.jpg"),
