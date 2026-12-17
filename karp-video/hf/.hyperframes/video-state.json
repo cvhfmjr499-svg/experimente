@@ -1852,13 +1852,14 @@
   },
   "renders": {
     "latest": {
-      "id": "baa31222-7d10-46ce-a8c0-096f3108024f",
-      "completedAt": 1797529138584,
-      "output": "/home/user/experimente/karp-video/karp_v1.mp4",
+      "id": "10151844-31f3-4665-9305-044f08d2d00c",
+      "completedAt": 1797530510012,
+      "output": "/home/user/experimente/karp-video/karp_v2.mp4",
       "status": "completed",
-      "revision": "1eb0bf68-e5aa-486e-92e5-60be325df6a9"
+      "revision": "186173fd-bd98-4768-9bee-b0fbbbad1d90"
     },
     "retainedRevisions": [
+      "186173fd-bd98-4768-9bee-b0fbbbad1d90",
       "1eb0bf68-e5aa-486e-92e5-60be325df6a9"
     ]
   },
