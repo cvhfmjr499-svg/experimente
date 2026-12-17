@@ -3,7 +3,7 @@
 import numpy as np
 from PIL import Image, ImageOps, ImageFilter
 RED = (233, 0, 28)
-for who in ["karp", "karp_b", "karp_c", "thiel"]:
+for who in ["karp", "karp_b", "karp_c", "thiel", "karp_d", "karp_e", "karp_f"]:
     plate = Image.open(f"hf/assets/people/{who}_lit.png").convert("RGBA")
     dark = Image.open(f"hf/assets/people/{who}_dark.png").convert("RGBA")
     ph = ImageOps.fit(Image.open("assets/src/stage.jpg").convert("RGB"), (1920, 1080), Image.LANCZOS, centering=(0.5, 0.3))

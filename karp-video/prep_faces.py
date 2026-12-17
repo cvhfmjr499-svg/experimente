@@ -8,11 +8,12 @@ from PIL import Image
 from rembg import remove, new_session
 
 W, H = 1920, 1080
-sess = new_session("u2net_human_seg")
+import os
+sess = new_session(os.environ.get("CUT_MODEL", "birefnet-portrait"))   # finer hair edges than u2net_human_seg
 fc = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
 TINT = np.array([1.0, 0.40, 0.56])
 # name: source, head width on screen (px), head centre x, head top y, key light from the left (+1) / right (-1)
-PEOPLE = {"karp": ("karp.jpg", 360, 450, 150, 1), "karp_b": ("karp_34.jpg", 420, 450, 130, 1), "karp_c": ("karp_side.jpg", 420, 450, 130, 1), "thiel": ("thiel.jpg", 420, 450, 130, 1)}
+PEOPLE = {"karp": ("karp.jpg", 360, 450, 150, 1), "karp_b": ("karp_34.jpg", 420, 450, 130, 1), "karp_c": ("karp_side.jpg", 420, 450, 130, 1), "thiel": ("thiel.jpg", 420, 450, 130, 1), "karp_d": ("karp_studio.jpg", 400, 450, 140, 1), "karp_e": ("karp_portrait.jpg", 400, 450, 140, 1), "karp_f": ("karp_blazer.jpg", 400, 450, 140, 1)}
 
 
 def relight(rgb, a, fx0, fx1, fy0, fh, side):
@@ -40,15 +41,28 @@ def darken(img):
     return img * k[..., None]
 
 
+import sys
+CLIP_R = {"karp_c": 2.4}   # cut everything this many face-widths right of the face's left edge
+ONLY = sys.argv[1:]
 for name, (src, headw, hcx, htop, side) in PEOPLE.items():
+    if ONLY and name not in ONLY:
+        continue
     im = Image.open(f"assets/src/{src}").convert("RGB")
     g = cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2GRAY)
     x, y, fw, fh = max(fc.detectMultiScale(g, 1.1, 6, minSize=(g.shape[1] // 10,) * 2), key=lambda f: f[2] * f[3])
     cut = np.array(remove(im, session=sess)).astype(np.float32)
     al = cut[..., 3] / 255
     n, lab, st, _ = cv2.connectedComponentsWithStats((al > 0.2).astype(np.uint8))
-    al *= cv2.dilate((lab == 1 + np.argmax(st[1:, cv2.CC_STAT_AREA])).astype(np.uint8), np.ones((9, 9), np.uint8))
+    keep = lab[y + fh // 2, x + fw // 2] or 1 + np.argmax(st[1:, cv2.CC_STAT_AREA])   # the face's blob, not other people
+    al *= cv2.dilate((lab == keep).astype(np.uint8), np.ones((9, 9), np.uint8))
+    if name in CLIP_R: al[:, int(x + fw * CLIP_R[name]):] = 0   # someone else stands to the right
     al = np.clip((al - 0.45) / 0.35, 0, 1)                                          # drop half-transparent background
+    ih0, iw0 = al.shape
+    ramp = np.ones(iw0, np.float32); m = max(8, int(iw0 * 0.08))
+    ramp[:m] = np.linspace(0, 1, m); ramp[-m:] = np.linspace(1, 0, m)
+    touch = (al[:, :3].mean() > 0.05, al[:, -3:].mean() > 0.05)   # fade only where the person runs into the photo's own edge
+    if touch[0]: al[:, :m] *= ramp[:m]
+    if touch[1]: al[:, -m:] *= ramp[-m:]
     al = cv2.GaussianBlur(cv2.erode(al, np.ones((5, 5), np.uint8)), (0, 0), 1.6)   # soft edge, no halo
     rgb = cut[..., :3]
 
