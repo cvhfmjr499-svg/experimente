@@ -8,3 +8,4 @@ __pycache__/
 clips/
 hf/assets/clips/
 work-*/
+hf/.hyperframes/artifacts/snapshots/
