@@ -12,8 +12,8 @@ import html, json, math, os, subprocess
 
 FPS = 24
 BEAT_P, BEAT_0 = 60 / 145.0, 0.3388      # Matryoshka II, measured earlier with librosa
-VOICE = 46.79
-END = math.floor(48.6 * FPS) / FPS
+VOICE = 39.79
+END = math.floor(41.6 * FPS) / FPS
 INK = "#14000a"
 PUNCH = 1.5
 TPUNCH = 1.15
@@ -31,19 +31,15 @@ MEDIA = [
     (13.84, "img", "goethe_hi.jpg"),
     (14.96, "img", "servers_hi.jpg"),
     (20.64, "img", "pallogo_hi.jpg"),
-    (21.92, "img", "nsa_hi.jpg"),
-    (23.44, "img", "army_soldiers_hi.jpg"),
-    (24.16, "img", "police_hi.jpg"),
-    (25.12, "img", "usd100_hi.jpg"),
-    (28.80, "person", "karp"),
-    (32.40, "video", "karpquote"),   # his own words, his own voice
-    (37.00, "img", "nsa_hi.jpg"),
-    (38.10, "img", "servers_hi.jpg"),
-    (39.22, "img", "pentagon_hi.jpg"),
-    (41.54, "img", "earth_hi.jpg"),
-    (43.30, "person", "karp_c"),
-    (45.38, "person", "karp_b"),
-    (47.00, "none", ""),
+    (21.80, "person", "karp"),
+    (25.40, "video", "karpquote"),   # his own words, his own voice
+    (30.00, "img", "nsa_hi.jpg"),
+    (31.10, "img", "servers_hi.jpg"),
+    (32.22, "img", "pentagon_hi.jpg"),
+    (34.54, "img", "earth_hi.jpg"),
+    (36.30, "person", "karp_c"),
+    (38.38, "person", "karp_b"),
+    (40.00, "none", ""),
 ]
 TITLES = [
     (0.00, "ALEX KARP", ""),
@@ -67,36 +63,30 @@ TITLES = [
     (18.72, "ALL-SEEING", ""),
     (19.52, "STONES", ""),
     (20.64, "@NONE", ""),
-    (21.92, "SOFTWARE FOR", ""),
-    (22.64, "SPIES", ""),
-    (23.44, "SOLDIERS", ""),
-    (24.16, "POLICE", ""),
-    (25.12, "TODAY", ""),
-    (26.48, "$300 BILLION", "market value, 2026"),
-    (28.80, "AND KARP?", ""),
-    (30.00, "SAYS IT", ""),
-    (31.36, "OUT LOUD", ""),
-    (32.94, "WHEN NECESSARY", "Alex Karp, 2025"),
-    (34.20, "SCARE ENEMIES", ""),
-    (35.40, "ON OCCASION", ""),
-    (36.24, "KILL THEM", ""),
-    (37.22, "CRITICS", ""),
-    (38.10, "SURVEILLANCE", ""),
-    (39.22, "HE CALLS IT", ""),
-    (40.02, "DEFENDING", ""),
-    (40.74, "THE WEST", ""),
-    (41.54, "AND HE'S", ""),
-    (41.94, "NOT DONE YET", ""),
-    (43.30, "SOME MEN", ""),
-    (43.86, "BUILD PRODUCTS", ""),
-    (45.38, "HE BUILDS", ""),
-    (46.10, "POWER", ""),
-    (47.00, "@TYPE", ""),
-    (47.80, "@END", ""),
+    (21.80, "AND KARP?", ""),
+    (23.00, "SAYS IT", ""),
+    (24.36, "OUT LOUD", ""),
+    (25.94, "WHEN NECESSARY", "Alex Karp, 2025"),
+    (27.20, "SCARE ENEMIES", ""),
+    (28.40, "ON OCCASION", ""),
+    (29.24, "KILL THEM", ""),
+    (30.22, "CRITICS", ""),
+    (31.10, "SURVEILLANCE", ""),
+    (32.22, "HE CALLS IT", ""),
+    (33.02, "DEFENDING", ""),
+    (33.74, "THE WEST", ""),
+    (34.54, "AND HE'S", ""),
+    (34.94, "NOT DONE YET", ""),
+    (36.30, "SOME MEN", ""),
+    (36.86, "BUILD PRODUCTS", ""),
+    (38.38, "HE BUILDS", ""),
+    (39.10, "POWER", ""),
+    (40.00, "@TYPE", ""),
+    (40.80, "@END", ""),
 ]
 
 
-NOSNAP = {32.40}   # the talking clip sits exactly on its own audio (lip sync), not on the beat
+NOSNAP = {25.40}   # the talking clip sits exactly on its own audio (lip sync), not on the beat
 
 
 def snap(t):

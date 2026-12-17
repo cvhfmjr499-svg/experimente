@@ -1,0 +1,4701 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 59,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "duplicate_media_discovery_risk",
+        "severity": "warning",
+        "message": "Detected 2 matching img entries with the same source/start/duration (src=\"assets/broll/earth_hi.jpg\", data-start=\"\", data-duration=\"\").",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
+      },
+      {
+        "code": "duplicate_media_discovery_risk",
+        "severity": "warning",
+        "message": "Detected 2 matching img entries with the same source/start/duration (src=\"assets/broll/servers_hi.jpg\", data-start=\"\", data-duration=\"\").",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 550 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 55 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"m01\"> is a timeline element that contains nested <img>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#m01",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"m01\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"m02\"> is a timeline element that contains nested <img>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#m02",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"m02\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"m03\"> is a timeline element that contains nested <img id=\"m03-i\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#m03",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"m03\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"m04\"> is a timeline element that contains nested <img>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#m04",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"m04\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"m05\"> is a timeline element that contains nested <img>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#m05",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"m05\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"m06\"> is a timeline element that contains nested <img id=\"m06-i\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#m06",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"m06\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"m07\"> is a timeline element that contains nested <img id=\"m07-i\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#m07",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"m07\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"m08\"> is a timeline element that contains nested <img id=\"m08-i\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#m08",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"m08\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"m09\"> is a timeline element that contains nested <img id=\"m09-i\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#m09",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"m09\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"m10\"> is a timeline element that contains nested <img>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#m10",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"m10\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"m12\"> is a timeline element that contains nested <img id=\"m12-i\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#m12",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"m12\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"m13\"> is a timeline element that contains nested <img id=\"m13-i\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#m13",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"m13\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"m14\"> is a timeline element that contains nested <img id=\"m14-i\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#m14",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"m14\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"m15\"> is a timeline element that contains nested <img id=\"m15-i\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#m15",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"m15\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"m16\"> is a timeline element that contains nested <img>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#m16",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"m16\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"m17\"> is a timeline element that contains nested <img>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#m17",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"m17\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t00\"> is a timeline element that contains nested <img>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t00",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t00\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t01\"> is a timeline element that contains nested <div id=\"t01-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t01",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t01\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t02\"> is a timeline element that contains nested <div id=\"t02-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t02",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t02\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t03\"> is a timeline element that contains nested <div id=\"t03-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t03",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t03\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t04\"> is a timeline element that contains nested <div id=\"t04-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t04",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t04\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t05\"> is a timeline element that contains nested <div id=\"t05-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t05",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t05\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t06\"> is a timeline element that contains nested <div id=\"t06-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t06",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t06\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t07\"> is a timeline element that contains nested <div id=\"t07-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t07",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t07\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t08\"> is a timeline element that contains nested <div id=\"t08-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t08",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t08\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t09\"> is a timeline element that contains nested <div id=\"t09-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t09",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t09\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t10\"> is a timeline element that contains nested <div id=\"t10-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t10",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t10\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t11\"> is a timeline element that contains nested <div id=\"t11-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t11",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t11\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t12\"> is a timeline element that contains nested <div id=\"t12-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t12",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t12\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t13\"> is a timeline element that contains nested <div id=\"t13-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t13",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t13\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t15\"> is a timeline element that contains nested <div id=\"t15-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t15",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t15\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t16\"> is a timeline element that contains nested <div id=\"t16-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t16",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t16\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t17\"> is a timeline element that contains nested <div id=\"t17-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t17",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t17\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t18\"> is a timeline element that contains nested <div id=\"t18-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t18",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t18\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t19\"> is a timeline element that contains nested <div id=\"t19-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t19",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t19\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t21\"> is a timeline element that contains nested <div id=\"t21-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t21",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t21\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t22\"> is a timeline element that contains nested <div id=\"t22-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t22",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t22\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t23\"> is a timeline element that contains nested <div id=\"t23-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t23",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t23\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t24\"> is a timeline element that contains nested <div id=\"t24-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t24",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t24\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t25\"> is a timeline element that contains nested <div id=\"t25-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t25",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t25\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t26\"> is a timeline element that contains nested <div id=\"t26-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t26",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t26\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t27\"> is a timeline element that contains nested <div id=\"t27-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t27",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t27\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t28\"> is a timeline element that contains nested <div id=\"t28-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t28",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t28\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t29\"> is a timeline element that contains nested <div id=\"t29-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t29",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t29\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t30\"> is a timeline element that contains nested <div id=\"t30-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t30",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t30\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t31\"> is a timeline element that contains nested <div id=\"t31-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t31",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t31\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t32\"> is a timeline element that contains nested <div id=\"t32-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t32",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t32\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t33\"> is a timeline element that contains nested <div id=\"t33-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t33",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t33\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t34\"> is a timeline element that contains nested <div id=\"t34-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t34",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t34\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t35\"> is a timeline element that contains nested <div id=\"t35-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t35",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t35\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t36\"> is a timeline element that contains nested <div id=\"t36-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t36",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t36\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t37\"> is a timeline element that contains nested <div id=\"t37-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t37",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t37\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t38\"> is a timeline element that contains nested <div id=\"t38-t\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t38",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t38\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t39\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t39",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t39\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"t40\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#t40",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/experimente/karp-video/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"t40\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 4,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.551,
+        "selector": "#m06-i",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -480,
+          "top": -270,
+          "right": 2400,
+          "bottom": 1350,
+          "width": 2880,
+          "height": 1620
+        },
+        "containerSelector": "#m06",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 480,
+          "right": 480,
+          "top": 270,
+          "bottom": 270
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "m06-i",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -480,
+          "y": -270,
+          "width": 2880,
+          "height": 1620
+        },
+        "firstSeen": 11.551,
+        "lastSeen": 11.551,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.551
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 16.171,
+        "selector": "#m08-i",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -480,
+          "top": -270,
+          "right": 2400,
+          "bottom": 1350,
+          "width": 2880,
+          "height": 1620
+        },
+        "containerSelector": "#m08",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 480,
+          "right": 480,
+          "top": 270,
+          "bottom": 270
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "m08-i",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -480,
+          "y": -270,
+          "width": 2880,
+          "height": 1620
+        },
+        "firstSeen": 16.171,
+        "lastSeen": 16.171,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.171
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 30.032,
+        "selector": "#m11",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -550.13,
+          "top": -309.45,
+          "right": 2470.13,
+          "bottom": 1389.45,
+          "width": 3020.26,
+          "height": 1698.89
+        },
+        "containerSelector": "#m11-w",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -46.75,
+          "top": -26.3,
+          "right": 1966.75,
+          "bottom": 1106.3,
+          "width": 2013.5,
+          "height": 1132.6
+        },
+        "overflow": {
+          "left": 503.38,
+          "right": 503.38,
+          "top": 283.15,
+          "bottom": 283.15
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "m11",
+          "data-start": "25.4167",
+          "data-duration": "4.7083",
+          "data-track-index": "0",
+          "data-end": "30.125",
+          "data-has-audio": "false",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -550.13,
+          "y": -309.45,
+          "width": 3020.26,
+          "height": 1698.89
+        },
+        "firstSeen": 30.032,
+        "lastSeen": 30.032,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.032
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 34.653,
+        "selector": "#m14-i",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -480,
+          "top": -270,
+          "right": 2400,
+          "bottom": 1350,
+          "width": 2880,
+          "height": 1620
+        },
+        "containerSelector": "#m14",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 480,
+          "right": 480,
+          "top": 270,
+          "bottom": 270
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "m14-i",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -480,
+          "y": -270,
+          "width": 2880,
+          "height": 1620
+        },
+        "firstSeen": 34.653,
+        "lastSeen": 34.653,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          34.653
+        ]
+      }
+    ],
+    "duration": 41.583333333333336,
+    "samples": [
+      2.31,
+      6.931,
+      11.551,
+      16.171,
+      20.792,
+      25.412,
+      30.032,
+      34.653,
+      39.273,
+      41.55
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 4,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 8,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 9,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.42:1; WCAG AA requires 3:1.",
+        "text": "W",
+        "fg": "rgb(20,0,10)",
+        "bg": "rgb(92,1,11)",
+        "ratio": 1.42,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(123,112,118)",
+        "large": true,
+        "selector": "div > div:nth-of-type(20) > div > span > span > span:nth-of-type(1)",
+        "dataAttributes": {
+          "data-layout-allow-occlusion": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1094.7672119140625,
+          "y": 450,
+          "width": 111.40625,
+          "height": 180
+        },
+        "time": 2.31,
+        "times": [
+          2.31
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.53:1; WCAG AA requires 3:1.",
+        "text": "H",
+        "fg": "rgb(20,0,10)",
+        "bg": "rgb(102,2,12)",
+        "ratio": 1.53,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(128,117,122)",
+        "large": true,
+        "selector": "div > div:nth-of-type(20) > div > span > span > span:nth-of-type(2)",
+        "dataAttributes": {
+          "data-layout-allow-occlusion": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1206.4854736328125,
+          "y": 450,
+          "width": 84.015625,
+          "height": 180
+        },
+        "time": 2.31,
+        "times": [
+          2.31
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.74:1; WCAG AA requires 3:1.",
+        "text": "O",
+        "fg": "rgb(20,0,10)",
+        "bg": "rgb(119,2,14)",
+        "ratio": 1.74,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(137,127,132)",
+        "large": true,
+        "selector": "div > div:nth-of-type(20) > div > span > span > span:nth-of-type(3)",
+        "dataAttributes": {
+          "data-layout-allow-occlusion": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1290.8131103515625,
+          "y": 450,
+          "width": 80.0157470703125,
+          "height": 180
+        },
+        "time": 2.31,
+        "times": [
+          2.31
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.48:1; WCAG AA requires 3:1.",
+        "text": "R",
+        "fg": "rgb(20,0,10)",
+        "bg": "rgb(98,1,11)",
+        "ratio": 1.48,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(126,115,120)",
+        "large": true,
+        "selector": "div > div:nth-of-type(20) > div > span > span > span:nth-of-type(5)",
+        "dataAttributes": {
+          "data-layout-allow-occlusion": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1403.468505859375,
+          "y": 450,
+          "width": 80.609375,
+          "height": 180
+        },
+        "time": 2.31,
+        "times": [
+          2.31
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.53:1; WCAG AA requires 3:1.",
+        "text": "U",
+        "fg": "rgb(20,0,10)",
+        "bg": "rgb(102,2,12)",
+        "ratio": 1.53,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(128,117,122)",
+        "large": true,
+        "selector": "div > div:nth-of-type(20) > div > span > span > span:nth-of-type(6)",
+        "dataAttributes": {
+          "data-layout-allow-occlusion": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1484.3900146484375,
+          "y": 450,
+          "width": 80.40625,
+          "height": 180
+        },
+        "time": 2.31,
+        "times": [
+          2.31
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.65:1; WCAG AA requires 3:1.",
+        "text": "N",
+        "fg": "rgb(20,0,10)",
+        "bg": "rgb(112,2,13)",
+        "ratio": 1.65,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(133,123,128)",
+        "large": true,
+        "selector": "div > div:nth-of-type(20) > div > span > span > span:nth-of-type(7)",
+        "dataAttributes": {
+          "data-layout-allow-occlusion": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1565.1083984375,
+          "y": 450,
+          "width": 85.40625,
+          "height": 180
+        },
+        "time": 2.31,
+        "times": [
+          2.31
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.43:1; WCAG AA requires 3:1.",
+        "text": "S",
+        "fg": "rgb(20,0,10)",
+        "bg": "rgb(93,1,11)",
+        "ratio": 1.43,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(124,113,119)",
+        "large": true,
+        "selector": "div > div:nth-of-type(20) > div > span > span > span:nth-of-type(8)",
+        "dataAttributes": {
+          "data-layout-allow-occlusion": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1650.82666015625,
+          "y": 450,
+          "width": 74.40625,
+          "height": 180
+        },
+        "time": 2.31,
+        "times": [
+          2.31
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.41:1; WCAG AA requires 3:1.",
+        "text": "P",
+        "fg": "rgb(20,0,10)",
+        "bg": "rgb(91,1,10)",
+        "ratio": 1.41,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(123,112,118)",
+        "large": true,
+        "selector": "div > div:nth-of-type(54) > div > span > span:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {
+          "data-layout-allow-occlusion": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1155.318115234375,
+          "y": 450,
+          "width": 77.203125,
+          "height": 180
+        },
+        "time": 39.273,
+        "times": [
+          39.273
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.65:1; WCAG AA requires 3:1.",
+        "text": "R",
+        "fg": "rgb(20,0,10)",
+        "bg": "rgb(112,2,13)",
+        "ratio": 1.65,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(133,123,128)",
+        "large": true,
+        "selector": "div > div:nth-of-type(54) > div > span > span:nth-of-type(1) > span:nth-of-type(5)",
+        "dataAttributes": {
+          "data-layout-allow-occlusion": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1584.072509765625,
+          "y": 450,
+          "width": 80.609375,
+          "height": 180
+        },
+        "time": 39.273,
+        "times": [
+          39.273
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      2.31,
+      11.551,
+      20.792,
+      30.032,
+      39.273
+    ],
+    "checked": 9,
+    "passed": 0
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 46,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"ALEX KARP ALEX KARP\" (4 words) is on screen 1.17 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "ALEX KARP ALEX KARP",
+        "selector": "#t00-t",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 289.16,
+          "y": 341.5,
+          "width": 1341.67,
+          "height": 396
+        },
+        "time": 0,
+        "words": 4,
+        "seconds": 1.167,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 0,
+            "opacity": 1,
+            "heightPx": 396
+          },
+          {
+            "time": 0.125,
+            "opacity": 1,
+            "heightPx": 396
+          },
+          {
+            "time": 0.25,
+            "opacity": 1,
+            "heightPx": 396
+          },
+          {
+            "time": 0.375,
+            "opacity": 1,
+            "heightPx": 455
+          },
+          {
+            "time": 0.749,
+            "opacity": 1,
+            "heightPx": 455
+          },
+          {
+            "time": 0.874,
+            "opacity": 1,
+            "heightPx": 396
+          },
+          {
+            "time": 0.999,
+            "opacity": 1,
+            "heightPx": 396
+          },
+          {
+            "time": 1.124,
+            "opacity": 1,
+            "heightPx": 396
+          },
+          {
+            "time": 1.249,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.374,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.498,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"ALEX KARP\" (2 words) is on screen 0.26 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "ALEX KARP",
+        "selector": "#t00-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 419.08,
+          "y": 341.5,
+          "width": 1082.4,
+          "height": 396
+        },
+        "time": 0.25,
+        "words": 2,
+        "seconds": 0.257,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 0,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 0.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 0.25,
+            "opacity": 1,
+            "heightPx": 396
+          },
+          {
+            "time": 0.375,
+            "opacity": 1,
+            "heightPx": 455
+          },
+          {
+            "time": 0.499,
+            "opacity": 1,
+            "heightPx": 455
+          },
+          {
+            "time": 0.624,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 0.749,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 0.874,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"THE MAN THE MAN\" (4 words) is on screen 0.83 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "THE MAN THE MAN",
+        "selector": "#t01-t",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1095.74,
+          "y": 420,
+          "width": 628.5,
+          "height": 240
+        },
+        "time": 1.171,
+        "words": 4,
+        "seconds": 0.835,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 0.874,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 0.999,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.124,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.249,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 1.374,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 1.498,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 1.623,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 1.748,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 1.873,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 1.998,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 2.123,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.248,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.373,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"THE MAN\" (2 words) is on screen 0.25 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "THE MAN",
+        "selector": "#t01-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1142.69,
+          "y": 420,
+          "width": 534.6100000000001,
+          "height": 240
+        },
+        "time": 1.459,
+        "words": 2,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 1.124,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.249,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.374,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.498,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 1.623,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 1.748,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.873,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.998,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"PALANTIR\" (1 word) is on screen 0.25 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "PALANTIR",
+        "selector": "#t03-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1121.3,
+          "y": 420,
+          "width": 577.3999999999999,
+          "height": 240
+        },
+        "time": 2.716,
+        "words": 1,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 2.373,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.497,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.622,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.747,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 2.872,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 2.997,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.122,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.247,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"A PHILOSOPHER\" (2 words) is on screen 0.25 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "A PHILOSOPHER",
+        "selector": "#t04-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1045.52,
+          "y": 445.35,
+          "width": 728.95,
+          "height": 188
+        },
+        "time": 3.965,
+        "words": 2,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 3.621,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.746,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.871,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.996,
+            "opacity": 1,
+            "heightPx": 188
+          },
+          {
+            "time": 4.121,
+            "opacity": 1,
+            "heightPx": 216
+          },
+          {
+            "time": 4.246,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.371,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.495,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"TO ARMIES TO ARMIES\" (4 words) is on screen 0.83 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "TO ARMIES TO ARMIES",
+        "selector": "#t06-t",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 561.91,
+          "y": 420,
+          "width": 796.1800000000002,
+          "height": 240
+        },
+        "time": 5.713,
+        "words": 4,
+        "seconds": 0.835,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 5.37,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.494,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.619,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.744,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 5.869,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 5.994,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 6.119,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 6.244,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 6.369,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 6.493,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 6.618,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.743,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.868,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"TO ARMIES\" (2 words) is on screen 0.25 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "TO ARMIES",
+        "selector": "#t06-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 640.89,
+          "y": 420,
+          "width": 638.2000000000002,
+          "height": 240
+        },
+        "time": 5.963,
+        "words": 2,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 5.619,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.744,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.869,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.994,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 6.119,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 6.244,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.369,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.493,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"STUDIED LAW\" (2 words) is on screen 0.25 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "STUDIED LAW",
+        "selector": "#t07-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1041.98,
+          "y": 428.3,
+          "width": 736.02,
+          "height": 222.99999999999994
+        },
+        "time": 6.837,
+        "words": 2,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 6.493,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.618,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.743,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.868,
+            "opacity": 1,
+            "heightPx": 223
+          },
+          {
+            "time": 6.993,
+            "opacity": 1,
+            "heightPx": 256
+          },
+          {
+            "time": 7.118,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.243,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.368,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"J.D., 1992\" (3 words) is on screen 0.83 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "J.D., 1992",
+        "selector": "#t08 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1323.66,
+          "y": 648,
+          "width": 172.68000000000006,
+          "height": 44
+        },
+        "time": 7.797,
+        "words": 3,
+        "seconds": 0.835,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 7.492,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.617,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.742,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.867,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 7.992,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 8.117,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 8.242,
+            "opacity": 1,
+            "heightPx": 51
+          },
+          {
+            "time": 8.367,
+            "opacity": 1,
+            "heightPx": 51
+          },
+          {
+            "time": 8.491,
+            "opacity": 1,
+            "heightPx": 51
+          },
+          {
+            "time": 8.616,
+            "opacity": 1,
+            "heightPx": 51
+          },
+          {
+            "time": 8.741,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.866,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.991,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"STANFORD\" (1 word) is on screen 0.25 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "STANFORD",
+        "selector": "#t08-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1102.89,
+          "y": 420,
+          "width": 614.2,
+          "height": 240
+        },
+        "time": 8.086,
+        "words": 1,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 7.742,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.867,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.992,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.117,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 8.242,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 8.367,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.491,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.616,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"WHERE HE MET WHERE HE MET\" (6 words) is on screen 1.25 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "WHERE HE MET WHERE HE MET",
+        "selector": "#t09-t",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 979.45,
+          "y": 437.5,
+          "width": 861.0900000000001,
+          "height": 204
+        },
+        "time": 8.632,
+        "words": 6,
+        "seconds": 1.249,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 8.367,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.491,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.616,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.741,
+            "opacity": 1,
+            "heightPx": 204
+          },
+          {
+            "time": 8.866,
+            "opacity": 1,
+            "heightPx": 204
+          },
+          {
+            "time": 8.991,
+            "opacity": 1,
+            "heightPx": 204
+          },
+          {
+            "time": 9.116,
+            "opacity": 1,
+            "heightPx": 235
+          },
+          {
+            "time": 9.49,
+            "opacity": 1,
+            "heightPx": 204
+          },
+          {
+            "time": 9.615,
+            "opacity": 1,
+            "heightPx": 204
+          },
+          {
+            "time": 9.74,
+            "opacity": 1,
+            "heightPx": 204
+          },
+          {
+            "time": 9.865,
+            "opacity": 1,
+            "heightPx": 204
+          },
+          {
+            "time": 9.99,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.115,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.24,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"WHERE HE MET\" (3 words) is on screen 0.25 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "WHERE HE MET",
+        "selector": "#t09-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1029.69,
+          "y": 437.5,
+          "width": 760.5900000000001,
+          "height": 204
+        },
+        "time": 8.882,
+        "words": 3,
+        "seconds": 0.25,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 8.616,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.741,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.866,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.991,
+            "opacity": 1,
+            "heightPx": 204
+          },
+          {
+            "time": 9.116,
+            "opacity": 1,
+            "heightPx": 235
+          },
+          {
+            "time": 9.241,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.366,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.49,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Palantir co-founder\" (3 words) is on screen 0.79 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Palantir co-founder",
+        "selector": "#t10 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1238.83,
+          "y": 641,
+          "width": 342.3299999999999,
+          "height": 44
+        },
+        "time": 9.881,
+        "words": 3,
+        "seconds": 0.788,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 9.615,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.74,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.865,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.99,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 10.115,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 10.24,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 10.365,
+            "opacity": 1,
+            "heightPx": 51
+          },
+          {
+            "time": 10.489,
+            "opacity": 1,
+            "heightPx": 51
+          },
+          {
+            "time": 10.614,
+            "opacity": 1,
+            "heightPx": 51
+          },
+          {
+            "time": 10.739,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.864,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.989,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"THEN\" (1 word) is on screen 0.25 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "THEN",
+        "selector": "#t11-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 778.98,
+          "y": 402,
+          "width": 362.03999999999996,
+          "height": 276
+        },
+        "time": 10.966,
+        "words": 1,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 10.614,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.739,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.864,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.989,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 11.114,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 11.239,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.364,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.488,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"GERMANY\" (1 word) is on screen 0.25 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "GERMANY",
+        "selector": "#t12-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 668.28,
+          "y": 420,
+          "width": 583.4100000000001,
+          "height": 240
+        },
+        "time": 12.215,
+        "words": 1,
+        "seconds": 0.249,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 11.863,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.988,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.113,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.238,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 12.363,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 12.487,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.612,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.737,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"A DOCTORATE\" (2 words) is on screen 0.25 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "A DOCTORATE",
+        "selector": "#t13-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 560.48,
+          "y": 420,
+          "width": 799.02,
+          "height": 240
+        },
+        "time": 13.003,
+        "words": 2,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 12.737,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.862,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.987,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.112,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 13.237,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 13.362,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.486,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.611,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"2003\" (1 word) is on screen 0.25 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "2003",
+        "selector": "#t15-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 799.98,
+          "y": 420,
+          "width": 320.02,
+          "height": 240
+        },
+        "time": 15.087,
+        "words": 1,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 14.735,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 14.86,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 14.985,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.11,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 15.235,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 15.36,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.484,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.609,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"A COMPANY\" (2 words) is on screen 0.25 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "A COMPANY",
+        "selector": "#t17-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 562.42,
+          "y": 402,
+          "width": 795.12,
+          "height": 276
+        },
+        "time": 17.131,
+        "words": 2,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 16.858,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 16.983,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.108,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.233,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 17.358,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 17.482,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.607,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.732,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"ALL-SEEING ALL-SEEING\" (4 words) is on screen 0.87 s (±0.06 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "ALL-SEEING ALL-SEEING",
+        "selector": "#t18-t",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 546.26,
+          "y": 420,
+          "width": 827.46,
+          "height": 240
+        },
+        "time": 18.606,
+        "words": 4,
+        "seconds": 0.874,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 18.232,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.357,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.481,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.606,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 18.731,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 18.856,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 18.981,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 19.106,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 19.231,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 19.356,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 19.48,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.605,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.73,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"ALL-SEEING\" (2 words) is on screen 0.25 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "ALL-SEEING",
+        "selector": "#t18-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 620.58,
+          "y": 420,
+          "width": 678.8099999999998,
+          "height": 240
+        },
+        "time": 18.856,
+        "words": 2,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 18.481,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.606,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.731,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.856,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 18.981,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 19.106,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.231,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.356,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"STONES\" (1 word) is on screen 0.25 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "STONES",
+        "selector": "#t19-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 730.39,
+          "y": 420,
+          "width": 459.19999999999993,
+          "height": 240
+        },
+        "time": 19.73,
+        "words": 1,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 19.356,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.48,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.605,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.73,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 19.855,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 19.98,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.105,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.23,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"AND KARP? AND KARP?\" (4 words) is on screen 1.12 s (±0.06 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "AND KARP? AND KARP?",
+        "selector": "#t21-t",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1029.56,
+          "y": 420,
+          "width": 760.8599999999999,
+          "height": 240
+        },
+        "time": 21.978,
+        "words": 4,
+        "seconds": 1.124,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 21.603,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21.728,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21.853,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21.978,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 22.103,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 22.228,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 22.353,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 22.602,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 22.727,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 22.852,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 22.977,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 23.102,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 23.227,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 23.352,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"AND KARP?\" (2 words) is on screen 0.25 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "AND KARP?",
+        "selector": "#t21-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1073.86,
+          "y": 420,
+          "width": 674.2,
+          "height": 240
+        },
+        "time": 22.228,
+        "words": 2,
+        "seconds": 0.249,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 21.853,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21.978,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 22.103,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 22.228,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 22.353,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 22.477,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 22.602,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 22.727,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"SAYS IT\" (2 words) is on screen 0.25 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "SAYS IT",
+        "selector": "#t22-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1158.13,
+          "y": 402,
+          "width": 503.72,
+          "height": 276
+        },
+        "time": 23.352,
+        "words": 2,
+        "seconds": 0.249,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 22.977,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 23.102,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 23.227,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 23.352,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 23.476,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 23.601,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 23.726,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 23.851,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"OUT LOUD OUT LOUD\" (4 words) is on screen 1.12 s (±0.06 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "OUT LOUD OUT LOUD",
+        "selector": "#t23-t",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1052.17,
+          "y": 420,
+          "width": 715.6600000000001,
+          "height": 240
+        },
+        "time": 24.351,
+        "words": 4,
+        "seconds": 1.124,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 23.976,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 24.101,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 24.226,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 24.351,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 24.475,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 24.6,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 24.725,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 24.975,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 25.1,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 25.225,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 25.35,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 25.474,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 25.599,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 25.724,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"OUT LOUD\" (2 words) is on screen 0.25 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "OUT LOUD",
+        "selector": "#t23-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1122.59,
+          "y": 420,
+          "width": 574.8199999999999,
+          "height": 240
+        },
+        "time": 24.6,
+        "words": 2,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 24.226,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 24.351,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 24.475,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 24.6,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 24.725,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 24.85,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 24.975,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 25.1,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"WHEN NECESSARY\" (2 words) is on screen 0.25 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "WHEN NECESSARY",
+        "selector": "#t24-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1016.67,
+          "y": 452.3,
+          "width": 786.66,
+          "height": 174.99999999999994
+        },
+        "time": 26.349,
+        "words": 2,
+        "seconds": 0.249,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 25.974,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 26.099,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 26.224,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 26.349,
+            "opacity": 1,
+            "heightPx": 175
+          },
+          {
+            "time": 26.473,
+            "opacity": 1,
+            "heightPx": 201
+          },
+          {
+            "time": 26.598,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 26.723,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 26.848,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"SCARE ENEMIES SCARE ENEMIES\" (4 words) is on screen 1.12 s (±0.06 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "SCARE ENEMIES SCARE ENEMIES",
+        "selector": "#t25-t",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 990.78,
+          "y": 445.35,
+          "width": 838.44,
+          "height": 188
+        },
+        "time": 27.348,
+        "words": 4,
+        "seconds": 1.124,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 26.973,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.098,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.223,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.348,
+            "opacity": 1,
+            "heightPx": 188
+          },
+          {
+            "time": 27.472,
+            "opacity": 1,
+            "heightPx": 188
+          },
+          {
+            "time": 27.597,
+            "opacity": 1,
+            "heightPx": 188
+          },
+          {
+            "time": 27.722,
+            "opacity": 1,
+            "heightPx": 188
+          },
+          {
+            "time": 27.972,
+            "opacity": 1,
+            "heightPx": 188
+          },
+          {
+            "time": 28.097,
+            "opacity": 1,
+            "heightPx": 216
+          },
+          {
+            "time": 28.222,
+            "opacity": 1,
+            "heightPx": 216
+          },
+          {
+            "time": 28.347,
+            "opacity": 1,
+            "heightPx": 216
+          },
+          {
+            "time": 28.471,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.596,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.721,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"SCARE ENEMIES\" (2 words) is on screen 0.25 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "SCARE ENEMIES",
+        "selector": "#t25-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1041,
+          "y": 445.35,
+          "width": 738.22,
+          "height": 188
+        },
+        "time": 27.597,
+        "words": 2,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 27.223,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.348,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.472,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.597,
+            "opacity": 1,
+            "heightPx": 188
+          },
+          {
+            "time": 27.722,
+            "opacity": 1,
+            "heightPx": 188
+          },
+          {
+            "time": 27.847,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.972,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.097,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"ON OCCASION ON OCCASION\" (4 words) is on screen 0.87 s (±0.06 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "ON OCCASION ON OCCASION",
+        "selector": "#t26-t",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 953.58,
+          "y": 428.3,
+          "width": 912.84,
+          "height": 222.99999999999994
+        },
+        "time": 28.471,
+        "words": 4,
+        "seconds": 0.875,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 28.097,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.222,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.347,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.471,
+            "opacity": 1,
+            "heightPx": 223
+          },
+          {
+            "time": 28.596,
+            "opacity": 1,
+            "heightPx": 223
+          },
+          {
+            "time": 28.721,
+            "opacity": 1,
+            "heightPx": 223
+          },
+          {
+            "time": 28.846,
+            "opacity": 1,
+            "heightPx": 223
+          },
+          {
+            "time": 28.971,
+            "opacity": 1,
+            "heightPx": 256
+          },
+          {
+            "time": 29.096,
+            "opacity": 1,
+            "heightPx": 256
+          },
+          {
+            "time": 29.221,
+            "opacity": 1,
+            "heightPx": 256
+          },
+          {
+            "time": 29.346,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.47,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.595,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"ON OCCASION\" (2 words) is on screen 0.25 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "ON OCCASION",
+        "selector": "#t26-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1043.2,
+          "y": 428.3,
+          "width": 733.6000000000001,
+          "height": 222.99999999999994
+        },
+        "time": 28.721,
+        "words": 2,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 28.347,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.471,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.596,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.721,
+            "opacity": 1,
+            "heightPx": 223
+          },
+          {
+            "time": 28.846,
+            "opacity": 1,
+            "heightPx": 223
+          },
+          {
+            "time": 28.971,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.096,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.221,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"KILL THEM KILL THEM\" (4 words) is on screen 0.87 s (±0.06 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "KILL THEM KILL THEM",
+        "selector": "#t27-t",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1035.73,
+          "y": 420,
+          "width": 748.54,
+          "height": 240
+        },
+        "time": 29.346,
+        "words": 4,
+        "seconds": 0.874,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 28.971,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.096,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.221,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.346,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 29.47,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 29.595,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 29.72,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 29.845,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 29.97,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 30.095,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 30.22,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 30.345,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 30.469,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"KILL THEM\" (2 words) is on screen 0.25 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "KILL THEM",
+        "selector": "#t27-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1096.09,
+          "y": 420,
+          "width": 627.8199999999999,
+          "height": 240
+        },
+        "time": 29.595,
+        "words": 2,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 29.221,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.346,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.47,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.595,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 29.72,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 29.845,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.97,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 30.095,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"CRITICS\" (1 word) is on screen 0.25 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "CRITICS",
+        "selector": "#t28-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 731.06,
+          "y": 420,
+          "width": 458.21000000000004,
+          "height": 240
+        },
+        "time": 30.469,
+        "words": 1,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 30.095,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 30.22,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 30.345,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 30.469,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 30.594,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 30.719,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 30.844,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 30.969,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"SURVEILLANCE\" (1 word) is on screen 0.25 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "SURVEILLANCE",
+        "selector": "#t29-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 522.39,
+          "y": 420,
+          "width": 875.2000000000002,
+          "height": 240
+        },
+        "time": 31.219,
+        "words": 1,
+        "seconds": 0.249,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 30.844,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 30.969,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 31.094,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 31.219,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 31.344,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 31.468,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 31.593,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 31.718,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"HE CALLS IT HE CALLS IT\" (6 words) is on screen 0.87 s (±0.06 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "HE CALLS IT HE CALLS IT",
+        "selector": "#t30-t",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 513.41,
+          "y": 420,
+          "width": 893.18,
+          "height": 240
+        },
+        "time": 32.218,
+        "words": 6,
+        "seconds": 0.874,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 31.843,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 31.968,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 32.093,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 32.218,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 32.343,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 32.467,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 32.592,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 32.717,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 32.842,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 32.967,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 33.092,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 33.217,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 33.342,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"HE CALLS IT\" (3 words) is on screen 0.25 s (±0.06 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "HE CALLS IT",
+        "selector": "#t30-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 609.69,
+          "y": 420,
+          "width": 700.6100000000001,
+          "height": 240
+        },
+        "time": 32.467,
+        "words": 3,
+        "seconds": 0.249,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 32.093,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 32.218,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 32.343,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 32.467,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 32.592,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 32.717,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 32.842,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 32.967,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"DEFENDING\" (1 word) is on screen 0.25 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "DEFENDING",
+        "selector": "#t31-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 628.08,
+          "y": 420,
+          "width": 663.8099999999998,
+          "height": 240
+        },
+        "time": 33.342,
+        "words": 1,
+        "seconds": 0.249,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 32.967,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 33.092,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 33.217,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 33.342,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 33.466,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 33.591,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 33.716,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 33.841,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"NOT DONE YET NOT DONE YET\" (6 words) is on screen 1.25 s (±0.06 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "NOT DONE YET NOT DONE YET",
+        "selector": "#t34-t",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 432.15,
+          "y": 420,
+          "width": 1055.6799999999998,
+          "height": 240
+        },
+        "time": 35.09,
+        "words": 6,
+        "seconds": 1.249,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 34.715,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 34.84,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 34.965,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 35.09,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 35.215,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 35.34,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 35.464,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 35.839,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 35.964,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 36.089,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 36.214,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 36.339,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 36.463,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 36.588,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"NOT DONE YET\" (3 words) is on screen 0.25 s (±0.06 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "NOT DONE YET",
+        "selector": "#t34-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 537.58,
+          "y": 420,
+          "width": 844.8099999999998,
+          "height": 240
+        },
+        "time": 35.34,
+        "words": 3,
+        "seconds": 0.249,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 34.965,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 35.09,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 35.215,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 35.34,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 35.464,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 35.589,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 35.714,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 35.839,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"BUILD PRODUCTS\" (2 words) is on screen 0.25 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "BUILD PRODUCTS",
+        "selector": "#t36-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1043.23,
+          "y": 452.3,
+          "width": 733.52,
+          "height": 174.99999999999994
+        },
+        "time": 37.088,
+        "words": 2,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 36.713,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 36.838,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 36.963,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 37.088,
+            "opacity": 1,
+            "heightPx": 175
+          },
+          {
+            "time": 37.213,
+            "opacity": 1,
+            "heightPx": 201
+          },
+          {
+            "time": 37.338,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 37.462,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 37.587,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"HE BUILDS HE BUILDS\" (4 words) is on screen 0.87 s (±0.06 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "HE BUILDS HE BUILDS",
+        "selector": "#t37-t",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1043.34,
+          "y": 420,
+          "width": 733.3200000000002,
+          "height": 240
+        },
+        "time": 38.461,
+        "words": 4,
+        "seconds": 0.874,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 38.087,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.212,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.337,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.461,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 38.586,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 38.711,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 38.836,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 38.961,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 39.086,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 39.211,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 39.336,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 39.46,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 39.585,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"HE BUILDS\" (2 words) is on screen 0.25 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "HE BUILDS",
+        "selector": "#t37-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1103.69,
+          "y": 420,
+          "width": 612.6100000000001,
+          "height": 240
+        },
+        "time": 38.711,
+        "words": 2,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 38.337,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.461,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.586,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.711,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 38.836,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 38.961,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 39.086,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 39.211,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"POWER\" (1 word) is on screen 0.25 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "POWER",
+        "selector": "#t38-t > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1199.09,
+          "y": 420,
+          "width": 421.81999999999994,
+          "height": 240
+        },
+        "time": 39.585,
+        "words": 1,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 39.211,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 39.336,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 39.46,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 39.585,
+            "opacity": 1,
+            "heightPx": 240
+          },
+          {
+            "time": 39.71,
+            "opacity": 1,
+            "heightPx": 276
+          },
+          {
+            "time": 39.835,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 39.96,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 40.085,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"@ck\" (1 word) is on screen 1.44 s (±0.06 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "@ck",
+        "selector": "#t39 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 912.66,
+          "y": 505,
+          "width": 43.97000000000003,
+          "height": 54
+        },
+        "time": 40.21,
+        "words": 1,
+        "seconds": 1.436,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 39.835,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 39.96,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 40.085,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 40.21,
+            "opacity": 1,
+            "heightPx": 54
+          },
+          {
+            "time": 40.335,
+            "opacity": 1,
+            "heightPx": 54
+          },
+          {
+            "time": 40.459,
+            "opacity": 1,
+            "heightPx": 54
+          },
+          {
+            "time": 40.584,
+            "opacity": 1,
+            "heightPx": 54
+          },
+          {
+            "time": 41.209,
+            "opacity": 1,
+            "heightPx": 54
+          },
+          {
+            "time": 41.334,
+            "opacity": 1,
+            "heightPx": 54
+          },
+          {
+            "time": 41.458,
+            "opacity": 1,
+            "heightPx": 54
+          },
+          {
+            "time": 41.583,
+            "opacity": 1,
+            "heightPx": 54
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 334
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}
