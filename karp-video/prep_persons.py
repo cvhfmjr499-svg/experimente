@@ -3,13 +3,13 @@
 import numpy as np
 from PIL import Image, ImageOps, ImageFilter
 RED = (233, 0, 28)
-LINE, W = (10, 0, 4), 7   # moderate black outline around the person
+LINE, W = (10, 0, 4), 4   # moderate black outline around the person
 
 def outline(plate):
     """Red ring just outside the person's alpha, plus a soft glow, as its own layer behind the person."""
     a = plate.getchannel("A")
     ring = a.filter(ImageFilter.MaxFilter(2 * W + 1)).filter(ImageFilter.GaussianBlur(1.2))
-    glow = a.filter(ImageFilter.MaxFilter(2 * W + 1)).filter(ImageFilter.GaussianBlur(14)).point(lambda v: v * 0.55)
+    glow = a.filter(ImageFilter.MaxFilter(2 * W + 1)).filter(ImageFilter.GaussianBlur(8)).point(lambda v: v * 0.45)
     lay = Image.new("RGBA", plate.size, LINE + (0,)); lay.putalpha(glow)
     edge = Image.new("RGBA", plate.size, LINE + (0,)); edge.putalpha(ring); lay.alpha_composite(edge)
     return lay
