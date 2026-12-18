@@ -1,0 +1,867 @@
+{
+ "meta": {
+  "file": "/home/user/experimente/projekt_ref2/ref.mp4",
+  "width": 768,
+  "height": 576,
+  "aspect": "768:576",
+  "rotation": 0,
+  "fps": 30.0,
+  "fps_fraction": "30/1",
+  "r_frame_rate": "30/1",
+  "variable_framerate": false,
+  "frames": 630,
+  "duration_s": 21.0,
+  "video_codec": "h264",
+  "pix_fmt": "yuv420p",
+  "bitrate": "586611",
+  "audio": true,
+  "audio_codec": "aac",
+  "audio_sample_rate": 44100,
+  "audio_channels": 2
+ },
+ "edit_ends_at": {
+  "frame": 509,
+  "ms": 17000,
+  "note": "eigentlicher Edit = 17,0 s; danach TikTok-Outro"
+ },
+ "audio": {
+  "bpm": 156.61,
+  "beat_interval_frames": 11.49,
+  "beat_grid_frames": [
+   9,
+   20,
+   32,
+   43,
+   55,
+   66,
+   78,
+   89,
+   101,
+   112,
+   124,
+   135,
+   147,
+   158,
+   170,
+   181,
+   193,
+   204,
+   216,
+   227,
+   239,
+   250,
+   262,
+   273,
+   285,
+   296,
+   308,
+   319,
+   331,
+   342,
+   354,
+   365,
+   377,
+   388,
+   399,
+   411,
+   422,
+   434,
+   445,
+   457,
+   468,
+   480,
+   491,
+   503,
+   514,
+   526,
+   537,
+   549,
+   560,
+   572,
+   583,
+   595,
+   606,
+   618
+  ],
+  "onsets": [
+   {
+    "t": 0.267,
+    "frame": 8,
+    "strength": 6.02,
+    "strong": true,
+    "bass": 36.416
+   },
+   {
+    "t": 2.589,
+    "frame": 78,
+    "strength": 1.74,
+    "strong": false,
+    "bass": 37.418
+   },
+   {
+    "t": 3.46,
+    "frame": 104,
+    "strength": 2.53,
+    "strong": false,
+    "bass": 41.731
+   },
+   {
+    "t": 4.841,
+    "frame": 145,
+    "strength": 1.85,
+    "strong": false,
+    "bass": 49.593
+   },
+   {
+    "t": 5.375,
+    "frame": 161,
+    "strength": 2.18,
+    "strong": false,
+    "bass": 59.778
+   },
+   {
+    "t": 7.303,
+    "frame": 219,
+    "strength": 1.77,
+    "strong": false,
+    "bass": 25.509
+   },
+   {
+    "t": 8.348,
+    "frame": 250,
+    "strength": 1.73,
+    "strong": false,
+    "bass": 68.017
+   },
+   {
+    "t": 8.533,
+    "frame": 256,
+    "strength": 2.43,
+    "strong": false,
+    "bass": 62.721
+   },
+   {
+    "t": 9.149,
+    "frame": 274,
+    "strength": 1.8,
+    "strong": false,
+    "bass": 35.594
+   },
+   {
+    "t": 9.311,
+    "frame": 279,
+    "strength": 1.68,
+    "strong": false,
+    "bass": 38.729
+   },
+   {
+    "t": 9.462,
+    "frame": 284,
+    "strength": 3.08,
+    "strong": true,
+    "bass": 40.323
+   },
+   {
+    "t": 10.17,
+    "frame": 305,
+    "strength": 1.97,
+    "strong": false,
+    "bass": 39.889
+   },
+   {
+    "t": 10.658,
+    "frame": 320,
+    "strength": 2.27,
+    "strong": false,
+    "bass": 52.654
+   },
+   {
+    "t": 12.539,
+    "frame": 376,
+    "strength": 1.87,
+    "strong": false,
+    "bass": 42.909
+   },
+   {
+    "t": 15.0,
+    "frame": 450,
+    "strength": 1.57,
+    "strong": false,
+    "bass": 15.24
+   },
+   {
+    "t": 16.962,
+    "frame": 509,
+    "strength": 11.77,
+    "strong": true,
+    "bass": 122.272
+   },
+   {
+    "t": 17.322,
+    "frame": 520,
+    "strength": 2.98,
+    "strong": true,
+    "bass": 8.554
+   },
+   {
+    "t": 17.473,
+    "frame": 524,
+    "strength": 2.15,
+    "strong": false,
+    "bass": 3.164
+   },
+   {
+    "t": 17.543,
+    "frame": 526,
+    "strength": 2.29,
+    "strong": false,
+    "bass": 1.097
+   }
+  ],
+  "pauses": [
+   {
+    "start_t": 0.0,
+    "end_t": 0.197,
+    "start_frame": 0,
+    "end_frame": 6
+   },
+   {
+    "start_t": 16.672,
+    "end_t": 16.904,
+    "start_frame": 500,
+    "end_frame": 507
+   },
+   {
+    "start_t": 17.845,
+    "end_t": 20.968,
+    "start_frame": 535,
+    "end_frame": 629
+   }
+  ],
+  "speech": "nicht transkribiert",
+  "sync_note": "Flashes liegen NICHT sauber auf Beats (Offset -2 bis +6 Frames). Abstand der Flashes ~64-67 Frames = ca. 6 Beats. Musik endet ~17,85 s."
+ },
+ "segments": [
+  {
+   "id": 1,
+   "start_frame": 0,
+   "end_frame": 71,
+   "length_frames": 72,
+   "start_ms": 0,
+   "end_ms": 2400,
+   "duration_ms": 2400,
+   "content": "Porträt 1: junger Mann, dunkle Haare, Gesicht frontal, Nahaufnahme",
+   "shot": "Standbild (Foto), kein bewegter Inhalt, Querformat 4:3, Schwarz-Weiß",
+   "transition_in": {
+    "type": "Start"
+   },
+   "motion": {
+    "type": "Zoom-out (Edit, kein Inhalt)",
+    "start_size_pct": 141.0,
+    "end_size_pct": 100.0,
+    "size_curve_pct_by_frame_offset": {
+     "0": 141.0,
+     "6": 135.6,
+     "12": 131.2,
+     "18": 128.1,
+     "24": 125.7,
+     "30": 123.8,
+     "36": 122.1,
+     "42": 120.6,
+     "48": 119.0,
+     "54": 117.0,
+     "60": 114.4,
+     "66": 109.5,
+     "65": 110.8,
+     "68": 106.4,
+     "71": 100.0
+    },
+    "easing": "schnell rein, Mitte langsam, letzte ~6-10 Frames stark beschleunigt (in den Flash)",
+    "pan_px": [
+     -23.3,
+     3.0
+    ],
+    "source": "gemessen (Tracking 0.97-0.98)"
+   },
+   "color": {
+    "look": "Schwarz-Weiß, harter Kontrast, Schwarz fast 0, leichter Lila/Neutral-Stich, weich/leicht unscharf (hochskaliert)",
+    "avg_luma": 34.4
+   },
+   "effects": [
+    {
+     "type": "flicker (Schatten-Anhebung)",
+     "base_black_level": 3.0,
+     "pulses": [
+      {
+       "start_frame": 8,
+       "end_frame": 8,
+       "frames": 1,
+       "start_ms": 267,
+       "peak_black_level": 11.0
+      },
+      {
+       "start_frame": 20,
+       "end_frame": 20,
+       "frames": 1,
+       "start_ms": 667,
+       "peak_black_level": 8.0
+      },
+      {
+       "start_frame": 36,
+       "end_frame": 37,
+       "frames": 2,
+       "start_ms": 1200,
+       "peak_black_level": 11.0
+      },
+      {
+       "start_frame": 41,
+       "end_frame": 41,
+       "frames": 1,
+       "start_ms": 1367,
+       "peak_black_level": 7.0
+      },
+      {
+       "start_frame": 48,
+       "end_frame": 51,
+       "frames": 4,
+       "start_ms": 1600,
+       "peak_black_level": 12.0
+      },
+      {
+       "start_frame": 67,
+       "end_frame": 67,
+       "frames": 1,
+       "start_ms": 2233,
+       "peak_black_level": 9.0
+      }
+     ],
+     "measured": "nur Schwarzwert springt (2%-Perzentil), Lichter bleiben bei ~227-241"
+    },
+    {
+     "type": "flash",
+     "start_frame": 72,
+     "end_frame": 73,
+     "frames": 2,
+     "start_ms": 2400,
+     "end_ms": 2467,
+     "color_center": "#E6D9E3",
+     "color_edges": "#F8EDF4",
+     "shape": "Vollbild rosa-weiß, Mitte etwas dunkler (weiches abgerundetes Rechteck), Ränder heller",
+     "curve": "hart an, hart aus (kein Ein-/Ausblenden)",
+     "measured": "Luma ~22-32 -> 229 -> neues Bild"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "start_frame": 74,
+   "end_frame": 138,
+   "length_frames": 65,
+   "start_ms": 2467,
+   "end_ms": 4633,
+   "duration_ms": 2166,
+   "content": "Porträt 2: Mann mit hellen, wilden Locken, frontal, Nahaufnahme",
+   "shot": "Standbild (Foto), kein bewegter Inhalt, Querformat 4:3, Schwarz-Weiß",
+   "transition_in": {
+    "type": "cut nach Flash"
+   },
+   "motion": {
+    "type": "Zoom-out (Edit, kein Inhalt)",
+    "start_size_pct": 171.5,
+    "end_size_pct": 100.0,
+    "size_curve_pct_by_frame_offset": {
+     "0": 171.5,
+     "6": 157.9,
+     "12": 150.0,
+     "18": 144.7,
+     "24": 140.8,
+     "30": 137.5,
+     "36": 134.6,
+     "42": 131.6,
+     "48": 127.9,
+     "54": 122.6,
+     "60": 112.8,
+     "58": 117.1,
+     "61": 110.2,
+     "64": 100.0
+    },
+    "easing": "schnell rein, Mitte langsam, letzte ~6-10 Frames stark beschleunigt (in den Flash)",
+    "pan_px": [
+     -4.9,
+     -11.6
+    ],
+    "source": "gemessen (Tracking 0.97-0.98)"
+   },
+   "color": {
+    "look": "Schwarz-Weiß, harter Kontrast, Schwarz fast 0, leichter Lila/Neutral-Stich, weich/leicht unscharf (hochskaliert)",
+    "avg_luma": 44.6
+   },
+   "effects": [
+    {
+     "type": "flicker (Schatten-Anhebung)",
+     "base_black_level": 3.0,
+     "pulses": [
+      {
+       "start_frame": 81,
+       "end_frame": 83,
+       "frames": 3,
+       "start_ms": 2700,
+       "peak_black_level": 11.0
+      },
+      {
+       "start_frame": 90,
+       "end_frame": 91,
+       "frames": 2,
+       "start_ms": 3000,
+       "peak_black_level": 9.0
+      },
+      {
+       "start_frame": 106,
+       "end_frame": 107,
+       "frames": 2,
+       "start_ms": 3533,
+       "peak_black_level": 10.0
+      }
+     ],
+     "measured": "nur Schwarzwert springt (2%-Perzentil), Lichter bleiben bei ~227-241"
+    },
+    {
+     "type": "flash",
+     "start_frame": 139,
+     "end_frame": 139,
+     "frames": 1,
+     "start_ms": 4633,
+     "end_ms": 4667,
+     "color_center": "#E6D9E3",
+     "color_edges": "#F8EDF4",
+     "shape": "Vollbild rosa-weiß, Mitte etwas dunkler (weiches abgerundetes Rechteck), Ränder heller",
+     "curve": "hart an, hart aus (kein Ein-/Ausblenden)",
+     "measured": "Luma ~22-32 -> 229 -> neues Bild"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "start_frame": 140,
+   "end_frame": 202,
+   "length_frames": 63,
+   "start_ms": 4667,
+   "end_ms": 6767,
+   "duration_ms": 2100,
+   "content": "Porträt 3: Mann mit dunklen Locken, frontal, Nahaufnahme",
+   "shot": "Standbild (Foto), kein bewegter Inhalt, Querformat 4:3, Schwarz-Weiß",
+   "transition_in": {
+    "type": "cut nach Flash"
+   },
+   "motion": {
+    "type": "Zoom-out (Edit, kein Inhalt)",
+    "start_size_pct": 130.8,
+    "end_size_pct": 100.0,
+    "size_curve_pct_by_frame_offset": {
+     "0": 130.8,
+     "6": 124.5,
+     "12": 120.8,
+     "18": 118.5,
+     "24": 116.7,
+     "30": 115.3,
+     "36": 114.0,
+     "42": 112.5,
+     "48": 110.8,
+     "54": 108.4,
+     "60": 104.1,
+     "56": 107.2,
+     "59": 105.1,
+     "62": 100.0
+    },
+    "easing": "schnell rein, Mitte langsam, letzte ~6-10 Frames stark beschleunigt (in den Flash)",
+    "pan_px": [
+     6.1,
+     22.8
+    ],
+    "source": "gemessen (Tracking 0.97-0.98)"
+   },
+   "color": {
+    "look": "Schwarz-Weiß, harter Kontrast, Schwarz fast 0, leichter Lila/Neutral-Stich, weich/leicht unscharf (hochskaliert)",
+    "avg_luma": 24.4
+   },
+   "effects": [
+    {
+     "type": "flicker (Schatten-Anhebung)",
+     "base_black_level": 2.0,
+     "pulses": [
+      {
+       "start_frame": 142,
+       "end_frame": 142,
+       "frames": 1,
+       "start_ms": 4733,
+       "peak_black_level": 8.0
+      },
+      {
+       "start_frame": 152,
+       "end_frame": 152,
+       "frames": 1,
+       "start_ms": 5067,
+       "peak_black_level": 13.0
+      },
+      {
+       "start_frame": 161,
+       "end_frame": 162,
+       "frames": 2,
+       "start_ms": 5367,
+       "peak_black_level": 16.0
+      },
+      {
+       "start_frame": 165,
+       "end_frame": 165,
+       "frames": 1,
+       "start_ms": 5500,
+       "peak_black_level": 9.0
+      },
+      {
+       "start_frame": 170,
+       "end_frame": 170,
+       "frames": 1,
+       "start_ms": 5667,
+       "peak_black_level": 9.0
+      },
+      {
+       "start_frame": 197,
+       "end_frame": 197,
+       "frames": 1,
+       "start_ms": 6567,
+       "peak_black_level": 6.0
+      }
+     ],
+     "measured": "nur Schwarzwert springt (2%-Perzentil), Lichter bleiben bei ~227-241"
+    },
+    {
+     "type": "flash",
+     "start_frame": 203,
+     "end_frame": 203,
+     "frames": 1,
+     "start_ms": 6767,
+     "end_ms": 6800,
+     "color_center": "#E6D9E3",
+     "color_edges": "#F8EDF4",
+     "shape": "Vollbild rosa-weiß, Mitte etwas dunkler (weiches abgerundetes Rechteck), Ränder heller",
+     "curve": "hart an, hart aus (kein Ein-/Ausblenden)",
+     "measured": "Luma ~22-32 -> 229 -> neues Bild"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "start_frame": 204,
+   "end_frame": 270,
+   "length_frames": 67,
+   "start_ms": 6800,
+   "end_ms": 9033,
+   "duration_ms": 2233,
+   "content": "Porträt 4: Mann, Haare zurück, Strickpulli/Kette, frontal, Nahaufnahme",
+   "shot": "Standbild (Foto), kein bewegter Inhalt, Querformat 4:3, Schwarz-Weiß",
+   "transition_in": {
+    "type": "cut nach Flash"
+   },
+   "motion": {
+    "type": "Zoom-out (Edit, kein Inhalt)",
+    "start_size_pct": 154.6,
+    "end_size_pct": 100.0,
+    "size_curve_pct_by_frame_offset": {
+     "0": 154.6,
+     "6": 143.9,
+     "12": 138.3,
+     "18": 134.5,
+     "24": 131.6,
+     "30": 129.2,
+     "36": 127.0,
+     "42": 124.8,
+     "48": 122.2,
+     "54": 118.8,
+     "60": 113.1,
+     "66": 100.0,
+     "63": 107.9
+    },
+    "easing": "schnell rein, Mitte langsam, letzte ~6-10 Frames stark beschleunigt (in den Flash)",
+    "pan_px": [
+     9.5,
+     16.6
+    ],
+    "source": "gemessen (Tracking 0.97-0.98)"
+   },
+   "color": {
+    "look": "Schwarz-Weiß, harter Kontrast, Schwarz fast 0, leichter Lila/Neutral-Stich, weich/leicht unscharf (hochskaliert)",
+    "avg_luma": 32.9
+   },
+   "effects": [
+    {
+     "type": "flicker (Schatten-Anhebung)",
+     "base_black_level": 2.0,
+     "pulses": [
+      {
+       "start_frame": 230,
+       "end_frame": 230,
+       "frames": 1,
+       "start_ms": 7667,
+       "peak_black_level": 6.0
+      },
+      {
+       "start_frame": 232,
+       "end_frame": 232,
+       "frames": 1,
+       "start_ms": 7733,
+       "peak_black_level": 12.0
+      },
+      {
+       "start_frame": 234,
+       "end_frame": 234,
+       "frames": 1,
+       "start_ms": 7800,
+       "peak_black_level": 7.0
+      },
+      {
+       "start_frame": 247,
+       "end_frame": 247,
+       "frames": 1,
+       "start_ms": 8233,
+       "peak_black_level": 9.0
+      }
+     ],
+     "measured": "nur Schwarzwert springt (2%-Perzentil), Lichter bleiben bei ~227-241"
+    },
+    {
+     "type": "flash",
+     "start_frame": 271,
+     "end_frame": 271,
+     "frames": 1,
+     "start_ms": 9033,
+     "end_ms": 9067,
+     "color_center": "#E6D9E3",
+     "color_edges": "#F8EDF4",
+     "shape": "Vollbild rosa-weiß, Mitte etwas dunkler (weiches abgerundetes Rechteck), Ränder heller",
+     "curve": "hart an, hart aus (kein Ein-/Ausblenden)",
+     "measured": "Luma ~22-32 -> 229 -> neues Bild"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "start_frame": 272,
+   "end_frame": 335,
+   "length_frames": 64,
+   "start_ms": 9067,
+   "end_ms": 11200,
+   "duration_ms": 2133,
+   "content": "Porträt 5: Mann mit hellen Haaren (Vokuhila), Blick von unten, Nahaufnahme",
+   "shot": "Standbild (Foto), kein bewegter Inhalt, Querformat 4:3, Schwarz-Weiß",
+   "transition_in": {
+    "type": "cut nach Flash"
+   },
+   "motion": {
+    "type": "Zoom-out (Edit, kein Inhalt)",
+    "start_size_pct": 145.8,
+    "end_size_pct": 100.0,
+    "size_curve_pct_by_frame_offset": {
+     "0": 145.8,
+     "6": 136.2,
+     "12": 131.0,
+     "18": 127.4,
+     "24": 124.7,
+     "30": 122.6,
+     "36": 120.7,
+     "42": 118.7,
+     "48": 116.1,
+     "54": 112.7,
+     "60": 106.2,
+     "57": 110.3,
+     "63": 100.0
+    },
+    "easing": "schnell rein, Mitte langsam, letzte ~6-10 Frames stark beschleunigt (in den Flash)",
+    "pan_px": [
+     5.6,
+     10.6
+    ],
+    "source": "gemessen (Tracking 0.97-0.98)"
+   },
+   "color": {
+    "look": "Schwarz-Weiß, harter Kontrast, Schwarz fast 0, leichter Lila/Neutral-Stich, weich/leicht unscharf (hochskaliert)",
+    "avg_luma": 41.2
+   },
+   "effects": [
+    {
+     "type": "flicker (Schatten-Anhebung)",
+     "base_black_level": 2.0,
+     "pulses": [
+      {
+       "start_frame": 276,
+       "end_frame": 276,
+       "frames": 1,
+       "start_ms": 9200,
+       "peak_black_level": 10.0
+      },
+      {
+       "start_frame": 285,
+       "end_frame": 286,
+       "frames": 2,
+       "start_ms": 9500,
+       "peak_black_level": 16.0
+      },
+      {
+       "start_frame": 313,
+       "end_frame": 315,
+       "frames": 3,
+       "start_ms": 10433,
+       "peak_black_level": 10.0
+      }
+     ],
+     "measured": "nur Schwarzwert springt (2%-Perzentil), Lichter bleiben bei ~227-241"
+    },
+    {
+     "type": "flash",
+     "start_frame": 336,
+     "end_frame": 337,
+     "frames": 2,
+     "start_ms": 11200,
+     "end_ms": 11267,
+     "color_center": "#E6D9E3",
+     "color_edges": "#F8EDF4",
+     "shape": "Vollbild rosa-weiß, Mitte etwas dunkler (weiches abgerundetes Rechteck), Ränder heller",
+     "curve": "hart an, hart aus (kein Ein-/Ausblenden)",
+     "measured": "Luma ~22-32 -> 229 -> neues Bild"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "start_frame": 338,
+   "end_frame": 460,
+   "length_frames": 123,
+   "start_ms": 11267,
+   "end_ms": 15367,
+   "duration_ms": 4100,
+   "content": "Gruppenbild: mehrere Männer nebeneinander (die Porträt-Typen), schwarze Rollkragen",
+   "shot": "Standbild (Foto), kein bewegter Inhalt, Querformat 4:3, Schwarz-Weiß",
+   "transition_in": {
+    "type": "cut nach Flash"
+   },
+   "motion": {
+    "type": "Zoom-out (Edit, kein Inhalt)",
+    "start_size_pct": 133.7,
+    "end_size_pct": 100.0,
+    "size_curve_pct_by_frame_offset": {
+     "0": 133.7,
+     "6": 128.4,
+     "12": 124.7,
+     "18": 122.0,
+     "24": 119.7,
+     "30": 117.8,
+     "36": 116.2,
+     "42": 114.9,
+     "48": 113.6,
+     "54": 112.5,
+     "60": 111.4,
+     "66": 110.4,
+     "72": 109.4,
+     "78": 108.3,
+     "84": 107.1,
+     "90": 105.7,
+     "96": 104.2,
+     "102": 102.6,
+     "108": 101.0,
+     "107": 101.2,
+     "110": 100.5,
+     "113": 100.0
+    },
+    "easing": "gleichmäßig auslaufend (ease-out), ab F451 im Dunkeln nicht mehr messbar",
+    "pan_px": [
+     21.0,
+     -90.2
+    ],
+    "source": "gemessen (Tracking 0.97-0.98)"
+   },
+   "color": {
+    "look": "Schwarz-Weiß, harter Kontrast, Schwarz fast 0, leichter Lila/Neutral-Stich, weich/leicht unscharf (hochskaliert)",
+    "avg_luma": 43.6
+   },
+   "effects": [
+    {
+     "type": "flicker (Schatten-Anhebung)",
+     "base_black_level": 1.0,
+     "pulses": [
+      {
+       "start_frame": 400,
+       "end_frame": 401,
+       "frames": 2,
+       "start_ms": 13333,
+       "peak_black_level": 6.0
+      },
+      {
+       "start_frame": 403,
+       "end_frame": 404,
+       "frames": 2,
+       "start_ms": 13433,
+       "peak_black_level": 5.0
+      },
+      {
+       "start_frame": 422,
+       "end_frame": 423,
+       "frames": 2,
+       "start_ms": 14067,
+       "peak_black_level": 7.0
+      }
+     ],
+     "measured": "nur Schwarzwert springt (2%-Perzentil), Lichter bleiben bei ~227-241"
+    },
+    {
+     "type": "fade to black",
+     "start_frame": 421,
+     "end_frame": 456,
+     "frames": 36,
+     "start_ms": 14033,
+     "end_ms": 15233,
+     "measured": "Lichter 241 -> 22, fast linear (~6/Frame)",
+     "then": "F456-460 fast schwarz gehalten, F461 harter Schnitt auf reines Schwarz"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "start_frame": 461,
+   "end_frame": 509,
+   "length_frames": 49,
+   "start_ms": 15367,
+   "end_ms": 17000,
+   "duration_ms": 1633,
+   "content": "reines Schwarz (#000000), Musik läuft weiter",
+   "transition_in": {
+    "type": "cut"
+   },
+   "effects": []
+  },
+  {
+   "id": 8,
+   "start_frame": 510,
+   "end_frame": 629,
+   "length_frames": 120,
+   "start_ms": 17000,
+   "end_ms": 21000,
+   "content": "TikTok-Abspann (Logo + Suchleiste @Name) - wird von TikTok beim Speichern automatisch angehängt, NICHT nachbauen",
+   "transition_in": {
+    "type": "cut"
+   },
+   "effects": []
+  }
+ ],
+ "texts": [],
+ "overlays": [
+  {
+   "type": "TikTok-Wasserzeichen",
+   "note": "vom Download, nicht nachbauen"
+  }
+ ],
+ "uncertain": [
+  "Absolute Zoom-Start/End-Werte: gemessen ist nur das Verhältnis (z.B. 141 % -> 100 %). Ob das Endbild 100 % ist, ist [unsicher].",
+  "Ob das Flackern ein Edit-Effekt oder schon in den Fotos/Clips war, ist [unsicher]; es ist unregelmäßig, also eher ein Zufalls-Flicker-Effekt.",
+  "Gruppenbild-Zoom ab F451 im Dunkeln nicht mehr messbar.",
+  "Musik/Song unbekannt (keine Transkription, kein Songerkennung)."
+ ]
+}
