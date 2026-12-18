@@ -13,7 +13,7 @@ sess = new_session(os.environ.get("CUT_MODEL", "birefnet-portrait"))   # finer h
 fc = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
 TINT = np.array([1.0, 0.40, 0.56])
 # name: source, head width on screen (px), head centre x, head top y, key light from the left (+1) / right (-1)
-PEOPLE = {"karp": ("karp.jpg", 360, 450, 150, 1), "karp_b": ("karp_34.jpg", 420, 450, 130, 1), "karp_c": ("karp_side.jpg", 420, 450, 130, 1), "thiel": ("thiel.jpg", 420, 450, 130, 1), "karp_d": ("karp_studio.jpg", 400, 450, 140, 1), "karp_e": ("karp_portrait.jpg", 400, 450, 140, 1), "karp_f": ("karp_blazer.jpg", 400, 450, 140, 1)}
+PEOPLE = {"thiel": ("thiel.jpg", 420, 450, 130, 1), "thiel_stage": ("thiel_stage.jpg", 400, 450, 140, 1), "thiel_front": ("thiel_front.jpg", 400, 450, 140, 1), "thiel_point": ("thiel_point.jpg", 400, 450, 140, 1), "thiel_talk": ("thiel_talk.jpg", 400, 450, 140, 1), "vance": ("vance.jpg", 400, 450, 140, 1), "karp_b": ("karp_34.jpg", 420, 450, 130, 1)}
 
 
 def relight(rgb, a, fx0, fx1, fy0, fh, side):
@@ -42,7 +42,7 @@ def darken(img):
 
 
 import sys
-CLIP_R = {"karp_c": 2.4}   # cut everything this many face-widths right of the face's left edge
+CLIP_R = {}   # cut everything this many face-widths right of the face's left edge
 ONLY = sys.argv[1:]
 for name, (src, headw, hcx, htop, side) in PEOPLE.items():
     if ONLY and name not in ONLY:

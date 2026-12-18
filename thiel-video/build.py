@@ -1,4 +1,4 @@
-"""Alex Karp video (~49 s), same grammar as the Anduril trailer: the motion grammar measured in the t4ctix 'Top 5 militaries' reference.
+"""Peter Thiel video (~56 s), same grammar as the Anduril trailer: the motion grammar measured in the t4ctix 'Top 5 militaries' reference.
 
 Measured in the reference (24 fps): one cut or jump per beat (417 ms at 143.5 BPM; our music is 145 BPM = 414 ms).
 - weapons: first beat whole and small, next beat a hard punch-in (~1.5-2x), title stays put; small grey line under it
@@ -12,8 +12,8 @@ import html, json, math, os, subprocess
 
 FPS = 24
 BEAT_P, BEAT_0 = 60 / 145.0, 0.3388      # Matryoshka II, measured earlier with librosa
-VOICE = 39.79
-END = math.floor(41.6 * FPS) / FPS
+VOICE = 54.52
+END = math.floor(56.4 * FPS) / FPS
 INK = "#14000a"
 PUNCH = 1.5
 TPUNCH = 1.15
@@ -22,71 +22,91 @@ FLASH = []
 # media: (word time, kind, source). kinds: 3d (pre-rendered clip), jet, video, img, person
 MEDIA = [
     (0.00, "none", ""),
-    (1.36, "person", "karp_d"),
-    (3.52, "person", "karp_f"),
-    (5.12, "img", "army_soldiers_hi.jpg"),
-    (6.64, "person", "karp_e"),
-    (8.80, "person", "thiel"),
-    (10.88, "img", "earth_hi.jpg"),
-    (13.84, "img", "goethe_hi.jpg"),
-    (14.96, "img", "servers_hi.jpg"),
-    (20.64, "img", "pallogo_hi.jpg"),
-    (21.80, "person", "karp"),
-    (25.40, "video", "karpquote"),   # his own words, his own voice
-    (30.00, "img", "nsa_hi.jpg"),
-    (31.10, "img", "servers_hi.jpg"),
-    (32.22, "img", "pentagon_hi.jpg"),
-    (34.54, "img", "earth_hi.jpg"),
-    (36.30, "person", "karp_c"),
-    (38.38, "person", "karp_b"),
-    (40.00, "none", ""),
+    (1.36, "person", "thiel_stage"),
+    (3.68, "img", "frankfurt_hi.jpg"),
+    (5.20, "img", "africa_hi.jpg"),
+    (7.12, "person", "thiel_front"),
+    (8.96, "img", "stanford_hi.jpg"),
+    (10.08, "person", "thiel_point"),
+    (12.24, "img", "paypal_hi.jpg"),
+    (13.36, "img", "ebay_hi.jpg"),
+    (15.52, "img", "usd100_hi.jpg"),
+    (16.88, "person", "thiel"),
+    (17.76, "img", "facebook_hi.jpg"),
+    (20.24, "person", "thiel"),
+    (23.12, "img", "servers_hi.jpg"),
+    (25.20, "img", "pallogo_hi.jpg"),
+    (26.32, "person", "karp_b"),
+    (27.52, "img", "gawker_hi.jpg"),
+    (28.64, "person", "thiel_talk"),
+    (34.12, "img", "gawker_hi.jpg"),
+    (34.88, "none", ""),
+    (36.08, "person", "thiel_point"),
+    (38.32, "img", "capitol_hi.jpg"),
+    (41.04, "img", "college_hi.jpg"),
+    (43.68, "person", "vance"),
+    (46.88, "img", "usd100_hi.jpg"),
+    (51.20, "person", "thiel_stage"),
+    (53.20, "person", "thiel_front"),
+    (54.80, "none", ""),
 ]
 TITLES = [
-    (0.00, "ALEX KARP", ""),
+    (0.00, "PETER THIEL", ""),
     (1.36, "THE MAN", ""),
-    (1.92, "WHO RUNS", ""),
-    (2.32, "PALANTIR", "co-founder & CEO"),
-    (3.68, "A PHILOSOPHER", ""),
-    (5.12, "SELLS", ""),
-    (5.72, "TO ARMIES", ""),
-    (6.64, "STUDIED LAW", ""),
-    (7.76, "STANFORD", "J.D., 1992"),
-    (8.80, "WHERE HE MET", ""),
-    (9.68, "PETER THIEL", "Palantir co-founder"),
-    (10.88, "THEN", ""),
-    (11.76, "GERMANY", ""),
-    (12.80, "A DOCTORATE", ""),
-    (13.84, "@NONE", ""),   # the university logo is the title
-    (14.96, "2003", ""),
-    (16.40, "THEY START", ""),
-    (16.88, "A COMPANY", ""),
-    (18.72, "ALL-SEEING", ""),
-    (19.52, "STONES", ""),
-    (20.64, "@NONE", ""),
-    (21.80, "AND KARP?", ""),
-    (23.00, "SAYS IT", ""),
-    (24.36, "OUT LOUD", ""),
-    (25.94, "WHEN NECESSARY", "Alex Karp, 2025"),
-    (27.20, "SCARE ENEMIES", ""),
-    (28.40, "ON OCCASION", ""),
-    (29.24, "KILL THEM", ""),
-    (30.22, "CRITICS", ""),
-    (31.10, "SURVEILLANCE", ""),
-    (32.22, "HE CALLS IT", ""),
-    (33.02, "DEFENDING", ""),
-    (33.74, "THE WEST", ""),
-    (34.54, "AND HE'S", ""),
-    (34.94, "NOT DONE YET", ""),
-    (36.30, "SOME MEN", ""),
-    (36.86, "BUILD PRODUCTS", ""),
-    (38.38, "HE BUILDS", ""),
-    (39.10, "POWER", ""),
-    (40.00, "@TYPE", ""),
-    (40.80, "@END", ""),
+    (1.84, "BEHIND", ""),
+    (2.40, "PALANTIR", "co-founder & chairman"),
+    (3.68, "BORN IN", ""),
+    (4.16, "FRANKFURT", "1967"),
+    (5.20, "RAISED IN", ""),
+    (6.16, "AFRICA", "South Africa & Namibia"),
+    (7.12, "STUDIED", ""),
+    (7.68, "PHILOSOPHY", ""),
+    (8.48, "AND LAW", ""),
+    (8.96, "@NONE", ""),   # the Stanford seal is the title
+    (10.08, "1998", ""),
+    (11.60, "CO-FOUNDED", ""),
+    (12.24, "@NONE", ""),
+    (15.52, "$1.5 BILLION", "eBay deal, 2002"),
+    (16.88, "THEN", ""),
+    (17.76, "@NONE", ""),
+    (20.24, "$500,000", "2004"),
+    (21.84, "10 PERCENT", "of Facebook"),
+    (23.12, "2003", ""),
+    (24.56, "CO-FOUNDED", ""),
+    (25.20, "@NONE", ""),
+    (26.32, "ALEX KARP", "Palantir CEO"),
+    (27.52, "@NONE", ""),
+    (28.64, "OUTED HIM", "Valleywag, 2007"),
+    (29.68, "YEARS LATER", ""),
+    (30.88, "SECRETLY", ""),
+    (31.68, "$10 MILLION", "his own figure"),
+    (33.44, "TO SUE IT", ""),
+    (34.12, "@NONE", ""),
+    (34.88, "BANKRUPT", "Gawker, 2016"),
+    (36.08, "HE WROTE", ""),
+    (36.96, "I NO LONGER", ""),
+    (37.64, "BELIEVE", ""),
+    (38.32, "FREEDOM", ""),
+    (39.00, "AND DEMOCRACY", ""),
+    (39.84, "ARE COMPATIBLE", "Peter Thiel, 2009"),
+    (41.04, "HE PAYS", ""),
+    (41.52, "STUDENTS", ""),
+    (42.24, "TO DROP OUT", "Thiel Fellowship"),
+    (43.68, "BANKROLLED", ""),
+    (44.56, "JD VANCE", "Senate run, 2022"),
+    (46.88, "TODAY", ""),
+    (48.40, "ESTIMATED", ""),
+    (48.88, "$38 BILLION", "Forbes, 2026"),
+    (51.20, "SOME MEN", ""),
+    (51.84, "CHASE POWER", ""),
+    (53.20, "HE", ""),
+    (53.76, "FUNDS IT", ""),
+    (54.80, "@TYPE", ""),
+    (55.60, "@END", ""),
 ]
 
 
-NOSNAP = {25.40}   # the talking clip sits exactly on its own audio (lip sync), not on the beat
+NOSNAP = set()   # the talking clip sits exactly on its own audio (lip sync), not on the beat
 
 
 def snap(t):
