@@ -2,6 +2,7 @@
 
 **Technik:** 768 × 576 (Querformat 4:3), 30 fps konstant, 630 Frames = 21,000 s. 1 Frame = 33,3 ms.
 **Eigentlicher Edit:** 0 – 17,000 s (Frame 0–509). Danach 4 s TikTok-Abspann (kommt automatisch beim Speichern, nicht nachbauen).
+**Stimme:** tiefe Männerstimme (Erzähler), Englisch, nennt 5 Eiskunstläufer. Die Schnitte folgen der Stimme.
 **Musik:** ca. 157 BPM (1 Beat = 11,5 Frames = 383 ms), ruhig, wenige harte Einsätze. Musik endet bei ca. 17,85 s.
 **Look:** komplett Schwarz-Weiß, harter Kontrast, Hintergrund schwarz, Bilder etwas weich (hochskaliert). Keine Texte.
 
@@ -20,6 +21,34 @@
 
 Alle Bilder sind **Standfotos** (Kopf bewegt sich nicht). Die ganze Bewegung kommt vom Zoom im Schnittprogramm.
 
+## Die Stimme
+**Text (wortgenau):** „Yuzuru Hanyu, Ilya Malinin, Nathan Chen, Alexei Yagudin, and Evgeni Plushenko. Five legendary champions.“
+
+**Sprecher:** 1 Mann, **sehr tief** (Grundton im Schnitt 84 Hz, Spanne 63–116 Hz), langsam, ruhig, dramatischer Erzähler-Ton, Englisch.
+
+| Wort | Start–Ende (ms) | Frames | Bild dazu |
+|---|---|---|---|
+| Yuzuru | 300–1000 | F9–30 | Porträt 1 |
+| Hanyu | 1340–1860 | F40–56 | Porträt 1 |
+| Ilya | 2600–3100 | F78–93 | Porträt 2 |
+| Malinin | 3420–3840 | F103–115 | Porträt 2 |
+| Nathan | 4820–5200 | F145–156 | Porträt 3 |
+| Chen | 5440–5800 | F163–174 | Porträt 3 |
+| Alexei | 6900–7660 | F207–230 | Porträt 4 |
+| Yagudin | 8060–8700 | F242–261 | Porträt 4 |
+| and | 9120 | F274 | Porträt 5 |
+| Evgeni | 9160–9800 | F275–294 | Porträt 5 |
+| Plushenko | 9980–10840 | F299–325 | Porträt 5 |
+| Five | 11400–11700 | F342–351 | Gruppenbild |
+| legendary | 12340–13140 | F370–394 | Gruppenbild |
+| champions | 13240–14240 | F397–427 | Gruppenbild |
+
+**Timing-Regel (gemessen):**
+- Jeder neue Name beginnt **3–6 Frames (100–200 ms) nach dem Blitz**: Blitz F72 → „Ilya“ F78 · F139 → „Nathan“ F145 · F203 → „Alexei“ F207 · F271 → „and Evgeni“ F274 · F336 → „Five“ F342.
+- Zwischen Vor- und Nachname 300–600 ms Pause, zwischen zwei Personen ca. 1 s Pause. In dieser Pause kommt der Blitz.
+- „champions“ endet bei F427 (14240 ms). Die Abblende beginnt bei F421, also fast genau mit dem letzten Wort.
+- Danach nur noch Musik, sie wird leiser und ist bei ca. 16,9 s weg.
+
 ## Der Zoom (wichtigster Effekt)
 Jedes Porträt startet reingezoomt und zoomt raus. Die Geschwindigkeit ist **nicht gleichmäßig**:
 - erste ~6 Frames schnell,
@@ -35,7 +64,7 @@ Gruppenbild (Seg. 6): gleiche Richtung, aber ruhig auslaufend, ohne Beschleunigu
 - Vollbild **rosa-weiß**, nicht reinweiß: Ränder #F8EDF4, Mitte etwas dunkler #E6D9E3 (weiches, abgerundetes Rechteck in der Mitte, wie eine umgekehrte Vignette).
 - **Hart an, hart aus**: kein Ein- oder Ausblenden. Letzter Bild-Frame → Flash → sofort nächstes Bild.
 - Längen: 2, 1, 1, 1, 2 Frames (66 / 33 / 33 / 33 / 66 ms).
-- Abstand der Flashes: 67, 64, 68, 65 Frames (ca. 2,2 s, ungefähr alle 6 Beats). Sie liegen nicht exakt auf dem Beat (Abweichung −2 bis +6 Frames).
+- Abstand der Flashes: 67, 64, 68, 65 Frames (ca. 2,2 s). Sie sitzen **nicht auf dem Beat, sondern in der Pause vor dem nächsten Namen** (siehe Stimme).
 
 ## Das Flackern
 Kein Helligkeits-Blinken des ganzen Bildes. Gemessen: **nur das Schwarz wird kurz angehoben** (Schatten werden grau), die hellen Stellen bleiben gleich.
@@ -60,7 +89,8 @@ Kein Helligkeits-Blinken des ganzen Bildes. Gemessen: **nur das Schwarz wird kur
 |---|---|---|
 | 1–5 | 5 Porträt-**Fotos** | Schwarz-Weiß oder farbig (mach ich S/W), Gesicht frontal, Nahaufnahme, dunkler Hintergrund, möglichst hohe Auflösung (wegen Reinzoomen bis 170 %) |
 | 6 | 1 Gruppen-**Foto** | mehrere Personen nebeneinander, Querformat |
-| Ton | – | legst du selbst in TikTok drüber (ich baue eine Klickspur auf den Beats ein) |
+| Stimme | eigene Aufnahme oder KI-Stimme | Text und Timing siehe oben. Mit ElevenLabs kann ich eine tiefe Erzählerstimme erzeugen (kostet ElevenLabs-Credits) |
+| Musik | – | legst du selbst in TikTok drüber |
 
 Querformat 4:3 wie das Original, oder lieber Hochformat 9:16 für TikTok?
 
@@ -68,4 +98,5 @@ Querformat 4:3 wie das Original, oder lieber Hochformat 9:16 für TikTok?
 - Absolute Zoomwerte: gemessen ist nur das Verhältnis Start/Ende. Dass das Ende genau 100 % ist, ist [unsicher].
 - Ob das Flackern ein Effekt aus der App war oder schon in den Bildern steckte: [unsicher]. Unregelmäßigkeit spricht für einen Zufalls-Flicker-Effekt.
 - Gruppenbild-Zoom ab F451 im Dunkeln nicht mehr messbar.
-- Welcher Song es ist: unbekannt.
+- Welcher Song im Hintergrund läuft: unbekannt.
+- Wortzeiten kommen aus der Spracherkennung, Genauigkeit ca. ±2 Frames.

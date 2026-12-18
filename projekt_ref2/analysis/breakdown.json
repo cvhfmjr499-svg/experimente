@@ -238,8 +238,115 @@
     "end_frame": 629
    }
   ],
-  "speech": "nicht transkribiert",
-  "sync_note": "Flashes liegen NICHT sauber auf Beats (Offset -2 bis +6 Frames). Abstand der Flashes ~64-67 Frames = ca. 6 Beats. Musik endet ~17,85 s."
+  "speech": [
+   {
+    "word": "Yuzuru",
+    "start_ms": 300,
+    "end_ms": 1000,
+    "start_frame": 9,
+    "end_frame": 30
+   },
+   {
+    "word": "Hanyu,",
+    "start_ms": 1340,
+    "end_ms": 1860,
+    "start_frame": 40,
+    "end_frame": 56
+   },
+   {
+    "word": "Ilya",
+    "start_ms": 2600,
+    "end_ms": 3100,
+    "start_frame": 78,
+    "end_frame": 93
+   },
+   {
+    "word": "Malinin,",
+    "start_ms": 3420,
+    "end_ms": 3840,
+    "start_frame": 103,
+    "end_frame": 115
+   },
+   {
+    "word": "Nathan",
+    "start_ms": 4820,
+    "end_ms": 5200,
+    "start_frame": 145,
+    "end_frame": 156
+   },
+   {
+    "word": "Chen,",
+    "start_ms": 5440,
+    "end_ms": 5800,
+    "start_frame": 163,
+    "end_frame": 174
+   },
+   {
+    "word": "Alexei",
+    "start_ms": 6900,
+    "end_ms": 7660,
+    "start_frame": 207,
+    "end_frame": 230
+   },
+   {
+    "word": "Yagudin,",
+    "start_ms": 8060,
+    "end_ms": 8700,
+    "start_frame": 242,
+    "end_frame": 261
+   },
+   {
+    "word": "and",
+    "start_ms": 9120,
+    "end_ms": 9120,
+    "start_frame": 274,
+    "end_frame": 274
+   },
+   {
+    "word": "Evgeni",
+    "start_ms": 9160,
+    "end_ms": 9800,
+    "start_frame": 275,
+    "end_frame": 294
+   },
+   {
+    "word": "Plushenko.",
+    "start_ms": 9980,
+    "end_ms": 10840,
+    "start_frame": 299,
+    "end_frame": 325
+   },
+   {
+    "word": "Five",
+    "start_ms": 11400,
+    "end_ms": 11700,
+    "start_frame": 342,
+    "end_frame": 351
+   },
+   {
+    "word": "legendary",
+    "start_ms": 12340,
+    "end_ms": 13140,
+    "start_frame": 370,
+    "end_frame": 394
+   },
+   {
+    "word": "champions.",
+    "start_ms": 13240,
+    "end_ms": 14240,
+    "start_frame": 397,
+    "end_frame": 427
+   }
+  ],
+  "sync_note": "Schnitte/Flashes sind auf die Stimme geschnitten (Name startet 3-6 Frames nach dem Flash), nicht auf den Beat.",
+  "voice": {
+   "text": "Yuzuru Hanyu, Ilya Malinin, Nathan Chen, Alexei Yagudin, and Evgeni Plushenko. Five legendary champions.",
+   "language": "Englisch",
+   "speaker": "1 Sprecher, männlich, sehr tief (Grundton Median 84 Hz, 63-116 Hz), langsam, ruhig, dramatischer Erzähler-Ton",
+   "source": "ElevenLabs Scribe (Wörter, ms) + pyin (Tonhöhe)",
+   "sync": "Jeder neue Name beginnt 3-6 Frames NACH dem Flash: Cut F72->Ilya F78 (+6), F139->Nathan F145 (+6), F203->Alexei F207 (+4), F271->and Evgeni F274 (+3), F336->Five F342 (+6). Schnitt folgt der Stimme, nicht dem Beat.",
+   "end": "letztes Wort endet F427 (14240 ms); Abblende beginnt F421, also fast gleichzeitig mit dem Ende von 'champions'"
+  }
  },
  "segments": [
   {
@@ -862,6 +969,7 @@
   "Absolute Zoom-Start/End-Werte: gemessen ist nur das Verhältnis (z.B. 141 % -> 100 %). Ob das Endbild 100 % ist, ist [unsicher].",
   "Ob das Flackern ein Edit-Effekt oder schon in den Fotos/Clips war, ist [unsicher]; es ist unregelmäßig, also eher ein Zufalls-Flicker-Effekt.",
   "Gruppenbild-Zoom ab F451 im Dunkeln nicht mehr messbar.",
-  "Musik/Song unbekannt (keine Transkription, kein Songerkennung)."
+  "Wortzeiten aus Spracherkennung: Genauigkeit ca. +-2 Frames.",
+  "Song im Hintergrund unbekannt."
  ]
 }
