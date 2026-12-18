@@ -918,5 +918,15 @@
         "attribution": "unversioned"
       }
     ]
+  },
+  "renders": {
+    "latest": {
+      "id": "9de5e7b4-5c9c-49fe-a2bf-0e345c61b29a",
+      "completedAt": 1797608248921,
+      "output": "/home/user/experimente/thiel-video/thiel_v1.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
   }
 }
