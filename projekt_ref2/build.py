@@ -2,7 +2,10 @@ import json,csv,subprocess,sys
 import numpy as np
 from PIL import Image, ImageFilter
 P='/home/user/experimente/projekt_ref2/'
-W,H,FPS=768,576,30
+W,H,FPS=1440,1080,30   # hohe Qualität (4:3), Messwerte stammen aus 768x576
+K=W/768.0             # Umrechnung Original-Pixel -> Ausgabe-Pixel
+CW,CH=2160,1620       # Arbeitsleinwand (1.5x Ausgabe, Zoom-Reserve)
+CK_=CW/1536.0
 fr=list(csv.DictReader(open(P+'analysis/frames.csv')))
 lv=json.load(open(P+'analysis/levels.json'))
 order=json.load(open(P+'order.json'))  # list of 5 prep images in sequence
@@ -12,13 +15,13 @@ END=510
 # @ck: Schreibmaschinen-Einblendung im Schwarz (gemessen an Bildschirmaufnahme: +83/+200/+333 ms nach Schwarz)
 from PIL import ImageFont, ImageDraw
 CK_FONT='/usr/share/fonts/opentype/inter/Inter-SemiBold.otf'   # Original-Schrift unbekannt, Inter SemiBold am ähnlichsten
-CK_STEPS=[(464,'@'),(467,'@c'),(471,'@ck')]
-CK_COLOR=(0xC0,0x0D,0x22); CK_INK_H=22
+CK_STEPS=[(467,'c'),(471,'ck')]   # ohne @ (Wunsch Nutzer), c/k auf den gemessenen Zeiten
+CK_COLOR=(0xC0,0x0D,0x22); CK_INK_H=round(22*K)
 def _ckfont():
     for sz in range(10,60):
-        f=ImageFont.truetype(CK_FONT,sz); b=f.getbbox('@ck')
+        f=ImageFont.truetype(CK_FONT,sz); b=f.getbbox('@ck')   # Größe wie gemessenes @ck
         if b[3]-b[1]>=CK_INK_H: return f
-CKF=_ckfont(); _fb=CKF.getbbox('@ck')
+CKF=_ckfont(); _fb=CKF.getbbox('ck')
 def draw_ck(frame,f):
     txt=None
     for fr0,t in CK_STEPS:
@@ -40,9 +43,10 @@ def cutout_gray(n):
     return grade(g),al
 face={'bild1':(185,307,158),'bild2':(265,387,190),'bild3':(240,270,300),'bild4':(326,524,369),'bild5':(313,532,356),'bild2b':(308,484,258)}
 def collage(seq):
-    C=np.zeros((1152,1536)); 
+    C=np.zeros((CH,CW)); 
     slots=[(250,768-600,430),(250,768+600,430),(285,768-330,450),(285,768+330,450),(330,768,480)]
     who=["bild1","bild5","bild2b","bild3","bild4"]   # Slots aussenL,aussenR,innenL,innenR,Mitte = Altman, Luckey, Huang, Karp, Musk
+    slots=[(a*CK_,b*CK_,c*CK_) for a,b,c in slots]
     for (fw,cx,ey),n in zip(slots,who):
         g,al=cutout_gray(n); w0,x0,y0=face[n]; s=fw/w0
         gi=Image.fromarray((g*255).astype(np.uint8)).resize((int(g.shape[1]*s),int(g.shape[0]*s)),Image.LANCZOS)
@@ -50,7 +54,7 @@ def collage(seq):
         gx=int(cx-x0*s); gy=int(ey-y0*s)
         gg=np.asarray(gi).astype(float)/255; aa=np.asarray(ai).astype(float)/255
         # paste with clipping
-        X0,Y0=max(gx,0),max(gy,0); X1,Y1=min(gx+gg.shape[1],1536),min(gy+gg.shape[0],1152)
+        X0,Y0=max(gx,0),max(gy,0); X1,Y1=min(gx+gg.shape[1],CW),min(gy+gg.shape[0],CH)
         if X1<=X0 or Y1<=Y0: continue
         sub=(slice(Y0-gy,Y1-gy),slice(X0-gx,X1-gx))
         C[Y0:Y1,X0:X1]=C[Y0:Y1,X0:X1]*(1-aa[sub])+gg[sub]*aa[sub]
@@ -58,8 +62,8 @@ def collage(seq):
 # --- images ---
 def portrait(n,fwr=0.42,eyr=0.42):
     g,al=cutout_gray(n); w0,x0,y0=face[n]; cw=w0/fwr; ch=cw*3/4
-    s=1536/cw; gi=Image.fromarray((g*al*255).astype(np.uint8)).resize((int(g.shape[1]*s),int(g.shape[0]*s)),Image.LANCZOS)
-    C=Image.new('L',(1536,1152)); C.paste(gi,(int(768-x0*s),int(eyr*1152-y0*s)))
+    s=CW/cw; gi=Image.fromarray((g*al*255).astype(np.uint8)).resize((int(g.shape[1]*s),int(g.shape[0]*s)),Image.LANCZOS)
+    C=Image.new('L',(CW,CH)); C.paste(gi,(int(CW/2-x0*s),int(eyr*CH-y0*s)))
     return np.asarray(C).astype(float)/255
 imgs=[portrait(n) for n in order]
 for n,im in zip(order,imgs): Image.fromarray((im*255).astype(np.uint8)).save(P+f'clips/prep/{n}_frame.png')
@@ -69,8 +73,8 @@ yy,xx=np.mgrid[0:H,0:W]; r=np.sqrt(((xx-W/2)/(W/2))**2+((yy-H*0.45)/(H/2))**2)
 vig=np.clip(1-0.35*np.clip(r-0.6,0,None)/0.8,0.6,1)*np.clip(1-0.45*np.clip((yy/H-0.75)/0.25,0,1),0,1)
 # flash frame
 fl=np.zeros((H,W,3)); edge=np.array([0xF8,0xED,0xF4])/255; cen=np.array([0xE6,0xD9,0xE3])/255
-m=np.zeros((H,W)); m[110:466,120:648]=1
-m=np.asarray(Image.fromarray((m*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(45))).astype(float)/255
+m=np.zeros((H,W)); m[int(110*K):int(466*K),int(120*K):int(648*K)]=1
+m=np.asarray(Image.fromarray((m*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(45*K))).astype(float)/255
 flash=edge*(1-m[...,None])+cen*m[...,None]
 tint=np.array([1.012,0.985,1.03])   # measured: B>R>G slightly
 def curve(a,b,last):
@@ -91,7 +95,7 @@ for (a,b) in segs:
     for f in range(a,b+1):
         w=L[max(a,f-7):min(b,f+7)+1]; trend[f]=float(np.median(w))
 ff=subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-',
-    *sum([['-i',x] for x in sys.argv[2:3]],[]),'-c:v','libx264','-crf','14','-pix_fmt','yuv420p',
+    *sum([['-i',x] for x in sys.argv[2:3]],[]),'-c:v','libx264','-crf','10','-preset','slow','-profile:v','high','-pix_fmt','yuv420p',
     *(['-c:a','aac','-b:a','192k','-shortest'] if len(sys.argv)>2 else []),sys.argv[1]],stdin=subprocess.PIPE)
 for f in range(END):
     frame=None
@@ -103,7 +107,7 @@ for f in range(END):
         else:
             a,b,cv,pn,last=seginfo[k]; s=cv.get(min(f,last),1.0); dx,dy=pn.get(min(f,last),(0,0))
             src=imgs[k]; sh,sw=src.shape; cw,ch=sw/s,sh/s
-            cx=sw/2-dx*2/s; cy=sh/2-dy*2/s
+            cx=sw/2-dx*(sw/768)/s; cy=sh/2-dy*(sw/768)/s
             box=(cx-cw/2,cy-ch/2,cx+cw/2,cy+ch/2)
             g=np.asarray(Image.fromarray((src*255).astype(np.uint8)).transform((W,H),Image.EXTENT,box,Image.BICUBIC)).astype(float)
             g=g*vig
