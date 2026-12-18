@@ -1,0 +1,21 @@
+{
+  "file": "/home/user/experimente/projekt_ref2/ck/ck_ref.mp4",
+  "width": 1170,
+  "height": 2532,
+  "aspect": "1170:2532",
+  "rotation": 0,
+  "fps": 48.009,
+  "fps_fraction": "85600/1783",
+  "r_frame_rate": "60/1",
+  "variable_framerate": true,
+  "frames": 427,
+  "duration_s": 8.9012,
+  "video_codec": "hevc",
+  "pix_fmt": "yuvj420p",
+  "bitrate": "2417300",
+  "audio": true,
+  "audio_codec": "aac",
+  "audio_sample_rate": 44100,
+  "audio_channels": 2,
+  "warning": "Variable Framerate erkannt. Fuer die Analyse wird mit konstanter fps 48.009 gearbeitet (normalize.mp4). Zeitstempel daraus nehmen."
+}

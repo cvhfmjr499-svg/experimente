@@ -8,7 +8,26 @@ lv=json.load(open(P+'analysis/levels.json'))
 order=json.load(open(P+'order.json'))  # list of 5 prep images in sequence
 segs=[(0,71),(74,138),(140,202),(204,270),(272,335),(338,460)]
 flashes=[(72,73),(139,139),(203,203),(271,271),(336,337)]
-END=510   # edit ends at 17.0 s (TikTok outro not rebuilt)
+END=510
+# @ck: Schreibmaschinen-Einblendung im Schwarz (gemessen an Bildschirmaufnahme: +83/+200/+333 ms nach Schwarz)
+from PIL import ImageFont, ImageDraw
+CK_FONT='/usr/share/fonts/opentype/inter/Inter-SemiBold.otf'   # Original-Schrift unbekannt, Inter SemiBold am ähnlichsten
+CK_STEPS=[(464,'@'),(467,'@c'),(471,'@ck')]
+CK_COLOR=(0xC0,0x0D,0x22); CK_INK_H=22
+def _ckfont():
+    for sz in range(10,60):
+        f=ImageFont.truetype(CK_FONT,sz); b=f.getbbox('@ck')
+        if b[3]-b[1]>=CK_INK_H: return f
+CKF=_ckfont(); _fb=CKF.getbbox('@ck')
+def draw_ck(frame,f):
+    txt=None
+    for fr0,t in CK_STEPS:
+        if f>=fr0: txt=t
+    if txt is None: return frame
+    im=Image.fromarray((np.clip(frame,0,1)*255).astype(np.uint8)); d=ImageDraw.Draw(im)
+    x=W/2-(_fb[2]-_fb[0])/2-_fb[0]; y=H/2-(_fb[3]-_fb[1])/2-_fb[1]   # Position fest wie fertiges @ck (linksbündig wächst nach rechts)
+    d.text((x,y),txt,font=CKF,fill=CK_COLOR)
+    return np.asarray(im).astype(float)/255   # edit ends at 17.0 s (TikTok outro not rebuilt)
 ZK=0.5   # Zoom-Stärke: 1.0 = wie Original, 0.5 = halb so viel (Wunsch Nutzer)
 
 # --- group collage (2x canvas) ---
@@ -101,5 +120,6 @@ for f in range(END):
                     g=255*(g/255)**((lo+hi)/2)
             if f>=421: g=g*(lv[f][2]/241.0)          # fade to black, measured
             frame=np.clip(g[...,None]*tint,0,255)/255
+    frame=draw_ck(frame,f)
     ff.stdin.write((np.clip(frame,0,1)*255).astype(np.uint8).tobytes())
 ff.stdin.close(); ff.wait(); print('ok',sys.argv[1])
