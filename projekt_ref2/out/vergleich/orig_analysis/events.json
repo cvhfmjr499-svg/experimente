@@ -1,0 +1,423 @@
+{
+  "fps": 30.0,
+  "frames": 510,
+  "analysis_width": 360,
+  "source_width": 768,
+  "thresholds": {
+    "hist_diff": 0.9171,
+    "diff": 22.71
+  },
+  "cuts": [
+    {
+      "frame": 72,
+      "t": 2.4,
+      "hist_diff": 0.947,
+      "diff": 207.03,
+      "confidence": "mittel",
+      "span_frames": 1,
+      "note": "liegt in/an einem Flash - pruefen ob Schnitt oder nur Flash",
+      "pyscenedetect_agrees": false
+    },
+    {
+      "frame": 139,
+      "t": 4.6333,
+      "hist_diff": 0.9596,
+      "diff": 205.57,
+      "confidence": "mittel",
+      "span_frames": 2,
+      "note": "liegt in/an einem Flash - pruefen ob Schnitt oder nur Flash",
+      "pyscenedetect_agrees": true
+    },
+    {
+      "frame": 203,
+      "t": 6.7667,
+      "hist_diff": 0.9937,
+      "diff": 215.22,
+      "confidence": "mittel",
+      "span_frames": 2,
+      "note": "liegt in/an einem Flash - pruefen ob Schnitt oder nur Flash",
+      "pyscenedetect_agrees": true
+    },
+    {
+      "frame": 271,
+      "t": 9.0333,
+      "hist_diff": 0.9874,
+      "diff": 203.22,
+      "confidence": "mittel",
+      "span_frames": 2,
+      "note": "liegt in/an einem Flash - pruefen ob Schnitt oder nur Flash",
+      "pyscenedetect_agrees": true
+    },
+    {
+      "frame": 336,
+      "t": 11.2,
+      "hist_diff": 0.9821,
+      "diff": 196.69,
+      "confidence": "mittel",
+      "span_frames": 1,
+      "note": "liegt in/an einem Flash - pruefen ob Schnitt oder nur Flash",
+      "pyscenedetect_agrees": true
+    }
+  ],
+  "cuts_suppressed": [
+    {
+      "frame": 74,
+      "t": 2.4667,
+      "hist_diff": 0.9637,
+      "diff": 177.79,
+      "confidence": "mittel",
+      "span_frames": 1,
+      "note": "im Flash-Abklingen - vermutlich kein Schnitt, im Kontaktbogen pruefen"
+    },
+    {
+      "frame": 338,
+      "t": 11.2667,
+      "hist_diff": 0.936,
+      "diff": 173.57,
+      "confidence": "mittel",
+      "span_frames": 1,
+      "note": "im Flash-Abklingen - vermutlich kein Schnitt, im Kontaktbogen pruefen"
+    }
+  ],
+  "cut_candidates_to_check": [
+    {
+      "frame": 36,
+      "t": 1.2,
+      "hist_diff": 0.4735,
+      "diff": 15.14,
+      "note": "nur PySceneDetect - im Kontaktbogen pruefen"
+    },
+    {
+      "frame": 43,
+      "t": 1.4333,
+      "hist_diff": 0.4518,
+      "diff": 7.97,
+      "note": "nur PySceneDetect - im Kontaktbogen pruefen"
+    },
+    {
+      "frame": 66,
+      "t": 2.2,
+      "hist_diff": 0.4732,
+      "diff": 7.23,
+      "note": "nur PySceneDetect - im Kontaktbogen pruefen"
+    },
+    {
+      "frame": 105,
+      "t": 3.5,
+      "hist_diff": 0.486,
+      "diff": 8.05,
+      "note": "nur PySceneDetect - im Kontaktbogen pruefen"
+    },
+    {
+      "frame": 167,
+      "t": 5.5667,
+      "hist_diff": 0.5107,
+      "diff": 6.97,
+      "note": "nur PySceneDetect - im Kontaktbogen pruefen"
+    },
+    {
+      "frame": 170,
+      "t": 5.6667,
+      "hist_diff": 0.5672,
+      "diff": 12.34,
+      "note": "nur PySceneDetect - im Kontaktbogen pruefen"
+    },
+    {
+      "frame": 173,
+      "t": 5.7667,
+      "hist_diff": 0.4611,
+      "diff": 6.61,
+      "note": "nur PySceneDetect - im Kontaktbogen pruefen"
+    },
+    {
+      "frame": 184,
+      "t": 6.1333,
+      "hist_diff": 0.4997,
+      "diff": 4.05,
+      "note": "nur PySceneDetect - im Kontaktbogen pruefen"
+    },
+    {
+      "frame": 199,
+      "t": 6.6333,
+      "hist_diff": 0.367,
+      "diff": 4.99,
+      "note": "nur PySceneDetect - im Kontaktbogen pruefen"
+    },
+    {
+      "frame": 290,
+      "t": 9.6667,
+      "hist_diff": 0.3708,
+      "diff": 8.33,
+      "note": "nur PySceneDetect - im Kontaktbogen pruefen"
+    },
+    {
+      "frame": 303,
+      "t": 10.1,
+      "hist_diff": 0.3869,
+      "diff": 6.01,
+      "note": "nur PySceneDetect - im Kontaktbogen pruefen"
+    },
+    {
+      "frame": 331,
+      "t": 11.0333,
+      "hist_diff": 0.4859,
+      "diff": 9.93,
+      "note": "nur PySceneDetect - im Kontaktbogen pruefen"
+    },
+    {
+      "frame": 349,
+      "t": 11.6333,
+      "hist_diff": 0.3923,
+      "diff": 9.2,
+      "note": "nur PySceneDetect - im Kontaktbogen pruefen"
+    },
+    {
+      "frame": 461,
+      "t": 15.3667,
+      "hist_diff": 0.8996,
+      "diff": 2.1,
+      "note": "nur PySceneDetect - im Kontaktbogen pruefen"
+    }
+  ],
+  "flashes": [
+    {
+      "start_frame": 72,
+      "end_frame": 75,
+      "peak_frame": 73,
+      "length_frames": 4,
+      "luma_before": 22.4,
+      "luma_peak": 229.3,
+      "color_hex_peak": "#EDE1EA"
+    },
+    {
+      "start_frame": 139,
+      "end_frame": 139,
+      "peak_frame": 139,
+      "length_frames": 1,
+      "luma_before": 24.1,
+      "luma_peak": 229.7,
+      "color_hex_peak": "#EDE1EA"
+    },
+    {
+      "start_frame": 203,
+      "end_frame": 204,
+      "peak_frame": 203,
+      "length_frames": 2,
+      "luma_before": 14.3,
+      "luma_peak": 229.5,
+      "color_hex_peak": "#EDE1E9"
+    },
+    {
+      "start_frame": 271,
+      "end_frame": 272,
+      "peak_frame": 271,
+      "length_frames": 2,
+      "luma_before": 26.2,
+      "luma_peak": 229.4,
+      "color_hex_peak": "#EDE1EA"
+    },
+    {
+      "start_frame": 336,
+      "end_frame": 338,
+      "peak_frame": 337,
+      "length_frames": 3,
+      "luma_before": 32.4,
+      "luma_peak": 229.2,
+      "color_hex_peak": "#EDE0EA"
+    }
+  ],
+  "fades": [
+    {
+      "start_frame": 38,
+      "end_frame": 41,
+      "length_frames": 3,
+      "type": "Helligkeitsrampe",
+      "luma_from": 30.6,
+      "luma_to": 39.9
+    },
+    {
+      "start_frame": 51,
+      "end_frame": 54,
+      "length_frames": 3,
+      "type": "Helligkeitsrampe",
+      "luma_from": 43.0,
+      "luma_to": 29.9
+    },
+    {
+      "start_frame": 158,
+      "end_frame": 161,
+      "length_frames": 3,
+      "type": "von Schwarz",
+      "luma_from": 19.5,
+      "luma_to": 34.7
+    },
+    {
+      "start_frame": 283,
+      "end_frame": 286,
+      "length_frames": 3,
+      "type": "Helligkeitsrampe",
+      "luma_from": 40.4,
+      "luma_to": 55.2
+    },
+    {
+      "start_frame": 422,
+      "end_frame": 426,
+      "length_frames": 4,
+      "type": "Helligkeitsrampe",
+      "luma_from": 51.6,
+      "luma_to": 35.2
+    }
+  ],
+  "freezes": [
+    {
+      "start_frame": 457,
+      "end_frame": 460,
+      "length_frames": 4
+    },
+    {
+      "start_frame": 461,
+      "end_frame": 509,
+      "length_frames": 49
+    }
+  ],
+  "segments": [
+    {
+      "segment": 1,
+      "start_frame": 0,
+      "end_frame": 71,
+      "length_frames": 72,
+      "start_t": 0.0,
+      "end_t": 2.4,
+      "zoom_total_pct": -29.23,
+      "zoom_easing": "linear",
+      "pan_total_px": [
+        -22.8,
+        3.5
+      ],
+      "pan_easing": "linear",
+      "rotation_total_deg": 1.9,
+      "shake_rms_px": 1.21,
+      "shake_direction_changes": 0,
+      "avg_luma": 34.4,
+      "avg_sat": 39.3,
+      "avg_hex": "#1F1D1F",
+      "min_sharpness": 389.8,
+      "tracking_quality": 0.98
+    },
+    {
+      "segment": 2,
+      "start_frame": 72,
+      "end_frame": 138,
+      "length_frames": 67,
+      "start_t": 2.4,
+      "end_t": 4.6333,
+      "zoom_total_pct": -41.91,
+      "zoom_easing": "linear",
+      "pan_total_px": [
+        -4.4,
+        -11.9
+      ],
+      "pan_easing": "linear",
+      "rotation_total_deg": 0.43,
+      "shake_rms_px": 0.72,
+      "shake_direction_changes": 0,
+      "avg_luma": 44.6,
+      "avg_sat": 35.2,
+      "avg_hex": "#2A292B",
+      "min_sharpness": 27.4,
+      "tracking_quality": 0.97
+    },
+    {
+      "segment": 3,
+      "start_frame": 139,
+      "end_frame": 202,
+      "length_frames": 64,
+      "start_t": 4.6333,
+      "end_t": 6.7667,
+      "zoom_total_pct": -23.91,
+      "zoom_easing": "linear",
+      "pan_total_px": [
+        6.1,
+        22.7
+      ],
+      "pan_easing": "linear",
+      "rotation_total_deg": -0.81,
+      "shake_rms_px": 1.32,
+      "shake_direction_changes": 0,
+      "avg_luma": 24.4,
+      "avg_sat": 49.9,
+      "avg_hex": "#1D1C1D",
+      "min_sharpness": 24.6,
+      "tracking_quality": 0.97
+    },
+    {
+      "segment": 4,
+      "start_frame": 203,
+      "end_frame": 270,
+      "length_frames": 68,
+      "start_t": 6.7667,
+      "end_t": 9.0333,
+      "zoom_total_pct": -34.88,
+      "zoom_easing": "linear",
+      "pan_total_px": [
+        10.5,
+        17.3
+      ],
+      "pan_easing": "linear",
+      "rotation_total_deg": -0.37,
+      "shake_rms_px": 0.98,
+      "shake_direction_changes": 0,
+      "avg_luma": 32.9,
+      "avg_sat": 42.5,
+      "avg_hex": "#1D1D1E",
+      "min_sharpness": 21.8,
+      "tracking_quality": 0.97
+    },
+    {
+      "segment": 5,
+      "start_frame": 271,
+      "end_frame": 335,
+      "length_frames": 65,
+      "start_t": 9.0333,
+      "end_t": 11.2,
+      "zoom_total_pct": -31.5,
+      "zoom_easing": "linear",
+      "pan_total_px": [
+        5.5,
+        10.3
+      ],
+      "pan_easing": "linear",
+      "rotation_total_deg": -0.39,
+      "shake_rms_px": 0.59,
+      "shake_direction_changes": 0,
+      "avg_luma": 41.2,
+      "avg_sat": 44.2,
+      "avg_hex": "#282729",
+      "min_sharpness": 21.4,
+      "tracking_quality": 0.97
+    },
+    {
+      "segment": 6,
+      "start_frame": 336,
+      "end_frame": 509,
+      "length_frames": 174,
+      "start_t": 11.2,
+      "end_t": 17.0,
+      "zoom_total_pct": -25.24,
+      "zoom_easing": "ease-out (schnell->langsam)",
+      "pan_total_px": [
+        20.8,
+        -89.9
+      ],
+      "pan_easing": "ease-out (schnell->langsam)",
+      "rotation_total_deg": 2.5,
+      "shake_rms_px": 3.05,
+      "shake_direction_changes": 0,
+      "avg_luma": 31.6,
+      "avg_sat": 42.3,
+      "avg_hex": "#343335",
+      "min_sharpness": 24.0,
+      "tracking_quality": 0.99
+    }
+  ]
+}
