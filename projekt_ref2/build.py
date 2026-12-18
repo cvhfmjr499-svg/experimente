@@ -23,7 +23,7 @@ face={'bild1':(185,307,158),'bild2':(265,387,190),'bild3':(240,270,300),'bild4':
 def collage(seq):
     C=np.zeros((1152,1536)); 
     slots=[(250,768-600,430),(250,768+600,430),(285,768-330,450),(285,768+330,450),(330,768,480)]
-    who=[seq[3],seq[4],seq[2],seq[1],seq[0]]   # L->R: Altman, Huang, Musk(Mitte), Karp, Luckey
+    who=["bild1","bild5","bild2b","bild3","bild4"]   # Slots aussenL,aussenR,innenL,innenR,Mitte = Altman, Luckey, Huang, Karp, Musk
     for (fw,cx,ey),n in zip(slots,who):
         g,al=cutout_gray(n); w0,x0,y0=face[n]; s=fw/w0
         gi=Image.fromarray((g*255).astype(np.uint8)).resize((int(g.shape[1]*s),int(g.shape[0]*s)),Image.LANCZOS)
