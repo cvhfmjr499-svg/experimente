@@ -9,6 +9,7 @@ order=json.load(open(P+'order.json'))  # list of 5 prep images in sequence
 segs=[(0,71),(74,138),(140,202),(204,270),(272,335),(338,460)]
 flashes=[(72,73),(139,139),(203,203),(271,271),(336,337)]
 END=510   # edit ends at 17.0 s (TikTok outro not rebuilt)
+ZK=0.5   # Zoom-Stärke: 1.0 = wie Original, 0.5 = halb so viel (Wunsch Nutzer)
 
 # --- group collage (2x canvas) ---
 def cutout_gray(n):
@@ -56,7 +57,7 @@ tint=np.array([1.012,0.985,1.03])   # measured: B>R>G slightly
 def curve(a,b,last):
     z=1.0;out={a:1.0}
     for f in range(a+1,last+1): z*=float(fr[f]['scale']); out[f]=z
-    tot=out[last]; return {f:v/tot for f,v in out.items()}  # size relative to end
+    tot=out[last]; return {f:(v/tot)**ZK for f,v in out.items()}  # size relative to end
 def pan(a,last):
     x=y=0.0;out={a:(0,0)}
     for f in range(a+1,last+1): x+=float(fr[f]['dx']); y+=float(fr[f]['dy']); out[f]=(x,y)
@@ -91,7 +92,13 @@ for f in range(END):
             for _ in range(3):
                 m=g.mean()
                 if tgt>=m: g=np.clip(g+(tgt-m)/(1-m/255)*(1-g/255),0,255)
-                else: g=g*(tgt/m)
+                else:
+                    lo,hi=1.0,4.0
+                    for _ in range(14):
+                        gm=(lo+hi)/2
+                        if (255*(g/255)**gm).mean()>tgt: lo=gm
+                        else: hi=gm
+                    g=255*(g/255)**((lo+hi)/2)
             if f>=421: g=g*(lv[f][2]/241.0)          # fade to black, measured
             frame=np.clip(g[...,None]*tint,0,255)/255
     ff.stdin.write((np.clip(frame,0,1)*255).astype(np.uint8).tobytes())

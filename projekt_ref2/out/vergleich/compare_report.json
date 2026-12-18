@@ -1,10 +1,15 @@
 {
   "passed": false,
   "failed_checks": [
-    "Fade @F38",
-    "Fade @F51",
-    "Fade @F158",
-    "Fade @F283"
+    "Keine zusaetzlichen Schnitte",
+    "Fade @F422",
+    "Segment 1 Zoom",
+    "Segment 2 Zoom",
+    "Segment 3 Zoom",
+    "Segment 3 Pan",
+    "Segment 4 Zoom",
+    "Segment 5 Zoom",
+    "Segment 6 Zoom"
   ],
   "checks": [
     {
@@ -53,24 +58,29 @@
       "detail": "Nachbau F336 (Abweichung 0 Frames)"
     },
     {
+      "check": "Keine zusaetzlichen Schnitte",
+      "ok": false,
+      "detail": "Nachbau hat Schnitte bei [170], die das Original nicht hat"
+    },
+    {
       "check": "Flash @F72",
       "ok": true,
-      "detail": "Start +0, Ende -1 Frames"
+      "detail": "Start +0, Ende +0 Frames"
     },
     {
       "check": "Flash @F139",
       "ok": true,
-      "detail": "Start +0, Ende +1 Frames"
+      "detail": "Start +0, Ende +0 Frames"
     },
     {
       "check": "Flash @F203",
       "ok": true,
-      "detail": "Start +0, Ende -1 Frames"
+      "detail": "Start +0, Ende +0 Frames"
     },
     {
       "check": "Flash @F271",
       "ok": true,
-      "detail": "Start +0, Ende -1 Frames"
+      "detail": "Start +0, Ende +0 Frames"
     },
     {
       "check": "Flash @F336",
@@ -79,100 +89,100 @@
     },
     {
       "check": "Fade @F38",
-      "ok": false,
-      "detail": "Abweichung 384 Frames"
-    },
-    {
-      "check": "Fade @F51",
-      "ok": false,
-      "detail": "Abweichung 371 Frames"
-    },
-    {
-      "check": "Fade @F158",
-      "ok": false,
-      "detail": "Abweichung 264 Frames"
-    },
-    {
-      "check": "Fade @F283",
-      "ok": false,
-      "detail": "Abweichung 139 Frames"
-    },
-    {
-      "check": "Fade @F422",
       "ok": true,
       "detail": "Abweichung 0 Frames"
     },
     {
-      "check": "Segment 1 Zoom",
+      "check": "Fade @F51",
       "ok": true,
-      "detail": "Differenz -0.36 Prozentpunkte (Orig -29.23%)"
+      "detail": "Abweichung 0 Frames"
+    },
+    {
+      "check": "Fade @F158",
+      "ok": true,
+      "detail": "Abweichung 0 Frames"
+    },
+    {
+      "check": "Fade @F283",
+      "ok": true,
+      "detail": "Abweichung 0 Frames"
+    },
+    {
+      "check": "Fade @F422",
+      "ok": false,
+      "detail": "Abweichung -139 Frames"
+    },
+    {
+      "check": "Segment 1 Zoom",
+      "ok": false,
+      "detail": "Differenz 12.17 Prozentpunkte (Orig -29.23%)"
     },
     {
       "check": "Segment 1 Pan",
       "ok": true,
-      "detail": "Differenz [0.9, -1.2] px"
+      "detail": "Differenz [-1.4, -1.0] px"
     },
     {
       "check": "Segment 2 Zoom",
-      "ok": true,
-      "detail": "Differenz -0.32 Prozentpunkte (Orig -41.91%)"
+      "ok": false,
+      "detail": "Differenz 17.23 Prozentpunkte (Orig -41.91%)"
     },
     {
       "check": "Segment 2 Pan",
       "ok": true,
-      "detail": "Differenz [0.2, 2.7] px"
+      "detail": "Differenz [-0.2, 1.6] px"
     },
     {
       "check": "Segment 3 Zoom",
-      "ok": true,
-      "detail": "Differenz 0.07 Prozentpunkte (Orig -23.91%)"
+      "ok": false,
+      "detail": "Differenz 16.69 Prozentpunkte (Orig -23.91%)"
     },
     {
       "check": "Segment 3 Pan",
-      "ok": true,
-      "detail": "Differenz [-1.1, -3.0] px"
+      "ok": false,
+      "detail": "Differenz [-6.3, -15.2] px"
     },
     {
       "check": "Segment 4 Zoom",
-      "ok": true,
-      "detail": "Differenz -0.54 Prozentpunkte (Orig -34.88%)"
+      "ok": false,
+      "detail": "Differenz 15.3 Prozentpunkte (Orig -34.88%)"
     },
     {
       "check": "Segment 4 Pan",
       "ok": true,
-      "detail": "Differenz [-3.7, -4.0] px"
+      "detail": "Differenz [-1.2, -2.9] px"
     },
     {
       "check": "Segment 5 Zoom",
-      "ok": true,
-      "detail": "Differenz 0.05 Prozentpunkte (Orig -31.5%)"
+      "ok": false,
+      "detail": "Differenz 13.69 Prozentpunkte (Orig -31.5%)"
     },
     {
       "check": "Segment 5 Pan",
       "ok": true,
-      "detail": "Differenz [-0.9, -1.3] px"
+      "detail": "Differenz [-0.1, -0.4] px"
     },
     {
       "check": "Segment 6 Zoom",
-      "ok": true,
-      "detail": "Differenz -1.11 Prozentpunkte (Orig -25.24%)"
+      "ok": false,
+      "detail": "Differenz 9.96 Prozentpunkte (Orig -25.24%)"
     },
     {
       "check": "Segment 6 Pan",
       "ok": true,
-      "detail": "Differenz [-2.0, 9.8] px"
+      "detail": "Differenz [1.3, 3.4] px"
     }
   ],
   "segments": [
     {
       "segment": 1,
-      "zoom_diff_pct": -0.36,
+      "zoom_diff_pct": 12.17,
       "pan_diff_px": [
-        0.9,
-        -1.2
+        -1.4,
+        -1.0
       ],
       "shake_orig": 1.21,
-      "shake_nachbau": 1.17,
+      "shake_nachbau": 1.28,
       "easing": [
         "linear",
         "linear"
@@ -182,13 +192,13 @@
     },
     {
       "segment": 2,
-      "zoom_diff_pct": -0.32,
+      "zoom_diff_pct": 17.23,
       "pan_diff_px": [
-        0.2,
-        2.7
+        -0.2,
+        1.6
       ],
       "shake_orig": 0.72,
-      "shake_nachbau": 0.57,
+      "shake_nachbau": 0.64,
       "easing": [
         "linear",
         "linear"
@@ -198,13 +208,13 @@
     },
     {
       "segment": 3,
-      "zoom_diff_pct": 0.07,
+      "zoom_diff_pct": 16.69,
       "pan_diff_px": [
-        -1.1,
-        -3.0
+        -6.3,
+        -15.2
       ],
       "shake_orig": 1.32,
-      "shake_nachbau": 1.15,
+      "shake_nachbau": 0.64,
       "easing": [
         "linear",
         "linear"
@@ -214,13 +224,13 @@
     },
     {
       "segment": 4,
-      "zoom_diff_pct": -0.54,
+      "zoom_diff_pct": 15.3,
       "pan_diff_px": [
-        -3.7,
-        -4.0
+        -1.2,
+        -2.9
       ],
       "shake_orig": 0.98,
-      "shake_nachbau": 0.76,
+      "shake_nachbau": 0.81,
       "easing": [
         "linear",
         "linear"
@@ -230,13 +240,13 @@
     },
     {
       "segment": 5,
-      "zoom_diff_pct": 0.05,
+      "zoom_diff_pct": 13.69,
       "pan_diff_px": [
-        -0.9,
-        -1.3
+        -0.1,
+        -0.4
       ],
       "shake_orig": 0.59,
-      "shake_nachbau": 0.51,
+      "shake_nachbau": 0.56,
       "easing": [
         "linear",
         "linear"
@@ -246,13 +256,13 @@
     },
     {
       "segment": 6,
-      "zoom_diff_pct": -1.11,
+      "zoom_diff_pct": 9.96,
       "pan_diff_px": [
-        -2.0,
-        9.8
+        1.3,
+        3.4
       ],
       "shake_orig": 3.05,
-      "shake_nachbau": 2.72,
+      "shake_nachbau": 2.93,
       "easing": [
         "ease-out (schnell->langsam)",
         "ease-out (schnell->langsam)"
