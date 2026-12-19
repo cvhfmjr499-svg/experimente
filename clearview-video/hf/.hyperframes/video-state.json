@@ -956,9 +956,9 @@
   },
   "renders": {
     "latest": {
-      "id": "4b3b396f-5f87-4103-933e-4c270badfc97",
-      "completedAt": 1797682009094,
-      "output": "/home/user/experimente/clearview-video/clearview_v1.mp4",
+      "id": "f3bdca1f-2814-4e84-a5ab-10e710062809",
+      "completedAt": 1797682867509,
+      "output": "/home/user/experimente/clearview-video/clearview_v2.mp4",
       "status": "completed",
       "revision": null
     },
