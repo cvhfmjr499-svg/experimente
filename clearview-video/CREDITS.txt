@@ -1,0 +1,10 @@
+Clearview AI video - facts and sources
+- Facial recognition company; sells mainly to law enforcement and government; database of more than 70 billion images scraped from the internet incl. social media: https://en.wikipedia.org/wiki/Clearview_AI
+- Founders incl. Hoan Ton-That and Richard Schwartz; early investors incl. Peter Thiel: Wikipedia; NYT, Jan 18 2020, "The Secretive Company That Might End Privacy as We Know It" (Kashmir Hill)
+- Used by hundreds of police departments by 2020 (NYT report): Wikipedia
+- Dutch DPA fine EUR 30.5 million, Sept 2024: https://www.edpb.europa.eu/news/dutch-supervisory-authority-imposes-a-fine-on-clearview-because-of-illegal-data-collection-for_en ; https://fortune.com/europe/2024/09/03/facial-recognition-clearview-fined-30-5-million-banned-invasive-ai-the-netherlands/
+- Also fined in Italy, Greece, France, UK: Wikipedia
+- Ukraine MoD began using it in March 2022 to "uncover Russian assailants ... and identify the dead": Wikipedia
+- Ton-That argued a First Amendment right to access public data: Wikipedia
+Images: Clearview_AI_logo.svg, NewYorkTimes.svg, Instagram_logo_2022.svg, YouTube_Logo_2017.svg, Facebook_Logo_(2019).svg, Customer_cleared_to_board_flight_(46092017161).jpg, flags of the Netherlands, Ukraine, Europe (Wikimedia Commons / Wikipedia). Peter Thiel photo from the Thiel video.
+Voice: ElevenLabs "Leonore" (user's own). Music: "Matryoshka II" by drenchrome.
