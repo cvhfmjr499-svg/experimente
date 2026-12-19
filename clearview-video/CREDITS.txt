@@ -8,3 +8,4 @@ Clearview AI video - facts and sources
 - Ton-That argued a First Amendment right to access public data: Wikipedia
 Images: Clearview_AI_logo.svg, NewYorkTimes.svg, Instagram_logo_2022.svg, YouTube_Logo_2017.svg, Facebook_Logo_(2019).svg, Customer_cleared_to_board_flight_(46092017161).jpg, flags of the Netherlands, Ukraine, Europe (Wikimedia Commons / Wikipedia). Peter Thiel photo from the Thiel video.
 Voice: ElevenLabs "Leonore" (user's own). Music: "Matryoshka II" by drenchrome.
+- hoan.jpg: portrait of Hoan Ton-That, supplied by the user

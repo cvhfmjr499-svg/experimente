@@ -29,7 +29,7 @@ MEDIA = [
     (8.76, "none", ""),
     (10.08, "img", "servers_hi.jpg"),
     (14.40, "img", "facescan_hi.jpg"),
-    (19.68, "none", ""),
+    (19.68, "person", "hoan"),
     (22.28, "person", "thiel_front"),
     (24.48, "img", "earth_hi.jpg"),
     (27.44, "none", ""),
