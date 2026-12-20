@@ -1,4 +1,4 @@
-"""Bernie Madoff video (~52 s), word-by-word captions, same grammar as the Anduril trailer: the motion grammar measured in the t4ctix 'Top 5 militaries' reference.
+"""Bernie Madoff video (~63 s), same grammar as the Anduril trailer: the motion grammar measured in the t4ctix 'Top 5 militaries' reference.
 
 Measured in the reference (24 fps): one cut or jump per beat (417 ms at 143.5 BPM; our music is 145 BPM = 414 ms).
 - weapons: first beat whole and small, next beat a hard punch-in (~1.5-2x), title stays put; small grey line under it
@@ -12,37 +12,77 @@ import html, json, math, os, subprocess
 
 FPS = 24
 BEAT_P, BEAT_0 = 60 / 145.0, 0.3388      # Matryoshka II, measured earlier with librosa
-VOICE = 50.68
-END = math.floor(52.6 * FPS) / FPS
+VOICE = 61.65
+END = math.floor(63.6 * FPS) / FPS
 INK = "#14000a"
 PUNCH = 1.5
 TPUNCH = 1.15
 FLASH = []
-WORDS = json.load(open("words.json"))   # ElevenLabs word timings of take 2
 
 # media: (word time, kind, source)
 MEDIA = [
-    (0.00, "person", "madoff"),
-    (1.52, "none", ""),
+    (0.00, "none", ""),
+    (2.04, "person", "madoff"),
     (4.08, "img", "nyse_hi.jpg"),
-    (6.16, "img", "nasdaq_hi.jpg"),
-    (8.04, "person", "madoff"),
-    (13.76, "img", "nyse_hi.jpg"),
-    (17.52, "none", ""),
-    (19.36, "img", "ponzi_hi.jpg"),
-    (23.52, "img", "sec_hi.jpg"),
-    (28.48, "img", "lehman_hi.jpg"),
-    (32.92, "none", ""),
-    (37.68, "person", "madoff"),
-    (41.547, "img", "prison_hi.jpg"),
-    (46.96, "person", "madoff"),
-    (50.90, "none", ""),
+    (5.50, "none", ""),
+    (7.94, "img", "nasdaq_hi.jpg"),
+    (9.52, "none", ""),
+    (13.48, "person", "madoff"),
+    (19.28, "img", "nyse_hi.jpg"),
+    (20.58, "none", ""),
+    (23.48, "person", "madoff"),
+    (27.44, "img", "ponzi_hi.jpg"),
+    (31.20, "none", ""),
+    (32.90, "img", "sec_hi.jpg"),
+    (34.16, "none", ""),
+    (36.14, "img", "lehman_hi.jpg"),
+    (39.28, "none", ""),
+    (44.70, "person", "madoff"),
+    (47.64, "none", ""),
+    (55.36, "person", "madoff"),
+    (58.94, "img", "prison_hi.jpg"),
+    (61.80, "none", ""),
 ]
-LOGO = {"nasdaq_hi.jpg"}   # logo sits in the upper half: captions go lower there
 TITLES = [
-    (0.00, "@CAPS", ""),
-    (50.90, "@TYPE", ""),
-    (51.70, "@END", ""),
+    (0.00, "BERNIE MADOFF", ""),
+    (2.04, "MOST RESPECTED", ""),
+    (4.08, "WALL STREET", ""),
+    (5.50, "HIS OWN FIRM", ""),
+    (7.94, "@NONE", ""),
+    (9.52, "BILLIONAIRES", ""),
+    (11.60, "CHARITIES", ""),
+    (12.40, "BANKS", ""),
+    (13.48, "YEAR AFTER YEAR", ""),
+    (15.38, "10%", "every year"),
+    (16.54, "NO MATTER WHAT", ""),
+    (19.28, "BEHIND THE SCENES", ""),
+    (20.58, "NOT A SINGLE DOLLAR", ""),
+    (21.68, "NEVER INVESTED", ""),
+    (23.48, "OLD INVESTORS", ""),
+    (25.96, "NEW MONEY", ""),
+    (27.44, "PONZI SCHEME", "named after Charles Ponzi"),
+    (28.60, "NEVER SEEN", ""),
+    (31.20, "AN ANALYST", ""),
+    (32.36, "WARNS", ""),
+    (32.90, "@NONE", ""),
+    (34.16, "IGNORED", "for years"),
+    (36.14, "FINANCIAL CRISIS", ""),
+    (38.16, "2008", ""),
+    (39.28, "BILLIONS BACK", ""),
+    (41.46, "COLLAPSE", ""),
+    (43.40, "DECEMBER 10", "2008"),
+    (44.70, "CONFESSES", ""),
+    (46.36, "TO HIS SONS", ""),
+    (47.64, "ONE DAY LATER", ""),
+    (49.06, "REPORTED", "to the authorities"),
+    (51.20, "ON PAPER", ""),
+    (52.18, "$65 BILLION", "vanished"),
+    (55.36, "SENTENCED", ""),
+    (56.48, "150 YEARS", ""),
+    (58.94, "DIES", "behind bars"),
+    (59.88, "2021", ""),
+    (61.80, "@TYPE", ""),
+    (62.60, "@END", ""),
 ]
 
 
@@ -145,20 +185,6 @@ def main():
 
     pspans = [sp for m, sp in zip(MEDIA, spans(MEDIA)) if m[1] in ("person", "video")]
     for i, ((_, text, cap), (s, e)) in enumerate(zip(TITLES, spans(TITLES))):
-        if text == "@CAPS":   # reference text style: one white word at a time, hard on / hard off, exact to the voice
-            mspans = list(zip(MEDIA, spans(MEDIA)))
-            for k, (w, ws, we) in enumerate(WORDS):
-                st = round(math.ceil(ws * FPS) / FPS, 4)
-                nx = WORDS[k + 1][1] if k + 1 < len(WORDS) else e
-                en = round(math.ceil(min(nx, we + 0.35, e) * FPS) / FPS, 4)
-                if en <= st:
-                    continue
-                kind, srcm = next(((m[1], m[2]) for m, (a, b2) in mspans if a <= st < b2), ("none", ""))
-                pos = "left:900px;right:0;top:640px;font-size:92px" if kind == "person" else (
-                      "left:0;right:0;top:820px" if srcm in LOGO else "left:0;right:0;top:640px")
-                els.append(f'      <div id="w{k:03d}" class="clip cw" data-start="{st}" data-duration="{round(en - st, 4)}" data-track-index="4" style="z-index:6">'
-                           f'<div class="cwt" style="{pos}">{esc(w.upper())}</div></div>')
-            continue
         e = min([e] + [a for a, b in pspans if s < a < e])
         d = round(e - s, 4)
         tid = f"t{i:02d}"
@@ -186,8 +212,7 @@ def main():
         word = f'<span class="w"><span class="ink">{chars}</span>{sh}</span>'
         capdiv = (f'<div class="cap" style="top:{cy + int(size * 0.45) + 18}px{";left:900px" if onp else ""}">{esc(cap)}</div>' if cap else "")
         if i == 0:
-            inner = (f'<img class="logo" src="assets/logos/clearview_mark.png" alt="" />'
-                     f'<div class="t" id="{tid}-t" style="font-size:{size}px">{word}</div><div class="hand" id="{tid}-h" style="top:{540 + int(size * 0.45) + 18}px"><span class="ch">c</span><span class="ch">k</span></div>')
+            inner = (f'<div class="t" id="{tid}-t" style="font-size:{size}px">{word}</div><div class="hand" id="{tid}-h" style="top:{540 + int(size * 0.45) + 18}px"><span class="ch">c</span><span class="ch">k</span></div>')
         else:
             inner = f'<div class="t" id="{tid}-t" style="font-size:{size}px;top:{cy}px{';left:900px' if onp else ''}">{word}</div>{capdiv}'
         els.append(f'      <div id="{tid}" class="clip ttl" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:5">{inner}</div>')
@@ -222,9 +247,6 @@ def main():
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
       @font-face {{ font-family: "Bebas Neue"; src: url("assets/fonts/BebasNeue.ttf"); }}
-      @font-face {{ font-family: "Montserrat"; src: url("assets/fonts/Montserrat.ttf"); font-weight: 100 900; }}
-      .cwt {{ position: absolute; transform: translateY(-50%); text-align: center; font-family: "Montserrat", sans-serif; font-weight: 900;
-        font-size: 112px; color: #fff; letter-spacing: 1px; white-space: nowrap; text-shadow: 0 3px 12px rgba(0,0,0,0.45); }}
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
       html, body {{ width: 1920px; height: 1080px; overflow: hidden; background: #e0001b; }}
       .clip {{ position: absolute; inset: 0; }}
