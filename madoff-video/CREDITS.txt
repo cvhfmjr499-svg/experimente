@@ -7,3 +7,5 @@ Voice: ElevenLabs, voice "Leonore", take 2. Music: Matryoshka II by drenchrome.
 v2 images (Wikimedia Commons): Bernard Madoff under house arrest (press outside his apartment, Dec 2008); Elie Wiesel (portrait);
 Daniel Patrick Moynihan US Courthouse (sentencing court); Wall Street; FBI seal (public domain); series 2021 $1 note (public domain).
 Elie Wiesel's foundation lost ~$15.2 million with Madoff (Wikipedia, "Madoff investment scandal").
+v3 people (Wikimedia Commons): Steven Spielberg (Berlinale 2023), Kevin Bacon, John Malkovich (Berlinale 2023), Ben Bernanke (official portrait, public domain).
+Facts: Spielberg's Wunderkinder Foundation, Kevin Bacon/Kyra Sedgwick and John Malkovich lost money with Madoff (Wikipedia, "Madoff investment scandal"); Bernanke was Fed chair in 2008.

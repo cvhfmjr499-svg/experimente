@@ -13,7 +13,7 @@ def outline(plate):
     lay = Image.new("RGBA", plate.size, LINE + (0,)); lay.putalpha(glow)
     edge = Image.new("RGBA", plate.size, LINE + (0,)); edge.putalpha(ring); lay.alpha_composite(edge)
     return lay
-for who in ["wiesel"]:
+for who in ["spielberg", "bacon", "malkovich", "bernanke"]:
     plate = Image.open(f"hf/assets/people/{who}_lit.png").convert("RGBA")
     dark = Image.open(f"hf/assets/people/{who}_dark.png").convert("RGBA")
     ph = ImageOps.fit(Image.open("assets/src/stage.jpg").convert("RGB"), (1920, 1080), Image.LANCZOS, centering=(0.5, 0.3))
