@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Bebas Neue"; src: url("assets/fonts/BebasNeue.ttf"); }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat.ttf"); font-weight: 100 900; }
+      .cwt { position: absolute; transform: translateY(-50%); text-align: center; font-family: "Montserrat", sans-serif; font-weight: 900;
+        font-size: 112px; color: #fff; letter-spacing: 1px; white-space: nowrap; text-shadow: 0 3px 12px rgba(0,0,0,0.45); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #e0001b; }
+      .clip { position: absolute; inset: 0; }
+      .vwrap { position: absolute; inset: 0; overflow: hidden; }
+      .vwrap video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .ph { overflow: hidden; }
+      .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .ph img.cut { transform: scale(1.08); transform-origin: 40% 30%; }
+      .ttl .t { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font-family: "Bebas Neue", sans-serif;
+        color: #14000a; line-height: 0.9; white-space: nowrap; }
+      .ttl .cap { position: absolute; left: 0; right: 0; text-align: center; font-family: Inter, sans-serif;
+        font-size: 36px; font-weight: 700; color: #14000a; text-shadow: 0 0 14px rgba(255,70,80,0.55); }
+      .ttl .t .w { position: relative; display: inline-block; }
+      .ttl .t .ch, .ttl .hand .ch { display: inline-block; }
+      .ttl .t .shine { position: absolute; left: 0; top: -0.15em; right: 0; padding-top: 0.15em; padding-bottom: 0.1em; color: transparent;
+        background-image: linear-gradient(100deg, rgba(235,225,228,0) 45.5%, rgba(235,225,228,0.85) 50%, rgba(235,225,228,0) 54.5%);
+        background-size: 260% 100%; background-repeat: no-repeat; background-position: 130% 0;
+        -webkit-background-clip: text; background-clip: text; white-space: nowrap; }
+      .ttl .logo { position: absolute; left: 545px; top: 125px; height: 830px; opacity: 0.38; }
+      .typed { position: absolute; left: 0; right: 0; top: 505px; text-align: center; font-family: Inter, sans-serif; font-weight: 600; font-size: 44px; color: #14000a; }
+      .typed .tc { opacity: 0; }
+      .ttl .hand { position: absolute; left: 0; right: 0; text-align: center; font-family: Inter, sans-serif;
+        font-size: 44px; font-weight: 800; color: #14000a; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="52.583333333333336" data-width="1920" data-height="1080" data-fps="24">
+      <div id="m00" class="clip ph" data-start="0.0" data-duration="1.5833" data-track-index="0" style="z-index:1"><img src="assets/people/madoff_bg.jpg" alt="" /><img id="m00-c" class="cut" src="assets/people/madoff_cut.jpg" alt="" /></div>
+      <div id="m02" class="clip ph" data-start="4.0833" data-duration="2.0417" data-track-index="0" style="z-index:1"><img id="m02-i" src="assets/broll/nyse_hi.jpg" alt="" /></div>
+      <div id="m03" class="clip ph" data-start="6.125" data-duration="2.0833" data-track-index="0" style="z-index:1"><img id="m03-i" src="assets/broll/nasdaq_hi.jpg" alt="" /></div>
+      <div id="m04" class="clip ph" data-start="8.2083" data-duration="5.375" data-track-index="0" style="z-index:1"><img src="assets/people/madoff_bg.jpg" alt="" /><img id="m04-c" class="cut" src="assets/people/madoff_cut.jpg" alt="" /></div>
+      <div id="m05" class="clip ph" data-start="13.5833" data-duration="4.125" data-track-index="0" style="z-index:1"><img id="m05-i" src="assets/broll/nyse_hi.jpg" alt="" /></div>
+      <div id="m07" class="clip ph" data-start="19.375" data-duration="4.125" data-track-index="0" style="z-index:1"><img id="m07-i" src="assets/broll/ponzi_hi.jpg" alt="" /></div>
+      <div id="m08" class="clip ph" data-start="23.5" data-duration="4.9583" data-track-index="0" style="z-index:1"><img id="m08-i" src="assets/broll/sec_hi.jpg" alt="" /></div>
+      <div id="m09" class="clip ph" data-start="28.4583" data-duration="4.5834" data-track-index="0" style="z-index:1"><img id="m09-i" src="assets/broll/lehman_hi.jpg" alt="" /></div>
+      <div id="m11" class="clip ph" data-start="37.5833" data-duration="4.125" data-track-index="0" style="z-index:1"><img src="assets/people/madoff_bg.jpg" alt="" /><img id="m11-c" class="cut" src="assets/people/madoff_cut.jpg" alt="" /></div>
+      <div id="m12" class="clip ph" data-start="41.7083" data-duration="5.375" data-track-index="0" style="z-index:1"><img id="m12-i" src="assets/broll/prison_hi.jpg" alt="" /></div>
+      <div id="m13" class="clip ph" data-start="47.0833" data-duration="3.75" data-track-index="0" style="z-index:1"><img src="assets/people/madoff_bg.jpg" alt="" /><img id="m13-c" class="cut" src="assets/people/madoff_cut.jpg" alt="" /></div>
+      <div id="w000" class="clip cw" data-start="0.0" data-duration="0.5" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">BERNIE</div></div>
+      <div id="w001" class="clip cw" data-start="0.5" data-duration="1.0417" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">MADOFF.</div></div>
+      <div id="w002" class="clip cw" data-start="1.5417" data-duration="0.25" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">THE</div></div>
+      <div id="w003" class="clip cw" data-start="1.7917" data-duration="0.4583" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">BIGGEST</div></div>
+      <div id="w004" class="clip cw" data-start="2.25" data-duration="0.5" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">FRAUD</div></div>
+      <div id="w005" class="clip cw" data-start="2.75" data-duration="0.25" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">IN</div></div>
+      <div id="w006" class="clip cw" data-start="3.0" data-duration="1.0833" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">HISTORY.</div></div>
+      <div id="w007" class="clip cw" data-start="4.0833" data-duration="0.1667" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">HE</div></div>
+      <div id="w008" class="clip cw" data-start="4.25" data-duration="0.1667" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">WAS</div></div>
+      <div id="w009" class="clip cw" data-start="4.4167" data-duration="0.1666" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">A</div></div>
+      <div id="w010" class="clip cw" data-start="4.5833" data-duration="0.25" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">WALL</div></div>
+      <div id="w011" class="clip cw" data-start="4.8333" data-duration="0.375" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">STREET</div></div>
+      <div id="w012" class="clip cw" data-start="5.2083" data-duration="0.9584" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">LEGEND.</div></div>
+      <div id="w013" class="clip cw" data-start="6.1667" data-duration="0.1666" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:820px">HE</div></div>
+      <div id="w014" class="clip cw" data-start="6.3333" data-duration="0.25" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:820px">EVEN</div></div>
+      <div id="w015" class="clip cw" data-start="6.5833" data-duration="0.2084" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:820px">RAN</div></div>
+      <div id="w016" class="clip cw" data-start="6.7917" data-duration="0.125" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:820px">THE</div></div>
+      <div id="w017" class="clip cw" data-start="6.9167" data-duration="1.125" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:820px">NASDAQ.</div></div>
+      <div id="w018" class="clip cw" data-start="8.0417" data-duration="0.2083" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:820px">HIS</div></div>
+      <div id="w019" class="clip cw" data-start="8.25" data-duration="0.4167" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">FUND</div></div>
+      <div id="w020" class="clip cw" data-start="8.6667" data-duration="0.3333" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">PAID</div></div>
+      <div id="w021" class="clip cw" data-start="9.0" data-duration="0.625" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">STEADY</div></div>
+      <div id="w022" class="clip cw" data-start="9.625" data-duration="0.7917" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">RETURNS...</div></div>
+      <div id="w023" class="clip cw" data-start="10.4167" data-duration="0.1666" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">TEN</div></div>
+      <div id="w024" class="clip cw" data-start="10.5833" data-duration="0.9584" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">PERCENT,</div></div>
+      <div id="w025" class="clip cw" data-start="11.5417" data-duration="0.25" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">EVERY</div></div>
+      <div id="w026" class="clip cw" data-start="11.7917" data-duration="0.5416" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">YEAR,</div></div>
+      <div id="w027" class="clip cw" data-start="12.3333" data-duration="0.25" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">LIKE</div></div>
+      <div id="w028" class="clip cw" data-start="12.5833" data-duration="1.2084" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">CLOCKWORK.</div></div>
+      <div id="w029" class="clip cw" data-start="13.7917" data-duration="0.2916" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">RICH</div></div>
+      <div id="w030" class="clip cw" data-start="14.0833" data-duration="0.75" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">FAMILIES,</div></div>
+      <div id="w031" class="clip cw" data-start="14.8333" data-duration="0.6667" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">CHARITIES</div></div>
+      <div id="w032" class="clip cw" data-start="15.5" data-duration="0.3333" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">AND</div></div>
+      <div id="w033" class="clip cw" data-start="15.8333" data-duration="0.25" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">BANKS</div></div>
+      <div id="w034" class="clip cw" data-start="16.0833" data-duration="0.25" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">GAVE</div></div>
+      <div id="w035" class="clip cw" data-start="16.3333" data-duration="0.1667" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">HIM</div></div>
+      <div id="w036" class="clip cw" data-start="16.5" data-duration="0.3333" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">THEIR</div></div>
+      <div id="w037" class="clip cw" data-start="16.8333" data-duration="0.7084" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">MONEY.</div></div>
+      <div id="w038" class="clip cw" data-start="17.5417" data-duration="0.125" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">BUT</div></div>
+      <div id="w039" class="clip cw" data-start="17.6667" data-duration="0.125" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">THERE</div></div>
+      <div id="w040" class="clip cw" data-start="17.7917" data-duration="0.2083" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">WERE</div></div>
+      <div id="w041" class="clip cw" data-start="18.0" data-duration="0.3333" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">NO</div></div>
+      <div id="w042" class="clip cw" data-start="18.3333" data-duration="1.0417" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">INVESTMENTS.</div></div>
+      <div id="w043" class="clip cw" data-start="19.375" data-duration="0.25" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">NEW</div></div>
+      <div id="w044" class="clip cw" data-start="19.625" data-duration="0.375" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">MONEY</div></div>
+      <div id="w045" class="clip cw" data-start="20.0" data-duration="0.3333" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">PAID</div></div>
+      <div id="w046" class="clip cw" data-start="20.3333" data-duration="0.1667" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">THE</div></div>
+      <div id="w047" class="clip cw" data-start="20.5" data-duration="0.375" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">OLD</div></div>
+      <div id="w048" class="clip cw" data-start="20.875" data-duration="1.0" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">INVESTORS.</div></div>
+      <div id="w049" class="clip cw" data-start="21.875" data-duration="0.125" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">A</div></div>
+      <div id="w050" class="clip cw" data-start="22.0" data-duration="0.5" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">PONZI</div></div>
+      <div id="w051" class="clip cw" data-start="22.5" data-duration="1.0417" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">SCHEME.</div></div>
+      <div id="w052" class="clip cw" data-start="23.5417" data-duration="0.1666" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">IN</div></div>
+      <div id="w053" class="clip cw" data-start="23.7083" data-duration="0.9584" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">2000,</div></div>
+      <div id="w054" class="clip cw" data-start="24.6667" data-duration="0.1666" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">AN</div></div>
+      <div id="w055" class="clip cw" data-start="24.8333" data-duration="0.4584" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">ANALYST</div></div>
+      <div id="w056" class="clip cw" data-start="25.2917" data-duration="0.4166" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">WARNED</div></div>
+      <div id="w057" class="clip cw" data-start="25.7083" data-duration="0.1667" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">THE</div></div>
+      <div id="w058" class="clip cw" data-start="25.875" data-duration="1.125" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">SEC...</div></div>
+      <div id="w059" class="clip cw" data-start="27.0" data-duration="0.2917" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">THEY</div></div>
+      <div id="w060" class="clip cw" data-start="27.2917" data-duration="0.375" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">IGNORED</div></div>
+      <div id="w061" class="clip cw" data-start="27.6667" data-duration="0.8333" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">HIM.</div></div>
+      <div id="w062" class="clip cw" data-start="28.5" data-duration="0.25" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">THEN</div></div>
+      <div id="w063" class="clip cw" data-start="28.75" data-duration="0.25" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">CAME</div></div>
+      <div id="w064" class="clip cw" data-start="29.0" data-duration="0.2083" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">THE</div></div>
+      <div id="w065" class="clip cw" data-start="29.2083" data-duration="0.5834" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">2008</div></div>
+      <div id="w066" class="clip cw" data-start="29.7917" data-duration="1.2083" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">CRASH.</div></div>
+      <div id="w067" class="clip cw" data-start="31.0" data-duration="0.625" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">EVERYONE</div></div>
+      <div id="w068" class="clip cw" data-start="31.625" data-duration="0.25" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">WANTED</div></div>
+      <div id="w069" class="clip cw" data-start="31.875" data-duration="0.1667" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">THEIR</div></div>
+      <div id="w070" class="clip cw" data-start="32.0417" data-duration="0.2083" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">MONEY</div></div>
+      <div id="w071" class="clip cw" data-start="32.25" data-duration="0.7083" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">BACK.</div></div>
+      <div id="w072" class="clip cw" data-start="32.9583" data-duration="0.0834" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">AND</div></div>
+      <div id="w073" class="clip cw" data-start="33.0417" data-duration="0.1666" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">IT</div></div>
+      <div id="w074" class="clip cw" data-start="33.2083" data-duration="0.1667" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">WAS</div></div>
+      <div id="w075" class="clip cw" data-start="33.375" data-duration="0.875" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">GONE.</div></div>
+      <div id="w076" class="clip cw" data-start="34.25" data-duration="0.1667" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">ON</div></div>
+      <div id="w077" class="clip cw" data-start="34.4167" data-duration="0.7916" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">PAPER:</div></div>
+      <div id="w078" class="clip cw" data-start="35.2083" data-duration="0.875" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">SIXTY-FIVE</div></div>
+      <div id="w079" class="clip cw" data-start="36.0833" data-duration="0.5" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">BILLION</div></div>
+      <div id="w080" class="clip cw" data-start="36.5833" data-duration="1.125" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">DOLLARS.</div></div>
+      <div id="w081" class="clip cw" data-start="37.7083" data-duration="0.4584" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">MADOFF</div></div>
+      <div id="w082" class="clip cw" data-start="38.1667" data-duration="0.4583" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">CONFESSED</div></div>
+      <div id="w083" class="clip cw" data-start="38.625" data-duration="0.1667" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">TO</div></div>
+      <div id="w084" class="clip cw" data-start="38.7917" data-duration="0.2083" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">HIS</div></div>
+      <div id="w085" class="clip cw" data-start="39.0" data-duration="0.5833" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">OWN</div></div>
+      <div id="w086" class="clip cw" data-start="39.6667" data-duration="0.5833" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">SONS.</div></div>
+      <div id="w087" class="clip cw" data-start="40.25" data-duration="0.2083" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">THEY</div></div>
+      <div id="w088" class="clip cw" data-start="40.4583" data-duration="0.2084" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">TURNED</div></div>
+      <div id="w089" class="clip cw" data-start="40.6667" data-duration="0.1666" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">HIM</div></div>
+      <div id="w090" class="clip cw" data-start="40.8333" data-duration="0.75" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">IN.</div></div>
+      <div id="w091" class="clip cw" data-start="41.5833" data-duration="0.1667" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">HE</div></div>
+      <div id="w092" class="clip cw" data-start="41.75" data-duration="0.2083" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">GOT</div></div>
+      <div id="w093" class="clip cw" data-start="41.9583" data-duration="0.1667" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">ONE</div></div>
+      <div id="w094" class="clip cw" data-start="42.125" data-duration="0.4167" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">HUNDRED</div></div>
+      <div id="w095" class="clip cw" data-start="42.5417" data-duration="0.1666" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">AND</div></div>
+      <div id="w096" class="clip cw" data-start="42.7083" data-duration="0.3334" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">FIFTY</div></div>
+      <div id="w097" class="clip cw" data-start="43.0417" data-duration="0.4166" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">YEARS</div></div>
+      <div id="w098" class="clip cw" data-start="43.4583" data-duration="0.125" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">IN</div></div>
+      <div id="w099" class="clip cw" data-start="43.5833" data-duration="0.9167" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">PRISON.</div></div>
+      <div id="w100" class="clip cw" data-start="44.5" data-duration="0.125" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">HE</div></div>
+      <div id="w101" class="clip cw" data-start="44.625" data-duration="0.375" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">DIED</div></div>
+      <div id="w102" class="clip cw" data-start="45.0" data-duration="0.2917" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">THERE</div></div>
+      <div id="w103" class="clip cw" data-start="45.2917" data-duration="0.1666" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">IN</div></div>
+      <div id="w104" class="clip cw" data-start="45.4583" data-duration="1.5417" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">2021.</div></div>
+      <div id="w105" class="clip cw" data-start="47.0" data-duration="0.2083" data-track-index="4" style="z-index:6"><div class="cwt" style="left:0;right:0;top:640px">THE</div></div>
+      <div id="w106" class="clip cw" data-start="47.2083" data-duration="0.625" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">PERFECT</div></div>
+      <div id="w107" class="clip cw" data-start="47.8333" data-duration="0.875" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">FRAUD...</div></div>
+      <div id="w108" class="clip cw" data-start="48.7083" data-duration="0.375" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">LOOKED</div></div>
+      <div id="w109" class="clip cw" data-start="49.0833" data-duration="0.375" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">LIKE</div></div>
+      <div id="w110" class="clip cw" data-start="49.4583" data-duration="0.5417" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">PERFECT</div></div>
+      <div id="w111" class="clip cw" data-start="50.0" data-duration="0.8333" data-track-index="4" style="z-index:6"><div class="cwt" style="left:900px;right:0;top:640px;font-size:92px">RETURNS.</div></div>
+      <div id="t01" class="clip" data-start="50.8333" data-duration="0.8334" data-track-index="3" style="z-index:9;background:#000"><div class="typed" style="color:#d3002a"><span class="tc" id="t01-c0">@</span><span class="tc" id="t01-c1">c</span><span class="tc" id="t01-c2">k</span></div></div>
+      <div id="t02" class="clip" data-start="51.6667" data-duration="0.9166" data-track-index="3" style="z-index:9;background:#000"><div class="typed" style="color:#d3002a">@ck</div></div>
+      <audio id="voice" src="voice_lola.mp3" data-start="0" data-duration="50.68" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#m00-c",{opacity:0},0.0);
+      tl.set("#m00-c",{opacity:1},0.3333);
+      tl.set("#m00-c",{opacity:0},0.75);
+      tl.set("#m00-c",{opacity:1},1.1667);
+      tl.set("#m02-i",{scale:1},4.0833);
+      tl.set("#m02-i",{scale:1.5},4.4583);
+      tl.set("#m02-i",{scale:1},4.875);
+      tl.set("#m02-i",{scale:1.5},5.2917);
+      tl.set("#m02-i",{scale:1},5.7083);
+      tl.set("#m03-i",{scale:1},6.125);
+      tl.set("#m03-i",{scale:1.5},6.5417);
+      tl.set("#m03-i",{scale:1},6.9583);
+      tl.set("#m03-i",{scale:1.5},7.375);
+      tl.set("#m03-i",{scale:1},7.7917);
+      tl.set("#m04-c",{opacity:0},8.2083);
+      tl.set("#m04-c",{opacity:1},8.625);
+      tl.set("#m04-c",{opacity:0},9.0417);
+      tl.set("#m04-c",{opacity:1},9.4583);
+      tl.set("#m04-c",{opacity:0},9.875);
+      tl.set("#m04-c",{opacity:1},10.25);
+      tl.set("#m04-c",{opacity:0},10.6667);
+      tl.set("#m04-c",{opacity:1},11.0833);
+      tl.set("#m04-c",{opacity:0},11.5);
+      tl.set("#m04-c",{opacity:1},11.9167);
+      tl.set("#m04-c",{opacity:0},12.3333);
+      tl.set("#m04-c",{opacity:1},12.75);
+      tl.set("#m04-c",{opacity:0},13.1667);
+      tl.set("#m05-i",{scale:1},13.5833);
+      tl.set("#m05-i",{scale:1.5},14.0);
+      tl.set("#m05-i",{scale:1},14.4167);
+      tl.set("#m05-i",{scale:1.5},14.8333);
+      tl.set("#m05-i",{scale:1},15.25);
+      tl.set("#m05-i",{scale:1.5},15.6667);
+      tl.set("#m05-i",{scale:1},16.0833);
+      tl.set("#m05-i",{scale:1.5},16.4583);
+      tl.set("#m05-i",{scale:1},16.875);
+      tl.set("#m05-i",{scale:1.5},17.2917);
+      tl.set("#m07-i",{scale:1},19.375);
+      tl.set("#m07-i",{scale:1.5},19.7917);
+      tl.set("#m07-i",{scale:1},20.2083);
+      tl.set("#m07-i",{scale:1.5},20.625);
+      tl.set("#m07-i",{scale:1},21.0417);
+      tl.set("#m07-i",{scale:1.5},21.4583);
+      tl.set("#m07-i",{scale:1},21.875);
+      tl.set("#m07-i",{scale:1.5},22.25);
+      tl.set("#m07-i",{scale:1},22.6667);
+      tl.set("#m07-i",{scale:1.5},23.0833);
+      tl.set("#m08-i",{scale:1},23.5);
+      tl.set("#m08-i",{scale:1.5},23.5);
+      tl.set("#m08-i",{scale:1},23.9167);
+      tl.set("#m08-i",{scale:1.5},24.3333);
+      tl.set("#m08-i",{scale:1},24.75);
+      tl.set("#m08-i",{scale:1.5},25.1667);
+      tl.set("#m08-i",{scale:1},25.5833);
+      tl.set("#m08-i",{scale:1.5},26.0);
+      tl.set("#m08-i",{scale:1},26.4167);
+      tl.set("#m08-i",{scale:1.5},26.8333);
+      tl.set("#m08-i",{scale:1},27.25);
+      tl.set("#m08-i",{scale:1.5},27.6667);
+      tl.set("#m08-i",{scale:1},28.0833);
+      tl.set("#m09-i",{scale:1},28.4583);
+      tl.set("#m09-i",{scale:1.5},28.4583);
+      tl.set("#m09-i",{scale:1},28.875);
+      tl.set("#m09-i",{scale:1.5},29.2917);
+      tl.set("#m09-i",{scale:1},29.7083);
+      tl.set("#m09-i",{scale:1.5},30.125);
+      tl.set("#m09-i",{scale:1},30.5417);
+      tl.set("#m09-i",{scale:1.5},30.9583);
+      tl.set("#m09-i",{scale:1},31.375);
+      tl.set("#m09-i",{scale:1.5},31.7917);
+      tl.set("#m09-i",{scale:1},32.2083);
+      tl.set("#m09-i",{scale:1.5},32.625);
+      tl.set("#m11-c",{opacity:0},37.5833);
+      tl.set("#m11-c",{opacity:1},38.0);
+      tl.set("#m11-c",{opacity:0},38.4167);
+      tl.set("#m11-c",{opacity:1},38.8333);
+      tl.set("#m11-c",{opacity:0},39.25);
+      tl.set("#m11-c",{opacity:1},39.6667);
+      tl.set("#m11-c",{opacity:0},40.0833);
+      tl.set("#m11-c",{opacity:1},40.4583);
+      tl.set("#m11-c",{opacity:0},40.875);
+      tl.set("#m11-c",{opacity:1},41.2917);
+      tl.set("#m12-i",{scale:1},41.7083);
+      tl.set("#m12-i",{scale:1.5},42.125);
+      tl.set("#m12-i",{scale:1},42.5417);
+      tl.set("#m12-i",{scale:1.5},42.9583);
+      tl.set("#m12-i",{scale:1},43.375);
+      tl.set("#m12-i",{scale:1.5},43.7917);
+      tl.set("#m12-i",{scale:1},44.2083);
+      tl.set("#m12-i",{scale:1.5},44.625);
+      tl.set("#m12-i",{scale:1},45.0417);
+      tl.set("#m12-i",{scale:1.5},45.4583);
+      tl.set("#m12-i",{scale:1},45.875);
+      tl.set("#m12-i",{scale:1.5},46.25);
+      tl.set("#m12-i",{scale:1},46.6667);
+      tl.set("#m13-c",{opacity:0},47.0833);
+      tl.set("#m13-c",{opacity:1},47.0833);
+      tl.set("#m13-c",{opacity:0},47.5);
+      tl.set("#m13-c",{opacity:1},47.9167);
+      tl.set("#m13-c",{opacity:0},48.3333);
+      tl.set("#m13-c",{opacity:1},48.75);
+      tl.set("#m13-c",{opacity:0},49.1667);
+      tl.set("#m13-c",{opacity:1},49.5833);
+      tl.set("#m13-c",{opacity:0},50.0);
+      tl.set("#m13-c",{opacity:1},50.4167);
+      tl.set("#t01-c0",{opacity:1},50.9533);
+      tl.set("#t01-c1",{opacity:1},51.0783);
+      tl.set("#t01-c2",{opacity:1},51.2033);
+      tl.set({}, {}, 52.583333333333336);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
