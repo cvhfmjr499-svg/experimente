@@ -1,0 +1,11 @@
+JP Morgan video - image credits (all via Wikimedia Commons / Wikipedia unless noted)
+- J. P. Morgan portrait (pierpont.jpg) - Wikimedia Commons, public domain
+- 270 Park Avenue / JPMorgan Chase HQ (hq.jpg) - Wikimedia Commons, CC BY-SA
+- Morgan Library (library.jpg) - Wikimedia Commons, CC BY-SA
+- Panic of 1907, Wall Street crowd (panic.png) - Wikimedia Commons, public domain
+- Jeffrey Epstein 2013 registry photo (epstein.png) - Wikimedia Commons, public domain (NY State)
+- Bear Stearns logo (bear_logo.png) - Wikimedia Commons, trademark, used for identification
+- Chase octagon mark (si_chase.svg) - Simple Icons (CC0), trademark of JPMorgan Chase
+- Reused from madoff-video: Madoff, Lehman, NYSE, Wall St, dollar bill, courthouse (see ../madoff-video/CREDITS.txt)
+Music: "Matryoshka II" by drenchrome. Voice: ElevenLabs, user's own voice "Leonore".
+Figures: assets ~$4T (2024-25), Madoff settlement $2.6B (2014), London Whale loss ~$6.2B (2012), Epstein settlement $290M (2023).
