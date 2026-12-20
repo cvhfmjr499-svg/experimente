@@ -3038,9 +3038,9 @@
   },
   "renders": {
     "latest": {
-      "id": "4edff7f6-09c9-44c8-add1-1de7bc7ddafb",
-      "completedAt": 1797781524581,
-      "output": "/home/user/experimente/madoff-video/madoff_v2.mp4",
+      "id": "3c326b3e-a885-4ffd-973b-5a3390b172f3",
+      "completedAt": 1797781945507,
+      "output": "/home/user/experimente/madoff-video/madoff_v3.mp4",
       "status": "completed",
       "revision": null
     },
