@@ -2012,5 +2012,16 @@
         "attribution": "unversioned"
       }
     ]
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "3088c8b3-0a25-425c-9cca-2a44dbc0fc8b",
+      "completedAt": 1797780679183,
+      "output": "/home/user/experimente/madoff-video/madoff_v1.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
 }
