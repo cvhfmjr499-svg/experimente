@@ -19,6 +19,11 @@ def duo(src, out, c=(0.5, 0.5)):
     Image.fromarray(np.clip(np.dstack([r, r * 0.02, r * 0.14]), 0, 255).astype(np.uint8)).save(f"hf/assets/broll/{out}_hi.jpg", quality=90)
 slide("nasdaq_logo.png", "nasdaq")
 for src, out, c in [("nyse.jpg", "nyse", (0.5, 0.35)), ("lehman.jpg", "lehman", (0.5, 0.6)), ("prison.jpg", "prison", (0.5, 0.5)),
-                    ("ponzi.jpg", "ponzi", (0.5, 0.2)), ("madoff.jpg", "madoff_duo", (0.5, 0.3)), ("sec_seal.png", "sec", (0.5, 0.5))]:
+                    ("ponzi.jpg", "ponzi", (0.5, 0.2)), ("madoff.jpg", "madoff_duo", (0.5, 0.3)), ("sec_seal.png", "sec", (0.5, 0.5)), ("madoff_arrest.jpg", "arrest", (0.5, 0.5)), ("courthouse.jpg", "court", (0.5, 0.4)), ("wallst.jpg", "wallst", (0.5, 0.5)), ("fbi_seal.png", "fbi", (0.5, 0.45)), ("dollar.jpg", "dollar", (0.5, 0.5))]:
     duo(src, out, c)
 print("ok")
+# dollar: zoomed on the right half so Washington's portrait sits at the left edge, not behind the titles
+im = Image.open("assets/src/dollar.jpg").convert("RGB"); h = 1500; w = int(im.width * h / im.height)
+im = im.resize((w, h), Image.LANCZOS).crop((w - 1920, (h - 1080) // 2, w, (h - 1080) // 2 + 1080))
+lum = np.asarray(im.convert("L")).astype(np.float32) / 255; r = 90 + 165 * lum
+Image.fromarray(np.clip(np.dstack([r, r * 0.02, r * 0.14]), 0, 255).astype(np.uint8)).save("hf/assets/broll/dollar_hi.jpg", quality=90)

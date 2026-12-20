@@ -13,7 +13,7 @@ sess = new_session(os.environ.get("CUT_MODEL", "birefnet-portrait"))   # finer h
 fc = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
 TINT = np.array([1.0, 0.40, 0.56])
 # name: source, head width on screen (px), head centre x, head top y, key light from the left (+1) / right (-1)
-PEOPLE = {"madoff": ("madoff.jpg", 400, 450, 140, 1)}
+PEOPLE = {"wiesel": ("wiesel.jpg", 400, 450, 140, 1)}
 
 
 def relight(rgb, a, fx0, fx1, fy0, fh, side):
