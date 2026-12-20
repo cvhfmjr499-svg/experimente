@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "a3a9c64b-e3dc-48ea-abea-52407eb46ff8",
-  "currentRevision": null,
+  "currentRevision": "a4dfe593-2264-45a6-80cf-46e078d7e180",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -139,9 +139,29 @@
     "assets/people/pierpont_cu.png": {
       "hash": "0ba191c72edd2dd103e5311bd1f9abe438ef44bfc00c0d8a9ffdc9006293d28b",
       "content": "/root/.cache/hyperframes/history/a3a9c64b-e3dc-48ea-abea-52407eb46ff8/blobs/0b/0ba191c72edd2dd103e5311bd1f9abe438ef44bfc00c0d8a9ffdc9006293d28b"
+    },
+    "render.log": {
+      "hash": "503902e3bc7cf73a7e1d6f8ec300deca0e6477b6a90536860345d39188976fd6",
+      "content": "/root/.cache/hyperframes/history/a3a9c64b-e3dc-48ea-abea-52407eb46ff8/blobs/50/503902e3bc7cf73a7e1d6f8ec300deca0e6477b6a90536860345d39188976fd6"
     }
   },
-  "revisions": {},
+  "revisions": {
+    "a4dfe593-2264-45a6-80cf-46e078d7e180": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797799134463,
+      "endedAt": 1797799134464,
+      "files": {
+        "render.log": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/a3a9c64b-e3dc-48ea-abea-52407eb46ff8/blobs/50/503902e3bc7cf73a7e1d6f8ec300deca0e6477b6a90536860345d39188976fd6"
+        }
+      }
+    }
+  },
   "checks": {
     "latest": {
       "revision": null,
@@ -734,5 +754,16 @@
         "attribution": "unversioned"
       }
     ]
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "69e91f32-4c65-4d39-821c-a0ba82b54e66",
+      "completedAt": 1797799282276,
+      "output": "/home/user/experimente/jpmorgan-video/jpmorgan_v1.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
 }
