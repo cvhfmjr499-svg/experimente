@@ -1,157 +1,268 @@
-"""Epstein video (~69 s). Grammar from the t4ctix references: beat cuts at 145 BPM, title behind the head,
-split frame (photo left, title right), red light with soft shadows, small source lines.
-Run: python3 prep.py && python3 build.py, then render in hf/ (see UEBERGABE.md)."""
-import html, math
-from PIL import Image
+"""Epstein video (~69 s), same grammar as the Anduril trailer: the motion grammar measured in the t4ctix 'Top 5 militaries' reference.
+
+Measured in the reference (24 fps): one cut or jump per beat (417 ms at 143.5 BPM; our music is 145 BPM = 414 ms).
+- weapons: first beat whole and small, next beat a hard punch-in (~1.5-2x), title stays put; small grey line under it
+- people: every beat flips between 'with background' (darker) and 'cut out on plain red' (brighter, slightly larger)
+- titles: top centre, first frame blurred, sharp after 1-2 frames, then dead still; no slides
+- opener and ending: jets fly around the big title
+
+Run: python3 build.py   then   cd hf && npx hyperframes render --fps 24
+"""
+import html, json, math, os, subprocess
 
 FPS = 24
-BEAT_P, BEAT_0 = 60 / 145.0, 0.3388
+BEAT_P, BEAT_0 = 60 / 145.0, 0.3388      # Matryoshka II, measured earlier with librosa
 VOICE = 67.24
 END = math.floor(68.9 * FPS) / FPS
-INK = "#100007"
+INK = "#14000a"
+PUNCH = 1.5
+TPUNCH = 1.15
+FLASH = []
 
-# (word time, kind, source, title ("|" = new line), small line)
-SHOTS = [
-    (0.00, "cut", "63", "JEFFREY EPSTEIN", "@ck"),
-    (1.60, "photo", "26", "MATH|TEACHER", ""),
-    (2.88, "photo", "02", "NO COLLEGE|DEGREE", ""),
-    (5.04, "full", "wallst", "WALL STREET", ""),
-    (6.80, "photo", "10", "MILLIONS", ""),
-    (7.92, "cut", "07", "HOW?", ""),
-    (9.00, "photo", "70", "NOT FULLY|EXPLAINED", ""),
-    (11.12, "photo", "41", "MANSION", "New York"),
-    (12.04, "photo", "14", "MANHATTAN", ""),
-    (13.24, "photo", "15", "PRIVATE JET", ""),
-    (13.70, "photo", "12", "PRIVATE JET", ""),
-    (14.80, "photo", "16", "HIS OWN|ISLAND", "Little St. James"),
-    (15.40, "photo", "23", "HIS OWN|ISLAND", "Little St. James"),
-    (15.80, "photo", "88", "HIS OWN|ISLAND", "Little St. James"),
-    (16.20, "photo", "84", "PRESIDENTS", ""),
-    (16.62, "photo", "91", "PRESIDENTS", ""),
-    (17.04, "none", "", "PROFESSORS", ""),
-    (17.88, "photo", "76", "KNEW HIM", ""),
-    (18.70, "photo", "84", "A PHOTO|ALONE", ""),
-    (19.52, "photo", "91", "PROVES|NO CRIME", ""),
-    (20.35, "photo", "76", "PROVES|NO CRIME", ""),
-    (21.12, "photo", "18", "BEHIND", ""),
-    (21.88, "photo", "40", "CLOSED|DOORS", ""),
-    (22.80, "photo", "74", "HE ABUSED", ""),
-    (23.52, "none", "", "UNDERAGE GIRLS", ""),
-    (25.04, "photo", "21", "SOME|JUST 14", "federal indictment, 2019"),
-    (27.20, "none", "", "2008", ""),
-    (28.36, "cut", "03", "SECRET DEAL", ""),
-    (29.92, "none", "", "13 MONTHS", "in jail, 2008–2009"),
-    (31.72, "photo", "08", "OUT FOR|WORK", ""),
-    (33.20, "photo", "86", "6 DAYS|A WEEK", "up to 12 hours a day"),
-    (34.64, "photo", "41", "2019", ""),
-    (36.00, "photo", "51", "THE FBI", ""),
-    (36.72, "photo", "59", "BROKE DOWN|HIS DOOR", ""),
-    (38.32, "photo", "27", "SAWED OPEN", ""),
-    (39.16, "photo", "50", "HIS SAFE", ""),
-    (40.36, "none", "", "DIAMONDS", ""),
-    (41.16, "none", "", "PASSPORTS", ""),
-    (42.04, "photo", "52", "HARD|DRIVES", ""),
-    (43.24, "photo", "53", "NOT IN THE|WARRANT", ""),
-    (45.08, "photo", "22", "AGENTS|CAME BACK", ""),
-    (46.80, "photo", "50", "SAFE|EMPTY", "contents gone"),
-    (48.40, "photo", "54", "DAYS|LATER", ""),
-    (49.40, "photo", "52", "IT ALL|CAME BACK", ""),
-    (50.88, "none", "", "2 SUITCASES", ""),
-    (52.56, "full", "courthouse", "5 WEEKS LATER", ""),
-    (54.70, "photo", "60", "DEAD", "August 10, 2019"),
-    (55.70, "none", "", "GUARDS SLEPT", "watchdog report, 2023"),
-    (57.20, "none", "", "NOT RECORDING", "most cameras on his unit"),
-    (59.20, "none", "", "SUICIDE", "official finding"),
-    (61.12, "photo", "47", "3 MILLION|PAGES", "released by the Justice Department"),
-    (61.95, "photo", "87", "3 MILLION|PAGES", "released by the Justice Department"),
-    (62.60, "photo", "93", "3 MILLION|PAGES", "released by the Justice Department"),
-    (63.44, "none", "", "1,000+ VICTIMS", "Justice Department / FBI, July 2025"),
-    (65.52, "cut", "63", "NEVER STOOD TRIAL", ""),
-    (67.50, "end", "", "", ""),
+# media: (word time, kind, source)
+MEDIA = [
+    (0.00, "none", ""),
+    (1.60, "img", "board_hi.jpg"),
+    (2.88, "person", "epstein"),
+    (5.04, "img", "wallst_hi.jpg"),
+    (6.80, "img", "dollar_hi.jpg"),
+    (7.92, "person", "ep07"),
+    (11.12, "img", "mansion_hi.jpg"),
+    (13.24, "img", "jet_hi.jpg"),
+    (14.80, "img", "island_hi.jpg"),
+    (16.20, "left", "trump_hi.jpg"),
+    (17.04, "img", "board_hi.jpg"),
+    (18.70, "left", "trump_hi.jpg"),
+    (21.12, "img", "corridor_hi.jpg"),
+    (22.80, "person", "epstein"),
+    (25.04, "none", ""),
+    (28.36, "person", "ep63"),
+    (31.72, "person", "ep07"),
+    (33.20, "none", ""),
+    (34.64, "img", "mansion_hi.jpg"),
+    (36.00, "img", "door_hi.jpg"),
+    (38.32, "img", "safe_hi.jpg"),
+    (39.16, "img", "safeopen_hi.jpg"),
+    (40.36, "none", ""),
+    (42.04, "img", "drives_hi.jpg"),
+    (45.08, "img", "mansion_hi.jpg"),
+    (46.80, "img", "safeopen_hi.jpg"),
+    (48.40, "none", ""),
+    (49.40, "img", "drives_hi.jpg"),
+    (50.88, "none", ""),
+    (52.56, "img", "court_hi.jpg"),
+    (54.70, "person", "epstein"),
+    (55.70, "none", ""),
+    (61.12, "img", "plan_hi.jpg"),
+    (63.44, "none", ""),
+    (65.52, "img", "court_hi.jpg"),
+    (67.50, "none", ""),
+]
+TITLES = [
+    (0.00, "JEFFREY EPSTEIN", ""),
+    (1.60, "MATH TEACHER", ""),
+    (2.88, "NO DEGREE", ""),
+    (5.04, "WALL STREET", ""),
+    (6.80, "MILLIONS", ""),
+    (7.92, "HOW?", ""),
+    (8.88, "NOT EXPLAINED", ""),
+    (11.12, "MANSION", ""),
+    (12.04, "MANHATTAN", ""),
+    (13.24, "PRIVATE JET", ""),
+    (14.80, "HIS OWN ISLAND", "Little St. James"),
+    (16.20, "PRESIDENTS", ""),
+    (17.04, "PROFESSORS", ""),
+    (17.88, "KNEW HIM", ""),
+    (18.70, "A PHOTO ALONE", ""),
+    (19.60, "PROVES NO CRIME", ""),
+    (21.12, "CLOSED DOORS", ""),
+    (22.80, "HE ABUSED", ""),
+    (23.52, "UNDERAGE GIRLS", ""),
+    (25.04, "SOME JUST 14", "federal indictment, 2019"),
+    (27.20, "2008", ""),
+    (28.36, "SECRET DEAL", ""),
+    (29.92, "13 MONTHS", "in jail"),
+    (31.72, "OUT FOR WORK", ""),
+    (33.20, "6 DAYS A WEEK", ""),
+    (34.64, "2019", ""),
+    (36.00, "THE FBI", ""),
+    (36.72, "BREAKS IN", ""),
+    (38.32, "SAWED OPEN", ""),
+    (39.16, "HIS SAFE", ""),
+    (40.36, "DIAMONDS", ""),
+    (41.16, "PASSPORTS", ""),
+    (42.04, "HARD DRIVES", ""),
+    (43.24, "NOT COVERED", "by the warrant"),
+    (45.08, "AGENTS CAME BACK", ""),
+    (46.80, "SAFE EMPTY", ""),
+    (48.40, "DAYS LATER", ""),
+    (49.40, "IT ALL CAME BACK", ""),
+    (50.88, "2 SUITCASES", ""),
+    (52.56, "5 WEEKS LATER", ""),
+    (54.70, "DEAD", ""),
+    (55.70, "GUARDS SLEPT", ""),
+    (57.20, "NOT RECORDING", "most cameras on his unit"),
+    (59.20, "SUICIDE", "official finding"),
+    (61.12, "3 MILLION PAGES", ""),
+    (63.44, "1,000+ VICTIMS", "Justice Department / FBI, 2025"),
+    (65.52, "NEVER STOOD TRIAL", ""),
+    (67.50, "@TYPE", ""),
+    (68.10, "@END", ""),
 ]
 
 
-def fr(t): return round(math.floor(t * FPS + 0.5) / FPS, 4)
-def snap(t): return 0.0 if t == 0 else fr(BEAT_0 + round((t - BEAT_0) / BEAT_P) * BEAT_P)
+NOSNAP = set()   # the talking clip sits exactly on its own audio (lip sync), not on the beat
+
+
+def snap(t):
+    """Nearest beat; the opener stays at 0."""
+    if t == 0:
+        return 0.0
+    if t in NOSNAP:
+        return round(math.ceil(t * FPS) / FPS, 4)
+    k = round((t - BEAT_0) / BEAT_P)
+    return round(math.floor((BEAT_0 + k * BEAT_P) * FPS + 0.5) / FPS, 4)
 
 
 def beats_in(s, e):
-    k = math.ceil((s - BEAT_0) / BEAT_P - 1e-6); out = []
+    k = math.ceil((s - BEAT_0) / BEAT_P - 1e-6)
+    out = []
     while BEAT_0 + k * BEAT_P < e - 0.05:
-        out.append(fr(BEAT_0 + k * BEAT_P)); k += 1
+        out.append(round(math.floor((BEAT_0 + k * BEAT_P) * FPS + 0.5) / FPS, 4))
+        k += 1
     return out
 
 
-def width(line, size):   # Bebas Neue: real advance widths
-    from PIL import ImageFont
-    return ImageFont.truetype("hf/assets/fonts/BebasNeue.ttf", 200).getlength(line) * size / 200
+def spans(items):
+    st = [snap(x[0]) for x in items]
+    return [(st[i], (st[i + 1] if i + 1 < len(st) else END)) for i in range(len(items))]
 
 
-def fit(text, w, cap):
-    return int(min(cap, *(cap * w / width(l, cap) for l in text.split("|"))))
+def fit_clip(name, dur):
+    """Footage exactly as long as its slot; short shots are slowed with interpolated frames (no freezing)."""
+    src, out = f"clips/{name}.mp4", f"{name}_{int(round(dur * 1000))}.mp4"
+    path = f"hf/assets/clips/{out}"
+    if not os.path.exists(path):
+        n = int(subprocess.check_output(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0",
+                                         "-show_entries", "stream=nb_read_frames", "-of", "csv=p=0", src]).strip())
+        k = 1.0 if name == "karpquote" else max(1.0, dur / (n / FPS))   # lip sync: never stretch the talking clip
+        vf = f"setpts={k:.4f}*PTS" + (",minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:vsbmc=1" if k > 1 else ",tpad=stop_mode=clone:stop_duration=2")
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", src, "-vf", vf, "-t", f"{dur + 0.1:.3f}",
+                        "-r", "24", "-an", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", path], check=True)
+    return out
+
+
+def esc(s):
+    return html.escape(s)
 
 
 def main():
+    os.makedirs("hf/assets/clips", exist_ok=True)
     els, tw = [], []
-    st = [snap(x[0]) for x in SHOTS]
-    assert all(b > a for a, b in zip(st, st[1:])), [SHOTS[i] for i in range(len(st) - 1) if st[i + 1] <= st[i]]
-    prev = None
-    for i, (_, kind, src, text, cap) in enumerate(SHOTS):
-        s, e = st[i], (st[i + 1] if i + 1 < len(st) else END)
-        d, a = round(e - s, 4), f's{i:02d}'
-        bts = beats_in(s + 0.01, e)
-        clip = f'class="clip" data-start="{s}" data-duration="{d}"'
-        if kind == "end":
-            ch = "".join(f'<span class="tc" id="c{j}">{c}</span>' for j, c in enumerate("@ck"))
-            els.append(f'<div id="{a}" {clip} data-track-index="1" style="background:#000"><div class="typed">{ch}</div></div>')
-            tw += [f'tl.set("#c{j}",{{opacity:1}},{round(s + 0.12 + j * 0.125, 4)});' for j in range(3)]
+    durs3d = {}
+    punch = {}
+    for i, ((_, kind, src), (s, e)) in enumerate(zip(MEDIA, spans(MEDIA))):
+        d = round(e - s, 4)
+        mid = f"m{i:02d}"
+        bts = [b for b in beats_in(s + 0.01, e)]
+        if kind == "none":
             continue
-        inner, tx, size, cy, side = "", 960, 0, 540, "center"
-        if kind == "photo":
-            w, h = Image.open(f"hf/assets/photos/{src}.jpg").size
-            if w > h: k = 1140 / w
-            else: k = min(1080 / h, 860 / w)
-            w, h = round(w * k), round(h * k)
-            top = (1080 - h) // 2
-            inner = f'<img id="{a}-i" class="pic" src="assets/photos/{src}.jpg" alt="" style="left:0;top:{top}px;width:{w}px;height:{h}px" />'
-            room = 1920 - w
-            tx, size = w + room / 2, fit(text, room * 0.80, 300)
-            org = f"0px {h // 2}px"
-        elif kind == "full":
-            inner = f'<img id="{a}-i" class="fullpic" src="assets/broll/{src}.jpg" alt="" />' if src else ""
-            org, size = "50% 50%", fit(text, 1560, 330)
-        elif kind == "cut":
-            w, h = Image.open(f"hf/assets/cut/{src}.png").size
-            H = {"63": 800, "07": 850, "03": 960}[src]
-            w = round(w * H / h)
-            size = fit(text, 1640, 400); cy = 60 + size * 0.42
-            inner = f'<img id="{a}-i" class="cutp" src="assets/cut/{src}.png" alt="" style="left:{960 - w // 2}px;top:{1080 - H + (0 if src != "03" else 130)}px;width:{w}px;height:{H}px" />'
-            org = "50% 100%"
+        if kind in ("3d", "video", "jet"):
+            if kind == "3d":
+                durs3d[src] = d
+                f = f"3d_{src}.mp4"
+            else:
+                f = fit_clip(src, d)
+            els.append(f'      <div class="vwrap" id="{mid}-w" style="z-index:1"><video id="{mid}" class="clip" src="assets/clips/{f}" '
+                       f'data-start="{s}" data-duration="{d}" data-track-index="0" muted playsinline></video></div>')
+            if kind == "jet":   # flies at the viewer: one step bigger on every beat, the last beat rushes into the lens
+                stair = [1.0, 1.12, 1.26, 1.42, 1.62, 1.88, 2.2, 2.6, 3.1, 3.7, 4.4]
+                tw.append(f'tl.set("#{mid}",{{scale:1,transformOrigin:"50% 55%"}},{s});')
+                for j, b in enumerate(bts[:-1]):
+                    tw.append(f'tl.set("#{mid}",{{scale:{stair[min(j + 1, len(stair) - 1)]}}},{b});')
+                last = bts[-1] if bts else s
+                tw.append(f'tl.fromTo("#{mid}",{{scale:{stair[min(len(bts), len(stair) - 1)]}}},{{scale:9,duration:{e - last - 1 / FPS:.4f},ease:"power2.in"}},{last});')
+                els.append(f'      <div id="{mid}-k" class="clip" data-start="{round(e - 1 / FPS, 4)}" data-duration="{round(1 / FPS, 4)}" data-track-index="6" style="z-index:7;background:#000"></div>')
+            elif src not in ("intro", "outro") and not src.startswith("sword"):
+                # whole and small on the first beat, hard punch-in on the next (reference weapon grammar)
+                tw.append(f'tl.set("#{mid}",{{scale:1}},{s});')
+                for j, b in enumerate(bts):
+                    tw.append(f'tl.set("#{mid}",{{scale:{PUNCH if (j % 2 == 0) else 1}}},{b});')
+                    punch[b] = j % 2 == 0
+                tw.append(f'tl.fromTo("#{mid}-w",{{scale:1}},{{scale:1.05,duration:{d},ease:"none"}},{s});')
+        elif kind in ("img", "left"):   # left: faces sit in the left half, so a small punch and the title on the right
+            els.append(f'      <div id="{mid}" class="clip ph" data-start="{s}" data-duration="{d}" data-track-index="0" style="z-index:1">'
+                       f'<img id="{mid}-i" src="assets/broll/{src}" alt="" /></div>')
+            tw.append(f'tl.set("#{mid}-i",{{scale:1}},{s});')
+            for j, b in enumerate(bts):
+                tw.append(f'tl.set("#{mid}-i",{{scale:{(1.1 if kind == "left" else PUNCH) if (j % 2 == 0) else 1}{',transformOrigin:"0% 45%"' if kind == "left" else ""}}},{b});')
+                punch[b] = j % 2 == 0
+        elif kind == "person":
+            # flips every beat: background (darker) <-> cut out on plain red (brighter, a touch closer)
+            els.append(f'      <div id="{mid}" class="clip ph" data-start="{s}" data-duration="{d}" data-track-index="0" style="z-index:1">'
+                       f'<img src="assets/people/{src}_bg.jpg" alt="" /><img id="{mid}-c" class="cut" src="assets/people/{src}_cut.jpg" alt="" /></div>')
+            tw.append(f'tl.set("#{mid}-c",{{opacity:0}},{s});')
+            for j, b in enumerate(bts):
+                tw.append(f'tl.set("#{mid}-c",{{opacity:{1 if j % 2 == 0 else 0}}},{b});')
+    for t in FLASH:   # one white frame: the blade snaps / the halves meet
+        els.append(f'      <div class="clip" id="fl{int(t * 1000)}" data-start="{t}" data-duration="{round(1 / FPS, 4)}" data-track-index="6" style="z-index:7;background:#fff"></div>')
+    json.dump(durs3d, open("hf_3d_durations.json", "w"), indent=1)
+
+    pspans = [sp for m, sp in zip(MEDIA, spans(MEDIA)) if m[1] in ("person", "video", "left")]
+    for i, ((_, text, cap), (s, e)) in enumerate(zip(TITLES, spans(TITLES))):
+        e = min([e] + [a for a, b in pspans if s < a < e])
+        d = round(e - s, 4)
+        tid = f"t{i:02d}"
+        onp = any(a <= s < b for a, b in pspans)
+        cy = 270 if text in ("GHOST SHARK", "ROBOT SUBMARINE") else 540   # reference: weapon name above the object   # person on the left: title centred in the free right half
+        size = 200 if len(text) <= 12 else int(200 * 12 / len(text) * 1.05)
+        if onp:
+            size = min(size, int(860 / (len(text) * 0.42)))
+        if text == "@TYPE":   # earlier Anduril video: the handle is typed letter by letter on the red stage
+            chars = "".join(f'<span class="tc" id="{tid}-c{j}">{esc(c)}</span>' for j, c in enumerate("@ck"))
+            els.append(f'      <div id="{tid}" class="clip" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:9;background:#000"><div class="typed" style="color:#d3002a">{chars}</div></div>')
+            for j in range(3):
+                tw.append(f'tl.set("#{tid}-c{j}",{{opacity:1}},{round(s + 0.12 + j * 0.125, 4)});')
+            continue
+        if text == "@NONE":
+            continue
+        if text == "@END":
+            els.append(f'      <div id="{tid}" class="clip" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:9;background:#000"><div class="typed" style="color:#d3002a">@ck</div></div>')
+            continue
+        if i == 0:   # opener: the Anduril mark beside the word, both land together
+            size = 290
+        chars = "".join(f'<span class="ch" data-layout-allow-occlusion>{"&nbsp;" if c == " " else esc(c)}</span>' for c in text)
+        shine = d >= 0.8
+        sh = f'<span class="shine" aria-hidden="true" data-layout-allow-occlusion>{esc(text)}</span>' if shine else ""
+        word = f'<span class="w"><span class="ink">{chars}</span>{sh}</span>'
+        capdiv = (f'<div class="cap" style="top:{cy + int(size * 0.45) + 18}px{";left:900px" if onp else ""}">{esc(cap)}</div>' if cap else "")
+        if i == 0:
+            inner = (f'<div class="t" id="{tid}-t" style="font-size:{size}px">{word}</div><div class="hand" id="{tid}-h" style="top:{540 + int(size * 0.45) + 18}px"><span class="ch">@</span><span class="ch">c</span><span class="ch">k</span></div>')
         else:
-            size = fit(text, 1500, 420)
-        if inner:
-            hi = {"photo": 1.0, "full": 1.18, "cut": 1.09}[kind]; lo = 0.93 if kind == "photo" else 1.0
-            for j, t in enumerate([s] + bts):   # photos never grow past the frame: they stay whole
-                tw.append(f'tl.set("#{a}-i",{{scale:{lo if j % 2 == 0 else hi},transformOrigin:"{org}"}},{t});')
-        lines = text.split("|"); n = len(lines)
-        spans = "".join('<div class="ln">' + "".join(f'<span class="ch" data-layout-allow-occlusion data-layout-allow-overflow>{"&nbsp;" if c == " " else html.escape(c)}</span>' for c in l) + "</div>" for l in lines)
-        txt = f'<div class="t" id="{a}-t" style="left:{tx:.0f}px;top:{cy:.0f}px;font-size:{size}px">{spans}</div>'
-        if cap:
-            cl = "cap hand" if i == 0 else "cap"
-            ct = cy + size * 0.45 * n + 26
-            if kind == "cut": ct = 985; 
-            txt += f'<div class="{cl}" style="left:{tx if kind != "cut" else 1640:.0f}px;top:{ct:.0f}px">{html.escape(cap)}</div>'
-        if text != prev:   # letters track in, blur clears in two frames; the same title never re-enters
-            for r, l in enumerate(lines):
-                g = 0.0875 * size * len(l) / max(1, len(l) - 1)
-                tw.append(f'tl.fromTo("#{a}-t .ln:nth-child({r + 1}) .ch",{{x:function(i){{return (i-{(len(l) - 1) / 2})*{g * (0.6 if kind == "photo" else 1):.2f};}}}},{{x:0,duration:0.3333,ease:"power1.out"}},{s});')
-            for k, b in enumerate((14, 5, 0)):
-                tw.append(f'tl.set("#{a}-t",{{filter:"blur({b}px)"}},{fr(s + k / FPS)});')
-        for j, t in enumerate(bts):
-            tw.append(f'tl.set("#{a}-t",{{scale:{(1.07 if kind == "photo" else 1.1) if j % 2 == 0 else 1}}},{t});')
-        prev = text
-        order = txt + inner if kind == "cut" else inner + txt   # cut-outs stand in front of the title
-        els.append(f'<div id="{a}" {clip} data-track-index="1">{order}</div>')
+            inner = f'<div class="t" id="{tid}-t" style="font-size:{size}px;top:{cy}px{';left:900px' if onp else ''}">{word}</div>{capdiv}'
+        els.append(f'      <div id="{tid}" class="clip ttl" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:5">{inner}</div>')
+        # Palantir word entrance (measured): letters spread 1.20x on frame 1 and track in over 8 frames (power1.out),
+        # blur 16 px -> 6 px -> sharp from frame 3; a soft light band crosses the word in frames 7-12
+        n = len(text)
+        if n > 1:
+            gap = 0.0875 * n / (n - 1) * size
+            tw.append(f'tl.fromTo("#{tid}-t .ch",{{x:function(i){{return (i-{(n - 1) / 2})*{gap:.2f};}}}},{{x:0,duration:{8 / FPS:.4f},ease:"power1.out"}},{s});')
+        tw.append(f'tl.set("#{tid}-t",{{filter:"blur(16px)"}},{s});')
+        tw.append(f'tl.set("#{tid}-t",{{filter:"blur(6px)"}},{round(s + 1 / FPS, 4)});')
+        tw.append(f'tl.set("#{tid}-t",{{filter:"blur(0px)"}},{round(s + 2 / FPS, 4)});')
+        if i == 0:
+            tw.append(f'tl.fromTo("#{tid}-h .ch",{{x:function(i){{return (i-1)*{0.175 * 44:.2f};}}}},{{x:0,duration:{8 / FPS:.4f},ease:"power1.out"}},{s});')
+            for k, bl in enumerate((8, 3, 0)):
+                tw.append(f'tl.set("#{tid}-h",{{filter:"blur({bl}px)"}},{round(s + k / FPS, 4)});')
+        org = f"{'1410px' if onp else '50%'} {cy}px"
+        tw.append(f'tl.set("#{tid}",{{scale:1,transformOrigin:"{org}"}},{s});')
+        for j, b in enumerate(beats_in(s + 0.01, e)):
+            tw.append(f'tl.set("#{tid}",{{scale:{TPUNCH if punch.get(b, j % 2 == 0) else 1}}},{b});')
+        if shine:
+            tw.append(f'tl.set("#{tid}-t .shine",{{opacity:0}},{s});')
+            tw.append(f'tl.set("#{tid}-t .shine",{{opacity:1}},{round(s + 6 / FPS, 4)});')
+            tw.append(f'tl.fromTo("#{tid}-t .shine",{{backgroundPosition:"81% 0"}},{{backgroundPosition:"16% 0",duration:{6 / FPS:.4f},ease:"none",immediateRender:false}},{round(s + 6 / FPS, 4)});')
+            tw.append(f'tl.set("#{tid}-t .shine",{{opacity:0}},{round(s + 12 / FPS, 4)});')   # the band must not stay on the word
 
     page = f'''<!doctype html>
 <html lang="en" data-resolution="landscape">
@@ -162,24 +273,33 @@ def main():
     <style>
       @font-face {{ font-family: "Bebas Neue"; src: url("assets/fonts/BebasNeue.ttf"); }}
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-      html, body {{ width: 1920px; height: 1080px; overflow: hidden; background: #d8001c; }}
-      #light {{ position: absolute; inset: 0; background: radial-gradient(ellipse 75% 85% at 58% 42%, #f5122f 0%, #e3001f 42%, #a80018 100%); }}
-      .clip {{ position: absolute; inset: 0; overflow: hidden; }}
-      .pic {{ position: absolute; box-shadow: 0 0 0 4px {INK}, 26px 30px 60px rgba(50,0,8,0.6); }}
-      .fullpic {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }}
-      .cutp {{ position: absolute; filter: drop-shadow(46px 14px 30px rgba(60,0,10,0.75)); }}
-      .t {{ position: absolute; translate: -50% -50%; text-align: center; font-family: "Bebas Neue", sans-serif; color: {INK}; line-height: 0.92; white-space: nowrap; }}
-      .t .ch {{ display: inline-block; }}
-      .cap {{ position: absolute; translate: -50% 0; white-space: nowrap; font-family: Inter, sans-serif; font-size: 40px; font-weight: 700; color: #fff; }}
-      .hand {{ font-size: 44px; font-weight: 800; }}
-      .typed {{ position: absolute; left: 0; right: 0; top: 505px; text-align: center; font-family: Inter, sans-serif; font-weight: 700; font-size: 56px; color: #ff2a45; }}
-      .tc {{ opacity: 0; }}
+      html, body {{ width: 1920px; height: 1080px; overflow: hidden; background: #e0001b; }}
+      .clip {{ position: absolute; inset: 0; }}
+      .vwrap {{ position: absolute; inset: 0; overflow: hidden; }}
+      .vwrap video {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }}
+      .ph {{ overflow: hidden; }}
+      .ph img {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }}
+      .ph img.cut {{ transform: scale(1.08); transform-origin: 40% 30%; }}
+      .ttl .t {{ position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font-family: "Bebas Neue", sans-serif;
+        color: {INK}; line-height: 0.9; white-space: nowrap; }}
+      .ttl .cap {{ position: absolute; left: 0; right: 0; text-align: center; font-family: Inter, sans-serif;
+        font-size: 36px; font-weight: 700; color: {INK}; text-shadow: 0 0 14px rgba(255,70,80,0.55); }}
+      .ttl .t .w {{ position: relative; display: inline-block; }}
+      .ttl .t .ch, .ttl .hand .ch {{ display: inline-block; }}
+      .ttl .t .shine {{ position: absolute; left: 0; top: -0.15em; right: 0; padding-top: 0.15em; padding-bottom: 0.1em; color: transparent;
+        background-image: linear-gradient(100deg, rgba(235,225,228,0) 45.5%, rgba(235,225,228,0.85) 50%, rgba(235,225,228,0) 54.5%);
+        background-size: 260% 100%; background-repeat: no-repeat; background-position: 130% 0;
+        -webkit-background-clip: text; background-clip: text; white-space: nowrap; }}
+      .ttl .logo {{ position: absolute; left: 545px; top: 125px; height: 830px; opacity: 0.38; }}
+      .typed {{ position: absolute; left: 0; right: 0; top: 505px; text-align: center; font-family: Inter, sans-serif; font-weight: 600; font-size: 44px; color: {INK}; }}
+      .typed .tc {{ opacity: 0; }}
+      .ttl .hand {{ position: absolute; left: 0; right: 0; text-align: center; font-family: Inter, sans-serif;
+        font-size: 44px; font-weight: 800; color: {INK}; }}
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{END}" data-width="1920" data-height="1080" data-fps="24">
-      <div id="light"></div>
-      {(chr(10) + "      ").join(els)}
+{chr(10).join(els)}
       <audio id="voice" src="voice_lola.mp3" data-start="0" data-duration="{VOICE}" data-track-index="5" data-volume="1"></audio>
     </div>
     <script>
@@ -193,8 +313,8 @@ def main():
 </html>
 '''
     open("hf/index.html", "w").write(page)
-    print(len(els), "shots,", len(tw), "tweens, end", END)
-    print(" ".join(f"{t:.2f}" for t in st))
+    print(len(els), "elements,", len(tw), "tweens, end", END)
+    print("3d durations:", durs3d)
 
 
 if __name__ == "__main__":

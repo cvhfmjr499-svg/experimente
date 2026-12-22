@@ -1,7 +1,7 @@
 Epstein video - sources
-Photos: 57 images supplied by the user; exact origin and licences not verified, therefore not in this repository.
-  Redactions are unchanged. Not used: 77 (bathtub), 90 (unidentified woman).
-Wall Street, Daniel Patrick Moynihan US Courthouse: Wikimedia Commons, see ../madoff-video/CREDITS.txt (branch claude/clever-cerf-54y2pj).
+Photos: 13 of the 57 images supplied by the user (07, 15, 16, 18, 26, 27, 41, 47, 50, 51, 52, 63, 84); exact origin and licences not verified, therefore not in this repository.
+  2013 registry photo of Epstein: Wikimedia Commons, public domain (NY State).
+Wall Street, dollar bill, Daniel Patrick Moynihan US Courthouse: Wikimedia Commons, see ../madoff-video/CREDITS.txt (branch claude/clever-cerf-54y2pj).
 Voice: ElevenLabs, voice "Leonore", take 2. Music: "Matryoshka II" by drenchrome.
 Facts:
 - Teacher at Dalton, no degree: npr.org 2019/07/19 (742725946)

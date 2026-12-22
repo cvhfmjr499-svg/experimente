@@ -8,7 +8,10 @@ work-*/
 hf/.hyperframes/
 hf/renders/
 hf/node_modules/
-# photos of real people stay out of the public repo
+# the user's photos stay out of the public repo
 assets/src/
-hf/assets/photos/
-hf/assets/cut/
+hf/assets/people/
+hf/assets/broll/*
+!hf/assets/broll/wallst_hi.jpg
+!hf/assets/broll/dollar_hi.jpg
+!hf/assets/broll/court_hi.jpg
