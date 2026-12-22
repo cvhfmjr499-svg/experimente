@@ -11,9 +11,13 @@ Stand: 22.12.2026. Diese Datei ersetzt den alten Chat. Lies sie ganz, dann `jpmo
   `thiel-video`, `karp-video`, `nso-video`, `blackrock-video`.
 - Älterer Aufbau (`build_hf.py`, `scenes.py`): `us-debt-video`, `world-economy-video`, `palantir-video`,
   `openai-video`, `anduril-video`, `anduril-trailer`. `quantum-video` enthält nur ein Skript.
-- **Nicht im Repo** (gitignored): fertige Videos, der Song und die neueren Stimmen. Der Nutzer lädt `uebergabe_audio.zip`
-  hoch. Inhalt: `matryoshka.mp3` nach `<projekt>/hf/assets/music/`, `jpmorgan_voice.mp3` nach
-  `jpmorgan-video/voice.mp3` und `jpmorgan-video/hf/voice_lola.mp3`.
+- **Nicht im Repo** (gitignored): Song, neuere Stimmen, fertige Videos. Das Nötige liegt im privaten Artifact
+  „Gepäck: experimente“, slug `0a67505c-e6a7-4964-8985-89301485887b`. Selbst abholen mit `mcp__claude-artifacts__read_file`
+  und `paths` (höchstens 4 MB pro Aufruf), der Nutzer muss nichts hochladen:
+  - `dateien/matryoshka.mp3` nach `<projekt>/hf/assets/music/` (sha256 6a01c2fc…)
+  - `dateien/jpmorgan_voice.mp3` nach `jpmorgan-video/voice.mp3` und `jpmorgan-video/hf/voice_lola.mp3` (sha256 9decda78…)
+  - `dateien/jpmorgan_v1_music.mp4.part00.bin` bis `part07.bin`: fertiges Video, mit `cat` zusammensetzen
+  Die Stimmen und Videos der älteren Projekte sind nicht dabei.
 
 ## 2. So will der Nutzer arbeiten
 - Antworten auf Deutsch, kurz, ohne Technik-Sprache. Am Ende ein bis zwei Zeilen: was fehlt, was ungeprüft ist.
