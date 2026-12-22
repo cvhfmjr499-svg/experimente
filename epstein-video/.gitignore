@@ -1,0 +1,14 @@
+*.mp3
+*.mp4
+*.wav
+*.log
+__pycache__/
+work-*/
+.*.hf-transaction-*/
+hf/.hyperframes/
+hf/renders/
+hf/node_modules/
+# photos of real people stay out of the public repo
+assets/src/
+hf/assets/photos/
+hf/assets/cut/

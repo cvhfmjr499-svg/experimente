@@ -1,0 +1,14 @@
+Epstein video - sources
+Photos: 57 images supplied by the user; exact origin and licences not verified, therefore not in this repository.
+  Redactions are unchanged. Not used: 77 (bathtub), 90 (unidentified woman).
+Wall Street, Daniel Patrick Moynihan US Courthouse: Wikimedia Commons, see ../madoff-video/CREDITS.txt (branch claude/clever-cerf-54y2pj).
+Voice: ElevenLabs, voice "Leonore", take 2. Music: "Matryoshka II" by drenchrome.
+Facts:
+- Teacher at Dalton, no degree: npr.org 2019/07/19 (742725946)
+- Victims as young as 14 (indictment): nbcnews.com n1027356
+- 13 months, work release up to 12 h / 6 days: heraldnet.com ?p=673208; Sun Sentinel 2019-08-17
+- Safe, saw, diamonds, passports, hard drives: aol.com diamonds-hard-drives-jeffrey-epsteins-100101127
+- Two suitcases returned: rsn.org diamonds-and-hard-drives-from-jeffrey-epsteins-safe
+- Death, guards, cameras, suicide finding: pbs.org 2023-06-27 (AP), Justice Department inspector general
+- Over 3 million pages: justice.gov "Department of Justice publishes 3.5 million responsive pages" (Jan 2026)
+- Over 1,000 victims: DOJ/FBI memo, July 2025
