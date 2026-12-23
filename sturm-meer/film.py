@@ -30,9 +30,9 @@ def noi(x, y, sx, sy, seed=0):
     a = lambda p, q: _n[(j+q) % 512, (i+p) % 512]
     return (a(0, 0)*(1-f)+a(1, 0)*f)*(1-g)+(a(0, 1)*(1-f)+a(1, 1)*f)*g
 
-FOAM = hexc("#f4f1dc", "#dfeee6", "#bfe0de", "#fbf6e2", "#e9e3b8"); NAVY = hexc("#10204a")[0]
-SEA = hexc("#0d1c46", "#14306a", "#1b4c8c", "#23729c", "#3a9aa4", "#7cc4b4", "#c9e6cf")
-ALTW = hexc("#0c1a40", "#2f8f9a", "#1d4f96", "#8fd0bf", "#3c5fa8", "#5f8f58")
+FOAM = hexc("#f1e7c8", "#dedac2", "#bcc6b8", "#f8edcb", "#e8d5a2"); NAVY = hexc("#0d2429")[0]
+SEA = hexc("#0b2126", "#103a42", "#175660", "#25736f", "#4a9482", "#8db998", "#d2dcb4")
+ALTW = hexc("#091a20", "#37806f", "#1a4f60", "#a3b98c", "#4d6d72", "#285a46")
 
 # ---------------------------------------------------------------- Pinsel
 @njit(cache=True, fastmath=True)
@@ -91,7 +91,7 @@ def finish(cv, h, weave):
 
 class Bild:
     def __init__(s, t):
-        s.cv = np.empty((PH, PW, 3), np.float32); s.cv[:] = hexc("#24407a")[0]; s.h = np.full((PH, PW), .3, np.float32)
+        s.cv = np.empty((PH, PW, 3), np.float32); s.cv[:] = hexc("#103a42")[0]; s.h = np.full((PH, PW), .3, np.float32)
         z = 1.035+.075*smooth(0, DUR*1.05, t); cx, cy = 1040, 520
         s.S = PW/W*z; s.ox = W/2/z-cx-(W/2-cx)*(1/z-0)*0; s.oy = PH/s.S/2-cy
         s.ox = -cx+cx/z*1.0; s.oy = -cy+cy/z                       # Fixpunkt (cx,cy)
@@ -112,7 +112,7 @@ def dice(key, n, jit=.05, alt=None, m=8):
         import zlib
         r = np.random.default_rng(zlib.crc32(key.encode())); n = int(n)
         _c[key] = dict(n=n, r=r.random((m, n)), l=r.uniform(.6, 1.35, n), w=r.uniform(.7, 1.3, n),
-            j=r.normal(0, jit, (n, 3))*[.8, .8, .9]+r.normal(0, jit, (n, 1)), j2=r.normal(0, .05, (n, 1)), k=r.uniform(.1, .5, (n, 1)),
+            j=r.normal(0, jit, (n, 3))*[.8, .8, .9]*(.32 if key in ("s0", "s1", "s2", "s3", "cl") else .8)+r.normal(0, jit, (n, 1)), j2=r.normal(0, .05, (n, 1)), k=r.uniform(.1, .5, (n, 1)),
             alt=None if alt is None else alt[r.integers(0, len(alt), n)], seed=r.integers(1, 1 << 31, n).astype(np.int64))
     return _c[key]
 def path(x, y): return np.stack([x, y], -1)
@@ -125,8 +125,8 @@ def parts(key, n, life, t, jit=.04, m=8):
     return D, big[cy % 13, :, np.arange(D["n"])].T, age, t-age
 
 # ---------------------------------------------------------------- Himmel (Feld einmal berechnen)
-SKY = hexc("#3a1426", "#6b1f2c", "#a5352a", "#d05a28", "#e88a35", "#f3b85a", "#f8dfa0")
-GL = hexc("#fff6c0", "#fbdc55", "#f2b62f", "#f3c04a", "#f2a744", "#e58a38", "#cf6a2e")
+SKY = hexc("#2b2e34", "#42474d", "#5f6569", "#838583", "#aaa593", "#cbbf9b", "#e8d8a6")
+GL = hexc("#fff3cf", "#f9dd8e", "#eec569", "#dcb873", "#c2ae84", "#a39d8a", "#858784")
 VORT = [(960, 175, 175, 1.), (745, 45, 85, -.9), (1660, 300, 112, -1.), (1130, 322, 64, -.8), (235, 95, 95, .9), (MX, MY, 122, 1.1)]
 def himmel_feld():
     Y, X = np.mgrid[-40:HOR+40:2, -60:W+60:2].astype(np.float32)
@@ -140,10 +140,10 @@ def himmel_feld():
     dM = np.hypot(X-MX, (Y-MY)*1.05)+5*noi(X, Y, 26, 14, 12)
     lum = .0+.70*(.5+.5*np.sin(band*2.1))+.10*noi(X, Y, 70, 40, 7)+.12*smooth(250, 430, Y)-.12*smooth(500, 0, X)
     c = ramp(lum, SKY); g = noi(X, Y, 45, 22, 9)
-    c = mix(c, hexc("#c98a4a")[0], .55*smooth(.6, 1.5, g)); c = mix(c, hexc("#7a2f4a")[0], .5*smooth(.7, 1.6, -g))
+    c = mix(c, hexc("#8d8a78")[0], .5*smooth(.6, 1.5, g)); c = mix(c, hexc("#4b4a57")[0], .45*smooth(.7, 1.6, -g))
     c = c*(1-.50*smooth(170, 0, Y)*smooth(110, 300, dM))[..., None]
     c = mix(c, ramp(dM/128+.07*np.sin(dM/4.2), GL), 1-smooth(70, 150, dM+16*noi(X, Y, 40, 18, 11)))
-    c = mix(c, hexc("#fbe39a")[0], .8*np.exp(-((Y-405)/22)**2)*np.exp(-((X-MX+40)/330)**2))
+    c = mix(c, hexc("#ecd394")[0], .85*np.exp(-((Y-405)/22)**2)*np.exp(-((X-MX+40)/330)**2))
     n = np.hypot(vx, vy)+1e-6
     return (vx/n).astype(np.float32), (vy/n).astype(np.float32), c.astype(np.float32)
 @njit(cache=True)
@@ -158,7 +158,7 @@ def strom(px, py, adv, l, vx, vy, K):
             for q in range(2):
                 a = min(max(int((x+60)/2), 0), w-1); b = min(max(int((y+40)/2), 0), h-1); x += vx[b, a]*ds/2; y += vy[b, a]*ds/2
     return out
-ALTS = hexc("#4a1830", "#f6c46a", "#c8482a", "#f9e2a6", "#8f3a4a")
+ALTS = hexc("#24282e", "#bdb397", "#686d70", "#dfca8f", "#56545f")
 def wolke(x, y, t):
     """Wolkenfetzen, die am Licht vorbeiziehen"""
     x = x-26*t
@@ -177,18 +177,18 @@ def himmel(B, t):
         P = strom(x, y, ph*sp*life, L*D["l"], vx, vy, K); m = P[:, K//2]
         B.put(P, wid*D["w"]*smooth(0, .16, ph)*smooth(1, .84, ph), D, at(m[:, 0], m[:, 1])*.6+at(x, y)*.4, load)
     # Licht: Ringe drehen sich
-    for key, n, R, wid, L, w0 in (("g1", 420, 100, 8, 34, .55), ("g2", 90, 33, 7.5, 18, .9)):
+    for key, n, R, wid, L, w0 in (("g1", 330, 84, 8, 34, .55), ("g2", 90, 33, 7.5, 18, .9)):
         D = dice(key, n, .03, hexc("#fff3a8", "#f0a92c") if n > 200 else hexc("#ffe05a", "#fffbe0")); r = D["r"]
         rad = R*np.sqrt(r[0]); a = 2*np.pi*r[1]+t*w0*(1.2-rad/140); aa = a[:, None]+LIN*np.minimum(L*D["l"]/(rad+4), 3)[:, None]
         P = path(MX+rad[:, None]*np.cos(aa), MY+rad[:, None]*np.sin(aa)*.95)
-        B.put(P, wid*D["w"]*(r[2] < smooth(104, 62, rad)+.12), D, ramp(rad/128+.07*np.sin(rad/4.2), GL) if n > 200 else np.broadcast_to(hexc("#fff4b4")[0], (n, 3)), 1.4)
+        B.put(P, wid*D["w"]*(r[2] < smooth(90, 48, rad)+.12), D, ramp(rad/128+.07*np.sin(rad/4.2), GL) if n > 200 else np.broadcast_to(hexc("#fff4b4")[0], (n, 3)), 1.4)
     # Wolkenbänke davor
     D = dice("cl", 1500, .035, ALTS); r = D["r"]
     x = (r[0]*700+26*t) % 700+MX-350; y = MY+12+r[1]*165
     xs = x[:, None]+LIN*(52*D["l"])[:, None]; xm = xs-26*t
     base = y[:, None]+.10*(xs-x[:, None])-16*(np.sin(xm/70)-np.sin((x-26*t)/70)[:, None])
     k = wolke(x, y, t)*smooth(14, 36, y-MY)*smooth(172, 130, y-MY)*smooth(350, 230, np.abs(x-MX))
-    B.put(path(xs, base), 9*D["w"]*smooth(.25, .6, k), D, ramp(.12+.5*r[2], hexc("#4a1a2e", "#74263a", "#a83e34", "#d9783e")), 1., 3.5)
+    B.put(path(xs, base), 9*D["w"]*smooth(.25, .6, k), D, ramp(.12+.5*r[2], hexc("#2c2f35", "#43474d", "#62666a", "#918b7b")), 1., 3.5)
 
 # ---------------------------------------------------------------- Wellen
 def roh(q, seed):
@@ -215,12 +215,12 @@ def welle(B, i, t):
         n1 = noi(xm, d, 38*sz, 16*sz, seed); p = I(pk, x); ff = I(face, x)*np.exp(-d/(A*1.1))
         v = .07+.36*(.5+.5*np.sin(d/(5.2*sz)+n1*1.1))+.50*np.exp(-d/(A*.42+6))*p*(1-.5*ff)-.10*ff+.05*n1-.10*smooth(A*.8, A*2.4, d)
         re = np.exp(-((x-MX+15)/(58+(y0+d-HOR)*.22))**2)*light*smooth(-.35, .8, np.sin(d/(3.4*sz)+n1*2+t*2.2))
-        return mix(ramp(v, SEA), hexc("#f7b04e")[0], np.clip(re, 0, .9)), n1, p, ff
+        return mix(mix(ramp(v, SEA), hexc("#8f9384")[0], np.full(len(v), (.42, .30, .19, .09, 0, 0, 0)[i])), hexc("#ecc36c")[0], np.clip(re, 0, .9)), n1, p, ff
     for key, cov, LL, wid, jit, load in (("a", 2., 46*sz, 9.5*sz, .03, .9), ("b", 2.2, 36*sz, 5.6*sz, .05, 1.05)):
         D = dice(n_+key, cov*fl/(LL*wid), jit, ALTW); x = seeds(D, .7); d = D["r"][1]*tief
         xs = x[:, None]+LIN*(LL*D["l"])[:, None]; col, *_ = ton(D, x, d, D["r"][0]*WW)
         B.put(path(xs, lin(xs, d[:, None]+wid*.35)), wid*D["w"], D, col, load)
-    weiss = lambda D: mix(np.broadcast_to(FOAM[0], (D["n"], 3)), hexc("#9fd2d2")[0], np.clip(D["r"][5]*1.1-.2, 0, 1))
+    weiss = lambda D: mix(np.broadcast_to(FOAM[0], (D["n"], 3)), hexc("#8ea8a2")[0], np.clip(D["r"][5]*1.1-.2, 0, 1))
     # Schaumadern
     LL, wid = 24*sz, 2.6*sz; D = dice(n_+"v", 1.5*foam*WW*min(tief, A*2.6)/(LL*wid), .05, FOAM); x = seeds(D, .7); d = D["r"][1]*min(tief, A*2.6); xm = D["r"][0]*WW
     _, n1, p, ff = ton(D, x, d, xm)
@@ -272,7 +272,7 @@ def boot(B, t):
     flaeche("h", hu, ["#3b2130", "#6e2f2a", "#2c4a63", "#1c2a50"], .05, 4, 30)
     strich("g", spl([[-62, -10], [-30, 2], [20, 3], [70, -11]], 24), hexc("#f0c04a")[0], 3.6); strich("t", spl([[-58, 0], [-28, 9], [20, 10], [66, -3]], 24), hexc("#4f9a8c")[0], 2.6)
     strich("u", hu, NAVY, 2.4)
-    fx = np.linspace(0, 34, 16); strich("f", path(-2+fx, -119-fx*.1+3.4*np.sin(fx/5.5-t*11)*fx/20), hexc("#fbf3d8")[0], 4.5)
+    fx = np.linspace(0, 34, 16); strich("f", path(-2+fx, -119-fx*.1+3.4*np.sin(fx/5.5-t*11)*fx/20), hexc("#d8432c")[0], 4.5)
     # Bugwelle: spritzt, wenn der Bug fällt
     D, r, age, tb = parts("bug", 260, .75, t); st = _c.setdefault("stoss", [np.maximum(0, (lage(q/20.+.05)[0]-lage(q/20.-.05)[0])/.1) for q in range(-20, 211)])
     m = np.interp(tb*20, np.arange(-20, 211), st); kraft = .35+smooth(5, 45, m); q = age/.75; s_ = np.linspace(0, .05, 4)[None]+age[:, None]
@@ -281,9 +281,18 @@ def boot(B, t):
     B.put(P, 3.6*D["w"]*smooth(1, .55, q), D, FOAM[(r[3]*5).astype(int)], 1.4)
 
 yy, xx = np.mgrid[0:PH, 0:PW]; WEAVE = (np.sin(2*np.pi*xx/4.8)*np.sin(2*np.pi*yy/4.8)).astype(np.float32); del yy, xx
+def dunst(B, t):
+    y0, y1 = (int((v+B.oy)*B.S) for v in (HOR-52, HOR+62)); y = np.arange(y0, y1)/B.S-B.oy; x = np.arange(0, PW, 8)/B.S-B.ox
+    X, Y = np.meshgrid(x, y); n = noi(X-22*t, Y, 120, 26, 60)+.5*noi(X-34*t, Y, 45, 14, 61)
+    a = np.exp(-((Y-HOR-3-5*n)/19)**2)*np.clip(.46+.30*n, 0, .85); a = cv2.resize(a.astype(np.float32), (PW, y1-y0))[..., None]
+    f = hexc("#b3ab91")[0]*(1-(g := np.exp(-((np.arange(PW)/B.S-B.ox-MX+40)/330)**2))[:, None])+hexc("#e6cf95")[0]*g[:, None]
+    B.cv[y0:y1] = B.cv[y0:y1]*(1-a)+f[None].astype(np.float32)*a
+
 def male(t):
     B = Bild(t); himmel(B, t)
-    for i in range(4): welle(B, i, t)
+    for i in range(4):
+        welle(B, i, t)
+        if i == 1: dunst(B, t)
     boot(B, t); welle(B, 4, t); welle(B, 5, t); welle(B, 6, t)
     return cv2.resize(finish(B.cv, cv2.GaussianBlur(B.h, (0, 0), .55), WEAVE), (OW, OH), interpolation=cv2.INTER_AREA)
 def job(a): cv2.imwrite(f"{a[1]}/{a[0]:04d}.jpg", male(a[0]/FPS), [cv2.IMWRITE_JPEG_QUALITY, 97])
