@@ -8,3 +8,8 @@ Ein Strauß aus winzigen Code-Wörtern, komplett in Python gerechnet (15 s, 1080
 
 `modell.py` baut Blüten, Papier und Schleife, `film.py` macht Kamera, Licht, Schrift und Export.
 Der Name steht in `film.py` unter `NAME`. Braucht ffmpeg und JetBrains Mono (für die winzigen Wörter). Schriftzug: Cormorant Garamond (OFL).
+
+## Leuchtende Pfingstrosen mit F
+
+`leuchten.py` ist das zweite Video: durchsichtige, leuchtende Blüten wachsen und gehen auf, mit Rauch und Sternen.
+Aufruf wie oben (`python3 leuchten.py film aus.mp4`), der Buchstabe steht unter `LETTER`.
