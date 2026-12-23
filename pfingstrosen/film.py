@@ -287,7 +287,7 @@ def name_mask():
     """Glatte Schrift, weicher Schein und Schreibfortschritt (0 links .. 1 rechts, leicht schraeg)."""
     k = 3
     im = Image.new("L", (W * k, H * k))
-    path = os.environ.get("SCHRIFT", os.path.join(HERE, "schrift", "Allura-Regular.ttf"))
+    path = os.environ.get("SCHRIFT", os.path.join(HERE, "schrift", "CormorantGaramond.ttf"))
     font = ImageFont.truetype(path, 100 * k)
     box = font.getbbox(NAME)
     font = ImageFont.truetype(path, round(100 * k * 800 * k / (box[2] - box[0])))       # immer 800 px breit
