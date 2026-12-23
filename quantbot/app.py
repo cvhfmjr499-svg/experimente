@@ -4,8 +4,10 @@ import json
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
-from . import analyse, prognose
+from . import analyse, falle, gebirge, lernen, prognose
+from .daten import lade_fein
 from .engine import backtest, indikatoren
 from .muenztest import muenztest
 from .strategien import STRATEGIEN, besser_als, deflated_sharpe, preise, simuliere
@@ -90,3 +92,12 @@ def schreibe_test(daten, cfg):
 def schreibe_labor(daten, cfg):
     """Nur nach einem neuen Backtest."""
     _json("labor.json", {"richtung": prognose.pruefe(daten), "muenze": muenztest(daten, cfg)})
+
+
+def schreibe_extra(daten, cfg):
+    """Nur auf Wunsch (python -m quantbot extra): Uhrzeiten, Verdopplungs-Bot und Einstellungs-Gebirge."""
+    stunden = lade_fein("BTC", "1h", analyse.START)
+    ab = stunden.index[-1].normalize() - pd.Timedelta(days=62)
+    _json("extra.json", {"uhr": falle.uhr(lade_fein("BTC", "5m", f"{ab:%Y-%m-%d}")), "falle": falle.verdoppler(stunden),
+                         "gebirge": gebirge.gebirge(daten, cfg), "lernen": lernen.vergleich(daten),
+                         "jahr": falle.jahre(analyse._lauf((daten, {**cfg, "not_aus_drawdown": 1.0})))})

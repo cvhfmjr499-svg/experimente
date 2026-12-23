@@ -78,6 +78,8 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 0 10px 8px;text-ali
 .punkte{width:100%;height:300px;display:block;margin-top:10px}#labor p{max-width:68ch}
 .ziel{display:grid;gap:4px;margin-top:20px}.ziel strong{font-size:20px;font-weight:600}.ziel .anteil{font-size:34px;font-weight:700;line-height:1.1;color:var(--tuerkis)}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--tuerkis);touch-action:pan-y}
+.berg{width:100%;height:clamp(320px,46vw,520px);display:block;touch-action:pan-y;cursor:grab}.punkte.uhr{height:340px}
+.wahl2{display:flex;gap:8px;margin-top:16px}.wahl2 button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--linie)}.wahl2 [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .mehr{width:100%;margin-top:12px;border-radius:10px;background:var(--flaeche);font-weight:600}
 
 @media(max-width:999px){.zwei{display:flex;flex-direction:column}.zwei>div{display:contents}.zwei>div>*{order:4}.zwei>div:first-child>*{order:1}.zwei>div:nth-child(2)>:nth-child(-n+3){order:2}.zwei #sinfo{order:3}}
@@ -137,8 +139,15 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--tuerkis);to
   <h2>Vorsicht bei diesen Zahlen</h2><ul class="warn" id="twarn"></ul></div></div>
  <div id="tradeblock"><h2>Trades der Trendregel im Backtest</h2><ul class="zeilen" id="ttrades"></ul><button class="mehr" id="mehr">Mehr Trades zeigen</button></div>
 </div></section>
-<section id="labor" aria-label="Zufallstest"><div>
+<section id="labor" aria-label="Labor"><div>
  <p class="titel" id="ltitel">Zufallstest wird geladen</p><p class="leise" id="lunter" style="margin-top:10px"></p>
+ <div id="extra" hidden><h2 id="gtitel"></h2><p id="gtext"></p>
+  <div class="wahl2" role="group" aria-label="Zeitraum"><button data-h="0" aria-pressed="true">2018 bis 2022</button><button data-h="1" aria-pressed="false">Danach, bis heute</button></div>
+  <canvas class="berg" id="berg" role="img" aria-label="Gebirge aus Einstellungen, höher ist besser"></canvas><p class="klein leise" id="gfuss"></p>
+  <div class="zwei"><div><h2 id="ftitel"></h2><p id="ftext"></p><canvas class="punkte" id="fbild" role="img" aria-label="Kontostand des Verdopplungs-Bots"></canvas><p class="klein leise" id="ffuss"></p></div>
+  <div><h2 id="utitel"></h2><p id="utext"></p><canvas class="punkte uhr" id="ubild" role="img" aria-label="Uhr mit 24 Stunden, längere Striche bedeuten mehr Bewegung"></canvas><p class="klein leise" id="ufuss"></p></div>
+  <div><h2 id="jtitel"></h2><p id="jtext"></p><canvas class="punkte" id="jbild" role="img" aria-label="Mögliche Verläufe eines Jahres"></canvas><p class="klein leise">Gezeigt sind 150 dieser Jahre, Verlustjahre in Rot. Gerechnet ohne Not-Aus. Die Jahre sind aus der Vergangenheit gemischt. Die Zukunft kann schlechter sein.</p></div>
+  <div><h2 id="vtitel"></h2><p id="vtext"></p><table><thead><tr><th>Verfahren</th><th>Richtig</th><th>Besser als</th></tr></thead><tbody id="vtab"></tbody></table><p class="klein leise" style="margin-top:10px">Besser als: Anteil von 10.000 Zufalls-Ratern, die schlechter waren. Überzeugend wären mindestens 95 %. Alle Verfahren kannten nur Kurse aus der Zeit davor.</p></div></div></div>
  <div class="zwei"><div><h2>Trendregel gegen gemischte Märkte</h2><p id="mtext"></p><canvas class="punkte" id="mbild" role="img" aria-label="Verteilung der gemischten Märkte, dein Bot liegt darüber"></canvas><p class="klein leise" id="mfuss"></p></div>
  <div><h2>Vorhersagemodell gegen 10.000 Rater</h2><p id="rtext"></p><canvas class="punkte" id="rbild" role="img" aria-label="Verteilung der Trefferquoten der Rater, das Modell liegt mittendrin"></canvas><p class="klein leise" id="rfuss"></p></div>
  <div><h2>Stimmt die Wolke im Chart?</h2><p id="wtext"></p><table><thead><tr><th>Kurs berührt in 14 Tagen</th><th>Wolke sagte</th><th>Passiert ist es</th></tr></thead><tbody id="wtab"></tbody></table></div>
@@ -150,7 +159,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--tuerkis);to
 <button data-zu="chart"><svg viewBox="0 0 24 24"><path d="M7 3v4m0 8v4M17 5v3m0 7v6"/><rect x="4.5" y="7" width="5" height="8" rx="1"/><rect x="14.500" y="8" width="5" height="7" rx="1"/></svg>Chart</button>
 <button data-zu="depot"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.500"/><path d="M3 10h18M15 15h3"/></svg>Depot</button>
 <button data-zu="test"><svg viewBox="0 0 24 24"><path d="M4 4v16h16M8 15l4-5 3 3 5-7"/></svg>Strategien</button>
-<button data-zu="labor"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.500"/><path d="M8.500 8.500h.01M15.500 8.500h.01M12 12h.01M8.500 15.500h.01M15.500 15.500h.01" stroke-width="2.600"/></svg>Zufall</button>
+<button data-zu="labor"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.500"/><path d="M8.500 8.500h.01M15.500 8.500h.01M12 12h.01M8.500 15.500h.01M15.500 15.500h.01" stroke-width="2.600"/></svg>Labor</button>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
 <script>
@@ -170,7 +179,7 @@ const probe=document.createElement('span');probe.hidden=true;document.body.appen
 const farbe=(v,a=1)=>{probe.style.color=`var(--${v})`;const n=getComputedStyle(probe).color.match(/[\d.]+/g);return `rgba(${n[0]},${n[1]},${n[2]},${a})`};
 const hole=async(f,j)=>{const r=await fetch('daten/'+f);if(!r.ok)throw Error(f+' '+r.status);return j?r.json():r.text()};
 
-let M,T,W,Z,L2,ziel=10,coin='BTC',view='chart',monate=1,D=null,ch,sKerze,sLinie,sVol,sA,sB,linien=[],lade=0,tch,tS=[],dch,dS,anzahl=15;
+let M,T,W,Z,L2,X,winkel=-.62,hoehe=0,ziel=10,coin='BTC',view='chart',monate=1,D=null,ch,sKerze,sLinie,sVol,sA,sB,linien=[],lade=0,tch,tS=[],dch,dS,anzahl=15;
 const an={kerzen:true,schnell:true,langsam:true,vol:true,wolke:true,test:false};
 const kerzen={};
 
@@ -337,7 +346,64 @@ function punkte(id,werte,ich,name,format,mitte){
  for(const[v,t,f]of[[mitte,format(mitte),'leise'],[ich,`${name} ${format(ich)}`,'tuerkis']]){const nah=f==='leise'&&Math.abs(y(v)-y(ich))<20;g.strokeStyle=g.fillStyle=farbe(f);g.beginPath();g.moveTo(0,y(v));g.lineTo(w,y(v));g.stroke();g.textAlign=f==='leise'?'left':'right';g.fillText(t,f==='leise'?0:w,y(v)+(nah?16:-6))}
  g.setLineDash([]);g.beginPath();g.arc(x0,y(ich),5,0,7);g.fill()}
 const median=v=>[...v].sort((a,b)=>a-b)[v.length>>1];
-function maleLabor(){if(!L2)return;const r=L2.richtung,m=L2.muenze;
+function flaeche(id){const c=$(id),w=c.clientWidth,h=c.clientHeight,q=devicePixelRatio||1;if(!w)return[];c.width=w*q;c.height=h*q;const g=c.getContext('2d');g.scale(q,q);g.font='600 14px Figtree, Arial, sans-serif';return[g,w,h]}
+const rgb=n=>{const e=document.createElement('i');e.style.color=`var(${n})`;document.body.append(e);const v=getComputedStyle(e).color.match(/[\d.]+/g).slice(0,3).map(Number);e.remove();return v};
+function maleBerg(){
+ const[g,w,h]=flaeche('berg');if(!g)return;const G=X.gebirge,A=G.kurz.length,B=G.lang.length,alle=[...G.vorher,...G.nachher],lo=Math.min(0,...alle),hi=Math.max(...alle),so=[...alle].sort((p,q)=>p-q),f0=so[Math.floor(so.length*.03)],hell=v=>Math.min(1,Math.max(0,(v-f0)/(hi*.92-f0)));
+ const a=rgb('--wolke'),b=rgb('--tuerkis'),ton=(t,l)=>`rgb(${a.map((x,i)=>Math.round((x+(b[i]-x)*t)*l)).join()})`;
+ const S=Math.min(w/1.72,h*1.05),co=Math.cos(winkel),si=Math.sin(winkel),H=h*.36,cy=h*.68;
+ const P=(x,y,z)=>{const u=x-.5,v=y-.5;return[w/2+(u*co-v*si)*S,cy+(u*si+v*co)*S*.42-z*H]},tiefe=(x,y)=>(x-.5)*si+(y-.5)*co;
+ const wert=i=>G.vorher[i]+(G.nachher[i]-G.vorher[i])*hoehe,balken=[];
+ for(let i=0;i<A;i++)for(let j=0;j<B;j++)balken.push([tiefe((i+.5)/A,(j+.5)/B),i,j]);balken.sort((p,q)=>p[0]-q[0]);
+ const pfad=(f,pk)=>{g.fillStyle=f;g.beginPath();pk.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fill()};
+ let sieger;
+ for(const[,i,j]of balken){const f=hell(wert(i*B+j)),v=Math.max(0,(wert(i*B+j)-lo)/(hi-lo)),x0=i/A+.004,x1=(i+1)/A-.004,y0=j/B+.004,y1=(j+1)/B-.004;
+  const y=co>0?y1:y0,x=si>0?x1:x0;
+  pfad(ton(f,.62),[P(x0,y,0),P(x1,y,0),P(x1,y,v),P(x0,y,v)]);pfad(ton(f,.42),[P(x,y0,0),P(x,y1,0),P(x,y1,v),P(x,y0,v)]);
+  const s=G.kurz[i]===G.sieger[0]&&G.lang[j]===G.sieger[1];pfad(s?farbe('orange'):ton(f,1),[P(x0,y0,v),P(x1,y0,v),P(x1,y1,v),P(x0,y1,v)]);if(s)sieger=P((x0+x1)/2,(y0+y1)/2,v)}
+ g.fillStyle=farbe('leise');g.font='500 13px Figtree, Arial, sans-serif';g.textAlign='center';
+ const rand=co>0?1.09:-.09,seit=si>0?1.09:-.09;
+ [[0,G.kurz[0]],[.5,'kurzer Schnitt'],[1,G.kurz[A-1]]].forEach(([t,x])=>{const p=P(t,rand,0);g.fillText(x,p[0],p[1]+10)});
+ [[0,G.lang[0]],[.5,'langer Schnitt'],[1,G.lang[B-1]]].forEach(([t,x])=>{const p=P(seit,t,0);g.fillText(x,p[0],p[1]+10)});
+ const oben=26,mx=Math.min(Math.max(sieger[0],90),w-90);g.strokeStyle=g.fillStyle=farbe('ink');g.lineWidth=1.5;g.beginPath();g.moveTo(sieger[0],sieger[1]);g.lineTo(sieger[0],oben+8);g.stroke();
+ g.font='700 16px Figtree, Arial, sans-serif';g.fillText(hoehe<.5?'Platz 1':`Platz ${G.sieger_platz}`,mx,oben)}
+function maleFalle(){
+ const[g,w,h]=flaeche('fbild');if(!g)return;const k=X.falle.kurve,t0=+new Date(k[0][0]),t1=+new Date(k[k.length-1][0]),m=Math.max(...k.map(x=>x[1])),x=t=>(+new Date(t)-t0)/(t1-t0)*(w-1),y=v=>h-26-v/m*(h-60);
+ g.strokeStyle=farbe('linie');g.lineWidth=1;g.fillStyle=farbe('leise');for(const v of[0,5000,10000]){g.beginPath();g.moveTo(0,y(v));g.lineTo(w,y(v));g.stroke();g.textAlign='right';g.fillText(rund(v),w,y(v)-6)}
+ g.strokeStyle=farbe('ab');g.lineWidth=2;g.lineJoin='round';g.beginPath();k.forEach(([t,v],i)=>i?g.lineTo(x(t),y(v)):g.moveTo(x(t),y(v)));g.stroke();
+ g.fillStyle=farbe('leise');g.textAlign='left';g.fillText(k[0][0].slice(0,4),0,h-6);g.textAlign='right';g.fillText(k[k.length-1][0].slice(0,4),w,h-6)}
+function maleJahr(){
+ const[g,w,h]=flaeche('jbild');if(!g)return;const p=X.jahr.pfade,lo=Math.min(...p.flat()),hi=[...p.flat()].sort((a,b)=>a-b)[Math.floor(p.flat().length*.995)],y=v=>h-26-(v-lo)/(hi-lo)*(h-44),n=p[0].length-1;
+ g.save();g.beginPath();g.rect(0,0,w,h-22);g.clip();for(const z of p){g.strokeStyle=farbe(z[n]<1?'ab':'wolke',.4);g.lineWidth=1;g.beginPath();z.forEach((v,i)=>i?g.lineTo(i/n*w,y(v)):g.moveTo(0,y(v)));g.stroke()}g.restore();
+ g.setLineDash([4,4]);g.strokeStyle=farbe('ink');g.beginPath();g.moveTo(0,y(1));g.lineTo(w,y(1));g.stroke();g.setLineDash([]);g.fillStyle=farbe('leise');g.textAlign='left';g.fillText('Start',0,h-6);g.textAlign='right';g.fillText('nach 1 Jahr',w,h-6)}
+function maleUhr(){
+ const[g,w,h]=flaeche('ubild');if(!g)return;const v=X.uhr.werte,m=Math.max(...v),x=w/2,y=h/2,R=Math.min(w,h)/2-24,r0=R*.42,top=v.indexOf(m);
+ g.lineWidth=Math.max(1.4,r0*2*Math.PI/288*.8);v.forEach((a,i)=>{const p=i/288*2*Math.PI-Math.PI/2,r=r0+a/m*(R-r0);g.strokeStyle=farbe(i===top?'orange':'wolke');g.beginPath();g.moveTo(x+Math.cos(p)*r0,y+Math.sin(p)*r0);g.lineTo(x+Math.cos(p)*r,y+Math.sin(p)*r);g.stroke()});
+ g.fillStyle=farbe('leise');g.textAlign='center';g.textBaseline='middle';for(let i=0;i<24;i+=6){const p=i/24*2*Math.PI-Math.PI/2;g.fillText(String(i).padStart(2,'0'),x+Math.cos(p)*(r0-16),y+Math.sin(p)*(r0-16))}
+ const p=top/288*2*Math.PI-Math.PI/2;g.fillStyle=farbe('ink');g.font='700 16px Figtree, Arial, sans-serif';g.fillText(uhrzeit(top),x+Math.cos(p)*(R+8),y+Math.sin(p)*(R+12))}
+const uhrzeit=i=>`${String(Math.floor(i/12)).padStart(2,'0')}:${String(i%12*5).padStart(2,'0')}`;
+function maleExtra(){if(X&&view==='labor'){maleBerg();maleFalle();maleUhr();maleJahr()}}
+function extra(){
+ const G=X.gebirge,f=X.falle,u=X.uhr,n=G.anzahl.toLocaleString('de-DE'),q=f.gewonnen/f.runden,m=Math.max(...u.werte),lo=Math.min(...u.werte),top=u.werte.indexOf(m);$('extra').hidden=false;
+ $('gtitel').textContent=`Die beste von ${n} Einstellungen war danach nur noch Platz ${G.sieger_platz}`;
+ $('gtext').textContent=`Jeder Balken ist die Trendregel mit anderen Durchschnitten. Höher heißt mehr Gewinn pro Risiko. Der Sieger bis 2022 (${G.sieger[0]} und ${G.sieger[1]} Tage) fiel danach von ${zahl(G.sieger_vorher,2)} auf ${zahl(G.sieger_nachher,2)}.`;
+ $('gfuss').textContent=`Seitlich ziehen dreht das Bild. Gezeigt sind die Einstellungen mit Stop bei ${G.sieger[2]} Tagesschwankungen. Dein Bot (20 und 50 Tage) lag erst auf Platz ${G.bot_platz_vorher}, danach auf Platz ${G.bot_platz_nachher} von ${n}. Bei ${G.aufteilungen.toLocaleString('de-DE')} Aufteilungen der Zeit landete der jeweilige Sieger in ${zahl(G.pbo*100,0)} % in der schlechteren Hälfte. Als Grenze gelten 5 %. Eine Einstellung nur nach altem Gewinn auszusuchen ist also unsicher, darum bleibt der Bot bei seinen festen Werten.`;
+ $('ftitel').textContent=`${zahl(q*100,0)} % Gewinner, trotzdem ${f.ende<100?'pleite':'im Minus'}`;
+ $('ftext').textContent=`Dieser Bot verdoppelt nach jedem Verlust den Einsatz. Mit Bitcoin gewann er ${f.gewonnen.toLocaleString('de-DE')} von ${f.runden.toLocaleString('de-DE')} Runden. Aus 10.000 $ wurden ${f.ende<1?'weniger als 1 $':rund(f.ende)}.`;
+ $('ffuss').textContent=`Im Schnitt brachte ein Gewinn ${rund(f.gewinn_mittel)}, der größte Verlust kostete ${rund(-f.verlust_max)}. Gerechnet mit ${f.hebel}-fachem Hebel und 0,2 % Kosten je Order. Eine hohe Trefferquote allein sagt also nichts.`;
+ $('utitel').textContent=`Bitcoin bewegt sich um ${uhrzeit(top)} Uhr am meisten`;
+ $('utext').textContent=`Dann schwankt der Kurs in fünf Minuten im Schnitt um ${zahl(m,2)} %, zur ruhigsten Zeit nur um ${zahl(lo,2)} %. ${top===186?'Um 15:30 Uhr öffnet die Börse in New York.':''}`;
+ const V=X.lernen,gut=V.liste.filter(z=>z[2]>=.95&&!z[0].startsWith('Immer'));
+ $('vtitel').textContent=gut.length?`${gut.map(z=>z[0]).join(', ')} schlägt die Münze`:'Kein Lernverfahren schlägt die Münze';
+ $('vtext').textContent=`Steht der Kurs in 14 Tagen höher? Jedes Verfahren hat ${V.vorhersagen.toLocaleString('de-DE')}-mal geantwortet.`;
+ $('vtab').innerHTML=V.liste.map(z=>`<tr><th>${z[0]}</th><td>${zahl(z[1]*100,0)} %</td><td>${zahl(z[2]*100,0)} %</td></tr>`).join('');
+ const J=X.jahr;$('jtitel').textContent=`${zahl(J.verlustjahre*100,0)} von 100 Jahren enden für deinen Bot im Minus`;
+ $('jtext').textContent=`Aus den alten Tagesergebnissen wurden ${J.anzahl.toLocaleString('de-DE')} neue Jahre gemischt. In der Mitte stehen ${proz(J.mitte,0)}. In den schlechtesten 5 % der Jahre waren es ${proz(J.p5,0)} oder weniger.`;
+ $('ufuss').textContent=`Deutsche Zeit, ${u.tage} Tage vom ${tag(u.von)} bis ${tag(u.bis)}. Längere Striche heißen mehr Bewegung, nicht mehr Gewinn.`;maleExtra()}
+document.querySelectorAll('.wahl2 button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.wahl2 button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const von=hoehe,zu=+b.dataset.h,t0=performance.now(),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;const schritt=t=>{const p=ruhig?1:Math.min(1,Math.max(0,t-t0)/700);hoehe=von+(zu-von)*(1-(1-p)**3);maleBerg();if(p<1)requestAnimationFrame(schritt)};requestAnimationFrame(schritt)});
+{let x=null;const c=$('berg');c.onpointerdown=e=>{x=e.clientX;c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(x===null)return;winkel+=(e.clientX-x)*.008;x=e.clientX;maleBerg()};c.onpointerup=c.onpointercancel=()=>x=null}
+function maleLabor(){maleExtra();if(!L2)return;const r=L2.richtung,m=L2.muenze;
  punkte('mbild',m.zufall,m.echt,'Dein Bot',x=>zahl(x,2),median(m.zufall));punkte('rbild',r.rater,r.richtig/r.vorhersagen,'Modell',x=>zahl(x*100,0)+' %',.5)}
 function labor(){
  const r=L2.richtung,m=L2.muenze,n=m.zufall.length,q=r.richtig/r.vorhersagen,besteht=m.geschlagen/n>=.95,modell=r.geschlagen/r.rater.length>=.95;
@@ -377,6 +443,7 @@ matchMedia('(prefers-color-scheme:dark)').addEventListener('change',faerbe);
  zeigeCoin();
  try{T=await hole('test.json',1);test();faerbe()}catch(e){$('ttitel').textContent='Strategien konnten nicht geladen werden'}
  try{L2=await hole('labor.json',1);labor()}catch(e){$('ltitel').textContent='Zufallstest konnte nicht geladen werden'}
+ try{X=await hole('extra.json',1);extra()}catch(e){}
 })();
 }
 </script></body></html>

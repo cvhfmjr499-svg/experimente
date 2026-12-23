@@ -35,13 +35,14 @@ def _liste(prefix):
     return re.findall(r"<Key>([^<]+\.zip)</Key>", xml)
 
 
-def lese_zip(roh):
+def lese_zip(roh, tage=True):
     with zipfile.ZipFile(io.BytesIO(roh)) as z:
         df = pd.read_csv(z.open(z.namelist()[0]), header=None, usecols=range(6))
     df.columns = ["zeit", *SPALTEN]
     # Bis 2024 Millisekunden, seit 2025 Mikrosekunden.
     ms = df["zeit"].where(df["zeit"] < 10**14, df["zeit"] // 1000)
-    df.index = pd.to_datetime(ms, unit="ms").dt.normalize().rename("datum")
+    zeit = pd.to_datetime(ms, unit="ms")
+    df.index = (zeit.dt.normalize() if tage else zeit).rename("datum")
     return df[SPALTEN].astype(float)
 
 
@@ -93,3 +94,18 @@ def lade_alle(coins, aktualisieren=True):
             return dict(zip(coins, pool.map(lambda c: lade(c, aktualisieren), coins)))
     except (OSError, http.client.HTTPException) as e:
         raise SystemExit(f"Download fehlgeschlagen: {e}")
+
+
+def lade_fein(coin, takt, ab):
+    """Feinere Kerzen (z. B. 1h, 5m) ab einem Monat, ohne Zwischenspeicher."""
+    kopf = f"klines/{coin}USDT/{takt}/{coin}USDT-{takt}-"
+    monate = [k for k in _liste(f"data/spot/monthly/{kopf}") if k[-11:-4] >= ab[:7]]
+    rest = pd.period_range(pd.Period(monate[-1][-11:-4], "M") + 1 if monate else ab[:7],
+                           dt.datetime.now(dt.timezone.utc).strftime("%Y-%m"), freq="M")
+    tage = [k for m in rest for k in _liste(f"data/spot/daily/{kopf}{m}")]
+    with ThreadPoolExecutor(8) as pool:
+        teile = list(pool.map(lambda k: lese_zip(_get(f"{ARCHIV}/{k}"), False), monate + tage))
+    df = pd.concat(teile)
+    df = df[~df.index.duplicated()].sort_index()
+    pruefe(df, coin)
+    return df.loc[ab:]

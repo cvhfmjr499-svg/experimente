@@ -143,3 +143,35 @@ def test_mischen_behaelt_anfang_und_ende(daten):
     for c, d in mische(daten, 1).items():
         assert d.close.iloc[-1] == pytest.approx(daten[c].close.iloc[-1])
         assert (d.high >= d.close - 1e-9).all()
+
+
+def test_verdoppler_gewinnt_klein_und_verliert_gross():
+    from quantbot.falle import verdoppler
+    zeit = pd.date_range("2024-01-06", periods=60, freq="h")
+    kurs = np.r_[np.full(5, 100.0), np.linspace(101.1, 101.1, 1), np.linspace(101.1, 80, 54)]
+    df = pd.DataFrame({"open": kurs, "high": kurs, "low": kurs, "close": kurs}, index=zeit)
+    r = verdoppler(df, kosten=0)
+    assert r["gewonnen"] >= 1 and r["verluste"]
+    # Käufe bei 100, 97, 94, 91 mit 1, 2, 4, 8 Einheiten, Schluss bei höchstens 88
+    menge = 1 / 100 + 2 / 97 + 4 / 94 + 8 / 91
+    assert -r["verlust_max"] >= 10000 * 5 / 15 * (15 - menge * 88) * 0.99
+
+
+def test_pbo_erkennt_glueck_und_koennen():
+    from quantbot.gebirge import pbo
+    z = np.random.default_rng(3).normal(0, 0.01, (1600, 60))
+    assert 0.25 < (pbo(z) < 0.5).mean() < 0.75   # reiner Zufall: Sieger landet irgendwo
+    z[:, 7] += 0.004
+    assert (pbo(z) < 0.5).mean() < 0.01          # echter Vorteil: Sieger bleibt vorn
+
+
+def test_gemischte_jahre():
+    from quantbot.falle import jahre
+    r = jahre(np.full(900, 0.001), n=200)
+    assert r["verlustjahre"] == 0 and r["mitte"] == pytest.approx(1.001 ** 365 - 1)
+
+
+def test_kalman_kennt_die_zukunft_nicht(daten):
+    from quantbot.lernen import kalman
+    c = next(iter(daten.values())).close
+    assert np.allclose(kalman(c).iloc[:300], kalman(c.iloc[:300]))

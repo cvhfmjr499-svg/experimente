@@ -53,6 +53,15 @@ Seit dem 23.12.2026 laufen alle zum Vergleich mit Spielgeld. Das Depot folgt wei
 - `quantbot/muenztest.py`: Die Trendregel läuft auf 400 Märkten mit zufällig gemischten Tagen.
   Mit den echten Kursen war sie besser als in allen 400.
 
+`python -m quantbot extra` (knapp eine Minute) rechnet weitere Prüfungen, nur zur Ansicht:
+
+- `quantbot/gebirge.py`: 1.716 Einstellungen der Trendregel. Der Sieger bis 2022 war danach Platz 18,
+  die Wahrscheinlichkeit für Überanpassung (PBO) liegt bei 35 %. Der Bot übernimmt nichts daraus.
+- `quantbot/falle.py`: ein Verdopplungs-Bot mit 98 % Trefferquote, der das Konto trotzdem verliert,
+  die Uhrzeiten, zu denen Bitcoin am stärksten schwankt, und 10.000 gemischte Jahre (17 % mit Verlust).
+- `quantbot/lernen.py`: Lasso, Random Forest, Gradient Boosting, K-Means und Kalman-Filter sagen die Richtung
+  für 14 Tage voraus. 46 bis 51 % richtig, keines schlägt die Münze.
+
 ## Ergebnis und Grenzen
 
 ![Backtest](ergebnisse/backtest.png)

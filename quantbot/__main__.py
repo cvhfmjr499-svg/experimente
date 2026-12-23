@@ -1,4 +1,4 @@
-"""python -m quantbot daten | backtest | paper | status"""
+"""python -m quantbot daten | backtest | paper | status | extra"""
 import argparse
 import json
 import os
@@ -53,7 +53,7 @@ def status(konto, cfg):
 
 def main():
     p = argparse.ArgumentParser(prog="quantbot")
-    p.add_argument("befehl", choices=["daten", "backtest", "paper", "status"])
+    p.add_argument("befehl", choices=["daten", "backtest", "paper", "status", "extra"])
     p.add_argument("--config", default="config.json")
     a = p.parse_args()
     cfg = json.loads(Path(a.config).read_text())
@@ -71,6 +71,8 @@ def main():
         app.schreibe_test(daten, cfg)
         app.schreibe_labor(daten, cfg)
         print(text)
+    elif a.befehl == "extra":
+        app.schreibe_extra(lade_alle(cfg["coins"], False), cfg)
     elif a.befehl == "paper":
         daten = lade_alle(cfg["coins"])
         konto = paper(cfg, daten)
