@@ -7,4 +7,4 @@ Ein Strauß aus winzigen Code-Wörtern, komplett in Python gerechnet (15 s, 1080
     python3 film.py film strauss.mp4     # ganzer Film ("halb" anhängen für kleine Vorschau)
 
 `modell.py` baut Blüten, Papier, Schleife und Falter, `film.py` macht Kamera, Licht, Schrift und Export.
-Der Name steht in `film.py` unter `NAME`. Braucht ffmpeg und JetBrains Mono. Schriftzug: Dancing Script (OFL).
+Der Name steht in `film.py` unter `NAME`. Braucht ffmpeg und JetBrains Mono (für die winzigen Wörter). Schriftzug: Allura (OFL).

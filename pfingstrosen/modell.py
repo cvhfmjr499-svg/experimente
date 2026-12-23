@@ -272,7 +272,8 @@ def build_scene():
     p = Points()
     a = np.linspace(0, TAU, 700)[None]; v = np.linspace(0.01, 2.1, 330)[:, None]
     g = np.stack(np.broadcast_arrays(np.sin(v) * np.cos(a), np.cos(v), np.sin(v) * np.sin(a)), -1)
-    p.add(g, g, rgb((16, 38, 22)), LEAF, 0.5); protos.append(p.done())
+    vein = 0.5 + 0.5 * np.sin(a * 21 + 5 * np.sin(v * 9))[..., None] * np.ones((330, 700, 1))
+    p.add(g, g, mix(rgb((38, 84, 46)), rgb((86, 140, 72)), vein), LEAF, 0.5); protos.append(p.done())
 
     rng = np.random.default_rng(5)
     hero = polar(HERO_AZ, 30)
