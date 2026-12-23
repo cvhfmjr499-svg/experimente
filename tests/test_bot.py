@@ -93,3 +93,26 @@ def test_paper_ist_gleich_backtest_und_wiederholbar(daten, tmp_path):
     assert k["trades"] == ref["trades"]
     with pytest.raises(SystemExit):
         paper({**CFG, "ma_schnell": 5}, daten, datei)
+
+
+@pytest.mark.parametrize("name", ["zeitreihe", "querschnitt", "mittel", "paare", "paritaet", "kelly", "markov"])
+def test_strategie_kennt_die_zukunft_nicht(daten, name):
+    from quantbot.strategien import STRATEGIEN, preise, simuliere
+    f = STRATEGIEN[name][1]
+    p = preise(daten)
+    q = p.copy()
+    q.iloc[500:] *= np.linspace(2, 5, 200)[:, None] * [1, 2, 3]
+    a, b = f(p), f(q)
+    pd.testing.assert_frame_equal(a.iloc[:500], b.iloc[:500])
+    assert a.abs().sum(axis=1).max() <= 1 + 1e-9  # kein Kredit
+    w, _ = simuliere(daten, a, 0.002, p.index[200])
+    assert (w > 0).all() and len(w) == 500
+
+
+def test_simulation_rechnet_richtig():
+    from quantbot.strategien import simuliere
+    tage = pd.date_range("2024-01-01", periods=3)
+    d = {"A": pd.DataFrame({"open": [100., 100, 120], "close": [100., 110, 132]}, index=tage)}
+    ziel = pd.DataFrame({"A": [1.0, np.nan, np.nan]}, index=tage)
+    w, g = simuliere(d, ziel, 0.01, tage[0])
+    assert w.tolist() == pytest.approx([1, 1.0 - 0.01 + 0.1, 1.0 - 0.01 + 0.32])

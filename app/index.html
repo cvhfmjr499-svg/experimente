@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Quantbot Trading-App</title>
+<meta name="claude:search" content="Trading-App für einen Krypto-Bot mit Spielgeld. Zeigt Kerzencharts mit gleitenden Durchschnitten und Volumen für sechs Coins, eine Marktliste, das Depot des Bots und acht quantitative Strategien im Vergleich mit einfachem Halten. Charts lassen sich ziehen und zoomen, ähnlich wie bei TradingView oder einer Broker-App.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#121315);--flaeche:light-dark(#f3f4f5,#1d1f22);--linie:light-dark(#e3e5e7,#2c2f33);
+--ink:light-dark(#111214,#f2f3f4);--leise:light-dark(#5d6268,#a0a5ab);
+--blau:light-dark(#2459d6,#7aa2ff);--knopf:#2459d6;--auf:light-dark(#0b7f4c,#35c281);--ab:light-dark(#cf2436,#ff6b78);--orange:light-dark(#c25a00,#f5a04c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
+h2{font-size:18px;font-weight:600;margin:28px 0 8px}section>h2:first-child{margin-top:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:2px solid var(--blau);outline-offset:-2px;border-radius:8px}
+.leise{color:var(--leise)}.klein{font-size:14px}.auf{color:var(--auf)}.ab{color:var(--ab)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--linie)}
+header h1{font-size:18px;font-weight:700}
+header p{text-align:right}
+main{overflow:hidden;display:grid}
+section{display:none;overflow-y:auto;padding:16px;overscroll-behavior:contain}
+body[data-view=maerkte] #maerkte,body[data-view=chart] #chart,body[data-view=depot] #depot,body[data-view=test] #test{display:block}
+nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--linie);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{display:grid;justify-items:center;gap:2px;padding:8px 0 7px;font-size:13px;font-weight:500;color:var(--leise)}
+nav button[aria-current=page]{color:var(--blau);font-weight:600}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.coin{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) 72px auto;align-items:center;gap:12px;padding:12px 8px;text-align:left;border-bottom:1px solid var(--linie)}
+.coin:hover{background:var(--flaeche)}
+.coin b{font-weight:600;display:block}
+.coin>:last-child{text-align:right;min-width:88px}
+.coin svg{width:72px;height:32px}
+.scheibe{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700;background:var(--c)}
+
+.wahl{display:flex;gap:8px;overflow-x:auto;margin:-16px -16px 0;padding:10px 16px;scrollbar-width:none}
+.wahl button{flex:none;padding:0 16px;border-radius:22px;background:var(--flaeche);font-weight:600}
+.wahl [aria-pressed=true]{background:var(--knopf);color:#fff}
+.kurs{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-top:6px}
+.gross{font-size:clamp(34px,9vw,44px);font-weight:700;line-height:1.05;letter-spacing:-.02em}
+.kurs strong{font-weight:600}
+#lese{min-height:42px;margin-top:6px;font-size:14px;color:var(--leise)}
+#lese b{color:var(--ink);font-weight:500}
+#bild{height:clamp(300px,50vh,620px);margin:0 -16px;position:relative}
+#laden{position:absolute;inset:0;display:grid;place-items:center;z-index:5;pointer-events:none}
+.reihe{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin-top:8px}
+.reihe button{border-radius:8px;font-size:15px;font-weight:600;color:var(--leise)}
+.reihe [aria-pressed=true]{background:var(--flaeche);color:var(--ink)}
+.schalter{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.schalter button{padding:0 14px;border:1px solid var(--linie);border-radius:8px;font-size:14px;font-weight:500;display:flex;align-items:center;gap:8px}
+.schalter button[aria-pressed=false]{color:var(--leise);text-decoration:line-through}
+.schalter i{width:14px;height:3px;border-radius:2px;background:var(--f)}
+.signal{background:var(--flaeche);border-radius:14px;padding:16px;margin-top:20px}
+.signal strong{font-size:20px;font-weight:600}
+dl{margin:12px 0 0;display:grid;gap:8px}dl div{display:flex;justify-content:space-between;gap:16px}dt{color:var(--leise)}dd{margin:0;white-space:nowrap;font-weight:600;text-align:right}
+
+.balken{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--flaeche);margin:18px 0 8px}
+.balken i{background:var(--knopf)}
+.zeilen li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--linie)}
+.zeilen b{font-weight:600;display:block}.zeilen li>:last-child{text-align:right}
+.leer{padding:14px 0;color:var(--leise)}
+#dkurve{height:180px;margin:16px -16px 0}
+
+#test>div{max-width:1100px;margin:auto}
+#test .titel{font-size:clamp(28px,6vw,42px);font-weight:700;line-height:1.08;letter-spacing:-.02em;max-width:18em;text-wrap:balance}
+#tkurve{height:clamp(260px,42vh,460px);margin:12px -16px 0}
+.namen{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px}.namen span{display:flex;align-items:center;gap:8px}.namen i{width:18px;height:3px;border-radius:2px;background:var(--f)}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 0 10px 8px;text-align:right;border-bottom:1px solid var(--linie)}th{font-size:14px;font-weight:500;color:var(--leise);vertical-align:bottom}tbody th{color:var(--ink);font-size:16px}th:first-child{text-align:left;padding-left:0}td{font-weight:600}
+.warn li{padding:10px 0;border-bottom:1px solid var(--linie);max-width:70ch}
+.strat button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 72px 92px;gap:12px;align-items:center;text-align:left;padding:12px 8px;border-bottom:1px solid var(--linie)}
+.strat button:hover{background:var(--flaeche)}.strat [aria-pressed=true]{background:var(--flaeche)}
+.strat [aria-pressed=true] b{color:var(--blau)}.strat b{font-weight:600;display:block}.strat button>:last-child{text-align:right}.strat svg{width:72px;height:32px}
+.formel{font-size:18px;font-weight:500;background:var(--flaeche);border-radius:10px;padding:12px 14px;margin:12px 0;overflow-x:auto;white-space:nowrap}
+#sinfo p{max-width:65ch}a{color:var(--blau)}
+.mehr{width:100%;margin-top:12px;border-radius:10px;background:var(--flaeche);font-weight:600}
+
+@media(max-width:999px){.zwei{display:flex;flex-direction:column}.zwei>div{display:contents}.zwei>div>*{order:4}.zwei>div:first-child>*{order:1}.zwei>div:nth-child(2)>:nth-child(-n+3){order:2}.zwei #sinfo{order:3}}
+@media(min-width:1000px){
+ body{grid-template-rows:auto minmax(0,1fr)}
+ header{grid-row:1;padding-left:20px}
+ header h1{font-size:20px}
+ nav{grid-row:1;grid-column:1;justify-self:center;align-self:center;border:0;display:flex;gap:4px;padding:0}
+ header{grid-column:1}
+ nav button{display:block;padding:0 18px;font-size:16px;border-radius:8px}nav svg,nav [data-zu=maerkte],nav [data-zu=depot]{display:none}
+ nav button[aria-current=page]{background:var(--flaeche)}
+ body:not([data-view=test]) main{grid-template-columns:320px minmax(0,1fr) 340px}
+ body:not([data-view=test]) section:not(#test){display:block}
+ #chart{border-inline:1px solid var(--linie);padding:16px 20px}
+ #chart .wahl{display:none}
+ #bild{margin:0;height:max(340px,calc(100vh - 330px))}
+ #maerkte h2,#depot h2:first-child{margin-top:4px}
+ .coin[aria-current=true]{background:var(--flaeche)}
+ #test{padding:32px}
+ .zwei{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+}
+</style></head>
+<body data-view="chart">
+<header><h1>Quantbot</h1><p class="klein leise" id="stand">Kurse werden geladen</p></header>
+<main>
+<section id="maerkte" aria-label="Märkte"><h2>Märkte</h2><div id="liste"></div><p class="klein leise" style="padding:12px 8px">Linie: die letzten 60 Tage. Prozent: letzter Tag.</p></section>
+<section id="chart" aria-label="Chart">
+ <div class="wahl" id="wahl"></div>
+ <div class="kurs"><span class="gross" id="preis">&nbsp;</span><strong id="wandel"></strong><span class="leise klein" id="paar"></span></div>
+ <p id="lese"></p>
+ <div id="bild"><div id="laden" class="leise">Chart wird geladen</div></div>
+ <div class="reihe" id="zeit"></div>
+ <div class="schalter" id="schalter"></div>
+ <div class="signal" id="signal"></div>
+</section>
+<section id="depot" aria-label="Depot">
+ <h2>Depot (Spielgeld)</h2>
+ <div class="gross" id="wert"></div><p id="seit"></p>
+ <div class="balken"><i id="inv"></i></div><p class="klein leise" id="frei"></p>
+ <div id="dkurve" hidden></div>
+ <h2>Positionen</h2><ul class="zeilen" id="pos"></ul>
+ <h2>Aufträge für den nächsten Tag</h2><ul class="zeilen" id="auf"></ul>
+ <h2>Abgeschlossene Trades</h2><ul class="zeilen" id="trades"></ul>
+ <h2>Risikoregeln</h2><dl id="regeln"></dl>
+</section>
+<section id="test" aria-label="Strategien"><div>
+ <p class="titel" id="ttitel">Strategien werden geladen</p>
+ <p class="leise" id="tunter" style="margin-top:10px"></p>
+ <div class="zwei"><div>
+  <h2 id="tname"></h2><div class="namen klein" id="tnamen"></div><div id="tkurve"></div>
+  <div id="sinfo"></div></div>
+ <div><h2>Alle Verfahren</h2><p class="klein leise">Was aus 10.000 $ wurde. Tippen zeigt Details.</p><div class="strat" id="strat"></div>
+  <h2>Live-Wettbewerb</h2><p class="klein leise" id="ltext"></p><ul class="zeilen" id="live"></ul>
+  <h2>Vorsicht bei diesen Zahlen</h2><ul class="warn" id="twarn"></ul></div></div>
+ <div id="tradeblock"><h2>Trades der Trendregel im Backtest</h2><ul class="zeilen" id="ttrades"></ul><button class="mehr" id="mehr">Mehr Trades zeigen</button></div>
+</div></section>
+</main>
+<nav aria-label="Bereiche">
+<button data-zu="maerkte"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Märkte</button>
+<button data-zu="chart"><svg viewBox="0 0 24 24"><path d="M7 3v4m0 8v4M17 5v3m0 7v6"/><rect x="4.5" y="7" width="5" height="8" rx="1"/><rect x="14.500" y="8" width="5" height="7" rx="1"/></svg>Chart</button>
+<button data-zu="depot"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.500"/><path d="M3 10h18M15 15h3"/></svg>Depot</button>
+<button data-zu="test"><svg viewBox="0 0 24 24"><path d="M4 4v16h16M8 15l4-5 3 3 5-7"/></svg>Strategien</button>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), LC=window.LightweightCharts;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const NAME={BTC:'Bitcoin',ETH:'Ethereum',BNB:'BNB',XRP:'XRP',ADA:'Cardano',LTC:'Litecoin'};
+const FARBE={BTC:'#c96a00',ETH:'#5268cf',BNB:'#96700a',XRP:'#4b5157',ADA:'#0b3fb5',LTC:'#3d6ba8'};
+const stellen=p=>p>=1000?0:p>=10?2:p>=1?3:4;
+const zahl=(x,n=2)=>x.toLocaleString('de-DE',{minimumFractionDigits:n,maximumFractionDigits:n});
+const usd=x=>zahl(x,stellen(Math.abs(x)))+' $', geld=x=>zahl(x,2)+' $', rund=x=>zahl(x,0)+' $';
+const proz=(x,n=2)=>(x>0?'+':x<0?'−':'')+zahl(Math.abs(x)*100,n)+' %';
+const art=x=>x>0?'auf':x<0?'ab':'';
+const tag=d=>d.split('-').reverse().join('.');
+const GRUND={signal:'Trend vorbei',stop:'Stop-Loss',ziel:'Ziel erreicht',notaus:'Not-Aus'};
+const probe=document.createElement('span');probe.hidden=true;document.body.append(probe);
+const farbe=(v,a=1)=>{probe.style.color=`var(--${v})`;const n=getComputedStyle(probe).color.match(/[\d.]+/g);return `rgba(${n[0]},${n[1]},${n[2]},${a})`};
+const hole=async(f,j)=>{const r=await fetch('daten/'+f);if(!r.ok)throw Error(f+' '+r.status);return j?r.json():r.text()};
+
+let M,T,coin='BTC',view='chart',monate=6,D=null,ch,sKerze,sLinie,sVol,sA,sB,linien=[],lade=0,tch,tS=[],dch,dS,anzahl=15;
+const an={kerzen:true,schnell:true,langsam:true,vol:true,test:true};
+const kerzen={};
+
+const optionen=()=>({autoSize:true,layout:{background:{color:'transparent'},textColor:farbe('leise'),fontFamily:'Figtree, Arial, sans-serif',fontSize:12},
+ grid:{vertLines:{visible:false},horzLines:{color:farbe('linie')}},rightPriceScale:{borderVisible:false},timeScale:{borderColor:farbe('linie'),rightOffset:3},
+ crosshair:{mode:0,vertLine:{color:farbe('leise'),labelBackgroundColor:farbe('knopf')},horzLine:{color:farbe('leise'),labelBackgroundColor:farbe('knopf')}},
+ localization:{locale:'de-DE',dateFormat:'dd.MM.yyyy'},handleScroll:{vertTouchDrag:false}});
+
+function schnitt(k,n){let s=0;return k.map((x,i)=>{s+=x.close;if(i>=n)s-=k[i-n].close;return i>=n-1?{time:x.time,value:s/n}:{time:x.time}})}
+async function ladeCoin(c){
+ if(!kerzen[c])kerzen[c]=(await hole(c+'.csv')).trim().split('\n').slice(1).map(z=>{const[t,o,h,l,s,v]=z.split(',');return{time:t,open:+o,high:+h,low:+l,close:+s,volume:+v}});
+ return kerzen[c]}
+
+function baueChart(){
+ ch=LC.createChart($('bild'),optionen());
+ sVol=ch.addHistogramSeries({priceScaleId:'vol',priceFormat:{type:'volume'},lastValueVisible:false,priceLineVisible:false});
+ ch.priceScale('vol').applyOptions({scaleMargins:{top:.82,bottom:0}});
+ ch.priceScale('right').applyOptions({scaleMargins:{top:.08,bottom:.22}});
+ sKerze=ch.addCandlestickSeries({priceLineVisible:false});sLinie=ch.addAreaSeries({lineWidth:2,priceLineVisible:false});
+ const o={lineWidth:2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false};
+ sB=ch.addLineSeries(o);sA=ch.addLineSeries(o);
+ ch.subscribeCrosshairMove(e=>{if(D)lese(e.time&&e.logical>=0?D[Math.min(e.logical,D.length-1)]:D[D.length-1])});
+}
+function lese(k){$('lese').innerHTML=`${tag(k.time)} &nbsp;Eröffnung <b>${usd(k.open)}</b> Hoch <b>${usd(k.high)}</b> Tief <b>${usd(k.low)}</b> Schluss <b class="${art(k.close-k.open)}">${usd(k.close)}</b>`}
+
+function faerbe(){
+ if(!M||!ch)return;
+ ch.applyOptions(optionen());
+ const u=farbe('auf'),d=farbe('ab');
+ sKerze.applyOptions({visible:an.kerzen,upColor:u,downColor:d,wickUpColor:u,wickDownColor:d,borderVisible:false});
+ sLinie.applyOptions({visible:!an.kerzen,lineColor:farbe('ink'),topColor:farbe('leise',.22),bottomColor:farbe('leise',0)});
+ sA.applyOptions({visible:an.schnell,color:farbe('blau')});sB.applyOptions({visible:an.langsam,color:farbe('orange')});sVol.applyOptions({visible:an.vol});
+ if(D){
+  sVol.setData(D.map(k=>({time:k.time,value:k.volume,color:farbe(k.close>=k.open?'auf':'ab',.35)})));
+  const m=[];
+  const setze=(t,x)=>{m.push({time:t.kauf||t.datum,position:'belowBar',shape:'arrowUp',color:farbe('blau'),text:'Kauf'});if(t.verkauf)m.push({time:t.verkauf,position:'aboveBar',shape:'arrowDown',color:farbe(t.gewinn>0?'auf':'ab'),text:proz(t.rendite,0)})};
+  if(an.test&&T)T.trades.filter(t=>t.coin===coin).forEach(setze);
+  M.konto.trades.filter(t=>t.coin===coin).forEach(setze);
+  const p=M.konto.positionen[coin];if(p)setze(p);
+  m.sort((a,b)=>a.time<b.time?-1:a.time>b.time?1:0);
+  sKerze.setMarkers(m);sLinie.setMarkers(m);
+  for(const[s,l]of linien)s.removePriceLine(l);linien=[];
+  if(p){const s=an.kerzen?sKerze:sLinie;for(const[w,f,t]of[[p.kosten/p.menge/(1+M.cfg.gebuehr),'blau','Einstieg'],[p.stop,'ab','Stop']])linien.push([s,s.createPriceLine({price:w,color:farbe(f),lineStyle:2,lineWidth:1,title:t})])}
+ }
+ maleTest();maleDepotKurve();
+}
+function bereich(){if(!D||!ch)return;const n=D.length;ch.timeScale().setVisibleLogicalRange({from:monate?Math.max(0,n-monate*30.4):0,to:n+2})}
+
+async function zeigeCoin(){
+ const nr=++lade,c=M.coins.find(x=>x.coin===coin),w=c.kurs/c.vortag-1;
+ $('preis').textContent=usd(c.kurs);$('wandel').textContent=proz(w);$('wandel').className=art(w);$('paar').textContent=`${NAME[coin]||coin} in US-Dollar (${coin}/USDT)`;
+ document.querySelectorAll('[data-coin]').forEach(b=>{const a=b.dataset.coin===coin;b.setAttribute(b.parentNode.id==='wahl'?'aria-pressed':'aria-current',a)});
+ signal(c);
+ if(!ch){$('laden').textContent='Die Chart-Bibliothek konnte nicht geladen werden.';return}
+ $('laden').hidden=false;
+ try{const k=await ladeCoin(coin);if(nr!==lade)return;D=k}catch(e){if(nr===lade)$('laden').textContent='Kurse konnten nicht geladen werden. Bitte Seite neu öffnen.';return}
+ $('laden').style.display='none';
+ const n=stellen(c.kurs),pf={type:'custom',formatter:x=>zahl(x,n),minMove:1/10**n};
+ for(const s of[sKerze,sLinie,sA,sB])s.applyOptions({priceFormat:pf});
+ sKerze.setData(D);sLinie.setData(D.map(k=>({time:k.time,value:k.close})));
+ sA.setData(schnitt(D,M.cfg.ma_schnell));sB.setData(schnitt(D,M.cfg.ma_langsam));
+ ch.priceScale('right').applyOptions({autoScale:true});faerbe();bereich();lese(D[D.length-1]);
+}
+function signal(c){
+ const g=M.cfg,k=M.konto,trend=c.schnell>c.langsam,ab=c.schnell/c.langsam-1,p=k.positionen[c.coin],a=k.auftraege[c.coin];
+ const t=k.gestoppt?'Not-Aus aktiv, der Bot kauft nicht':p?'Bot hält diesen Coin':a?.typ==='kauf'?'Bot kauft zur nächsten Eröffnung':trend?'Aufwärtstrend, aber gerade gesperrt':'Kein Aufwärtstrend, Bot wartet';
+ const zeilen=[[`${g.ma_schnell}-Tage-Schnitt`,usd(c.schnell)],[`${g.ma_langsam}-Tage-Schnitt`,usd(c.langsam)],['Übliche Tagesschwankung (ATR)',usd(c.atr)]];
+ if(p)zeilen.push(['Stop-Loss',usd(p.stop)]);
+ else{const e=Math.min(k.wert*g.risiko_pro_trade/(g.stop_atr*c.atr)*c.kurs,k.wert*g.max_position);zeilen.push(['Stop-Loss, wenn er jetzt kaufen würde',usd(c.kurs-g.stop_atr*c.atr)],['Einsatz, wenn er jetzt kaufen würde',rund(e)])}
+ $('signal').innerHTML=`<strong>${t}</strong><p class="leise">Der ${g.ma_schnell}-Tage-Schnitt liegt ${zahl(Math.abs(ab)*100,1)} % ${ab>0?'über':'unter'} dem ${g.ma_langsam}-Tage-Schnitt. ${trend?'Fällt er darunter, wird verkauft.':'Steigt er darüber, wird gekauft.'}</p><dl>${zeilen.map(z=>`<div><dt>${z[0]}</dt><dd>${z[1]}</dd></div>`).join('')}</dl>`}
+
+function mini(v,f){const a=Math.min(...v),b=Math.max(...v),p=v.map((x,i)=>`${(i/(v.length-1)*70+1).toFixed(1)},${(30-(x-a)/(b-a||1)*28).toFixed(1)}`).join(' ');return `<svg viewBox="0 0 72 32" aria-hidden="true"><polyline points="${p}" fill="none" stroke="var(--${f})" stroke-width="1.8" stroke-linejoin="round"/></svg>`}
+const scheibe=c=>`<span class="scheibe" style="--c:${FARBE[c]||'#4b5157'}">${esc(c)}</span>`;
+function markt(){
+ $('liste').innerHTML=M.coins.map(c=>{const w=c.kurs/c.vortag-1,v=c.verlauf,l=v[v.length-1]>=v[0];return `<button class="coin" data-coin="${esc(c.coin)}">${scheibe(c.coin)}<span><b>${NAME[c.coin]||esc(c.coin)}</b><span class="klein leise">${c.schnell>c.langsam?'im Trend':'kein Trend'}</span></span>${mini(v,l?'auf':'ab')}<span><b>${usd(c.kurs)}</b><span class="klein ${art(w)}">${proz(w)}</span></span></button>`}).join('');
+ $('wahl').innerHTML=M.coins.map(c=>`<button data-coin="${esc(c.coin)}">${esc(c.coin)}</button>`).join('');
+ document.querySelectorAll('[data-coin]').forEach(b=>b.onclick=()=>{location.hash='chart-'+b.dataset.coin.toLowerCase()})}
+
+const tradeZeile=t=>`<li><span><b>${esc(t.coin)}</b><span class="klein leise">${tag(t.kauf)} bis ${tag(t.verkauf)}, ${GRUND[t.grund]||esc(t.grund)}</span></span><span><b class="${art(t.gewinn)}">${proz(t.rendite,1)}</b><span class="klein leise">${t.gewinn<0?'−':'+'}${geld(Math.abs(t.gewinn))}</span></span></li>`;
+const oder=(l,t)=>l.length?l.join(''):`<li class="leer">${t}</li>`;
+function depot(){
+ const k=M.konto,g=M.cfg,w=k.wert-g.startkapital,i=1-k.cash/k.wert;
+ $('wert').textContent=geld(k.wert);$('seit').innerHTML=`<strong class="${art(w)}">${proz(w/g.startkapital)}</strong> <span class="leise">seit dem Start mit ${rund(g.startkapital)}</span>`;
+ $('inv').style.width=i*100+'%';$('frei').textContent=`${geld(k.wert-k.cash)} investiert, ${geld(k.cash)} frei`;
+ $('pos').innerHTML=oder(Object.entries(k.positionen).map(([c,p])=>{const v=p.menge*p.kurs,r=v/p.kosten-1;return `<li><span><b>${esc(c)}</b><span class="klein leise">seit ${tag(p.datum)}, Stop ${usd(p.stop)}</span></span><span><b>${geld(v)}</b><span class="klein ${art(r)}">${proz(r)}</span></span></li>`}),'Keine Position offen. Der Bot kauft erst, wenn ein Coin im Aufwärtstrend ist.');
+ $('auf').innerHTML=oder(Object.entries(k.auftraege).map(([c,a])=>`<li><b>${esc(c)}</b><span>${a.typ==='kauf'?'Kaufen':'Verkaufen'}</span></li>`),'Kein Auftrag geplant.');
+ $('trades').innerHTML=oder([...k.trades].reverse().map(tradeZeile),'Noch kein Trade abgeschlossen.');
+ $('regeln').innerHTML=[['Risiko pro Trade',zahl(g.risiko_pro_trade*100,0)+' % des Kontos'],['Höchstens je Coin beim Kauf',zahl(g.max_position*100,0)+' %'],['Not-Aus',k.gestoppt?'ausgelöst':'unter '+rund(k.hoch*(1-g.not_aus_drawdown))],['Gebühr und Preisabschlag',zahl((g.gebuehr+g.slippage)*100,1)+' % je Order']].map(z=>`<div><dt>${z[0]}</dt><dd>${z[1]}</dd></div>`).join('')}
+function maleDepotKurve(){
+ const v=M.konto.verlauf;if(v.length<2||!LC)return;$('dkurve').hidden=false;
+ if(!dch){dch=LC.createChart($('dkurve'),optionen());dS=dch.addAreaSeries({lineWidth:2,priceLineVisible:false});dS.setData(v.map(x=>({time:x[0],value:x[1]})))}
+ dch.applyOptions({...optionen(),handleScroll:false,handleScale:false});dS.applyOptions({lineColor:farbe('blau'),topColor:farbe('blau',.2),bottomColor:farbe('blau',0)});dch.timeScale().fitContent()}
+
+const INFO={
+trend:['Trendregel (dein Bot)','Kauft, wenn der 20-Tage-Schnitt über dem 50-Tage-Schnitt liegt. Der Stop-Loss begrenzt den Verlust auf rund 1 % des Kontos.','Schnitt₂₀ &gt; Schnitt₅₀,  Stop = Kauf − 3 · ATR'],
+zeitreihe:['Trendstärke mit Risikosteuerung','Zählt, ob ein Coin über 1, 3 und 6 Monate gestiegen ist. Je wilder er schwankt, desto weniger Geld bekommt er.','Anteil = Signal · 40 % ÷ σ<sub>Jahr</sub>','https://acfr.aut.ac.nz/__data/assets/pdf_file/0009/918729/Time_Series_and_Cross_Sectional_Momentum_in_the_Cryptocurrency_Market_with_IA.pdf','Han, Kang, Ryu: Momentum bei Krypto'],
+querschnitt:['Die zwei stärksten Coins','Vergleicht die Coins miteinander und hält jede Woche die zwei mit dem größten Plus der letzten 28 Tage.','Rang(P<sub>t</sub> ÷ P<sub>t−28</sub>) ≤ 2','https://econpapers.repec.org/RePEc:bla:jfinan:v:77:y:2022:i:2:p:1133-1177','Liu, Tsyvinski, Wu: Risikofaktoren bei Krypto'],
+mittel:['Rückkehr zum Mittelwert','Wettet darauf, dass ein ungewöhnlich tiefer Kurs wieder zum Durchschnitt zurückkommt.','z = (ln P − μ₂₀) ÷ σ₂₀,  Kauf bei z &lt; −2'],
+paare:['Paarhandel (Kointegration)','Sucht zwei Coins, die langfristig zusammenlaufen. Geht die Lücke auf, kauft er den billigen und wettet gegen den teuren.','ln A = β · ln B + ε,  Einstieg bei |z(ε)| &gt; 2','https://arxiv.org/abs/2109.10662','Tadi, Kortchemski: Paarhandel bei Krypto'],
+paritaet:['Risikoparität','Immer voll investiert. Ruhige Coins bekommen mehr Geld, wilde weniger.','Anteil<sub>i</sub> = (1 ÷ σ<sub>i</sub>) ÷ Σ (1 ÷ σ<sub>j</sub>)'],
+kelly:['Halbes Kelly-Kriterium','Berechnet aus dem letzten Jahr, welcher Einsatz das Konto am schnellsten wachsen ließe, und nimmt zur Sicherheit die Hälfte.','f = ½ · μ ÷ σ²','https://en.wikipedia.org/wiki/Kelly_criterion','Wikipedia: Kelly-Kriterium'],
+markov:['Markov-Marktphasen','Ein verstecktes Markov-Modell schätzt, ob Bitcoin gerade in einer guten oder schlechten Phase ist. Investiert nur in der guten.','P(Phase<sub>t</sub> = gut | Kurse bis t) &gt; 50 %','https://arxiv.org/pdf/2011.03741','Koki u. a.: Markov-Modelle für Krypto']};
+let wahl='trend';
+function test(){
+ const S=T.strategien,h=T.halten,n=Object.keys(S),gut=n.filter(x=>S[x].sharpe>h.sharpe+.05),mehr=n.filter(x=>S[x].ende>h.ende);
+ $('ttitel').textContent=mehr.length?`${mehr.length} von ${n.length} Verfahren verdienten mehr als einfaches Halten`:`Keins von ${n.length} Verfahren verdiente mehr als einfaches Halten`;
+ const k=h.kurve;$('tunter').textContent=`Aber ${gut.length} brachten mehr Gewinn pro Risiko: ${gut.map(x=>INFO[x][0]).join(' und ')}. Echte Kurse von ${k[0][0].slice(0,4)} bis ${tag(k[k.length-1][0])}, Gebühren eingerechnet.`;
+ $('strat').innerHTML=n.sort((a,b)=>S[b].sharpe-S[a].sharpe).map(x=>{const s=S[x],v=s.kurve.filter((_,i)=>i%6===0).map(y=>Math.log(y[1]));return `<button data-s="${x}"><span><b>${INFO[x][0]}</b><span class="klein leise">Einbruch ${proz(s.drawdown,0)}</span></span>${mini(v,s.ende>=1e4?'auf':'ab')}<span><b>${rund(s.ende)}</b><span class="klein leise">Sharpe ${zahl(s.sharpe,2)}</span></span></button>`}).join('')+`<p class="klein leise" style="padding:12px 8px">Zum Vergleich, Coins halten: ${rund(h.ende)}, Einbruch ${proz(h.drawdown,0)}, Sharpe ${zahl(h.sharpe,2)}. Sharpe misst Gewinn pro Risiko, höher ist besser.</p>`;
+ $('twarn').innerHTML=[`Insgesamt ${T.versuche} Varianten wurden getestet. Bei so vielen sieht immer eine zufällig gut aus.`,`Bei der Trendregel brachten nur 5 von ${T.trades.length} Trades ${zahl(T.top5*100,0)} % des Gewinns.`,`Mit Not-Aus wäre sie im Mai 2021 dauerhaft stehen geblieben, bei ${rund(T.mit.ende)}.`,'Die sechs Coins sind aus heutiger Sicht ausgewählt. Dass sie überleben, wusste damals niemand.','Alte Kurse sagen nicht, was als Nächstes passiert. Das ist keine Anlageberatung.'].map(x=>`<li>${x}</li>`).join('');
+ const L=M.live,da=L.trend.rendite!=null;
+ $('ltext').textContent=da?`Alle Verfahren mit Spielgeld seit dem ${tag(M.live_start)}, mit Kursen, die beim Festlegen der Regeln noch niemand kannte.`:`Alle Verfahren starten am ${tag(M.live_start)} mit Spielgeld. Die ersten Zahlen kommen mit der nächsten Tageskerze. Hier steht, was sie gerade halten wollen.`;
+ $('live').innerHTML=[...n.map(x=>[INFO[x][0],L[x].rendite,L[x].ziel]),['Coins halten',M.live_halten,null]].sort((a,b)=>(b[1]??0)-(a[1]??0)).map(([a,w,z])=>`<li><span><b>${a}</b>${z?`<span class="klein leise">${Object.entries(z).map(([c,x])=>`${esc(c)} ${proz(x,0).replace('+','')}`).join(', ')||'hält nichts'}</span>`:'<span class="klein leise">Vergleich</span>'}</span><b class="${art(w||0)}">${w==null?'':proz(w)}</b></li>`).join('');
+ $('strat').onclick=e=>{const b=e.target.closest('button');if(!b)return;wahl=b.dataset.s;strategie();maleTest();$('test').scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+ strategie();testTrades()}
+function strategie(){
+ const s=T.strategien[wahl],h=T.halten,[name,text,formel,url,quelle]=INFO[wahl];
+ document.querySelectorAll('#strat button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===wahl));
+ $('tname').textContent=name;$('tradeblock').hidden=wahl!=='trend';
+ $('tnamen').innerHTML=`<span style="--f:var(--blau)"><i></i>${name}</span><span style="--f:var(--leise)"><i></i>Coins halten</span>`;
+ const z=[['Aus 10.000 $ wurden',rund(s.ende)],['Größter Einbruch',proz(s.drawdown,0)],['Sharpe (Halten: '+zahl(h.sharpe,2)+')',zahl(s.sharpe,2)],['Im Schnitt investiert',zahl(s.investiert*100,0)+' %'],['Endstand bei dreifachen Gebühren',rund(s.teuer)],['Mehr Gewinn pro Risiko als Halten: Anteil der Zufallsproben',zahl(s.besser*100,0)+' %'],['Sicherheit, dass es kein Zufallstreffer ist',zahl(s.dsr*100,0)+' %']];
+ $('sinfo').innerHTML=`<h2>So rechnet das Verfahren</h2><p>${text}</p><div class="formel">${formel}</div>${url?`<p class="klein">Mehr dazu: <a href="${url}">${quelle}</a></p>`:''}<dl>${z.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl><p class="klein leise" style="margin-top:10px">Die letzte Zeile ist die Deflated Sharpe Ratio (<a href="https://papers.ssrn.com/abstract=2460551">Bailey, López de Prado</a>). Üblich sind mindestens 95 %, erst dann gilt ein Ergebnis als überzeugend.</p>
+ <h2>Jahr für Jahr</h2><table><thead><tr><th>Jahr</th><th>Verfahren</th><th>Coins halten</th></tr></thead><tbody>${Object.keys(s.jahre).map(j=>`<tr><th>${j}</th><td class="${art(s.jahre[j])}">${proz(s.jahre[j],0)}</td><td class="${art(h.jahre[j])}">${proz(h.jahre[j],0)}</td></tr>`).join('')}</tbody></table>`}
+function testTrades(){const t=[...T.trades].reverse();$('ttrades').innerHTML=t.slice(0,anzahl).map(tradeZeile).join('');$('mehr').hidden=anzahl>=t.length}
+function maleTest(){
+ if(!T||!LC)return;
+ if(!tch){tch=LC.createChart($('tkurve'),optionen());const pf={type:'custom',formatter:x=>rund(x),minMove:1};tS=[0,1].map(()=>tch.addLineSeries({lineWidth:2,priceLineVisible:false,priceFormat:pf}))}
+ [T.halten,T.strategien[wahl]].forEach((r,i)=>tS[i].setData(r.kurve.map(x=>({time:x[0],value:x[1]}))));
+ tch.applyOptions(optionen());tch.priceScale('right').applyOptions({mode:1});tS[0].applyOptions({color:farbe('leise')});tS[1].applyOptions({color:farbe('blau')});tch.timeScale().fitContent()}
+
+function weg(){
+ const[v,c]=location.hash.slice(1).split('-');view=['maerkte','chart','depot','test'].includes(v)?v:'chart';
+ const neu=c&&M?.coins.find(x=>x.coin===c.toUpperCase());const wechsel=neu&&neu.coin!==coin;if(neu)coin=neu.coin;
+ document.body.dataset.view=view;
+ document.querySelectorAll('nav button').forEach(b=>{const a=b.dataset.zu===view||(matchMedia('(min-width:1000px)').matches&&b.dataset.zu==='chart'&&view!=='test');a?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+ if(wechsel)zeigeCoin();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{if(view==='chart'&&!wechsel)bereich();if(view==='test'&&tch)tch.timeScale().fitContent();if(view==='depot'&&dch)dch.timeScale().fitContent()}))}
+
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.zu==='chart'?'chart-'+coin.toLowerCase():b.dataset.zu});
+$('mehr').onclick=()=>{anzahl+=30;testTrades()};
+$('zeit').innerHTML=[['1M',1],['3M',3],['6M',6],['1J',12],['3J',36],['Alles',0]].map(([n,m])=>`<button data-m="${m}" aria-pressed="${m===monate}">${n}</button>`).join('');
+$('zeit').onclick=e=>{const b=e.target.closest('button');if(!b)return;monate=+b.dataset.m;for(const x of $('zeit').children)x.setAttribute('aria-pressed',x===b);bereich()};
+function schalter(){
+ const g=M.cfg;$('schalter').innerHTML=[['kerzen','Kerzen',null],['schnell',`Schnitt ${g.ma_schnell} Tage`,'blau'],['langsam',`Schnitt ${g.ma_langsam} Tage`,'orange'],['vol','Volumen',null],['test','Trades aus dem Backtest',null]].map(([k,n,f])=>`<button data-k="${k}" aria-pressed="${an[k]}">${f?`<i style="--f:var(--${f})"></i>`:''}${n}</button>`).join('')}
+$('schalter').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;an[k]=!an[k];b.setAttribute('aria-pressed',an[k]);faerbe()};
+addEventListener('hashchange',weg);
+const wache=new MutationObserver(faerbe);wache.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',faerbe);
+
+(async()=>{
+ try{M=await hole('markt.json',1)}catch(e){$('stand').textContent='Daten konnten nicht geladen werden';$('laden').textContent='Bitte Seite neu öffnen.';return}
+ $('stand').textContent=`Tageskurse vom ${tag(M.coins[0].datum)}`;
+ markt();depot();schalter();if(LC)baueChart();weg();zeigeCoin();
+ try{T=await hole('test.json',1);test();faerbe()}catch(e){$('ttitel').textContent='Strategien konnten nicht geladen werden'}
+})();
+}
+</script></body></html>

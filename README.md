@@ -32,6 +32,19 @@ nach jedem Lauf mit eingecheckt, damit es in der Cloud erhalten bleibt.
 Einstellungen stehen in `config.json`. `take_profit_r` ist aus (`null`). Mit `3` würde bei
 dreifachem Risiko Gewinn mitgenommen.
 
+## App
+
+`app/` ist die Trading-App (Charts, Märkte, Depot, Strategien). `paper` erneuert die Daten darin täglich.
+
+## Weitere Verfahren
+
+`quantbot/strategien.py` enthält sieben Verfahren aus der Forschung: Zeitreihen- und Querschnitts-Momentum,
+Rückkehr zum Mittelwert, Paarhandel mit Kointegration, Risikoparität, halbes Kelly und Markov-Marktphasen.
+Jedes hat genau eine Einstellung, die vor dem ersten Test feststand und danach nicht geändert wurde.
+Keins verdiente im Backtest mehr als Halten. Gewinn pro Risiko war nur bei den zwei Trendverfahren deutlich besser,
+und auch dort ist Zufall nicht ausgeschlossen (Deflated Sharpe Ratio unter 95 %).
+Seit dem 23.12.2026 laufen alle zum Vergleich mit Spielgeld. Das Depot folgt weiter nur der Trendregel.
+
 ## Ergebnis und Grenzen
 
 ![Backtest](ergebnisse/backtest.png)

@@ -57,7 +57,7 @@ def main():
     p.add_argument("--config", default="config.json")
     a = p.parse_args()
     cfg = json.loads(Path(a.config).read_text())
-    from . import analyse
+    from . import analyse, app
     if a.befehl == "daten":
         for c, d in lade_alle([*cfg["coins"], *analyse.KONTROLLE]).items():
             print(f"{c}: {len(d)} Tage, {d.index[0]:%d.%m.%Y} bis {d.index[-1]:%d.%m.%Y}")
@@ -67,9 +67,13 @@ def main():
         Path("ergebnisse/backtest.md").write_text(text)
         trades.to_csv("ergebnisse/trades.csv", index=False)
         analyse.diagramm(*kurven, "ergebnisse/backtest.png")
+        app.schreibe_test(lade_alle(cfg["coins"], False), cfg)
         print(text)
     elif a.befehl == "paper":
-        status(paper(cfg, lade_alle(cfg["coins"])), cfg)
+        daten = lade_alle(cfg["coins"])
+        konto = paper(cfg, daten)
+        app.schreibe_markt(daten, cfg, konto)
+        status(konto, cfg)
     elif KONTO.exists():
         g = json.loads(KONTO.read_text())
         status(g["konto"], g["cfg"])
