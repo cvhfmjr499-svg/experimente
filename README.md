@@ -36,8 +36,9 @@ dreifachem Risiko Gewinn mitgenommen.
 ## App
 
 `app/` ist die Trading-App (Charts, Märkte, Depot, Strategien). `paper` erneuert die Daten darin täglich.
-Der Live-Modus im Chart holt Kurse über den Claude-Connector „Crypto.com“, etwa alle 30 Sekunden. Der Bot selbst
-handelt weiter nur nach Tageskursen.
+Der Live-Modus im Chart holt Kurse direkt von Binance. Das geht auf GitHub Pages
+(Settings, Pages, Branch `claude/zen-gates-nidui3`, Ordner `/ (root)`): https://cvhfmjr499-svg.github.io/experimente/app/
+Der Bot selbst handelt weiter nur nach Tageskursen.
 
 ## Weitere Verfahren
 

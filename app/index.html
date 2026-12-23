@@ -82,7 +82,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--tuerkis);to
 .wahl2{display:flex;gap:8px;margin-top:16px}.wahl2 button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--linie)}.wahl2 [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .livekopf{display:flex;align-items:center;gap:8px;min-height:32px;font-size:15px}#punkt{width:10px;height:10px;border-radius:50%;background:var(--leise);flex:none}#punkt.an{background:var(--auf)}
 #livebild{height:clamp(320px,48vh,520px)}body.live #livebox{display:block}#lhilfe:not([hidden])~:is(#livebild,#takt,#lfuss){display:none}body.live :is(#bild,#lese,#ziel,#schalter){display:none}
-#lhilfe ol{margin:10px 0 0;padding-left:22px}#lhilfe li{margin:4px 0}#lhilfe button{min-height:44px;padding:0 18px;margin-top:14px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600}
+#lhilfe ol{margin:10px 0 0;padding-left:22px}#lhilfe li{margin:4px 0}#lhilfe .knopf{display:inline-flex;align-items:center;text-decoration:none}#lhilfe :is(button,.knopf){min-height:44px;padding:0 18px;margin-top:14px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600}
 .teile{display:grid;gap:12px;margin:14px 0}.teile div>span{display:flex;justify-content:space-between;font-size:15px}.teile i{display:block;height:14px;border-radius:4px;margin-top:4px;background:var(--f);width:var(--w)}
 .mehr{width:100%;margin-top:12px;border-radius:10px;background:var(--flaeche);font-weight:600}
 
@@ -116,7 +116,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--tuerkis);to
  <p id="lese"></p>
  <div id="bild"><div id="laden" class="leise">Chart wird geladen</div></div>
  <div id="livebox" hidden><div class="livekopf"><span id="punkt"></span><span id="lstatus" role="status">Verbinde</span></div>
-  <div id="lhilfe" class="signal" hidden></div><div id="livebild"></div><p class="klein leise" id="lfuss">Kurse von Crypto.com. Blaue Linie: Durchschnittspreis des Tages nach Volumen (VWAP). Orange Balken: auffällig viel gehandelt. Der Bot handelt nur nach Tageskursen.</p><div class="reihe" id="takt"></div></div>
+  <div id="lhilfe" class="signal" hidden></div><div id="livebild"></div><p class="klein leise" id="lfuss">Kurse direkt von Binance. Blaue Linie: Durchschnittspreis des Tages nach Volumen (VWAP). Orange Balken: auffällig viel gehandelt. Der Bot handelt nur nach Tageskursen.</p><div class="reihe" id="takt"></div></div>
  <div class="reihe" id="zeit"></div>
  <div class="ziel" id="ziel" hidden><strong id="frage"></strong><span class="anteil" id="anteil"></span>
   <label class="klein leise" for="regler">Ziel verschieben</label><input type="range" id="regler" min="-30" max="30" step="1" value="10">
@@ -442,26 +442,20 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{location.hash=
 $('mehr').onclick=()=>{anzahl+=30;testTrades()};
 $('zeit').innerHTML=[['Live',-1],['1M',1],['3M',3],['6M',6],['1J',12],['3J',36],['Alles',0]].map(([n,m])=>`<button data-m="${m}" aria-pressed="${m===monate}">${n}</button>`).join('');
 $('zeit').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=+b.dataset.m;for(const x of $('zeit').children)x.setAttribute('aria-pressed',x===b);if(m<0){liveAn();return}liveAus();monate=m;bereich()};
-// Live-Kurse über den Connector des Nutzers. Fremde Seiten darf die App nicht direkt abfragen.
-const QUELLE='Crypto.com',WERKZEUG='Get_candlestick',TAKTE=[['1 Min','1m',60],['5 Min','5m',300],['1 Std','1h',3600]];
-let live=false,takt='5m',mcp,stopp=null,lch,lK,lV,lW,runde=0,schema,letzteLive=null;
+// Live-Kurse direkt von Binance, öffentlich und ohne Schlüssel. In der Claude-App sind fremde Seiten gesperrt, dort zeigt der Knopf den Weg.
+const API='https://data-api.binance.vision/api/v3/klines',STROM='wss://data-stream.binance.vision/ws/',SEITE='https://cvhfmjr499-svg.github.io/experimente/app/#live',TAKTE=[['1 Min','1m',60],['5 Min','5m',300],['1 Std','1h',3600]];
+let live=false,takt='5m',strom=null,liveUhr=0,lch,lK,lV,lW,runde=0,letzteLive=null,gemalt=0;
 $('takt').innerHTML=TAKTE.map(([n,k])=>`<button data-t="${k}" aria-pressed="${k===takt}">${n}</button>`).join('');
 $('takt').onclick=e=>{const b=e.target.closest('button');if(!b)return;takt=b.dataset.t;for(const x of $('takt').children)x.setAttribute('aria-pressed',x===b);liveStart()};
-function eingabe(){
- const q=schema?.properties,paar=coin+'_USDT';if(!q)return{instrument_name:paar,timeframe:takt,count:300};
- const n=Object.keys(q),f=re=>n.find(x=>re.test(x)),o={},a=f(/instrument|symbol|pair|ticker/i),b=f(/time_?frame|interval|period|resolution/i),c=f(/count|limit|size/i);
- if(a)o[a]=paar;if(b){const w=q[b].enum,z=takt.slice(0,-1),e=takt.slice(-1);o[b]=w?w.find(x=>[takt,(e+z).toUpperCase(),z+(e==='h'?'h':'min')].map(String).some(y=>y.toLowerCase()===String(x).toLowerCase()))??takt:takt}
- if(c)o[c]=Math.min(300,q[c].maximum??300);return o}
-function findeKerzen(x,tiefe=0){ // sucht die Kerzenliste in der Antwort
- if(typeof x==='string'){try{x=JSON.parse(x)}catch(e){return null}}
- if(!x||typeof x!=='object'||tiefe>6)return null;
- if(Array.isArray(x)&&x[0]&&typeof x[0]==='object'&&!Array.isArray(x[0])){
-  const g=(k,...n)=>{for(const m of n)if(k[m]!==undefined)return k[m]},off=-new Date().getTimezoneOffset()*60;
-  const l=x.map(k=>{let t=g(k,'t','time','timestamp','start_time','open_time');t=typeof t==='string'&&!/^\d+$/.test(t)?Date.parse(t)/1000:+t;if(t>1e11)t/=1000;
-   return{time:Math.floor(t)+off,open:+g(k,'o','open'),high:+g(k,'h','high'),low:+g(k,'l','low'),close:+g(k,'c','close'),v:+(g(k,'v','volume')??0)}}).filter(k=>[k.time,k.open,k.high,k.low,k.close].every(z=>Number.isFinite(z)&&z>0));
-  if(l.length)return[...new Map(l.map(k=>[k.time,k])).values()].sort((a,b)=>a.time-b.time)}
- for(const y of Object.values(x)){const l=findeKerzen(y,tiefe+1);if(l)return l}return null}
-function lies(e){return findeKerzen(e.structuredContent)||findeKerzen(e.payload)||(e.content||[]).map(c=>findeKerzen(c.text)).find(Boolean)||null}
+const zone=t=>Math.floor(t/1000)-new Date(t).getTimezoneOffset()*60;
+const kerze=(t,o,h,l,c,v)=>({time:zone(t),open:+o,high:+h,low:+l,close:+c,v:+v});
+const gut=k=>[k.time,k.open,k.high,k.low,k.close].every(z=>Number.isFinite(z)&&z>0);
+async function holeKerzen(n){
+ const a=await fetch(`${API}?symbol=${coin}USDT&interval=${takt}&limit=${n}`,{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!a.ok)throw Error(a.status);
+ const l=(await a.json()).map(k=>kerze(...k)).filter(gut);if(!l.length)throw Error('leer');return l}
+function nimm(k){ // laufende Kerze erneuern oder neue anhängen
+ const l=letzteLive,z=l[l.length-1];if(!gut(k)||k.time<z.time)return;if(k.time===z.time)l[l.length-1]=k;else{l.push(k);if(l.length>600)l.shift()}
+ if(Date.now()-gemalt>400){gemalt=Date.now();zeichneLive(l,Date.now(),false)}}
 function zeichneLive(l,stand,neu){
  if(!lch){lch=LC.createChart($('livebild'),optionen());lV=lch.addHistogramSeries({priceScaleId:'v',priceLineVisible:false,lastValueVisible:false});lch.priceScale('v').applyOptions({scaleMargins:{top:.85,bottom:0}});lK=lch.addCandlestickSeries();lW=lch.addLineSeries({lineWidth:2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false})}
  liveFarben();const k=l[l.length-1],n=stellen(k.close);lK.applyOptions({priceFormat:{type:'custom',formatter:x=>zahl(x,n),minMove:1/10**n}});
@@ -469,26 +463,25 @@ function zeichneLive(l,stand,neu){
  let heute=-1,pv=0,vv=0;lW.setData(l.map(k=>{const d=Math.floor(k.time/86400);if(d!==heute){heute=d;pv=vv=0}pv+=(k.high+k.low+k.close)/3*k.v;vv+=k.v;return vv?{time:k.time,value:pv/vv}:{time:k.time}}));if(neu)lch.timeScale().setVisibleLogicalRange({from:l.length-90,to:l.length+3});
  const c=M.coins.find(x=>x.coin===coin),w=k.close/c.kurs-1;$('preis').textContent=usd(k.close);$('wandel').textContent=proz(w);$('wandel').className=art(w);
  $('paar').textContent=`${NAME[coin]||coin}, seit dem letzten Tagesschluss`;$('punkt').className='an';$('lhilfe').hidden=true;
- $('lstatus').textContent=`Live, Stand ${new Date(stand).toLocaleTimeString('de-DE')}, alle 30 s neu`}
+ $('lstatus').textContent=`Live, Stand ${new Date(stand).toLocaleTimeString('de-DE')}`}
 function liveFarben(){if(!lch)return;lch.applyOptions(optionen());lch.timeScale().applyOptions({timeVisible:true,secondsVisible:false});const u=farbe('auf'),d=farbe('ab');lW.applyOptions({color:farbe('blau')});lK.applyOptions({upColor:u,wickUpColor:u,borderUpColor:u,downColor:d,wickDownColor:d,borderDownColor:d})}
-function liveFehler(code){
- $('punkt').className='';const fehlt=['server_not_connected','selection_required','server_not_found','keine'].includes(code),h=$('lhilfe');
- $('lstatus').textContent=code==='server_unavailable'?'Gerade keine Verbindung, neuer Versuch folgt':'Noch nicht live';if(code==='server_unavailable'&&letzteLive)return;
- h.hidden=false;h.innerHTML=fehlt?`<strong>Einmal verbinden, dann läuft es live</strong><ol><li>In Claude die Einstellungen öffnen und auf „Connectors“ gehen</li><li>„${QUELLE}“ suchen und hinzufügen (ein Konto brauchst du dafür nicht)</li><li>Hierher zurückkommen und auf „Live starten“ tippen</li></ol><button>Live starten</button>`
-  :`<strong>${code==='needs_reauth'?`Bitte ${QUELLE} in den Claude-Einstellungen neu verbinden`:code==='not_in_manifest'||code==='approval_required'||code==='blocked_by_policy'?'Die App darf die Kurse noch nicht lesen':'Die Live-Kurse kamen nicht an'}</strong><p class="leise">Die Tageskurse funktionieren weiter.</p><button>Noch einmal versuchen</button>`;
- h.querySelector('button').onclick=()=>liveStart()}
+function liveFehler(){
+ const h=$('lhilfe'),claude=location.hostname!==new URL(SEITE).hostname;$('punkt').className='';$('lstatus').textContent=letzteLive?'Verbindung weg, neuer Versuch läuft':'Noch nicht live';if(letzteLive)return;
+ h.hidden=false;h.innerHTML=claude?`<strong>Live läuft auf deiner Webseite</strong><p class="leise">Hier in Claude darf die App keine Kurse aus dem Internet laden.</p><a class="knopf" href="${SEITE}" target="_blank" rel="noopener">Live-Seite öffnen</a>`
+  :'<strong>Die Live-Kurse kamen nicht an</strong><p class="leise">Die Tageskurse funktionieren weiter.</p><button>Noch einmal versuchen</button>';
+ h.querySelector('button')?.addEventListener('click',liveStart)}
+function liveStop(){runde++;clearInterval(liveUhr);if(strom){strom.onclose=strom.onmessage=null;strom.close();strom=null}}
 async function liveStart(){
- stopp?.();stopp=null;const nr=++runde;letzteLive=null;$('punkt').className='';$('lstatus').textContent='Verbinde mit '+QUELLE;$('lhilfe').hidden=true;
- try{
-  mcp??=await window.claude?.use?.('mcp');if(nr!==runde)return;if(!mcp||!LC){liveFehler('keine');return}
-  let e;try{e=await mcp.callTool(QUELLE,WERKZEUG,eingabe(),{cache:{staleTime:0}})}
-  catch(f){if(!['tool_error','bad_request','upstream_error'].includes(f?.code)||schema)throw f;schema=(await mcp.describeTool(QUELLE,WERKZEUG)).inputSchema;e=await mcp.callTool(QUELLE,WERKZEUG,eingabe(),{cache:{staleTime:0}})}
-  if(nr!==runde)return;const l=lies(e);if(!l){liveFehler('leer');return}
-  letzteLive=l;zeichneLive(l,Date.now(),true);try{localStorage.setItem('live','1')}catch(e){}
-  stopp=mcp.watchTool(QUELLE,WERKZEUG,eingabe(),v=>{if(nr!==runde)return;if(v.type==='error'){liveFehler(v.error?.code);return}const l=lies(v.result);if(l){letzteLive=l;zeichneLive(l,v.result.cache?.storedAt??Date.now(),false)}},{cache:{staleTime:20000},refetchInterval:30000});
- }catch(f){if(nr===runde)liveFehler(f?.code)}}
+ liveStop();const nr=runde;letzteLive=null;$('punkt').className='';$('lstatus').textContent='Verbinde';$('lhilfe').hidden=true;
+ try{if(!LC)throw 0;const l=await holeKerzen(500);if(nr!==runde)return;letzteLive=l;zeichneLive(l,Date.now(),true)}catch(e){if(nr===runde)liveFehler();return}
+ let zuletzt=Date.now(),warte=0;
+ const verbinde=()=>{if(nr!==runde)return;try{const w=strom=new WebSocket(`${STROM}${coin.toLowerCase()}usdt@kline_${takt}`);
+  w.onmessage=e=>{if(nr!==runde)return;try{const k=JSON.parse(e.data).k;if(k){zuletzt=Date.now();nimm(kerze(k.t,k.o,k.h,k.l,k.c,k.v))}}catch(f){}};w.onclose=()=>{if(strom===w)strom=null}}catch(e){strom=null}};
+ verbinde();
+ // Kommt 8 Sekunden nichts, holt die Wache die Kerzen einzeln und verbindet neu.
+ liveUhr=setInterval(async()=>{if(document.hidden||Date.now()-zuletzt<8000||warte)return;warte=1;try{const l=await holeKerzen(500);if(nr===runde){letzteLive=l;zeichneLive(l,Date.now(),false);if(!strom||strom.readyState>1)verbinde()}}catch(e){if(nr===runde)liveFehler()}warte=0},4000)}
 function liveAn(){live=true;document.body.classList.add('live');$('livebox').hidden=false;liveStart()}
-function liveAus(){if(!live)return;live=false;runde++;stopp?.();stopp=null;document.body.classList.remove('live');$('livebox').hidden=true;try{localStorage.removeItem('live')}catch(e){}kopf()}
+function liveAus(){if(!live)return;live=false;liveStop();document.body.classList.remove('live');$('livebox').hidden=true;kopf()}
 function schalter(){
  const g=M.cfg;$('schalter').innerHTML=[['kerzen','Kerzen',null],['schnell',`Schnitt ${g.ma_schnell} Tage`,'blau'],['langsam',`Schnitt ${g.ma_langsam} Tage`,'orange'],['wolke','Wolke','wolke'],['vol','Volumen',null],['test','Trades aus dem Backtest',null]].map(([k,n,f])=>`<button data-k="${k}" aria-pressed="${an[k]}">${f?`<i style="--f:var(--${f})"></i>`:''}${n}</button>`).join('')}
 $('schalter').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;an[k]=!an[k];b.setAttribute('aria-pressed',an[k]);faerbe();if(k==='wolke'){zielText();bereich()}if(k==='kerzen'){(an.kerzen?sLinie:sKerze).detachPrimitive(wolke);(an.kerzen?sKerze:sLinie).attachPrimitive(wolke)}};
@@ -503,7 +496,7 @@ matchMedia('(prefers-color-scheme:dark)').addEventListener('change',faerbe);
  markt();depot();schalter();if(LC)baueChart();weg();
  try{W=await hole('wolke.json',1)}catch(e){W=null}
  zeigeCoin();
- try{if(localStorage.getItem('live')){$('zeit').children[0].click()}}catch(e){}
+ if(location.hash==='#live'||location.hostname===new URL(SEITE).hostname)$('zeit').children[0].click();
  try{T=await hole('test.json',1);test();faerbe()}catch(e){$('ttitel').textContent='Strategien konnten nicht geladen werden'}
  try{L2=await hole('labor.json',1);labor()}catch(e){$('ltitel').textContent='Zufallstest konnte nicht geladen werden'}
  try{X=await hole('extra.json',1);extra()}catch(e){}
