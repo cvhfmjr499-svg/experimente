@@ -175,3 +175,18 @@ def test_kalman_kennt_die_zukunft_nicht(daten):
     from quantbot.lernen import kalman
     c = next(iter(daten.values())).close
     assert np.allclose(kalman(c).iloc[:300], kalman(c.iloc[:300]))
+
+
+def test_not_aus_macht_pause_und_zaehlt_neu():
+    k, cfg = gekauft(not_aus_drawdown=0.005, not_aus_pause=5)
+    for i in range(3, 9):
+        tag(k, cfg, f"2020-01-0{i}", {"A": K(96, 97, 95, 96)})
+        assert k["gestoppt"] == (i < 8) and not (i < 8 and i > 3 and k["positionen"])
+    assert k["hoch"] == k["wert"] and k["auftraege"]["A"]["typ"] == "kauf"
+
+
+def test_challenge():
+    from quantbot.falle import challenge
+    a = challenge([0.05, 0.05, -0.04, 0.0])
+    # Start Tag 1: bestanden. Tag 2 und 3: Tagesverlust. Tag 4: noch offen.
+    assert (a["bestanden"], a["tagesverlust"], a["einbruch"], a["offen"]) == (1, 2, 0, 1)

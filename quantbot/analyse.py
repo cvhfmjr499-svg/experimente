@@ -57,11 +57,10 @@ def zeile(name, k):
 
 
 def bericht(daten, kontrolle, cfg):
-    # Der Not-Aus legt das Konto für immer still. Danach gäbe es nichts mehr zu messen und ein
-    # glücklicher Zeitpunkt würde das Ergebnis schönen. Bewertet wird darum die Regel ohne ihn.
-    echt = kurve(backtest(daten, cfg, START))
-    ab = (echt.wert <= echt.wert.cummax() * (1 - cfg["not_aus_drawdown"])).idxmax()
-    ausgeloest = echt.wert[ab] <= echt.wert[:ab].max() * (1 - cfg["not_aus_drawdown"])
+    # Bewertet wird die Regel ohne Not-Aus, damit kein glücklicher Zeitpunkt das Ergebnis schönt.
+    konto = backtest(daten, cfg, START)
+    echt, pause = kurve(konto), cfg.get("not_aus_pause")
+    notaus = sorted({t["verkauf"] for t in konto["trades"] if t["grund"] == "notaus"})
     grenze, cfg = cfg["not_aus_drawdown"], {**cfg, "not_aus_drawdown": 1.0}
     konto = backtest(daten, cfg, START)
     v = kurve(konto)
@@ -85,7 +84,8 @@ def bericht(daten, kontrolle, cfg):
           f"Trades: {len(t)}, Trefferquote {len(gew) / len(t):.0%}, Ø Gewinn {gew.rendite.mean():+.1%}, "
           f"Ø Verlust {verl.rendite.mean():+.1%}, Gewinn/Verlust-Verhältnis (Profit-Faktor) "
           f"{gew.gewinn.sum() / -verl.gewinn.sum():.2f}.",
-          f"Not-Aus bei {grenze:.0%} Einbruch: {f'ausgelöst am {ab:%d.%m.%Y}' if ausgeloest else 'nie ausgelöst'}. "
+          f"Not-Aus bei {grenze:.0%} Einbruch: {'verkauft am ' + ', '.join(notaus) if notaus else 'nie ausgelöst'}. "
+          f"Danach {f'{pause} Tage Pause' if pause else 'dauerhaft Schluss'}. "
           f"Die 5 besten Trades machen {t.gewinn.nlargest(5).sum() / t.gewinn.sum():.0%} des Gesamtgewinns aus.",
           "", "## Jahr für Jahr", "", "| Jahr | Bot | Alle Coins halten |", "|---|---|---|"]
     rb, rh = v.wert.pct_change(), halten.pct_change()

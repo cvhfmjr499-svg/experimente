@@ -98,6 +98,7 @@ def schreibe_extra(daten, cfg):
     """Nur auf Wunsch (python -m quantbot extra): Uhrzeiten, Verdopplungs-Bot und Einstellungs-Gebirge."""
     stunden = lade_fein("BTC", "1h", analyse.START)
     ab = stunden.index[-1].normalize() - pd.Timedelta(days=62)
+    r = analyse._lauf((daten, {**cfg, "not_aus_drawdown": 1.0}))
     _json("extra.json", {"uhr": falle.uhr(lade_fein("BTC", "5m", f"{ab:%Y-%m-%d}")), "falle": falle.verdoppler(stunden),
                          "gebirge": gebirge.gebirge(daten, cfg), "lernen": lernen.vergleich(daten),
-                         "jahr": falle.jahre(analyse._lauf((daten, {**cfg, "not_aus_drawdown": 1.0})))})
+                         "jahr": falle.jahre(r), "challenge": falle.challenge(r)})

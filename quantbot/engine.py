@@ -67,6 +67,9 @@ def tag(konto, cfg, datum, kerzen):
     """Verarbeitet eine abgeschlossene Tageskerze pro Coin."""
     datum = str(datum)[:10]
     pos = konto["positionen"]
+    # Pause nach dem Not-Aus vorbei: Der Höchststand zählt ab jetzt neu
+    if konto["gestoppt"] and not pos and konto.get("pause_bis") and datum >= konto["pause_bis"]:
+        konto.update(gestoppt=False, pause_bis=None, hoch=konto["wert"])
 
     # 1. Aufträge von gestern zur heutigen Eröffnung ausführen, Verkäufe zuerst
     auftraege, konto["auftraege"] = konto["auftraege"], {}
@@ -97,6 +100,8 @@ def tag(konto, cfg, datum, kerzen):
     konto["wert"] = konto["cash"] + investiert
     konto["hoch"] = max(konto["hoch"], konto["wert"])
     if konto["wert"] <= konto["hoch"] * (1 - cfg["not_aus_drawdown"]):
+        if not konto["gestoppt"] and cfg.get("not_aus_pause"):
+            konto["pause_bis"] = str(pd.Timestamp(datum) + pd.Timedelta(days=cfg["not_aus_pause"]))[:10]
         konto["gestoppt"] = True
     konto["verlauf"].append([datum, konto["wert"], investiert / konto["wert"]])
     konto["letzter_tag"] = datum

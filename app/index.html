@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <title>Quantbot Trading-App</title>
-<meta name="claude:search" content="Trading-App für einen Krypto-Bot mit Spielgeld. Zeigt Kerzencharts mit gleitenden Durchschnitten und Volumen für sechs Coins, eine Marktliste, das Depot des Bots, acht quantitative Strategien, eine Prognosewolke aus 1.024 möglichen Verläufen und Zufallstests. Charts lassen sich ziehen und zoomen, ähnlich wie bei TradingView oder einer Broker-App.">
+<meta name="claude:search" content="Trading-App für einen Krypto-Bot mit Spielgeld. Zeigt Kerzencharts mit gleitenden Durchschnitten und Volumen für sechs Coins, eine Marktliste, das Depot des Bots, acht quantitative Strategien, Live-Kurse, eine Prognosewolke aus 1.024 möglichen Verläufen und Zufallstests. Charts lassen sich ziehen und zoomen, ähnlich wie bei TradingView oder einer Broker-App.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -80,6 +80,10 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 0 10px 8px;text-ali
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--tuerkis);touch-action:pan-y}
 .berg{width:100%;height:clamp(320px,46vw,520px);display:block;touch-action:pan-y;cursor:grab}.punkte.uhr{height:340px}
 .wahl2{display:flex;gap:8px;margin-top:16px}.wahl2 button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--linie)}.wahl2 [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.livekopf{display:flex;align-items:center;gap:8px;min-height:32px;font-size:15px}#punkt{width:10px;height:10px;border-radius:50%;background:var(--leise);flex:none}#punkt.an{background:var(--auf)}
+#livebild{height:clamp(320px,48vh,520px)}body.live #livebox{display:block}#lhilfe:not([hidden])~:is(#livebild,#takt,#lfuss){display:none}body.live :is(#bild,#lese,#ziel,#schalter){display:none}
+#lhilfe ol{margin:10px 0 0;padding-left:22px}#lhilfe li{margin:4px 0}#lhilfe button{min-height:44px;padding:0 18px;margin-top:14px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600}
+.teile{display:grid;gap:12px;margin:14px 0}.teile div>span{display:flex;justify-content:space-between;font-size:15px}.teile i{display:block;height:14px;border-radius:4px;margin-top:4px;background:var(--f);width:var(--w)}
 .mehr{width:100%;margin-top:12px;border-radius:10px;background:var(--flaeche);font-weight:600}
 
 @media(max-width:999px){.zwei{display:flex;flex-direction:column}.zwei>div{display:contents}.zwei>div>*{order:4}.zwei>div:first-child>*{order:1}.zwei>div:nth-child(2)>:nth-child(-n+3){order:2}.zwei #sinfo{order:3}}
@@ -111,6 +115,8 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--tuerkis);to
  <div class="kurs"><span class="gross" id="preis">&nbsp;</span><strong id="wandel"></strong><span class="leise klein" id="paar"></span></div>
  <p id="lese"></p>
  <div id="bild"><div id="laden" class="leise">Chart wird geladen</div></div>
+ <div id="livebox" hidden><div class="livekopf"><span id="punkt"></span><span id="lstatus" role="status">Verbinde</span></div>
+  <div id="lhilfe" class="signal" hidden></div><div id="livebild"></div><p class="klein leise" id="lfuss">Kurse von Crypto.com. Blaue Linie: Durchschnittspreis des Tages nach Volumen (VWAP). Orange Balken: auffällig viel gehandelt. Der Bot handelt nur nach Tageskursen.</p><div class="reihe" id="takt"></div></div>
  <div class="reihe" id="zeit"></div>
  <div class="ziel" id="ziel" hidden><strong id="frage"></strong><span class="anteil" id="anteil"></span>
   <label class="klein leise" for="regler">Ziel verschieben</label><input type="range" id="regler" min="-30" max="30" step="1" value="10">
@@ -147,6 +153,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--tuerkis);to
   <div class="zwei"><div><h2 id="ftitel"></h2><p id="ftext"></p><canvas class="punkte" id="fbild" role="img" aria-label="Kontostand des Verdopplungs-Bots"></canvas><p class="klein leise" id="ffuss"></p></div>
   <div><h2 id="utitel"></h2><p id="utext"></p><canvas class="punkte uhr" id="ubild" role="img" aria-label="Uhr mit 24 Stunden, längere Striche bedeuten mehr Bewegung"></canvas><p class="klein leise" id="ufuss"></p></div>
   <div><h2 id="jtitel"></h2><p id="jtext"></p><canvas class="punkte" id="jbild" role="img" aria-label="Mögliche Verläufe eines Jahres"></canvas><p class="klein leise">Gezeigt sind 150 dieser Jahre, Verlustjahre in Rot. Gerechnet ohne Not-Aus. Die Jahre sind aus der Vergangenheit gemischt. Die Zukunft kann schlechter sein.</p></div>
+  <div><h2 id="ctitel"></h2><p id="ctext"></p><div class="teile" id="cbild"></div><p class="klein leise" id="cfuss"></p></div>
   <div><h2 id="vtitel"></h2><p id="vtext"></p><table><thead><tr><th>Verfahren</th><th>Richtig</th><th>Besser als</th></tr></thead><tbody id="vtab"></tbody></table><p class="klein leise" style="margin-top:10px">Besser als: Anteil von 10.000 Zufalls-Ratern, die schlechter waren. Überzeugend wären mindestens 95 %. Alle Verfahren kannten nur Kurse aus der Zeit davor.</p></div></div></div>
  <div class="zwei"><div><h2>Trendregel gegen gemischte Märkte</h2><p id="mtext"></p><canvas class="punkte" id="mbild" role="img" aria-label="Verteilung der gemischten Märkte, dein Bot liegt darüber"></canvas><p class="klein leise" id="mfuss"></p></div>
  <div><h2>Vorhersagemodell gegen 10.000 Rater</h2><p id="rtext"></p><canvas class="punkte" id="rbild" role="img" aria-label="Verteilung der Trefferquoten der Rater, das Modell liegt mittendrin"></canvas><p class="klein leise" id="rfuss"></p></div>
@@ -179,7 +186,7 @@ const probe=document.createElement('span');probe.hidden=true;document.body.appen
 const farbe=(v,a=1)=>{probe.style.color=`var(--${v})`;const n=getComputedStyle(probe).color.match(/[\d.]+/g);return `rgba(${n[0]},${n[1]},${n[2]},${a})`};
 const hole=async(f,j)=>{const r=await fetch('daten/'+f);if(!r.ok)throw Error(f+' '+r.status);return j?r.json():r.text()};
 
-let M,T,W,Z,L2,X,winkel=-.62,hoehe=0,ziel=10,coin='BTC',view='chart',monate=1,D=null,ch,sKerze,sLinie,sVol,sA,sB,linien=[],lade=0,tch,tS=[],dch,dS,anzahl=15;
+let M,T,W,Z,L2,X,zCoin,winkel=-.62,hoehe=0,ziel=10,coin='BTC',view='chart',monate=1,D=null,ch,sKerze,sLinie,sVol,sA,sB,linien=[],lade=0,tch,tS=[],dch,dS,anzahl=15;
 const an={kerzen:true,schnell:true,langsam:true,vol:true,wolke:true,test:false};
 const kerzen={};
 
@@ -210,7 +217,7 @@ function entpacke(){
  const v=new Int16Array(u.buffer),n=W.tage,k=D[D.length-1].close;
  const pf=Array.from({length:W.pfade},(_,i)=>Array.from({length:n},(_,t)=>k*Math.exp(v[i*n+t]/1e4)));
  const band=Array.from({length:n},(_,t)=>{const x=pf.map(p=>p[t]).sort((a,b)=>a-b),q=f=>x[Math.floor(f*(x.length-1))];return{a:q(.1),m:q(.5),b:q(.9),min:q(.01),max:q(.99)}});
- Z={pf,band,k}}
+ Z={pf,band,k};zCoin=coin}
 const trifft=()=>{const g=Z.k*(1+ziel/100);return Z.pf.map(p=>ziel>=0?p.some(x=>x>=g):p.some(x=>x<=g))};
 const wolke={neu:null,attached(p){this.neu=p.requestUpdate},detached(){this.neu=null},updateAllViews(){},
  autoscaleInfo(a,b){if(!Z||!an.wolke||b<D.length)return null;return{priceRange:{minValue:Math.min(...Z.band.map(x=>x.min)),maxValue:Math.max(...Z.band.map(x=>x.max))}}},
@@ -251,13 +258,14 @@ function faerbe(){
   for(const[s,l]of linien)s.removePriceLine(l);linien=[];
   if(p){const s=an.kerzen?sKerze:sLinie;for(const[w,f,t]of[[p.kosten/p.menge/(1+M.cfg.gebuehr),'blau','Einstieg'],[p.stop,'ab','Stop']])linien.push([s,s.createPriceLine({price:w,color:farbe(f),lineStyle:2,lineWidth:1,title:t})])}
  }
- maleTest();maleDepotKurve();maleLabor();
+ maleTest();maleDepotKurve();maleLabor();liveFarben();
 }
 function bereich(){if(!D||!ch)return;const n=D.length;ch.timeScale().setVisibleLogicalRange({from:monate?Math.max(0,n-monate*30.4):0,to:n+(Z&&an.wolke?W.tage+.5:2)})}
 
+function kopf(){const c=M.coins.find(x=>x.coin===coin),w=c.kurs/c.vortag-1;$('preis').textContent=usd(c.kurs);$('wandel').textContent=proz(w);$('wandel').className=art(w);$('paar').textContent=`${NAME[coin]||coin} in US-Dollar (${coin}/USDT)`}
 async function zeigeCoin(){
- const nr=++lade,c=M.coins.find(x=>x.coin===coin),w=c.kurs/c.vortag-1;
- $('preis').textContent=usd(c.kurs);$('wandel').textContent=proz(w);$('wandel').className=art(w);$('paar').textContent=`${NAME[coin]||coin} in US-Dollar (${coin}/USDT)`;
+ const nr=++lade,c=M.coins.find(x=>x.coin===coin);
+ kopf();if(live)liveStart();
  document.querySelectorAll('[data-coin]').forEach(b=>{const a=b.dataset.coin===coin;b.setAttribute(b.parentNode.id==='wahl'?'aria-pressed':'aria-current',a)});
  signal(c);
  if(!ch){$('laden').textContent='Die Chart-Bibliothek konnte nicht geladen werden.';return}
@@ -266,16 +274,18 @@ async function zeigeCoin(){
  $('laden').style.display='none';
  const n=stellen(c.kurs),pf={type:'custom',formatter:x=>zahl(x,n),minMove:1/10**n};
  for(const s of[sKerze,sLinie,sA,sB])s.applyOptions({priceFormat:pf});
- entpacke();zielText();const leer=Z?Z.band.map((_,i)=>({time:plus(D[D.length-1].time,i+1)})):[];sKerze.setData([...D,...leer]);sLinie.setData(D.map(k=>({time:k.time,value:k.close})));
+ entpacke();zielText();signal(c);const leer=Z?Z.band.map((_,i)=>({time:plus(D[D.length-1].time,i+1)})):[];sKerze.setData([...D,...leer]);sLinie.setData(D.map(k=>({time:k.time,value:k.close})));
  sA.setData(schnitt(D,M.cfg.ma_schnell));sB.setData(schnitt(D,M.cfg.ma_langsam));
  ch.priceScale('right').applyOptions({autoScale:true});faerbe();bereich();lese(D[D.length-1]);
 }
 function signal(c){
+ if(Z&&zCoin!==c.coin)Z=null;
  const g=M.cfg,k=M.konto,trend=c.schnell>c.langsam,ab=c.schnell/c.langsam-1,p=k.positionen[c.coin],a=k.auftraege[c.coin];
- const t=k.gestoppt?'Not-Aus aktiv, der Bot kauft nicht':p?'Bot hält diesen Coin':a?.typ==='kauf'?'Bot kauft zur nächsten Eröffnung':trend?'Aufwärtstrend, aber gerade gesperrt':'Kein Aufwärtstrend, Bot wartet';
+ const t=k.gestoppt?`Not-Aus aktiv, keine Käufe${k.pause_bis?' bis '+tag(k.pause_bis):''}`:p?'Bot hält diesen Coin':a?.typ==='kauf'?'Bot kauft zur nächsten Eröffnung':trend?'Aufwärtstrend, aber gerade gesperrt':'Kein Aufwärtstrend, Bot wartet';
  const zeilen=[[`${g.ma_schnell}-Tage-Schnitt`,usd(c.schnell)],[`${g.ma_langsam}-Tage-Schnitt`,usd(c.langsam)],['Übliche Tagesschwankung (ATR)',usd(c.atr)]];
  if(p)zeilen.push(['Stop-Loss',usd(p.stop)]);
  else{const e=Math.min(k.wert*g.risiko_pro_trade/(g.stop_atr*c.atr)*c.kurs,k.wert*g.max_position);zeilen.push(['Stop-Loss, wenn er jetzt kaufen würde',usd(c.kurs-g.stop_atr*c.atr)],['Einsatz, wenn er jetzt kaufen würde',rund(e)])}
+ const st=p?p.stop:c.kurs-g.stop_atr*c.atr;if(Z)zeilen.push([`Chance, dass der Schlusskurs in ${W.tage} Tagen unter den Stop fällt`,zahl(Z.pf.filter(x=>x.some(y=>y<=st)).length/W.pfade*100,0)+' %']);
  $('signal').innerHTML=`<strong>${t}</strong><p class="leise">Der ${g.ma_schnell}-Tage-Schnitt liegt ${zahl(Math.abs(ab)*100,1)} % ${ab>0?'über':'unter'} dem ${g.ma_langsam}-Tage-Schnitt. ${trend?'Fällt er darunter, wird verkauft.':'Steigt er darüber, wird gekauft.'}</p><dl>${zeilen.map(z=>`<div><dt>${z[0]}</dt><dd>${z[1]}</dd></div>`).join('')}</dl>`}
 
 function mini(v,f){const a=Math.min(...v),b=Math.max(...v),p=v.map((x,i)=>`${(i/(v.length-1)*70+1).toFixed(1)},${(30-(x-a)/(b-a||1)*28).toFixed(1)}`).join(' ');return `<svg viewBox="0 0 72 32" aria-hidden="true"><polyline points="${p}" fill="none" stroke="var(--${f})" stroke-width="1.8" stroke-linejoin="round"/></svg>`}
@@ -294,7 +304,7 @@ function depot(){
  $('pos').innerHTML=oder(Object.entries(k.positionen).map(([c,p])=>{const v=p.menge*p.kurs,r=v/p.kosten-1;return `<li><span><b>${esc(c)}</b><span class="klein leise">seit ${tag(p.datum)}, Stop ${usd(p.stop)}</span></span><span><b>${geld(v)}</b><span class="klein ${art(r)}">${proz(r)}</span></span></li>`}),'Keine Position offen. Der Bot kauft erst, wenn ein Coin im Aufwärtstrend ist.');
  $('auf').innerHTML=oder(Object.entries(k.auftraege).map(([c,a])=>`<li><b>${esc(c)}</b><span>${a.typ==='kauf'?'Kaufen':'Verkaufen'}</span></li>`),'Kein Auftrag geplant.');
  $('trades').innerHTML=oder([...k.trades].reverse().map(tradeZeile),'Noch kein Trade abgeschlossen.');
- $('regeln').innerHTML=[['Risiko pro Trade',zahl(g.risiko_pro_trade*100,0)+' % des Kontos'],['Höchstens je Coin beim Kauf',zahl(g.max_position*100,0)+' %'],['Not-Aus',k.gestoppt?'ausgelöst':'unter '+rund(k.hoch*(1-g.not_aus_drawdown))],['Gebühr und Preisabschlag',zahl((g.gebuehr+g.slippage)*100,1)+' % je Order']].map(z=>`<div><dt>${z[0]}</dt><dd>${z[1]}</dd></div>`).join('')}
+ $('regeln').innerHTML=[['Risiko pro Trade',zahl(g.risiko_pro_trade*100,0)+' % des Kontos'],['Höchstens je Coin beim Kauf',zahl(g.max_position*100,0)+' %'],['Not-Aus',k.gestoppt?(k.pause_bis?'Pause bis '+tag(k.pause_bis):'ausgelöst'):'unter '+rund(k.hoch*(1-g.not_aus_drawdown))],['Pause nach Not-Aus',g.not_aus_pause+' Tage'],['Gebühr und Preisabschlag',zahl((g.gebuehr+g.slippage)*100,1)+' % je Order']].map(z=>`<div><dt>${z[0]}</dt><dd>${z[1]}</dd></div>`).join('')}
 function maleDepotKurve(){
  const v=M.konto.verlauf;if(v.length<2||!LC)return;$('dkurve').hidden=false;
  if(!dch){dch=LC.createChart($('dkurve'),optionen());dS=dch.addAreaSeries({lineWidth:2,priceLineVisible:false});dS.setData(v.map(x=>({time:x[0],value:x[1]})))}
@@ -315,7 +325,7 @@ function test(){
  $('ttitel').textContent=mehr.length?`${mehr.length} von ${n.length} Verfahren verdienten mehr als einfaches Halten`:`Keins von ${n.length} Verfahren verdiente mehr als einfaches Halten`;
  const k=h.kurve;$('tunter').textContent=`Aber ${gut.length} brachten mehr Gewinn pro Risiko: ${gut.map(x=>INFO[x][0]).join(' und ')}. Echte Kurse von ${k[0][0].slice(0,4)} bis ${tag(k[k.length-1][0])}, Gebühren eingerechnet.`;
  $('strat').innerHTML=n.sort((a,b)=>S[b].sharpe-S[a].sharpe).map(x=>{const s=S[x],v=s.kurve.filter((_,i)=>i%6===0).map(y=>Math.log(y[1]));return `<button data-s="${x}"><span><b>${INFO[x][0]}</b><span class="klein leise">Einbruch ${proz(s.drawdown,0)}</span></span>${mini(v,s.ende>=1e4?'auf':'ab')}<span><b>${rund(s.ende)}</b><span class="klein leise">Sharpe ${zahl(s.sharpe,2)}</span></span></button>`}).join('')+`<p class="klein leise" style="padding:12px 8px">Zum Vergleich, Coins halten: ${rund(h.ende)}, Einbruch ${proz(h.drawdown,0)}, Sharpe ${zahl(h.sharpe,2)}. Sharpe misst Gewinn pro Risiko, höher ist besser.</p>`;
- $('twarn').innerHTML=[`Insgesamt ${T.versuche} Varianten wurden getestet. Bei so vielen sieht immer eine zufällig gut aus.`,`Bei der Trendregel brachten nur 5 von ${T.trades.length} Trades ${zahl(T.top5*100,0)} % des Gewinns.`,`Mit Not-Aus wäre sie im Mai 2021 dauerhaft stehen geblieben, bei ${rund(T.mit.ende)}.`,'Die sechs Coins sind aus heutiger Sicht ausgewählt. Dass sie überleben, wusste damals niemand.','Alte Kurse sagen nicht, was als Nächstes passiert. Das ist keine Anlageberatung.'].map(x=>`<li>${x}</li>`).join('');
+ $('twarn').innerHTML=[`Insgesamt ${T.versuche} Varianten wurden hier verglichen, im Labor noch 1.716 Einstellungen dazu. Bei so vielen sieht immer eine zufällig gut aus.`,`Bei der Trendregel brachten nur 5 von ${T.trades.length} Trades ${zahl(T.top5*100,0)} % des Gewinns.`,`Mit Not-Aus und ${M.cfg.not_aus_pause} Tagen Pause wären daraus ${rund(T.mit.ende)} geworden. Der größte Einbruch war dann ${proz(T.mit.drawdown,0)}.`,'Die sechs Coins sind aus heutiger Sicht ausgewählt. Dass sie überleben, wusste damals niemand.','Alte Kurse sagen nicht, was als Nächstes passiert. Das ist keine Anlageberatung.'].map(x=>`<li>${x}</li>`).join('');
  const L=M.live,da=L.trend.rendite!=null;
  $('ltext').textContent=da?`Alle Verfahren mit Spielgeld seit dem ${tag(M.live_start)}, mit Kursen, die beim Festlegen der Regeln noch niemand kannte.`:`Alle Verfahren starten am ${tag(M.live_start)} mit Spielgeld. Die ersten Zahlen kommen mit der nächsten Tageskerze. Hier steht, was sie gerade halten wollen.`;
  $('live').innerHTML=[...n.map(x=>[INFO[x][0],L[x].rendite,L[x].ziel]),['Coins halten',M.live_halten,null]].sort((a,b)=>(b[1]??0)-(a[1]??0)).map(([a,w,z])=>`<li><span><b>${a}</b>${z?`<span class="klein leise">${Object.entries(z).map(([c,x])=>`${esc(c)} ${proz(x,0).replace('+','')}`).join(', ')||'hält nichts'}</span>`:'<span class="klein leise">Vergleich</span>'}</span><b class="${art(w||0)}">${w==null?'':proz(w)}</b></li>`).join('');
@@ -397,6 +407,11 @@ function extra(){
  $('vtitel').textContent=gut.length?`${gut.map(z=>z[0]).join(', ')} schlägt die Münze`:'Kein Lernverfahren schlägt die Münze';
  $('vtext').textContent=`Steht der Kurs in 14 Tagen höher? Jedes Verfahren hat ${V.vorhersagen.toLocaleString('de-DE')}-mal geantwortet.`;
  $('vtab').innerHTML=V.liste.map(z=>`<tr><th>${z[0]}</th><td>${zahl(z[1]*100,0)} %</td><td>${zahl(z[2]*100,0)} %</td></tr>`).join('');
+ const C=X.challenge,fertig=C.starts-C.offen;
+ $('ctitel').textContent=`Trading-Prüfung: ${zahl(C.quote*100,0)} von 100 Versuchen bestanden`;
+ $('ctext').textContent=`Solche Prüfungen verlangen Firmen, die Händlern Geld geben. Ziel ist ${proz(C.regeln[0],0)}. Durchgefallen ist man bei ${zahl(C.regeln[1]*100,0)} % Verlust an einem Tag oder ${zahl(C.regeln[2]*100,0)} % unter dem Höchststand.`;
+ $('cbild').innerHTML=[['Bestanden',C.bestanden,'auf'],['Zu viel Verlust an einem Tag',C.tagesverlust,'ab'],['Zu weit unter dem Höchststand',C.einbruch,'ab']].map(([n,v,f])=>`<div><span>${n}<b>${zahl(v/fertig*100,0)} %</b></span><i style="--f:var(--${f});--w:${v/fertig*100}%"></i></div>`).join('');
+ $('cfuss').textContent=`Dein Bot, ${C.starts.toLocaleString('de-DE')} verschiedene Starttage seit 2018, gerechnet mit Tagesschlusskursen. Im echten Handel fallen eher mehr durch, weil auch Verluste während des Tages zählen.${C.tage?` Bestandene Versuche dauerten meist etwa ${zahl(C.tage,0)} Tage.`:''}`;
  const J=X.jahr;$('jtitel').textContent=`${zahl(J.verlustjahre*100,0)} von 100 Jahren enden für deinen Bot im Minus`;
  $('jtext').textContent=`Aus den alten Tagesergebnissen wurden ${J.anzahl.toLocaleString('de-DE')} neue Jahre gemischt. In der Mitte stehen ${proz(J.mitte,0)}. In den schlechtesten 5 % der Jahre waren es ${proz(J.p5,0)} oder weniger.`;
  $('ufuss').textContent=`Deutsche Zeit, ${u.tage} Tage vom ${tag(u.von)} bis ${tag(u.bis)}. Längere Striche heißen mehr Bewegung, nicht mehr Gewinn.`;maleExtra()}
@@ -425,8 +440,55 @@ function weg(){
 
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.zu==='chart'?'chart-'+coin.toLowerCase():b.dataset.zu});
 $('mehr').onclick=()=>{anzahl+=30;testTrades()};
-$('zeit').innerHTML=[['1M',1],['3M',3],['6M',6],['1J',12],['3J',36],['Alles',0]].map(([n,m])=>`<button data-m="${m}" aria-pressed="${m===monate}">${n}</button>`).join('');
-$('zeit').onclick=e=>{const b=e.target.closest('button');if(!b)return;monate=+b.dataset.m;for(const x of $('zeit').children)x.setAttribute('aria-pressed',x===b);bereich()};
+$('zeit').innerHTML=[['Live',-1],['1M',1],['3M',3],['6M',6],['1J',12],['3J',36],['Alles',0]].map(([n,m])=>`<button data-m="${m}" aria-pressed="${m===monate}">${n}</button>`).join('');
+$('zeit').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=+b.dataset.m;for(const x of $('zeit').children)x.setAttribute('aria-pressed',x===b);if(m<0){liveAn();return}liveAus();monate=m;bereich()};
+// Live-Kurse über den Connector des Nutzers. Fremde Seiten darf die App nicht direkt abfragen.
+const QUELLE='Crypto.com',WERKZEUG='Get_candlestick',TAKTE=[['1 Min','1m',60],['5 Min','5m',300],['1 Std','1h',3600]];
+let live=false,takt='5m',mcp,stopp=null,lch,lK,lV,lW,runde=0,schema,letzteLive=null;
+$('takt').innerHTML=TAKTE.map(([n,k])=>`<button data-t="${k}" aria-pressed="${k===takt}">${n}</button>`).join('');
+$('takt').onclick=e=>{const b=e.target.closest('button');if(!b)return;takt=b.dataset.t;for(const x of $('takt').children)x.setAttribute('aria-pressed',x===b);liveStart()};
+function eingabe(){
+ const q=schema?.properties,paar=coin+'_USDT';if(!q)return{instrument_name:paar,timeframe:takt,count:300};
+ const n=Object.keys(q),f=re=>n.find(x=>re.test(x)),o={},a=f(/instrument|symbol|pair|ticker/i),b=f(/time_?frame|interval|period|resolution/i),c=f(/count|limit|size/i);
+ if(a)o[a]=paar;if(b){const w=q[b].enum,z=takt.slice(0,-1),e=takt.slice(-1);o[b]=w?w.find(x=>[takt,(e+z).toUpperCase(),z+(e==='h'?'h':'min')].map(String).some(y=>y.toLowerCase()===String(x).toLowerCase()))??takt:takt}
+ if(c)o[c]=Math.min(300,q[c].maximum??300);return o}
+function findeKerzen(x,tiefe=0){ // sucht die Kerzenliste in der Antwort
+ if(typeof x==='string'){try{x=JSON.parse(x)}catch(e){return null}}
+ if(!x||typeof x!=='object'||tiefe>6)return null;
+ if(Array.isArray(x)&&x[0]&&typeof x[0]==='object'&&!Array.isArray(x[0])){
+  const g=(k,...n)=>{for(const m of n)if(k[m]!==undefined)return k[m]},off=-new Date().getTimezoneOffset()*60;
+  const l=x.map(k=>{let t=g(k,'t','time','timestamp','start_time','open_time');t=typeof t==='string'&&!/^\d+$/.test(t)?Date.parse(t)/1000:+t;if(t>1e11)t/=1000;
+   return{time:Math.floor(t)+off,open:+g(k,'o','open'),high:+g(k,'h','high'),low:+g(k,'l','low'),close:+g(k,'c','close'),v:+(g(k,'v','volume')??0)}}).filter(k=>[k.time,k.open,k.high,k.low,k.close].every(z=>Number.isFinite(z)&&z>0));
+  if(l.length)return[...new Map(l.map(k=>[k.time,k])).values()].sort((a,b)=>a.time-b.time)}
+ for(const y of Object.values(x)){const l=findeKerzen(y,tiefe+1);if(l)return l}return null}
+function lies(e){return findeKerzen(e.structuredContent)||findeKerzen(e.payload)||(e.content||[]).map(c=>findeKerzen(c.text)).find(Boolean)||null}
+function zeichneLive(l,stand,neu){
+ if(!lch){lch=LC.createChart($('livebild'),optionen());lV=lch.addHistogramSeries({priceScaleId:'v',priceLineVisible:false,lastValueVisible:false});lch.priceScale('v').applyOptions({scaleMargins:{top:.85,bottom:0}});lK=lch.addCandlestickSeries();lW=lch.addLineSeries({lineWidth:2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false})}
+ liveFarben();const k=l[l.length-1],n=stellen(k.close);lK.applyOptions({priceFormat:{type:'custom',formatter:x=>zahl(x,n),minMove:1/10**n}});
+ lK.setData(l);const mitte=median(l.map(k=>k.v));lV.setData(l.map(k=>({time:k.time,value:k.v,color:k.v>4*mitte?farbe('orange'):farbe('leise',k.close>=k.open?.45:.25)})));
+ let heute=-1,pv=0,vv=0;lW.setData(l.map(k=>{const d=Math.floor(k.time/86400);if(d!==heute){heute=d;pv=vv=0}pv+=(k.high+k.low+k.close)/3*k.v;vv+=k.v;return vv?{time:k.time,value:pv/vv}:{time:k.time}}));if(neu)lch.timeScale().setVisibleLogicalRange({from:l.length-90,to:l.length+3});
+ const c=M.coins.find(x=>x.coin===coin),w=k.close/c.kurs-1;$('preis').textContent=usd(k.close);$('wandel').textContent=proz(w);$('wandel').className=art(w);
+ $('paar').textContent=`${NAME[coin]||coin}, seit dem letzten Tagesschluss`;$('punkt').className='an';$('lhilfe').hidden=true;
+ $('lstatus').textContent=`Live, Stand ${new Date(stand).toLocaleTimeString('de-DE')}, alle 30 s neu`}
+function liveFarben(){if(!lch)return;lch.applyOptions(optionen());lch.timeScale().applyOptions({timeVisible:true,secondsVisible:false});const u=farbe('auf'),d=farbe('ab');lW.applyOptions({color:farbe('blau')});lK.applyOptions({upColor:u,wickUpColor:u,borderUpColor:u,downColor:d,wickDownColor:d,borderDownColor:d})}
+function liveFehler(code){
+ $('punkt').className='';const fehlt=['server_not_connected','selection_required','server_not_found','keine'].includes(code),h=$('lhilfe');
+ $('lstatus').textContent=code==='server_unavailable'?'Gerade keine Verbindung, neuer Versuch folgt':'Noch nicht live';if(code==='server_unavailable'&&letzteLive)return;
+ h.hidden=false;h.innerHTML=fehlt?`<strong>Einmal verbinden, dann läuft es live</strong><ol><li>In Claude die Einstellungen öffnen und auf „Connectors“ gehen</li><li>„${QUELLE}“ suchen und hinzufügen (ein Konto brauchst du dafür nicht)</li><li>Hierher zurückkommen und auf „Live starten“ tippen</li></ol><button>Live starten</button>`
+  :`<strong>${code==='needs_reauth'?`Bitte ${QUELLE} in den Claude-Einstellungen neu verbinden`:code==='not_in_manifest'||code==='approval_required'||code==='blocked_by_policy'?'Die App darf die Kurse noch nicht lesen':'Die Live-Kurse kamen nicht an'}</strong><p class="leise">Die Tageskurse funktionieren weiter.</p><button>Noch einmal versuchen</button>`;
+ h.querySelector('button').onclick=()=>liveStart()}
+async function liveStart(){
+ stopp?.();stopp=null;const nr=++runde;letzteLive=null;$('punkt').className='';$('lstatus').textContent='Verbinde mit '+QUELLE;$('lhilfe').hidden=true;
+ try{
+  mcp??=await window.claude?.use?.('mcp');if(nr!==runde)return;if(!mcp||!LC){liveFehler('keine');return}
+  let e;try{e=await mcp.callTool(QUELLE,WERKZEUG,eingabe(),{cache:{staleTime:0}})}
+  catch(f){if(!['tool_error','bad_request','upstream_error'].includes(f?.code)||schema)throw f;schema=(await mcp.describeTool(QUELLE,WERKZEUG)).inputSchema;e=await mcp.callTool(QUELLE,WERKZEUG,eingabe(),{cache:{staleTime:0}})}
+  if(nr!==runde)return;const l=lies(e);if(!l){liveFehler('leer');return}
+  letzteLive=l;zeichneLive(l,Date.now(),true);try{localStorage.setItem('live','1')}catch(e){}
+  stopp=mcp.watchTool(QUELLE,WERKZEUG,eingabe(),v=>{if(nr!==runde)return;if(v.type==='error'){liveFehler(v.error?.code);return}const l=lies(v.result);if(l){letzteLive=l;zeichneLive(l,v.result.cache?.storedAt??Date.now(),false)}},{cache:{staleTime:20000},refetchInterval:30000});
+ }catch(f){if(nr===runde)liveFehler(f?.code)}}
+function liveAn(){live=true;document.body.classList.add('live');$('livebox').hidden=false;liveStart()}
+function liveAus(){if(!live)return;live=false;runde++;stopp?.();stopp=null;document.body.classList.remove('live');$('livebox').hidden=true;try{localStorage.removeItem('live')}catch(e){}kopf()}
 function schalter(){
  const g=M.cfg;$('schalter').innerHTML=[['kerzen','Kerzen',null],['schnell',`Schnitt ${g.ma_schnell} Tage`,'blau'],['langsam',`Schnitt ${g.ma_langsam} Tage`,'orange'],['wolke','Wolke','wolke'],['vol','Volumen',null],['test','Trades aus dem Backtest',null]].map(([k,n,f])=>`<button data-k="${k}" aria-pressed="${an[k]}">${f?`<i style="--f:var(--${f})"></i>`:''}${n}</button>`).join('')}
 $('schalter').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;an[k]=!an[k];b.setAttribute('aria-pressed',an[k]);faerbe();if(k==='wolke'){zielText();bereich()}if(k==='kerzen'){(an.kerzen?sLinie:sKerze).detachPrimitive(wolke);(an.kerzen?sKerze:sLinie).attachPrimitive(wolke)}};
@@ -441,6 +503,7 @@ matchMedia('(prefers-color-scheme:dark)').addEventListener('change',faerbe);
  markt();depot();schalter();if(LC)baueChart();weg();
  try{W=await hole('wolke.json',1)}catch(e){W=null}
  zeigeCoin();
+ try{if(localStorage.getItem('live')){$('zeit').children[0].click()}}catch(e){}
  try{T=await hole('test.json',1);test();faerbe()}catch(e){$('ttitel').textContent='Strategien konnten nicht geladen werden'}
  try{L2=await hole('labor.json',1);labor()}catch(e){$('ltitel').textContent='Zufallstest konnte nicht geladen werden'}
  try{X=await hole('extra.json',1);extra()}catch(e){}

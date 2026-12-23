@@ -1,4 +1,4 @@
-"""Drei Ideen aus Videos, mit echten Bitcoin-Kursen nachgerechnet."""
+"""Ideen aus Videos, mit echten Bitcoin-Kursen nachgerechnet."""
 import numpy as np
 import pandas as pd
 
@@ -64,3 +64,29 @@ def jahre(r, n=10000, tage=365, block=20, seed=0):
     return {"anzahl": n, "verlustjahre": float((ende < 0).mean()), "mitte": float(np.median(ende)),
             "p5": float(np.quantile(ende, 0.05)), "p95": float(np.quantile(ende, 0.95)),
             "pfade": np.column_stack([np.ones(150), w[:150, 6::7]]).round(3).tolist()}
+
+
+def challenge(r, ziel=0.08, tagesverlust=0.03, einbruch=0.06):
+    """Trading-Prüfung wie bei Prop-Firmen, an jedem Tag neu begonnen, gerechnet mit Tagesschlusskursen."""
+    r = np.asarray(r)
+    ergebnis, dauer = {"bestanden": 0, "tagesverlust": 0, "einbruch": 0, "offen": 0}, []
+    for start in range(len(r)):
+        wert = hoch = 1.0
+        ende = "offen"
+        for n, x in enumerate(r[start:], 1):
+            vor, wert = wert, wert * (1 + x)
+            hoch = max(hoch, wert)
+            if wert - vor <= -tagesverlust:
+                ende = "tagesverlust"
+            elif wert <= hoch - einbruch:
+                ende = "einbruch"
+            elif wert >= 1 + ziel:
+                ende = "bestanden"
+                dauer.append(n)
+            if ende != "offen":
+                break
+        ergebnis[ende] += 1
+    fertig = len(r) - ergebnis["offen"]
+    return {**ergebnis, "starts": len(r), "quote": ergebnis["bestanden"] / max(fertig, 1),
+            "tage": float(np.median(dauer)) if dauer else None,
+            "regeln": [ziel, tagesverlust, einbruch]}

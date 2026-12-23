@@ -48,7 +48,7 @@ def status(konto, cfg):
     if not konto["positionen"] and not konto["auftraege"]:
         print("  keine Position, kein Auftrag (kein Aufwärtstrend)")
     if konto["gestoppt"]:
-        print("  NOT-AUS aktiv: Verlustgrenze erreicht, es wird nichts mehr gekauft.")
+        print("  NOT-AUS aktiv: Verlustgrenze erreicht, keine Käufe" + (f" bis {konto['pause_bis']}." if konto.get("pause_bis") else "."))
 
 
 def main():

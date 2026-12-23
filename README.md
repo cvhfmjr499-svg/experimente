@@ -12,7 +12,8 @@ Es gibt keine Verbindung zu einer Börse und keinen API-Schlüssel.
 | Risiko-Check | Stop-Loss 3 ATR unter dem Kauf (ATR = übliche Tagesschwankung). Verlust am Stop: rund 1 % des Kontos. Beim Kauf höchstens 25 % je Coin, kein Kredit |
 | Order | Wird zur nächsten Tageseröffnung simuliert, mit Gebühr und schlechterem Preis (Slippage) |
 
-Der Not-Aus verkauft alles und kauft nichts mehr, wenn das Konto 25 % unter seinem Höchststand liegt.
+Der Not-Aus verkauft alles, wenn das Konto 25 % unter seinem Höchststand liegt. Danach macht der Bot
+30 Tage Pause (`not_aus_pause`). Der Höchststand zählt dann neu, es kann also mehrmals 25 % nach unten gehen.
 
 ## Benutzen
 
@@ -35,6 +36,8 @@ dreifachem Risiko Gewinn mitgenommen.
 ## App
 
 `app/` ist die Trading-App (Charts, Märkte, Depot, Strategien). `paper` erneuert die Daten darin täglich.
+Der Live-Modus im Chart holt Kurse über den Claude-Connector „Crypto.com“, etwa alle 30 Sekunden. Der Bot selbst
+handelt weiter nur nach Tageskursen.
 
 ## Weitere Verfahren
 
@@ -58,9 +61,20 @@ Seit dem 23.12.2026 laufen alle zum Vergleich mit Spielgeld. Das Depot folgt wei
 - `quantbot/gebirge.py`: 1.716 Einstellungen der Trendregel. Der Sieger bis 2022 war danach Platz 18,
   die Wahrscheinlichkeit für Überanpassung (PBO) liegt bei 35 %. Der Bot übernimmt nichts daraus.
 - `quantbot/falle.py`: ein Verdopplungs-Bot mit 98 % Trefferquote, der das Konto trotzdem verliert,
-  die Uhrzeiten, zu denen Bitcoin am stärksten schwankt, und 10.000 gemischte Jahre (17 % mit Verlust).
+  die Uhrzeiten, zu denen Bitcoin am stärksten schwankt, 10.000 gemischte Jahre (17 % mit Verlust) und eine Trading-Prüfung wie bei Prop-Firmen.
 - `quantbot/lernen.py`: Lasso, Random Forest, Gradient Boosting, K-Means und Kalman-Filter sagen die Richtung
   für 14 Tage voraus. 46 bis 51 % richtig, keines schlägt die Münze.
+
+## Was der Bot übernommen hat (23.12.2026)
+
+Kandidaten und Bedingungen standen vor dem Test fest. Die alten Kurse waren aber schon bekannt.
+
+| Idee | Ergebnis | Entscheidung |
+|---|---|---|
+| Not-Aus: 30 Tage Pause statt für immer Schluss | Sharpe 1,14 statt 1,05, größter Einbruch 37 % statt 29 % | übernommen |
+| Neun Einstellungen stimmen ab | Sharpe seit 2023 0,40 statt 0,78, größter Einbruch 51 % statt 37 % | abgelehnt |
+| Lernverfahren für die Richtung | nicht besser als eine Münze | abgelehnt |
+| Einsatz nach Verlust verdoppeln | Konto leer | abgelehnt |
 
 ## Ergebnis und Grenzen
 
@@ -71,7 +85,7 @@ Alle Zahlen: [ergebnisse/backtest.md](ergebnisse/backtest.md)
 - Der Bot hat etwas **weniger** verdient als einfaches Halten, aber mit etwa halb so großem Einbruch.
 - Über die Hälfte des Gewinns stammt aus 5 von 185 Trades, vier davon aus dem Boom 2020/21.
 - Die Coins sind aus heutiger Sicht gewählt, also bekannte Überlebende. Mit NEO und EOS blieb praktisch kein Gewinn.
-- Der Not-Aus hätte im Mai 2021 ausgelöst und den Bot dauerhaft beendet. Die Hauptzahlen gelten ohne ihn.
+- Der Not-Aus löste im Backtest im Mai 2021 und im Juli 2023 aus. Die Hauptzahlen gelten ohne ihn.
 - Die 25 % gelten nur beim Kauf. Steigt ein Coin stark, wird sein Anteil größer.
 - Kurslücken können mehr als 1 % kosten.
 

@@ -5,13 +5,13 @@ Coins: BTC, ETH, BNB, XRP, ADA, LTC. Gebühr 0.10% und Slippage 0.10% je Order. 
 | | Gesamt | Pro Jahr | Größter Einbruch | Sharpe |
 |---|---|---|---|---|
 | **Bot (Regel ohne Not-Aus)** | +876% | +31.9% | -37% | 1.10 |
-| Bot mit Not-Aus | +478% | +23.8% | -28% | 1.05 |
+| Bot mit Not-Aus | +873% | +31.9% | -37% | 1.14 |
 | Alle Coins halten | +962% | +33.3% | -74% | 0.77 |
 | Nur BTC halten | +627% | +27.3% | -77% | 0.70 |
 | Halten, aber nur 27% investiert (wie Bot) | +189% | +13.8% | -28% | 0.77 |
 
 Trades: 185, Trefferquote 38%, Ø Gewinn +88.3%, Ø Verlust -9.6%, Gewinn/Verlust-Verhältnis (Profit-Faktor) 3.01.
-Not-Aus bei 25% Einbruch: ausgelöst am 19.05.2021. Die 5 besten Trades machen 55% des Gesamtgewinns aus.
+Not-Aus bei 25% Einbruch: verkauft am 2021-05-20, 2023-07-25. Danach 30 Tage Pause. Die 5 besten Trades machen 55% des Gesamtgewinns aus.
 
 ## Jahr für Jahr
 
