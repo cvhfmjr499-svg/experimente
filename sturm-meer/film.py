@@ -5,7 +5,7 @@ import sys, os
 import numpy as np, cv2
 from numba import njit
 from scipy.ndimage import gaussian_filter, gaussian_filter1d
-from scipy.interpolate import splprep, splev, PchipInterpolator
+from scipy.interpolate import splprep, splev
 cv2.setNumThreads(1)
 
 W, H, HOR = 1867, 1050, 432
@@ -92,7 +92,7 @@ def finish(cv, h, weave):
 class Bild:
     def __init__(s, t):
         s.cv = np.empty((PH, PW, 3), np.float32); s.cv[:] = hexc("#24407a")[0]; s.h = np.full((PH, PW), .3, np.float32)
-        z = 1.035+.075*smooth(0, DUR*1.05, t); cx, cy = 860-25*t/DUR, 520
+        z = 1.035+.075*smooth(0, DUR*1.05, t); cx, cy = 1040, 520
         s.S = PW/W*z; s.ox = W/2/z-cx-(W/2-cx)*(1/z-0)*0; s.oy = PH/s.S/2-cy
         s.ox = -cx+cx/z*1.0; s.oy = -cy+cy/z                       # Fixpunkt (cx,cy)
     def fill(s, pts, col):
@@ -280,84 +280,11 @@ def boot(B, t):
     P = path(bug[0]+(v*np.cos(a))[:, None]*s_, bug[1]+(v*np.sin(a))[:, None]*s_+150*s_**2)
     B.put(P, 3.6*D["w"]*smooth(1, .55, q), D, FOAM[(r[3]*5).astype(int)], 1.4)
 
-# ---------------------------------------------------------------- Große Welle: richtet sich auf, kippt, bricht
-I0 = [(430, 372), (402, 340), (362, 336), (318, 372), (292, 455), (312, 575), (402, 702), (610, 805), (900, 875), (1960, 915)]
-O0 = [(430, 372), (415, 312), (352, 268), (250, 262), (135, 322), (62, 460), (62, 700), (240, 930), (640, 1110), (1960, 1230)]
-I1 = [(566, 392), (520, 338), (445, 318), (372, 352), (326, 440), (334, 560), (420, 690), (610, 800), (900, 872), (1960, 912)]
-O1 = [(566, 392), (548, 285), (450, 192), (300, 160), (160, 235), (70, 420), (70, 690), (240, 930), (640, 1110), (1960, 1230)]
-I2 = [(655, 520), (606, 405), (505, 335), (400, 342), (334, 436), (336, 560), (420, 690), (610, 800), (900, 872), (1960, 912)]
-O2 = [(655, 520), (650, 362), (540, 212), (355, 142), (178, 208), (72, 410), (70, 690), (240, 930), (640, 1110), (1960, 1230)]
-_key = PchipInterpolator([0, 5.2, 10], np.array([[I0, O0], [I1, O1], [I2, O2]], float))
-def kante(t):
-    k = _key(np.clip(t, 0, 10)); w = np.exp(-np.arange(10)/3.5)[None, :, None]
-    k = k+w*np.array([5*np.sin(t*1.3), 6*np.sin(t*1.7+1)]); k[:, :, 1] += 3*np.sin(t*1.1+np.arange(10))[None]
-    out = []
-    for e in k:
-        p = spl(e, 700); s = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; q = np.linspace(0, s[-1], 700)
-        out.append(np.stack([np.interp(q, s, p[:, 0]), np.interp(q, s, p[:, 1])], 1))
-    return out[0], out[1]
-def holen(c, u):
-    f = np.clip(u, 0, 1)*699; i = np.minimum(f.astype(int), 698); g = (f-i)[..., None]; return c[i]*(1-g)+c[i+1]*g
-def brecher(B, t):
-    inn, out = kante(t); LG = 2500.
-    ap = int(np.argmin(out[:350, 1])); uk = ap/699
-    ort = lambda u, T_: holen(inn, u)*(1-np.minimum(T_, 1))[..., None]+holen(out, u)*np.minimum(T_, 1)[..., None]+np.stack([-1+0*T_, .30+0*T_], -1)*(np.maximum(T_-1, 0)*230)[..., None]
-    rue = out[ap:330]; B.fill(np.concatenate([[out[ap]], [out[ap]+[-420, 126]], [[-420, 1200], [240, 1200]], rue[::-1]]), SEA[1]); B.fill(np.concatenate([inn, out[::-1]]), SEA[1])
-    def ton(u, T_, um, xy):
-        nB = noi(um*LG, T_*260, 60, 26, 40); U = u*1.22; bd = .5+.5*np.sin(T_*46+nB*.8)
-        v = .05+.38*bd+.50*np.exp(-T_/.24)*smooth(.75, .25, U)+.12*np.exp(-((T_-.55)/.2)**2)-.12*smooth(.8, 1.3, T_)+.04*nB
-        c = mix(ramp(v, SEA), hexc("#7fc79a")[0], .55*np.exp(-((T_-.20)/.13)**2)*smooth(.62, .3, U)*smooth(.02, .14, U)*bd)
-        c = mix(c, hexc("#0e2a55")[0], .55*np.exp(-T_/.07)*smooth(.10, .2, U)*smooth(.5, .36, U))
-        return mix(c, hexc("#e9cc66")[0], .5*np.exp(-((xy[:, 0]-MX)/170)**2)*smooth(.3, .9, np.sin(T_*60+nB+t*2))*smooth(.55, .68, U)), nB, U
-    v = 95/LG
-    def saat(key, n, jit, alt, Tm, hinten=False):
-        D = dice(key, n, jit, alt); um = D["r"][0]; u = (um*1.1-v*t*(1+.25*D["r"][3])) % 1.1-.04
-        T_ = D["r"][1]*Tm; return D, um, u, T_
-    # Rücken zuerst, dann die Wand
-    for hint, key, n, LL, wid, jit, load in ((1, "ra", 1500, 90, 14, .03, 1.), (1, "rb", 2200, 66, 8, .05, 1.1), (0, "ha", 2300, 95, 14, .03, 1.), (0, "hb", 5600, 70, 8, .05, 1.15)):
-        D, um, u, T_ = saat(key, n, jit, ALTW, 1.)
-        if hint: T_ = 1+T_*1.9; u = uk+(u+.04)/1.1*(.62-uk)
-        us = u[:, None]+LIN*(LL*D["l"]/LG)[:, None]; gut = (us[:, 0] > uk-.004) if hint else (us[:, -1] > .012)
-        P = ort(np.maximum(us, .0), np.repeat(T_[:, None], K, 1)); c, *_ = ton(u, T_, um, P[:, K//2])
-        eng = 1. if hint else smooth(0, .05, u)*.75+.25
-        B.put(P, wid*D["w"]*gut*eng, D, c, load)
-    weiss = lambda D: mix(np.broadcast_to(FOAM[0], (D["n"], 3)), hexc("#93cdd0")[0], np.clip(D["r"][5]*1.1-.2, 0, 1))
-    D, um, u, T_ = saat("hv", 7500, .04, FOAM, 1.); us = u[:, None]+LIN*(62*D["l"]/LG)[:, None]; P = ort(np.maximum(us, 0), np.repeat(T_[:, None], K, 1))
-    U = u*1.22; um2 = um*LG
-    pr = smooth(.35, .98, np.sin(T_*50+noi(um2, T_*260, 44, 20, 43)*1.5+um*9))*(.3+.7*smooth(.7, .1, U))*(1-.5*smooth(.75, 1.2, T_))*smooth(-.3, 1., noi(um2, T_*260, 90, 40, 44))
-    B.put(P, 3.5*D["w"]*smooth(0, .15, pr-D["r"][2])*(us[:, 0] > .004), D, weiss(D), 1.4)
-    D = dice("hk", 16, .02); u = .045+np.arange(16)/16*.5; us = u[:, None]+LIN*.034
-    B.put(holen(inn, us), 3.2*D["w"], D, np.broadcast_to(NAVY, (16, 3)), .8)
-    # Schaumfuß am Übergang zur See
-    D, um, u, _ = saat("hf", 1500, .04, FOAM, 1.); T_ = .001+D["r"][1]*(.045+.04*noi(um*LG, 0*um, 60, 9, 47)); us = u[:, None]+LIN*(28*D["l"]/LG)[:, None]
-    P = ort(us, np.maximum(np.repeat(T_[:, None], K, 1), 0)); P[..., 1] += 3*np.sin(P[..., 0]/17)
-    B.put(P, 6*D["w"]*smooth(.36, .45, u)*smooth(-.9, .1, noi(um*LG, 0*um, 60, 9, 47)), D, weiss(D), 1.5)
-    # Schaumkrone: rollt über die Lippe
-    reif = .6+.4*smooth(0, 4.5, t); vc = 150/LG; uE = uk+.17
-    D = dice("kr", 1500, .04, FOAM); r = D["r"]; um = r[0]*.36; u = (um-vc*t) % .36; ic = u/uE
-    br = reif*(50*np.clip(1-ic, 0, 1)**.7*(1+.4*np.sin(um*180)+.3*noi(um*LG, 0*um, 22, 9, 46)))
-    p = holen(out, u); q = holen(out, np.minimum(u+.004, 1))-holen(out, np.maximum(u-.004, 0)); ta = np.arctan2(q[:, 1], q[:, 0]); nn = np.stack([-np.sin(ta), np.cos(ta)], 1)
-    inw = np.sign(((holen(inn, u)-p)*nn).sum(1)+1e-6)[:, None]*nn
-    p = p+inw*(r[1]*br-5)[:, None]; a = ta+.9*np.sin(r[2]*6.28+t*2.6)+np.pi; bog = (r[3]-.5)*2.4
-    s = LIN*(24*D["l"])[:, None]; aa = a[:, None]+bog[:, None]*LIN; P = p[:, None]+np.stack([s*np.cos(aa), s*np.sin(aa)], -1)
-    B.put(P, 7.5*D["w"]*smooth(1., .8, ic)*smooth(-.0, .012, u)*reif, D, np.where((r[1] > .72)[:, None], hexc("#86bfcf"), weiss(D)), 1.6)
-    # Schaumfinger
-    D = dice("fi", 46, .03, FOAM); r = D["r"]; u = (np.arange(46)/46*.26-vc*t) % .26; e = smooth(0, .02, u)*smooth(.26, .2, u); p = holen(out, u)
-    q = holen(out, np.maximum(u-.004, 0))-holen(out, u+.004); a0 = np.arctan2(q[:, 1], q[:, 0])-.5+.35*np.sin(t*2+r[0]*6.28); L_ = (18+30*r[1])*reif
-    th = a0[:, None]+np.linspace(0, 1.9, K)[None]; P = p[:, None]+np.cumsum(np.stack([np.cos(th), np.sin(th)], -1), 1)*(L_/K)[:, None, None]
-    B.put(P, (4+3.5*r[2])*e, D, FOAM[(r[3]*4).astype(int)], 1.7); B.put(P+[2, 4], 2.*e, D, np.broadcast_to(hexc("#5fa9bd")[0], (46, 3)), 1.)
-    # Gischt vom Kamm: kennt die Form zum Zeitpunkt ihrer Geburt
-    if "tab" not in _c: _c["tab"] = np.stack([kante(q/10.-2)[1][:260] for q in range(0, 131)])
-    D, r, age, tb = parts("hg", 1500, 1.25, t); i = (r[1]**1.4*140).astype(int); p = _c["tab"][np.clip((tb+2)*10, 0, 130).astype(int), i]
-    lippe = smooth(60, 0, i); a = -.75+.9*lippe+(r[2]-.5)*1.3; v_ = (45+165*r[3]**1.4); s = np.linspace(0, .045, 4)[None]+age[:, None]; q = age/1.25
-    P = p[:, None]+np.stack([(v_*np.cos(a)+45)[:, None]*s, (v_*np.sin(a))[:, None]*s+(110+80*lippe)[:, None]*s**2], -1)
-    st = .5+.5*smooth(.5, 5, tb); B.put(P, 4.4*D["w"]*smooth(1, .5, q)*smooth(0, .05, q)*(r[4] < st), D, FOAM[(r[5]*5).astype(int)], 1.6, 1.7)
-
 yy, xx = np.mgrid[0:PH, 0:PW]; WEAVE = (np.sin(2*np.pi*xx/4.8)*np.sin(2*np.pi*yy/4.8)).astype(np.float32); del yy, xx
 def male(t):
     B = Bild(t); himmel(B, t)
     for i in range(4): welle(B, i, t)
-    boot(B, t); welle(B, 4, t); welle(B, 5, t); brecher(B, t); welle(B, 6, t)
+    boot(B, t); welle(B, 4, t); welle(B, 5, t); welle(B, 6, t)
     return cv2.resize(finish(B.cv, cv2.GaussianBlur(B.h, (0, 0), .55), WEAVE), (OW, OH), interpolation=cv2.INTER_AREA)
 def job(a): cv2.imwrite(f"{a[1]}/{a[0]:04d}.jpg", male(a[0]/FPS), [cv2.IMWRITE_JPEG_QUALITY, 97])
 

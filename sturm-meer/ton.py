@@ -10,8 +10,7 @@ def ch(k):
     grollen = cut(bp(n(), 28, 130))*(.8+.2*np.sin(t*1.1))*2.2
     wind = sum(cut(bp(n(), f, f*1.22))*np.clip(.45+.55*np.sin(t*w+p+k*.5), 0, 1)**1.6*v for f, w, p, v in ((320, 1.05, 0, 1.3), (520, .83, 2, 1.), (810, 1.37, 4, .55)))
     wasser = cut(bp(n(), 300, 3200))*(.12+.10*np.sin(t*1.7+k)**2+.16*np.sin(t*.95+1)**4)
-    bruch = cut(bp(n(), 180, 6000))*np.clip((t-3)/6, 0, 1)**1.8*.55
-    return grollen+wind+wasser+bruch
+    return grollen+wind+wasser
 L, Q = ch(0), ch(1); x = np.stack([.8*L+.2*Q, .8*Q+.2*L], 1)
 x *= (np.clip(t/.25, 0, 1)*np.clip((10-t)/.5, 0, 1))[:, None]
 x = np.tanh(x/np.sqrt((x**2).mean())*.17)*.9
