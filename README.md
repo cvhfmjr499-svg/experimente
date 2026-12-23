@@ -38,6 +38,8 @@ dreifachem Risiko Gewinn mitgenommen.
 `app/` ist die Trading-App (Charts, Märkte, Depot, Strategien). `paper` erneuert die Daten darin täglich.
 Der Live-Modus im Chart holt Kurse direkt von Binance. Das geht auf GitHub Pages
 (Settings, Pages, Branch `claude/zen-gates-nidui3`, Ordner `/ (root)`): https://cvhfmjr499-svg.github.io/experimente/app/
+Die Wolke im Live-Chart rechnet der Browser. `python -m quantbot.prognose_live` prüft dieselbe Regel mit alten Kursen
+(sechs Coins, 3.000 Fälle je Takt): In das 80-%-Band fielen 82 bis 84 %, die Chancen lagen meist 0 bis 7 Punkte daneben, eher zu hoch.
 Der Bot selbst handelt weiter nur nach Tageskursen.
 
 ## Weitere Verfahren

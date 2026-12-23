@@ -76,12 +76,12 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 0 10px 8px;text-ali
 .formel{font-size:18px;font-weight:500;background:var(--flaeche);border-radius:10px;padding:12px 14px;margin:12px 0;overflow-x:auto;white-space:nowrap}
 #sinfo p{max-width:65ch}a{color:var(--blau)}
 .punkte{width:100%;height:300px;display:block;margin-top:10px}#labor p{max-width:68ch}
-.ziel{display:grid;gap:4px;margin-top:20px}.ziel strong{font-size:20px;font-weight:600}.ziel .anteil{font-size:34px;font-weight:700;line-height:1.1;color:var(--tuerkis)}
+.ziel[hidden]{display:none}.ziel:not([hidden]){display:grid;gap:4px;margin-top:20px}.ziel strong{font-size:20px;font-weight:600}.ziel .anteil{font-size:34px;font-weight:700;line-height:1.1;color:var(--tuerkis)}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--tuerkis);touch-action:pan-y}
 .berg{width:100%;height:clamp(320px,46vw,520px);display:block;touch-action:pan-y;cursor:grab}.punkte.uhr{height:340px}
 .wahl2{display:flex;gap:8px;margin-top:16px}.wahl2 button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--linie)}.wahl2 [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .livekopf{display:flex;align-items:center;gap:8px;min-height:32px;font-size:15px}#punkt{width:10px;height:10px;border-radius:50%;background:var(--leise);flex:none}#punkt.an{background:var(--auf)}
-#livebild{height:clamp(320px,48vh,520px)}body.live #livebox{display:block}#lhilfe:not([hidden])~:is(#livebild,#takt,#lfuss){display:none}body.live :is(#bild,#lese,#ziel,#schalter){display:none}
+#livebild{height:clamp(320px,48vh,520px)}body.live #livebox{display:block}#lhilfe:not([hidden])~:is(#livebild,#takt,#lfuss){display:none}body.live :is(#bild,#lese,#schalter button:not([data-k=wolke])){display:none}
 #lhilfe ol{margin:10px 0 0;padding-left:22px}#lhilfe li{margin:4px 0}#lhilfe .knopf{display:inline-flex;align-items:center;text-decoration:none}#lhilfe :is(button,.knopf){min-height:44px;padding:0 18px;margin-top:14px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600}
 .teile{display:grid;gap:12px;margin:14px 0}.teile div>span{display:flex;justify-content:space-between;font-size:15px}.teile i{display:block;height:14px;border-radius:4px;margin-top:4px;background:var(--f);width:var(--w)}
 .mehr{width:100%;margin-top:12px;border-radius:10px;background:var(--flaeche);font-weight:600}
@@ -116,7 +116,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--tuerkis);to
  <p id="lese"></p>
  <div id="bild"><div id="laden" class="leise">Chart wird geladen</div></div>
  <div id="livebox" hidden><div class="livekopf"><span id="punkt"></span><span id="lstatus" role="status">Verbinde</span></div>
-  <div id="lhilfe" class="signal" hidden></div><div id="livebild"></div><p class="klein leise" id="lfuss">Kurse direkt von Binance. Blaue Linie: Durchschnittspreis des Tages nach Volumen (VWAP). Orange Balken: auffällig viel gehandelt. Der Bot handelt nur nach Tageskursen.</p><div class="reihe" id="takt"></div></div>
+  <div id="lhilfe" class="signal" hidden></div><div id="livebild"></div><p class="klein leise" id="lfuss">Kurse direkt von Binance. Blaue Linie: Durchschnittspreis des Tages nach Volumen (VWAP). Orange Balken: auffällig viel gehandelt. Die Wolke zeigt 1.024 mögliche Verläufe. Der Bot handelt nur nach Tageskursen.</p><div class="reihe" id="takt"></div></div>
  <div class="reihe" id="zeit"></div>
  <div class="ziel" id="ziel" hidden><strong id="frage"></strong><span class="anteil" id="anteil"></span>
   <label class="klein leise" for="regler">Ziel verschieben</label><input type="range" id="regler" min="-30" max="30" step="1" value="10">
@@ -230,12 +230,13 @@ const wolke={neu:null,attached(p){this.neu=p.requestUpdate},detached(){this.neu=
   const z=y(Z.k*(1+ziel/100));c.setLineDash([5,4]);c.strokeStyle=farbe('tuerkis');c.lineWidth=1.5;c.beginPath();c.moveTo(x[0],z);c.lineTo(x[x.length-1],z);c.stroke();c.setLineDash([]);
  })}})}]}};
 function zielText(){
+ if(live){liveZiel();return}
  $('ziel').hidden=!Z||!an.wolke;if(!Z)return;
  const n=trifft().filter(Boolean).length,e=Z.band[Z.band.length-1];
  $('frage').textContent=`${ziel>=0?'Steigt':'Fällt'} ${NAME[coin]||coin} in ${W.tage} Tagen auf ${usd(Z.k*(1+ziel/100))} (${proz(ziel/100,0)})?`;
  $('anteil').textContent=`${n.toLocaleString('de-DE')} von ${W.pfade.toLocaleString('de-DE')}, also ${zahl(n/W.pfade*100,0)} %`;
  $('spanne').textContent=`In 8 von 10 Verläufen liegt der Kurs am ${tag(plus(D[D.length-1].time,W.tage))} zwischen ${usd(e.a)} und ${usd(e.b)}. Gezählt werden Tagesschlusskurse. Ob es hoch oder runter geht, sagt die Wolke nicht.`}
-$('regler').oninput=e=>{ziel=+e.target.value;zielText();wolke.neu?.()};
+$('regler').oninput=e=>{if(live){lziel=letzteLive[letzteLive.length-1].close*(1+e.target.value/100);lrichtung=+e.target.value>=0?1:-1;liveZiel();liveWolke.neu?.();return}ziel=+e.target.value;zielText();wolke.neu?.()};
 window.claude?.hot?.snapshot?.(()=>({ziel}));if(Number.isFinite(window.claude?.hot?.data?.ziel)){ziel=window.claude.hot.data.ziel;$('regler').value=ziel}
 function lese(k){$('lese').innerHTML=`${tag(k.time)} &nbsp;Eröffnung <b>${usd(k.open)}</b> Hoch <b>${usd(k.high)}</b> Tief <b>${usd(k.low)}</b> Schluss <b class="${art(k.close-k.open)}">${usd(k.close)}</b>`}
 
@@ -443,8 +444,8 @@ $('mehr').onclick=()=>{anzahl+=30;testTrades()};
 $('zeit').innerHTML=[['Live',-1],['1M',1],['3M',3],['6M',6],['1J',12],['3J',36],['Alles',0]].map(([n,m])=>`<button data-m="${m}" aria-pressed="${m===monate}">${n}</button>`).join('');
 $('zeit').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=+b.dataset.m;for(const x of $('zeit').children)x.setAttribute('aria-pressed',x===b);if(m<0){liveAn();return}liveAus();monate=m;bereich()};
 // Live-Kurse direkt von Binance, öffentlich und ohne Schlüssel. In der Claude-App sind fremde Seiten gesperrt, dort zeigt der Knopf den Weg.
-const API='https://data-api.binance.vision/api/v3/klines',STROM='wss://data-stream.binance.vision/ws/',SEITE='https://cvhfmjr499-svg.github.io/experimente/app/#live',TAKTE=[['1 Min','1m',60],['5 Min','5m',300],['1 Std','1h',3600]];
-let live=false,takt='5m',strom=null,liveUhr=0,lch,lK,lV,lW,runde=0,letzteLive=null,gemalt=0;
+const API='https://data-api.binance.vision/api/v3/klines',STROM='wss://data-stream.binance.vision/ws/',SEITE='https://cvhfmjr499-svg.github.io/experimente/app/#live',TAKTE=[['1 Min','1m',60],['5 Min','5m',300],['1 Std','1h',3600]],VORAUS={'1m':[60,'1 Stunde',1,.05,.2],'5m':[48,'4 Stunden',3,.1,.5],'1h':[48,'2 Tagen',10,.5,2]}; // Kerzen, Dauer, Regler bis, Schritt, Start in %
+let live=false,takt='5m',strom=null,liveUhr=0,lch,lK,lV,lW,runde=0,letzteLive=null,gemalt=0,LZ=null,lziel=0,lrichtung=1,bildchen=null;
 $('takt').innerHTML=TAKTE.map(([n,k])=>`<button data-t="${k}" aria-pressed="${k===takt}">${n}</button>`).join('');
 $('takt').onclick=e=>{const b=e.target.closest('button');if(!b)return;takt=b.dataset.t;for(const x of $('takt').children)x.setAttribute('aria-pressed',x===b);liveStart()};
 const zone=t=>Math.floor(t/1000)-new Date(t).getTimezoneOffset()*60;
@@ -453,14 +454,49 @@ const gut=k=>[k.time,k.open,k.high,k.low,k.close].every(z=>Number.isFinite(z)&&z
 async function holeKerzen(n){
  const a=await fetch(`${API}?symbol=${coin}USDT&interval=${takt}&limit=${n}`,{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!a.ok)throw Error(a.status);
  const l=(await a.json()).map(k=>kerze(...k)).filter(gut);if(!l.length)throw Error('leer');return l}
+const vor=()=>VORAUS[takt][0],schrittS=()=>TAKTE.find(t=>t[1]===takt)[2];
+// Dieselbe Rechnung wie quantbot/prognose_live.py, geprüft mit alten Kursen. Gezogen wird einmal je Kerze, danach wandert die Wolke mit dem Kurs mit.
+function rechneWolke(l){
+ const zu=l.slice(0,-1),von=zu[zu.length-1].time;if(LZ&&LZ.von===von&&LZ.coin===coin&&LZ.takt===takt)return;LZ=null;if(zu.length<100)return;
+ const n=1024,h=vor(),r=[];for(let i=1;i<zu.length;i++)r.push(Math.log(zu[i].close/zu[i-1].close));
+ let v=r.slice(0,30).reduce((a,x)=>a+x*x,0)/30;const z=[];r.forEach((x,i)=>{if(i>=30)z.push(x/Math.sqrt(Math.max(v,1e-12)));if(i)v=.94*v+.06*x*x});
+ const m=z.reduce((a,x)=>a+x,0)/z.length;let a=von|0;const wuerfel=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const pf=Array.from({length:n},()=>{let w=v,summe=0;return Array.from({length:h},()=>{const x=Math.sqrt(w)*(z[Math.floor(wuerfel()*z.length)]-m);w=.94*w+.06*x*x;return summe+=x})});
+ const ende=pf.map(q=>q[h-1]).sort((x,y)=>x-y),mitte=(ende[n/2-1]+ende[n/2])/2;for(const q of pf)for(let t=0;t<h;t++)q[t]=Math.exp(q[t]-mitte*(t+1)/h);
+ const band=Array.from({length:h},(_,t)=>{const x=pf.map(q=>q[t]).sort((x,y)=>x-y),q=f=>x[Math.floor(f*(n-1))];return{a:q(.1),b:q(.9),min:q(.03),max:q(.97)}});
+ LZ={pf,band,von,coin,takt,hoch:pf.map(q=>Math.max(...q)),tief:pf.map(q=>Math.min(...q))}}
+const liveK=()=>letzteLive[letzteLive.length-1].close;
+const liveTrifft=()=>{const g=lziel/liveK();return lrichtung>0?LZ.hoch.map(x=>x>=g):LZ.tief.map(x=>x<=g)};
+const liveWolke={neu:null,attached(p){this.neu=p.requestUpdate},detached(){this.neu=null},updateAllViews(){},
+ autoscaleInfo(a,b){if(!LZ||!letzteLive||!an.wolke||b<letzteLive.length)return null;const k=liveK();return{priceRange:{minValue:k*Math.min(...LZ.band.map(x=>x.min)),maxValue:k*Math.max(...LZ.band.map(x=>x.max))}}},
+ paneViews(){return[{zOrder:()=>'bottom',renderer:()=>({draw(t){t.useMediaCoordinateSpace(({context:c,mediaSize:g})=>{
+  if(!LZ||!letzteLive||!an.wolke)return;const k=liveK(),h=vor(),ts=lch.timeScale(),n=letzteLive.length,x0=ts.logicalToCoordinate(n-1),b=ts.options().barSpacing;if(x0===null||x0>g.width)return;
+  const y0=lK.priceToCoordinate(k),y2=lK.priceToCoordinate(k*1.01);if(y0===null||y2===null)return;const f=(y2-y0)/.01,da=liveTrifft(),blau=farbe('wolke',.08),tuerkis=farbe('tuerkis',.1),dpr=Math.min(devicePixelRatio||1,2),w=Math.min(b*h,g.width*2),H=g.height*2;
+  // 1.024 Linien sind teuer. Darum liegen sie als Bild bereit und werden nur bei Änderungen neu gemalt.
+  const s=[LZ.von,coin,takt,b.toFixed(2),Math.round(f/20),H,blau,tuerkis,dpr,da.filter(Boolean).length,lrichtung].join();
+  if(bildchen?.s!==s){const e=bildchen?.e||document.createElement('canvas');e.width=Math.ceil(w*dpr)+1;e.height=Math.ceil(H*dpr);const d=e.getContext('2d');d.scale(dpr,dpr);d.lineWidth=1;
+   for(const art of[false,true]){d.strokeStyle=art?tuerkis:blau;LZ.pf.forEach((p,i)=>{if(da[i]!==art)return;d.beginPath();d.moveTo(0,H/2);for(let t=0;t<h;t++)d.lineTo((t+1)*b,H/2+(p[t]-1)*f);d.stroke()})}bildchen={s,e}}
+  c.drawImage(bildchen.e,x0,y0-H/2,bildchen.e.width/dpr,bildchen.e.height/dpr);
+  const z=y0+(lziel/k-1)*f;c.setLineDash([5,4]);c.strokeStyle=farbe('ink');c.lineWidth=1.5;c.beginPath();c.moveTo(x0,z);c.lineTo(x0+b*h,z);c.stroke();c.setLineDash([]);
+ })}})}]}};
+function liveZiel(){
+ $('ziel').hidden=!LZ||!letzteLive||!an.wolke;if($('ziel').hidden)return;
+ const k=liveK(),[h,dauer,,schritt,start]=VORAUS[takt];if(!lziel||(lziel-k)*lrichtung<=0){if(lziel&&!$('regler').matches(':active'))lrichtung=1;lziel=k*(1+lrichtung*start/100)} // Ziel erreicht: neues Ziel
+ const p=lziel/k-1,n=liveTrifft().filter(Boolean).length,e=LZ.band[h-1],bis=new Date(Date.now()+h*schrittS()*1000);
+ if(!$('regler').matches(':active'))$('regler').value=p*100;
+ $('frage').textContent=`${lrichtung>0?'Steigt':'Fällt'} ${NAME[coin]||coin} in ${dauer} auf ${usd(lziel)} (${proz(p)}, gestrichelte Linie)?`;
+ $('anteil').textContent=`${n.toLocaleString('de-DE')} von 1.024, also ${zahl(n/1024*100,0)} %`;
+ $('spanne').textContent=`In 8 von 10 Verläufen liegt der Kurs ${takt==='1h'?'am '+bis.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})+' ':''}gegen ${bis.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr zwischen ${usd(k*e.a)} und ${usd(k*e.b)}. Die Chance ändert sich mit dem Kurs. In Tests lag sie meist bis zu 7 Prozentpunkte daneben. Ob es hoch oder runter geht, sagt die Wolke nicht.`}
+function liveRegler(){const g=$('regler');if(live){const[,,max,step]=VORAUS[takt];g.min=-max;g.max=max;g.step=step}else{g.min=-30;g.max=30;g.step=1;g.value=ziel}}
+function liveBereich(){if(!lch||!letzteLive)return;const n=letzteLive.length;lch.timeScale().setVisibleLogicalRange({from:n-(an.wolke&&LZ?70:90),to:n+(an.wolke&&LZ?vor()+1:3)});liveWolke.neu?.()}
 function nimm(k){ // laufende Kerze erneuern oder neue anhängen
- const l=letzteLive,z=l[l.length-1];if(!gut(k)||k.time<z.time)return;if(k.time===z.time)l[l.length-1]=k;else{l.push(k);if(l.length>600)l.shift()}
+ const l=letzteLive,z=l[l.length-1];if(!gut(k)||k.time<z.time)return;if(k.time===z.time)l[l.length-1]=k;else{l.push(k);if(l.length>1400)l.shift()}
  if(Date.now()-gemalt>400){gemalt=Date.now();zeichneLive(l,Date.now(),false)}}
 function zeichneLive(l,stand,neu){
- if(!lch){lch=LC.createChart($('livebild'),optionen());lV=lch.addHistogramSeries({priceScaleId:'v',priceLineVisible:false,lastValueVisible:false});lch.priceScale('v').applyOptions({scaleMargins:{top:.85,bottom:0}});lK=lch.addCandlestickSeries();lW=lch.addLineSeries({lineWidth:2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false})}
+ if(!lch){lch=LC.createChart($('livebild'),optionen());lV=lch.addHistogramSeries({priceScaleId:'v',priceLineVisible:false,lastValueVisible:false});lch.priceScale('v').applyOptions({scaleMargins:{top:.85,bottom:0}});lch.priceScale('right').applyOptions({scaleMargins:{top:.06,bottom:.2}});lK=lch.addCandlestickSeries();lK.attachPrimitive(liveWolke);lW=lch.addLineSeries({lineWidth:2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false})}
  liveFarben();const k=l[l.length-1],n=stellen(k.close);lK.applyOptions({priceFormat:{type:'custom',formatter:x=>zahl(x,n),minMove:1/10**n}});
- lK.setData(l);const mitte=median(l.map(k=>k.v));lV.setData(l.map(k=>({time:k.time,value:k.v,color:k.v>4*mitte?farbe('orange'):farbe('leise',k.close>=k.open?.45:.25)})));
- let heute=-1,pv=0,vv=0;lW.setData(l.map(k=>{const d=Math.floor(k.time/86400);if(d!==heute){heute=d;pv=vv=0}pv+=(k.high+k.low+k.close)/3*k.v;vv+=k.v;return vv?{time:k.time,value:pv/vv}:{time:k.time}}));if(neu)lch.timeScale().setVisibleLogicalRange({from:l.length-90,to:l.length+3});
+ rechneWolke(l);liveZiel();const leer=Array.from({length:LZ?vor():0},(_,i)=>({time:k.time+(i+1)*schrittS()}));lK.setData([...l,...leer]);const mitte=median(l.map(k=>k.v));lV.setData(l.map(k=>({time:k.time,value:k.v,color:k.v>4*mitte?farbe('orange'):farbe('leise',k.close>=k.open?.45:.25)})));
+ let heute=-1,pv=0,vv=0;lW.setData(l.map(k=>{const d=Math.floor(k.time/86400);if(d!==heute){heute=d;pv=vv=0}pv+=(k.high+k.low+k.close)/3*k.v;vv+=k.v;return vv?{time:k.time,value:pv/vv}:{time:k.time}}));if(neu)liveBereich();
  const c=M.coins.find(x=>x.coin===coin),w=k.close/c.kurs-1;$('preis').textContent=usd(k.close);$('wandel').textContent=proz(w);$('wandel').className=art(w);
  $('paar').textContent=`${NAME[coin]||coin}, seit dem letzten Tagesschluss`;$('punkt').className='an';$('lhilfe').hidden=true;
  $('lstatus').textContent=`Live, Stand ${new Date(stand).toLocaleTimeString('de-DE')}`}
@@ -472,19 +508,19 @@ function liveFehler(){
  h.querySelector('button')?.addEventListener('click',liveStart)}
 function liveStop(){runde++;clearInterval(liveUhr);if(strom){strom.onclose=strom.onmessage=null;strom.close();strom=null}}
 async function liveStart(){
- liveStop();const nr=runde;letzteLive=null;$('punkt').className='';$('lstatus').textContent='Verbinde';$('lhilfe').hidden=true;
- try{if(!LC)throw 0;const l=await holeKerzen(500);if(nr!==runde)return;letzteLive=l;zeichneLive(l,Date.now(),true)}catch(e){if(nr===runde)liveFehler();return}
+ liveStop();const nr=runde;letzteLive=null;LZ=null;lziel=0;lrichtung=1;liveRegler();$('ziel').hidden=true;$('punkt').className='';$('lstatus').textContent='Verbinde';$('lhilfe').hidden=true;
+ try{if(!LC)throw 0;const l=await holeKerzen(1000);if(nr!==runde)return;letzteLive=l;zeichneLive(l,Date.now(),true)}catch(e){if(nr===runde)liveFehler();return}
  let zuletzt=Date.now(),warte=0;
  const verbinde=()=>{if(nr!==runde)return;try{const w=strom=new WebSocket(`${STROM}${coin.toLowerCase()}usdt@kline_${takt}`);
   w.onmessage=e=>{if(nr!==runde)return;try{const k=JSON.parse(e.data).k;if(k){zuletzt=Date.now();nimm(kerze(k.t,k.o,k.h,k.l,k.c,k.v))}}catch(f){}};w.onclose=()=>{if(strom===w)strom=null}}catch(e){strom=null}};
  verbinde();
  // Kommt 8 Sekunden nichts, holt die Wache die Kerzen einzeln und verbindet neu.
- liveUhr=setInterval(async()=>{if(document.hidden||Date.now()-zuletzt<8000||warte)return;warte=1;try{const l=await holeKerzen(500);if(nr===runde){letzteLive=l;zeichneLive(l,Date.now(),false);if(!strom||strom.readyState>1)verbinde()}}catch(e){if(nr===runde)liveFehler()}warte=0},4000)}
+ liveUhr=setInterval(async()=>{if(document.hidden||Date.now()-zuletzt<8000||warte)return;warte=1;try{const l=await holeKerzen(1000);if(nr===runde){letzteLive=l;zeichneLive(l,Date.now(),false);if(!strom||strom.readyState>1)verbinde()}}catch(e){if(nr===runde)liveFehler()}warte=0},4000)}
 function liveAn(){live=true;document.body.classList.add('live');$('livebox').hidden=false;liveStart()}
-function liveAus(){if(!live)return;live=false;liveStop();document.body.classList.remove('live');$('livebox').hidden=true;kopf()}
+function liveAus(){if(!live)return;live=false;liveStop();document.body.classList.remove('live');$('livebox').hidden=true;kopf();liveRegler();zielText()}
 function schalter(){
  const g=M.cfg;$('schalter').innerHTML=[['kerzen','Kerzen',null],['schnell',`Schnitt ${g.ma_schnell} Tage`,'blau'],['langsam',`Schnitt ${g.ma_langsam} Tage`,'orange'],['wolke','Wolke','wolke'],['vol','Volumen',null],['test','Trades aus dem Backtest',null]].map(([k,n,f])=>`<button data-k="${k}" aria-pressed="${an[k]}">${f?`<i style="--f:var(--${f})"></i>`:''}${n}</button>`).join('')}
-$('schalter').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;an[k]=!an[k];b.setAttribute('aria-pressed',an[k]);faerbe();if(k==='wolke'){zielText();bereich()}if(k==='kerzen'){(an.kerzen?sLinie:sKerze).detachPrimitive(wolke);(an.kerzen?sKerze:sLinie).attachPrimitive(wolke)}};
+$('schalter').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;an[k]=!an[k];b.setAttribute('aria-pressed',an[k]);faerbe();if(k==='wolke'){zielText();if(live)liveBereich();else bereich()}if(k==='kerzen'){(an.kerzen?sLinie:sKerze).detachPrimitive(wolke);(an.kerzen?sKerze:sLinie).attachPrimitive(wolke)}};
 addEventListener('hashchange',weg);
 const gr=new ResizeObserver(maleLabor);gr.observe($('mbild'));
 const wache=new MutationObserver(faerbe);wache.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
