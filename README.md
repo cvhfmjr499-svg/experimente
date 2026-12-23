@@ -27,7 +27,8 @@ python -m quantbot status     # Konto ansehen
 python -m pytest              # Tests
 ```
 
-Verpasste Tage holt `paper` nach. Das Konto liegt in `paper_konto.json`.
+Verpasste Tage holt `paper` nach. Das Konto liegt in `paper_konto.json` und wird
+nach jedem Lauf mit eingecheckt, damit es in der Cloud erhalten bleibt.
 Einstellungen stehen in `config.json`. `take_profit_r` ist aus (`null`). Mit `3` würde bei
 dreifachem Risiko Gewinn mitgenommen.
 

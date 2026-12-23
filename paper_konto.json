@@ -1,0 +1,41 @@
+{
+ "cfg": {
+  "coins": [
+   "BTC",
+   "ETH",
+   "BNB",
+   "XRP",
+   "ADA",
+   "LTC"
+  ],
+  "startkapital": 10000,
+  "ma_schnell": 20,
+  "ma_langsam": 50,
+  "atr_tage": 14,
+  "stop_atr": 3.0,
+  "take_profit_r": null,
+  "risiko_pro_trade": 0.01,
+  "max_position": 0.25,
+  "not_aus_drawdown": 0.25,
+  "gebuehr": 0.001,
+  "slippage": 0.001
+ },
+ "konto": {
+  "cash": 10000.0,
+  "wert": 10000.0,
+  "hoch": 10000.0,
+  "gestoppt": false,
+  "letzter_tag": "2026-12-22",
+  "positionen": {},
+  "auftraege": {},
+  "gesperrt": [],
+  "trades": [],
+  "verlauf": [
+   [
+    "2026-12-22",
+    10000.0,
+    0.0
+   ]
+  ]
+ }
+}
