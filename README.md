@@ -45,6 +45,14 @@ Keins verdiente im Backtest mehr als Halten. Gewinn pro Risiko war nur bei den z
 und auch dort ist Zufall nicht ausgeschlossen (Deflated Sharpe Ratio unter 95 %).
 Seit dem 23.12.2026 laufen alle zum Vergleich mit Spielgeld. Das Depot folgt weiter nur der Trendregel.
 
+## Prognosewolke und Zufallstests
+
+- `quantbot/prognose.py`: 1.024 mögliche Verläufe der nächsten 14 Tage. Im Test stimmte die Spannweite
+  (80-%-Bereich traf in 79 %). Ein zusätzlich getestetes Modell für die Richtung lag nur in 47 % richtig
+  und wird deshalb nicht benutzt.
+- `quantbot/muenztest.py`: Die Trendregel läuft auf 400 Märkten mit zufällig gemischten Tagen.
+  Mit den echten Kursen war sie besser als in allen 400.
+
 ## Ergebnis und Grenzen
 
 ![Backtest](ergebnisse/backtest.png)

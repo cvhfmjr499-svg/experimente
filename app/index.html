@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <title>Quantbot Trading-App</title>
-<meta name="claude:search" content="Trading-App für einen Krypto-Bot mit Spielgeld. Zeigt Kerzencharts mit gleitenden Durchschnitten und Volumen für sechs Coins, eine Marktliste, das Depot des Bots und acht quantitative Strategien im Vergleich mit einfachem Halten. Charts lassen sich ziehen und zoomen, ähnlich wie bei TradingView oder einer Broker-App.">
+<meta name="claude:search" content="Trading-App für einen Krypto-Bot mit Spielgeld. Zeigt Kerzencharts mit gleitenden Durchschnitten und Volumen für sechs Coins, eine Marktliste, das Depot des Bots, acht quantitative Strategien, eine Prognosewolke aus 1.024 möglichen Verläufen und Zufallstests. Charts lassen sich ziehen und zoomen, ähnlich wie bei TradingView oder einer Broker-App.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fff,#121315);--flaeche:light-dark(#f3f4f5,#1d1f22);--linie:light-dark(#e3e5e7,#2c2f33);
+--bg:light-dark(#fcfbf7,#08090c);--flaeche:light-dark(#f0eee7,#15181e);--linie:light-dark(#e4e1d8,#22262e);
 --ink:light-dark(#111214,#f2f3f4);--leise:light-dark(#5d6268,#a0a5ab);
---blau:light-dark(#2459d6,#7aa2ff);--knopf:#2459d6;--auf:light-dark(#0b7f4c,#35c281);--ab:light-dark(#cf2436,#ff6b78);--orange:light-dark(#c25a00,#f5a04c)}
+--blau:light-dark(#2459d6,#7aa2ff);--knopf:#2459d6;--auf:light-dark(#0b7f4c,#35c281);--ab:light-dark(#cf2436,#ff6b78);--tuerkis:light-dark(#007a86,#62dbe2);--wolke:light-dark(#1d3fae,#5b8cff);--orange:light-dark(#c25a00,#f5a04c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -23,9 +23,9 @@ header h1{font-size:18px;font-weight:700}
 header p{text-align:right}
 main{overflow:hidden;display:grid}
 section{display:none;overflow-y:auto;padding:16px;overscroll-behavior:contain}
-body[data-view=maerkte] #maerkte,body[data-view=chart] #chart,body[data-view=depot] #depot,body[data-view=test] #test{display:block}
-nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--linie);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav button{display:grid;justify-items:center;gap:2px;padding:8px 0 7px;font-size:13px;font-weight:500;color:var(--leise)}
+body[data-view=maerkte] #maerkte,body[data-view=chart] #chart,body[data-view=depot] #depot,body[data-view=test] #test,body[data-view=labor] #labor{display:block}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--linie);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{display:grid;justify-items:center;gap:2px;padding:8px 0 7px;font-size:13px;letter-spacing:-.01em;font-weight:500;color:var(--leise)}
 nav button[aria-current=page]{color:var(--blau);font-weight:600}
 nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
@@ -49,7 +49,7 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;st
 .reihe{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin-top:8px}
 .reihe button{border-radius:8px;font-size:15px;font-weight:600;color:var(--leise)}
 .reihe [aria-pressed=true]{background:var(--flaeche);color:var(--ink)}
-.schalter{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.schalter{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .schalter button{padding:0 14px;border:1px solid var(--linie);border-radius:8px;font-size:14px;font-weight:500;display:flex;align-items:center;gap:8px}
 .schalter button[aria-pressed=false]{color:var(--leise);text-decoration:line-through}
 .schalter i{width:14px;height:3px;border-radius:2px;background:var(--f)}
@@ -64,8 +64,8 @@ dl{margin:12px 0 0;display:grid;gap:8px}dl div{display:flex;justify-content:spac
 .leer{padding:14px 0;color:var(--leise)}
 #dkurve{height:180px;margin:16px -16px 0}
 
-#test>div{max-width:1100px;margin:auto}
-#test .titel{font-size:clamp(28px,6vw,42px);font-weight:700;line-height:1.08;letter-spacing:-.02em;max-width:18em;text-wrap:balance}
+#test>div,#labor>div{max-width:1100px;margin:auto}
+.titel{font-size:clamp(28px,6vw,42px);font-weight:700;line-height:1.08;letter-spacing:-.02em;max-width:18em;text-wrap:balance}
 #tkurve{height:clamp(260px,42vh,460px);margin:12px -16px 0}
 .namen{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px}.namen span{display:flex;align-items:center;gap:8px}.namen i{width:18px;height:3px;border-radius:2px;background:var(--f)}
 table{width:100%;border-collapse:collapse}th,td{padding:10px 0 10px 8px;text-align:right;border-bottom:1px solid var(--linie)}th{font-size:14px;font-weight:500;color:var(--leise);vertical-align:bottom}tbody th{color:var(--ink);font-size:16px}th:first-child{text-align:left;padding-left:0}td{font-weight:600}
@@ -75,6 +75,9 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 0 10px 8px;text-ali
 .strat [aria-pressed=true] b{color:var(--blau)}.strat b{font-weight:600;display:block}.strat button>:last-child{text-align:right}.strat svg{width:72px;height:32px}
 .formel{font-size:18px;font-weight:500;background:var(--flaeche);border-radius:10px;padding:12px 14px;margin:12px 0;overflow-x:auto;white-space:nowrap}
 #sinfo p{max-width:65ch}a{color:var(--blau)}
+.punkte{width:100%;height:300px;display:block;margin-top:10px}#labor p{max-width:68ch}
+.ziel{display:grid;gap:4px;margin-top:20px}.ziel strong{font-size:20px;font-weight:600}.ziel .anteil{font-size:34px;font-weight:700;line-height:1.1;color:var(--tuerkis)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--tuerkis);touch-action:pan-y}
 .mehr{width:100%;margin-top:12px;border-radius:10px;background:var(--flaeche);font-weight:600}
 
 @media(max-width:999px){.zwei{display:flex;flex-direction:column}.zwei>div{display:contents}.zwei>div>*{order:4}.zwei>div:first-child>*{order:1}.zwei>div:nth-child(2)>:nth-child(-n+3){order:2}.zwei #sinfo{order:3}}
@@ -86,14 +89,14 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 0 10px 8px;text-ali
  header{grid-column:1}
  nav button{display:block;padding:0 18px;font-size:16px;border-radius:8px}nav svg,nav [data-zu=maerkte],nav [data-zu=depot]{display:none}
  nav button[aria-current=page]{background:var(--flaeche)}
- body:not([data-view=test]) main{grid-template-columns:320px minmax(0,1fr) 340px}
- body:not([data-view=test]) section:not(#test){display:block}
+ body:not([data-view=test],[data-view=labor]) main{grid-template-columns:370px minmax(0,1fr) 330px}
+ body:not([data-view=test],[data-view=labor]) section:not(#test,#labor){display:block}
  #chart{border-inline:1px solid var(--linie);padding:16px 20px}
  #chart .wahl{display:none}
  #bild{margin:0;height:max(340px,calc(100vh - 330px))}
  #maerkte h2,#depot h2:first-child{margin-top:4px}
  .coin[aria-current=true]{background:var(--flaeche)}
- #test{padding:32px}
+ #test,#labor{padding:32px}
  .zwei{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
 }
 </style></head>
@@ -107,6 +110,9 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 0 10px 8px;text-ali
  <p id="lese"></p>
  <div id="bild"><div id="laden" class="leise">Chart wird geladen</div></div>
  <div class="reihe" id="zeit"></div>
+ <div class="ziel" id="ziel" hidden><strong id="frage"></strong><span class="anteil" id="anteil"></span>
+  <label class="klein leise" for="regler">Ziel verschieben</label><input type="range" id="regler" min="-30" max="30" step="1" value="10">
+  <p class="klein leise" id="spanne"></p></div>
  <div class="schalter" id="schalter"></div>
  <div class="signal" id="signal"></div>
 </section>
@@ -131,12 +137,20 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 0 10px 8px;text-ali
   <h2>Vorsicht bei diesen Zahlen</h2><ul class="warn" id="twarn"></ul></div></div>
  <div id="tradeblock"><h2>Trades der Trendregel im Backtest</h2><ul class="zeilen" id="ttrades"></ul><button class="mehr" id="mehr">Mehr Trades zeigen</button></div>
 </div></section>
+<section id="labor" aria-label="Zufallstest"><div>
+ <p class="titel" id="ltitel">Zufallstest wird geladen</p><p class="leise" id="lunter" style="margin-top:10px"></p>
+ <div class="zwei"><div><h2>Trendregel gegen gemischte Märkte</h2><p id="mtext"></p><canvas class="punkte" id="mbild" role="img" aria-label="Verteilung der gemischten Märkte, dein Bot liegt darüber"></canvas><p class="klein leise" id="mfuss"></p></div>
+ <div><h2>Vorhersagemodell gegen 10.000 Rater</h2><p id="rtext"></p><canvas class="punkte" id="rbild" role="img" aria-label="Verteilung der Trefferquoten der Rater, das Modell liegt mittendrin"></canvas><p class="klein leise" id="rfuss"></p></div>
+ <div><h2>Stimmt die Wolke im Chart?</h2><p id="wtext"></p><table><thead><tr><th>Kurs berührt in 14 Tagen</th><th>Wolke sagte</th><th>Passiert ist es</th></tr></thead><tbody id="wtab"></tbody></table></div>
+ <div><h2>So rechnet die Wolke</h2><p>Sie zieht 1.024-mal echte Kursausschläge der letzten zwei Jahre und setzt sie zu neuen Verläufen zusammen. Schwankt der Kurs gerade stark, wird die Wolke breiter.</p><div class="formel">σ²<sub>t+1</sub> = 0,94 · σ²<sub>t</sub> + 0,06 · r²<sub>t</sub></div><div class="formel">P(Ziel) ≈ Verläufe, die es berühren ÷ 1.024</div></div></div>
+</div></section>
 </main>
 <nav aria-label="Bereiche">
 <button data-zu="maerkte"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Märkte</button>
 <button data-zu="chart"><svg viewBox="0 0 24 24"><path d="M7 3v4m0 8v4M17 5v3m0 7v6"/><rect x="4.5" y="7" width="5" height="8" rx="1"/><rect x="14.500" y="8" width="5" height="7" rx="1"/></svg>Chart</button>
 <button data-zu="depot"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.500"/><path d="M3 10h18M15 15h3"/></svg>Depot</button>
 <button data-zu="test"><svg viewBox="0 0 24 24"><path d="M4 4v16h16M8 15l4-5 3 3 5-7"/></svg>Strategien</button>
+<button data-zu="labor"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.500"/><path d="M8.500 8.500h.01M15.500 8.500h.01M12 12h.01M8.500 15.500h.01M15.500 15.500h.01" stroke-width="2.600"/></svg>Zufall</button>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
 <script>
@@ -156,12 +170,12 @@ const probe=document.createElement('span');probe.hidden=true;document.body.appen
 const farbe=(v,a=1)=>{probe.style.color=`var(--${v})`;const n=getComputedStyle(probe).color.match(/[\d.]+/g);return `rgba(${n[0]},${n[1]},${n[2]},${a})`};
 const hole=async(f,j)=>{const r=await fetch('daten/'+f);if(!r.ok)throw Error(f+' '+r.status);return j?r.json():r.text()};
 
-let M,T,coin='BTC',view='chart',monate=6,D=null,ch,sKerze,sLinie,sVol,sA,sB,linien=[],lade=0,tch,tS=[],dch,dS,anzahl=15;
-const an={kerzen:true,schnell:true,langsam:true,vol:true,test:true};
+let M,T,W,Z,L2,ziel=10,coin='BTC',view='chart',monate=1,D=null,ch,sKerze,sLinie,sVol,sA,sB,linien=[],lade=0,tch,tS=[],dch,dS,anzahl=15;
+const an={kerzen:true,schnell:true,langsam:true,vol:true,wolke:true,test:false};
 const kerzen={};
 
 const optionen=()=>({autoSize:true,layout:{background:{color:'transparent'},textColor:farbe('leise'),fontFamily:'Figtree, Arial, sans-serif',fontSize:12},
- grid:{vertLines:{visible:false},horzLines:{color:farbe('linie')}},rightPriceScale:{borderVisible:false},timeScale:{borderColor:farbe('linie'),rightOffset:3},
+ grid:{vertLines:{visible:false},horzLines:{color:farbe('linie')}},rightPriceScale:{borderVisible:false},timeScale:{borderColor:farbe('linie')},
  crosshair:{mode:0,vertLine:{color:farbe('leise'),labelBackgroundColor:farbe('knopf')},horzLine:{color:farbe('leise'),labelBackgroundColor:farbe('knopf')}},
  localization:{locale:'de-DE',dateFormat:'dd.MM.yyyy'},handleScroll:{vertTouchDrag:false}});
 
@@ -175,22 +189,49 @@ function baueChart(){
  sVol=ch.addHistogramSeries({priceScaleId:'vol',priceFormat:{type:'volume'},lastValueVisible:false,priceLineVisible:false});
  ch.priceScale('vol').applyOptions({scaleMargins:{top:.82,bottom:0}});
  ch.priceScale('right').applyOptions({scaleMargins:{top:.08,bottom:.22}});
- sKerze=ch.addCandlestickSeries({priceLineVisible:false});sLinie=ch.addAreaSeries({lineWidth:2,priceLineVisible:false});
+ sKerze=ch.addCandlestickSeries({priceLineVisible:false});sLinie=ch.addAreaSeries({lineWidth:2,priceLineVisible:false});sKerze.attachPrimitive(wolke);
  const o={lineWidth:2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false};
  sB=ch.addLineSeries(o);sA=ch.addLineSeries(o);
- ch.subscribeCrosshairMove(e=>{if(D)lese(e.time&&e.logical>=0?D[Math.min(e.logical,D.length-1)]:D[D.length-1])});
+ ch.subscribeCrosshairMove(e=>{if(!D)return;const zu=e.time&&Z&&an.wolke?e.logical-D.length:-1;if(zu>=0&&zu<W.tage){const b=Z.band[zu];$('lese').innerHTML=`${tag(plus(D[D.length-1].time,zu+1))} &nbsp;Wolke: 8 von 10 Verläufen zwischen <b>${usd(b.a)}</b> und <b>${usd(b.b)}</b>, Mitte <b>${usd(b.m)}</b>`}else lese(e.time&&e.logical>=0?D[Math.min(e.logical,D.length-1)]:D[D.length-1])});
 }
+const plus=(d,n)=>{const[a,b,c]=d.split('-').map(Number);return new Date(Date.UTC(a,b-1,c+n)).toISOString().slice(0,10)};
+function entpacke(){
+ Z=null;const b=W?.coins[coin];if(!b||!D)return;
+ const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
+ const v=new Int16Array(u.buffer),n=W.tage,k=D[D.length-1].close;
+ const pf=Array.from({length:W.pfade},(_,i)=>Array.from({length:n},(_,t)=>k*Math.exp(v[i*n+t]/1e4)));
+ const band=Array.from({length:n},(_,t)=>{const x=pf.map(p=>p[t]).sort((a,b)=>a-b),q=f=>x[Math.floor(f*(x.length-1))];return{a:q(.1),m:q(.5),b:q(.9),min:q(.01),max:q(.99)}});
+ Z={pf,band,k}}
+const trifft=()=>{const g=Z.k*(1+ziel/100);return Z.pf.map(p=>ziel>=0?p.some(x=>x>=g):p.some(x=>x<=g))};
+const wolke={neu:null,attached(p){this.neu=p.requestUpdate},detached(){this.neu=null},updateAllViews(){},
+ autoscaleInfo(a,b){if(!Z||!an.wolke||b<D.length)return null;return{priceRange:{minValue:Math.min(...Z.band.map(x=>x.min)),maxValue:Math.max(...Z.band.map(x=>x.max))}}},
+ paneViews(){return[{zOrder:()=>'bottom',renderer:()=>({draw(t){t.useMediaCoordinateSpace(({context:c,mediaSize:g})=>{
+  if(!Z||!an.wolke)return;const s=an.kerzen?sKerze:sLinie,ts=ch.timeScale(),n=D.length,x=[];
+  for(let i=0;i<=W.tage;i++)x.push(ts.logicalToCoordinate(n-1+i));if(x[0]===null||x[0]>g.width)return;
+  const y0=s.priceToCoordinate(Z.k),y1=s.priceToCoordinate(Z.k*2);if(y0===null||y1===null)return;const f=(y1-y0)/Z.k,y=p=>y0+(p-Z.k)*f;
+  const da=trifft(),blau=farbe('wolke',.11),tuerkis=farbe('tuerkis',.16);c.lineWidth=1;
+  for(const art of[false,true]){c.strokeStyle=art?tuerkis:blau;Z.pf.forEach((p,i)=>{if(da[i]!==art)return;c.beginPath();c.moveTo(x[0],y0);for(let t=0;t<p.length;t++)c.lineTo(x[t+1],y(p[t]));c.stroke()})}
+  const z=y(Z.k*(1+ziel/100));c.setLineDash([5,4]);c.strokeStyle=farbe('tuerkis');c.lineWidth=1.5;c.beginPath();c.moveTo(x[0],z);c.lineTo(x[x.length-1],z);c.stroke();c.setLineDash([]);
+ })}})}]}};
+function zielText(){
+ $('ziel').hidden=!Z||!an.wolke;if(!Z)return;
+ const n=trifft().filter(Boolean).length,e=Z.band[Z.band.length-1];
+ $('frage').textContent=`${ziel>=0?'Steigt':'Fällt'} ${NAME[coin]||coin} in ${W.tage} Tagen auf ${usd(Z.k*(1+ziel/100))} (${proz(ziel/100,0)})?`;
+ $('anteil').textContent=`${n.toLocaleString('de-DE')} von ${W.pfade.toLocaleString('de-DE')}, also ${zahl(n/W.pfade*100,0)} %`;
+ $('spanne').textContent=`In 8 von 10 Verläufen liegt der Kurs am ${tag(plus(D[D.length-1].time,W.tage))} zwischen ${usd(e.a)} und ${usd(e.b)}. Gezählt werden Tagesschlusskurse. Ob es hoch oder runter geht, sagt die Wolke nicht.`}
+$('regler').oninput=e=>{ziel=+e.target.value;zielText();wolke.neu?.()};
+window.claude?.hot?.snapshot?.(()=>({ziel}));if(Number.isFinite(window.claude?.hot?.data?.ziel)){ziel=window.claude.hot.data.ziel;$('regler').value=ziel}
 function lese(k){$('lese').innerHTML=`${tag(k.time)} &nbsp;Eröffnung <b>${usd(k.open)}</b> Hoch <b>${usd(k.high)}</b> Tief <b>${usd(k.low)}</b> Schluss <b class="${art(k.close-k.open)}">${usd(k.close)}</b>`}
 
 function faerbe(){
  if(!M||!ch)return;
  ch.applyOptions(optionen());
- const u=farbe('auf'),d=farbe('ab');
+ const u=farbe('ink'),d=farbe('leise',.75);
  sKerze.applyOptions({visible:an.kerzen,upColor:u,downColor:d,wickUpColor:u,wickDownColor:d,borderVisible:false});
  sLinie.applyOptions({visible:!an.kerzen,lineColor:farbe('ink'),topColor:farbe('leise',.22),bottomColor:farbe('leise',0)});
  sA.applyOptions({visible:an.schnell,color:farbe('blau')});sB.applyOptions({visible:an.langsam,color:farbe('orange')});sVol.applyOptions({visible:an.vol});
  if(D){
-  sVol.setData(D.map(k=>({time:k.time,value:k.volume,color:farbe(k.close>=k.open?'auf':'ab',.35)})));
+  sVol.setData(D.map(k=>({time:k.time,value:k.volume,color:farbe('leise',k.close>=k.open?.45:.25)})));
   const m=[];
   const setze=(t,x)=>{m.push({time:t.kauf||t.datum,position:'belowBar',shape:'arrowUp',color:farbe('blau'),text:'Kauf'});if(t.verkauf)m.push({time:t.verkauf,position:'aboveBar',shape:'arrowDown',color:farbe(t.gewinn>0?'auf':'ab'),text:proz(t.rendite,0)})};
   if(an.test&&T)T.trades.filter(t=>t.coin===coin).forEach(setze);
@@ -201,9 +242,9 @@ function faerbe(){
   for(const[s,l]of linien)s.removePriceLine(l);linien=[];
   if(p){const s=an.kerzen?sKerze:sLinie;for(const[w,f,t]of[[p.kosten/p.menge/(1+M.cfg.gebuehr),'blau','Einstieg'],[p.stop,'ab','Stop']])linien.push([s,s.createPriceLine({price:w,color:farbe(f),lineStyle:2,lineWidth:1,title:t})])}
  }
- maleTest();maleDepotKurve();
+ maleTest();maleDepotKurve();maleLabor();
 }
-function bereich(){if(!D||!ch)return;const n=D.length;ch.timeScale().setVisibleLogicalRange({from:monate?Math.max(0,n-monate*30.4):0,to:n+2})}
+function bereich(){if(!D||!ch)return;const n=D.length;ch.timeScale().setVisibleLogicalRange({from:monate?Math.max(0,n-monate*30.4):0,to:n+(Z&&an.wolke?W.tage+.5:2)})}
 
 async function zeigeCoin(){
  const nr=++lade,c=M.coins.find(x=>x.coin===coin),w=c.kurs/c.vortag-1;
@@ -216,7 +257,7 @@ async function zeigeCoin(){
  $('laden').style.display='none';
  const n=stellen(c.kurs),pf={type:'custom',formatter:x=>zahl(x,n),minMove:1/10**n};
  for(const s of[sKerze,sLinie,sA,sB])s.applyOptions({priceFormat:pf});
- sKerze.setData(D);sLinie.setData(D.map(k=>({time:k.time,value:k.close})));
+ entpacke();zielText();const leer=Z?Z.band.map((_,i)=>({time:plus(D[D.length-1].time,i+1)})):[];sKerze.setData([...D,...leer]);sLinie.setData(D.map(k=>({time:k.time,value:k.close})));
  sA.setData(schnitt(D,M.cfg.ma_schnell));sB.setData(schnitt(D,M.cfg.ma_langsam));
  ch.priceScale('right').applyOptions({autoScale:true});faerbe();bereich();lese(D[D.length-1]);
 }
@@ -286,30 +327,56 @@ function maleTest(){
  [T.halten,T.strategien[wahl]].forEach((r,i)=>tS[i].setData(r.kurve.map(x=>({time:x[0],value:x[1]}))));
  tch.applyOptions(optionen());tch.priceScale('right').applyOptions({mode:1});tS[0].applyOptions({color:farbe('leise')});tS[1].applyOptions({color:farbe('blau')});tch.timeScale().fitContent()}
 
+function punkte(id,werte,ich,name,format,mitte){
+ const c=$(id),w=c.clientWidth,h=c.clientHeight;if(!w)return;const q=devicePixelRatio||1;c.width=w*q;c.height=h*q;const g=c.getContext('2d');g.scale(q,q);
+ const a=Math.min(...werte,ich),b=Math.max(...werte,ich),y=v=>h-18-(v-a)/(b-a)*(h-40),x0=w/2,R=Math.min(w/2-86,240),zeilen=70,z=Array.from({length:zeilen+1},()=>[]);
+ for(const v of werte)z[Math.round((v-a)/(b-a)*zeilen)].push(v);const m=Math.max(...z.map(r=>r.length)),einer=werte.length<1000?1:Math.max(1,Math.round(m/(R*2/3.2)));
+ g.fillStyle=farbe('wolke',.85);const ab=Math.min(R*2/(m/einer),7);
+ z.forEach((r,i)=>{const n=Math.round(r.length/einer),yy=h-18-i/zeilen*(h-40);for(let k=0;k<n;k++){g.beginPath();g.arc(x0+(k-(n-1)/2)*ab,yy,1.25,0,7);g.fill()}});
+ g.font='600 14px Figtree, Arial, sans-serif';g.setLineDash([4,4]);g.lineWidth=1.5;
+ for(const[v,t,f]of[[mitte,format(mitte),'leise'],[ich,`${name} ${format(ich)}`,'tuerkis']]){const nah=f==='leise'&&Math.abs(y(v)-y(ich))<20;g.strokeStyle=g.fillStyle=farbe(f);g.beginPath();g.moveTo(0,y(v));g.lineTo(w,y(v));g.stroke();g.textAlign=f==='leise'?'left':'right';g.fillText(t,f==='leise'?0:w,y(v)+(nah?16:-6))}
+ g.setLineDash([]);g.beginPath();g.arc(x0,y(ich),5,0,7);g.fill()}
+const median=v=>[...v].sort((a,b)=>a-b)[v.length>>1];
+function maleLabor(){if(!L2)return;const r=L2.richtung,m=L2.muenze;
+ punkte('mbild',m.zufall,m.echt,'Dein Bot',x=>zahl(x,2),median(m.zufall));punkte('rbild',r.rater,r.richtig/r.vorhersagen,'Modell',x=>zahl(x*100,0)+' %',.5)}
+function labor(){
+ const r=L2.richtung,m=L2.muenze,n=m.zufall.length,q=r.richtig/r.vorhersagen,besteht=m.geschlagen/n>=.95,modell=r.geschlagen/r.rater.length>=.95;
+ $('ltitel').textContent=`${besteht?'Die Trendregel besteht den Zufallstest':'Die Trendregel fällt im Zufallstest durch'}, ${modell===besteht?'das Vorhersagemodell auch':modell?'das Vorhersagemodell besteht':'das Vorhersagemodell nicht'}`;
+ $('lunter').textContent='Könnte das auch reines Glück sein? Hier treten deine Verfahren gegen den Zufall an.';
+ $('mtext').textContent=`Alle Handelstage wurden ${n}-mal zufällig gemischt. Trends gibt es danach nicht mehr, Anfangs- und Endkurs bleiben gleich. Dein Bot war mit den echten Kursen besser als in ${m.geschlagen} von ${n} gemischten Märkten.`;
+ $('mfuss').textContent='Jeder Punkt ist ein gemischter Markt. Höhe: Gewinn pro Risiko (Sharpe). Die Reihenfolge der Tage war also wichtig. Das beweist nicht, dass Trends auch in Zukunft kommen.';
+ $('rtext').textContent=`Steht der Kurs in 14 Tagen höher? Ein lernendes Modell hat ${r.vorhersagen.toLocaleString('de-DE')}-mal geantwortet und lag in ${zahl(q*100,0)} % richtig. Es schlug nur ${r.geschlagen.toLocaleString('de-DE')} von ${r.rater.length.toLocaleString('de-DE')} Ratern.`;
+ $('rfuss').textContent=`Höhe: Trefferquote. ${modell?'':'Darum benutzt der Bot dieses Modell nicht, und die Wolke im Chart sagt keine Richtung voraus.'}`;
+ $('wtext').textContent=`Für ${r.vorhersagen.toLocaleString('de-DE')} alte Zeitpunkte seit 2020 gerechnet, nur mit damals bekannten Kursen. In den Bereich, in dem 80 % liegen sollten, fielen ${zahl(r.band80*100,0)} %. Bei 50 % waren es ${zahl(r.band50*100,0)} %.`;
+ $('wtab').innerHTML=r.ziele.map(([z,a,b])=>`<tr><th>${proz(z,0)}</th><td>${zahl(a*100,0)} %</td><td>${zahl(b*100,0)} %</td></tr>`).join('');maleLabor()}
 function weg(){
- const[v,c]=location.hash.slice(1).split('-');view=['maerkte','chart','depot','test'].includes(v)?v:'chart';
+ const[v,c]=location.hash.slice(1).split('-');view=['maerkte','chart','depot','test','labor'].includes(v)?v:'chart';
  const neu=c&&M?.coins.find(x=>x.coin===c.toUpperCase());const wechsel=neu&&neu.coin!==coin;if(neu)coin=neu.coin;
  document.body.dataset.view=view;
- document.querySelectorAll('nav button').forEach(b=>{const a=b.dataset.zu===view||(matchMedia('(min-width:1000px)').matches&&b.dataset.zu==='chart'&&view!=='test');a?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+ document.querySelectorAll('nav button').forEach(b=>{const a=b.dataset.zu===view||(matchMedia('(min-width:1000px)').matches&&b.dataset.zu==='chart'&&view!=='test'&&view!=='labor');a?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
  if(wechsel)zeigeCoin();
- requestAnimationFrame(()=>requestAnimationFrame(()=>{if(view==='chart'&&!wechsel)bereich();if(view==='test'&&tch)tch.timeScale().fitContent();if(view==='depot'&&dch)dch.timeScale().fitContent()}))}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{if(view==='chart'&&!wechsel)bereich();if(view==='labor')maleLabor();if(view==='test'&&tch)tch.timeScale().fitContent();if(view==='depot'&&dch)dch.timeScale().fitContent()}))}
 
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.zu==='chart'?'chart-'+coin.toLowerCase():b.dataset.zu});
 $('mehr').onclick=()=>{anzahl+=30;testTrades()};
 $('zeit').innerHTML=[['1M',1],['3M',3],['6M',6],['1J',12],['3J',36],['Alles',0]].map(([n,m])=>`<button data-m="${m}" aria-pressed="${m===monate}">${n}</button>`).join('');
 $('zeit').onclick=e=>{const b=e.target.closest('button');if(!b)return;monate=+b.dataset.m;for(const x of $('zeit').children)x.setAttribute('aria-pressed',x===b);bereich()};
 function schalter(){
- const g=M.cfg;$('schalter').innerHTML=[['kerzen','Kerzen',null],['schnell',`Schnitt ${g.ma_schnell} Tage`,'blau'],['langsam',`Schnitt ${g.ma_langsam} Tage`,'orange'],['vol','Volumen',null],['test','Trades aus dem Backtest',null]].map(([k,n,f])=>`<button data-k="${k}" aria-pressed="${an[k]}">${f?`<i style="--f:var(--${f})"></i>`:''}${n}</button>`).join('')}
-$('schalter').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;an[k]=!an[k];b.setAttribute('aria-pressed',an[k]);faerbe()};
+ const g=M.cfg;$('schalter').innerHTML=[['kerzen','Kerzen',null],['schnell',`Schnitt ${g.ma_schnell} Tage`,'blau'],['langsam',`Schnitt ${g.ma_langsam} Tage`,'orange'],['wolke','Wolke','wolke'],['vol','Volumen',null],['test','Trades aus dem Backtest',null]].map(([k,n,f])=>`<button data-k="${k}" aria-pressed="${an[k]}">${f?`<i style="--f:var(--${f})"></i>`:''}${n}</button>`).join('')}
+$('schalter').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;an[k]=!an[k];b.setAttribute('aria-pressed',an[k]);faerbe();if(k==='wolke'){zielText();bereich()}if(k==='kerzen'){(an.kerzen?sLinie:sKerze).detachPrimitive(wolke);(an.kerzen?sKerze:sLinie).attachPrimitive(wolke)}};
 addEventListener('hashchange',weg);
+const gr=new ResizeObserver(maleLabor);gr.observe($('mbild'));
 const wache=new MutationObserver(faerbe);wache.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',faerbe);
 
 (async()=>{
  try{M=await hole('markt.json',1)}catch(e){$('stand').textContent='Daten konnten nicht geladen werden';$('laden').textContent='Bitte Seite neu öffnen.';return}
  $('stand').textContent=`Tageskurse vom ${tag(M.coins[0].datum)}`;
- markt();depot();schalter();if(LC)baueChart();weg();zeigeCoin();
+ markt();depot();schalter();if(LC)baueChart();weg();
+ try{W=await hole('wolke.json',1)}catch(e){W=null}
+ zeigeCoin();
  try{T=await hole('test.json',1);test();faerbe()}catch(e){$('ttitel').textContent='Strategien konnten nicht geladen werden'}
+ try{L2=await hole('labor.json',1);labor()}catch(e){$('ltitel').textContent='Zufallstest konnte nicht geladen werden'}
 })();
 }
 </script></body></html>

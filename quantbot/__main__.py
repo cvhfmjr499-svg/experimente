@@ -67,7 +67,9 @@ def main():
         Path("ergebnisse/backtest.md").write_text(text)
         trades.to_csv("ergebnisse/trades.csv", index=False)
         analyse.diagramm(*kurven, "ergebnisse/backtest.png")
-        app.schreibe_test(lade_alle(cfg["coins"], False), cfg)
+        daten = lade_alle(cfg["coins"], False)
+        app.schreibe_test(daten, cfg)
+        app.schreibe_labor(daten, cfg)
         print(text)
     elif a.befehl == "paper":
         daten = lade_alle(cfg["coins"])

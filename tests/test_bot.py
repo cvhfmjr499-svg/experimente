@@ -116,3 +116,30 @@ def test_simulation_rechnet_richtig():
     ziel = pd.DataFrame({"A": [1.0, np.nan, np.nan]}, index=tage)
     w, g = simuliere(d, ziel, 0.01, tage[0])
     assert w.tolist() == pytest.approx([1, 1.0 - 0.01 + 0.1, 1.0 - 0.01 + 0.32])
+
+
+def test_prognose_kennt_die_zukunft_nicht(daten):
+    from quantbot.prognose import heute
+    kurz = {c: d.iloc[:600] for c, d in daten.items()}
+    anders = {c: d.copy() for c, d in daten.items()}
+    for d in anders.values():
+        d.iloc[600:] *= 3
+    a, b = heute(kurz), heute({c: d.iloc[:600] for c, d in anders.items()})
+    for c in a:
+        assert np.array_equal(a[c], b[c]) and a[c].shape == (1024, 14)
+        assert (a[c][:, -1] > 0).mean() == pytest.approx(0.5, abs=0.002)
+
+
+def test_lernen_benutzt_nur_bekannte_ausgaenge(daten):
+    from quantbot.prognose import lerne
+    a = {c: d.close for c, d in daten.items()}
+    b = {c: k.where(k.index < "2021-06-01", k * 5) for c, k in a.items()}
+    for x, y in zip(lerne(a, "2021-06-01"), lerne(b, "2021-06-01")):
+        assert np.allclose(x, y)
+
+
+def test_mischen_behaelt_anfang_und_ende(daten):
+    from quantbot.muenztest import mische
+    for c, d in mische(daten, 1).items():
+        assert d.close.iloc[-1] == pytest.approx(daten[c].close.iloc[-1])
+        assert (d.high >= d.close - 1e-9).all()

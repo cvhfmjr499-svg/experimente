@@ -1,9 +1,13 @@
 """Schreibt die Daten für die App-Ansicht (Ordner app/)."""
+import base64
 import json
 from pathlib import Path
 
-from . import analyse
+import numpy as np
+
+from . import analyse, prognose
 from .engine import backtest, indikatoren
+from .muenztest import muenztest
 from .strategien import STRATEGIEN, besser_als, deflated_sharpe, preise, simuliere
 
 ZIEL = Path("app/daten")
@@ -25,6 +29,10 @@ def schreibe_markt(daten, cfg, konto):
                       "schnell": k.schnell, "langsam": k.langsam, "atr": k.atr,
                       "verlauf": df.close.iloc[-60:].tolist()})
         df.loc["2018-10-01":].to_csv(ZIEL / f"{c}.csv", float_format="%.6g", date_format="%Y-%m-%d")
+    # Log-Renditen * 10000 als Int16, sonst wäre die Datei zehnmal so groß
+    _json("wolke.json", {"tage": prognose.TAGE, "pfade": prognose.PFADE, "coins": {
+        c: base64.b64encode(np.clip(w * 1e4, -32000, 32000).round().astype("<i2").tobytes()).decode()
+        for c, w in prognose.heute(daten).items()}})
     p, kosten, live = preise(daten), cfg["gebuehr"] + cfg["slippage"], {}
     for name, (_, f) in STRATEGIEN.items():
         ziel = f(p)
@@ -77,3 +85,8 @@ def schreibe_test(daten, cfg):
                            "besser": besser_als(r[n].to_numpy(), rh.to_numpy())} for n, (w, q) in laeufe.items()},
         "halten": reihe(halten), "mit": reihe(mit / cfg["startkapital"]), "trades": ohne["trades"],
         "versuche": len(versuche), "top5": sum(gewinne[:5]) / sum(gewinne)})
+
+
+def schreibe_labor(daten, cfg):
+    """Nur nach einem neuen Backtest."""
+    _json("labor.json", {"richtung": prognose.pruefe(daten), "muenze": muenztest(daten, cfg)})
