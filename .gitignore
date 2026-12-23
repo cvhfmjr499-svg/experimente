@@ -1,0 +1,4 @@
+__pycache__/
+.pytest_cache/
+daten/
+paper_konto.json
