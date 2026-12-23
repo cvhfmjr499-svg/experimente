@@ -93,3 +93,22 @@ Alle Zahlen: [ergebnisse/backtest.md](ergebnisse/backtest.md)
 - Kurslücken können mehr als 1 % kosten.
 
 Lernprojekt, keine Anlageberatung.
+
+## Regeln für den Abwärtstrend (23.12.2026)
+
+`python -m quantbot.abtrend` testet acht Ideen mit vorher festgelegten Prüfpunkten (März 2020 bis November 2026, nach Kosten,
+Leerverkäufe mit echten Futures-Kursen und Funding). „Im Abtrend“ heißt: Bitcoins 20-Tage-Schnitt liegt unter dem 50-Tage-Schnitt.
+
+| Idee | Pro Jahr | Im Abtrend, pro Jahr | Alle Prüfungen bestanden |
+|---|---|---|---|
+| Leerverkauf im Abwärtstrend | +3,3 % | +10,5 % | nein |
+| Funding einsammeln | +9,4 % | +2,0 % | ja |
+| Bitcoin kaufen, andere leerverkaufen | +2,2 % | +6,6 % | nein |
+| Leerverkauf beim 20-Tage-Tief | −1,6 % | −1,8 % | nein |
+| Leerverkauf nach kurzem Anstieg | −3,2 % | −5,8 % | nein |
+| Kauf nach Crash-Tag, 5 Tage | −3,3 % | −6,8 % | nein |
+| Kauf nach kurzem Ausverkauf | −4,1 % | −8,1 % | nein |
+| Starke kaufen, schwache leerverkaufen | −9,9 % | −20,5 % | nein |
+
+Funding verdient fast nur in guten Zeiten. Nur mit dem freien Geld des Bots bleiben etwa 2,6 % im Jahr. Der Leerverkauf gewann
+2022 (+21 %) und 2026 (+18 %), verlor aber 2023 (−11 %) und 2024 (−5 %). Die Regeln des Bots wurden deshalb nicht geändert.

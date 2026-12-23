@@ -190,3 +190,16 @@ def test_challenge():
     a = challenge([0.05, 0.05, -0.04, 0.0])
     # Start Tag 1: bestanden. Tag 2 und 3: Tagesverlust. Tag 4: noch offen.
     assert (a["bestanden"], a["tagesverlust"], a["einbruch"], a["offen"]) == (1, 2, 0, 1)
+
+
+def test_leerverkauf_mit_stop():
+    from quantbot.abtrend import ereignis
+    tage = pd.date_range("2024-01-01", periods=4)
+    k = pd.DataFrame({"open": [100, 100, 90, 95.], "high": [100, 101, 91, 130], "low": [100, 89, 89, 95],
+                      "close": [100, 90, 90, 120.], "funding": 0.0}, tage)
+    k.attrs["futures"] = True
+    atr, ja, nein = pd.Series(5.0, tage), pd.Series(True, tage), pd.Series(False, tage)
+    g = ereignis(k, atr, ja, nein, -1, 0.0)
+    # Größe: 1 % Risiko bei Stop 15 % darüber. Erst 10 % Gewinn, dann Stop bei 115: zusammen genau -1 %.
+    w = 0.01 / 0.15
+    assert abs(g.iloc[1] - w * 0.1) < 1e-12 and abs(g.sum() + 0.01) < 1e-12
