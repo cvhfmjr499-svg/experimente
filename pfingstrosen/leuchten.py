@@ -9,7 +9,8 @@ from scipy.ndimage import gaussian_filter, zoom as resize
 from film import glyphs, W, H, FPS, FRAMES, CW, CH, SUB, GW, GH, HERE
 from modell import GOLDEN, TAU, mix, normalize, rgb, smoothstep
 
-LETTER = "F"
+LETTER = ""        # z. B. "F" fuer einen Buchstaben unter der Pflanze
+DOWN = 0 if LETTER else 135
 WORDS = ["peony{}petal[]", "leaf()stem{}", "smoke~~"]
 LOOP = 11.0
 BASE = np.array([560.0, 1420.0])
@@ -59,7 +60,7 @@ class Canvas:
 
     def add(self, x, y, col, alpha, which):
         x, y, alpha = np.broadcast_arrays(x, y, alpha)
-        lay((x * S).ravel().astype(np.float32), (y * S).ravel().astype(np.float32),
+        lay((x * S).ravel().astype(np.float32), ((y + DOWN) * S).ravel().astype(np.float32),
             col.reshape(-1, 3).astype(np.float32), alpha.ravel().astype(np.float32),
             self.img, self.kind, which, self.tmp, self.cnt)
 
@@ -240,7 +241,7 @@ def fields():
         f = gaussian_filter(rng.normal(size=(h, w)), (sy, sx), mode="reflect")
         return (f - f.mean()) / f.std()
     yy, xx = np.mgrid[0:h, 0:w]
-    return [noise(13, 10), noise(24, 11), noise(17, 12), noise(9, 7), noise(17, 17), noise(34, 30)], yy * CH, xx * CW
+    return [noise(13, 10), noise(24, 11), noise(17, 12), noise(9, 7), noise(17, 17), noise(34, 30)], yy * CH - DOWN, xx * CW
 
 
 def smoke(t, phase):
@@ -339,7 +340,7 @@ def add_stars(out, t, phase):
         b = max(0.0, math.sin(phase * k + p)) ** 6 * ease(1.8, 3.6, t)
         if b < 0.03:
             continue
-        x, y, n = int(x), int(y), int(r * 1.5)
+        x, y, n = int(x), int(y) + DOWN, int(r * 1.5)
         d = np.abs(np.arange(-n, n + 1))
         X, Y = np.meshgrid(d, d)
         star = np.exp(-X / (r * 0.30) - Y / 0.9) + np.exp(-Y / (r * 0.30) - X / 0.9) + 0.5 * np.exp(-(X ** 2 + Y ** 2) / 5)
@@ -362,7 +363,7 @@ def letter():
 
 
 def add_letter(out, t, y0=1290):
-    if t < 3.4:
+    if t < 3.4 or not LETTER:
         return
     m, near, wide, v = letter()
     seen = np.clip((ease(3.4, 5.2, t) * 1.25 - v) / 0.25, 0, 1)
@@ -406,7 +407,7 @@ def job(i):
 
 
 def main():
-    plant(); fields(); glyphs(); letter()
+    plant(); fields(); glyphs()
     with Pool(4) as p:
         if sys.argv[1] == "standbild":
             for s, b in zip(sys.argv[2:], p.imap(job, [round(float(s) * FPS) for s in sys.argv[2:]])):
