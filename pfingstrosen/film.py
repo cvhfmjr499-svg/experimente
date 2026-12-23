@@ -19,9 +19,9 @@ WORDS = ["peony{}petal[]", "peony()bloom{}", "pollen", "leaf()", "paper", "ribbo
 D = 9.0
 
 yaw = PchipInterpolator([0, 3.3, 5, 7, 8.5, 10.5, 13, 14, 15.1], [-95, 0, 50, 110, 137, 168, 310, 354, 390])
-zoom = PchipInterpolator([0, 5.0, 6.13, 7.13, 8.13, 10.85, 11.9, 13.1, 13.8, 15.1], [292, 292, 345, 480, 680, 720, 590, 315, 292, 292])
-tilt = PchipInterpolator([0, 5, 8.1, 10.9, 13.3, 15.1], [17, 17, 29, 29, 17, 17])
-midy = PchipInterpolator([0, 5, 8.1, 10.9, 13.3, 15.1], [600, 600, 890, 890, 600, 600])
+zoom = PchipInterpolator([0, 5.0, 6.13, 7.13, 8.13, 10.85, 11.9, 13.1, 13.8, 15.1], [292, 292, 298, 314, 332, 338, 325, 296, 292, 292])
+tilt = PchipInterpolator([0, 5, 8.1, 10.9, 13.3, 15.1], [17, 17, 22, 22, 17, 17])
+midy = PchipInterpolator([0, 5, 8.1, 10.9, 13.3, 15.1], [600, 600, 575, 575, 600, 600])
 FLY = np.array([  # Zeit, x, y (gemessen im Original, 720er Breite)
     [-.2, 90, 520], [0, 100, 497], [.2, 86, 449], [.4, 24, 439], [.6, 24, 492], [.8, 48, 559], [1, 209, 595],
     [1.2, 400, 564], [1.4, 552, 468], [1.6, 588, 379], [1.8, 564, 283], [2, 461, 221], [2.2, 348, 168], [2.4, 233, 168],
@@ -126,7 +126,7 @@ def scene():
     rng = np.random.default_rng(3)
     p0 = protos[0]
     p0[:, 10] += rng.normal(0, .022, len(p0))       # ausgefranste Baukante
-    return [np.ascontiguousarray(p, dtype=np.float32) for p in protos], items, M.build_wing(), M.build_body()
+    return [np.ascontiguousarray(p, dtype=np.float32) for p in protos], items
 
 
 @lru_cache(1)
@@ -151,7 +151,7 @@ def grow(t, born):
 
 
 def flowers_layer(t):
-    protos, items, wing, body = scene()
+    protos, items = scene()
     V, S, cx, cy = view(t)
     pivot = np.array([0, M.DOME_Y, 0])
     depth = np.full((GH, GW), -99., np.float32)
@@ -183,24 +183,7 @@ def flowers_layer(t):
         foot = 1 if s3 * size * .011 < .55 else 2
         if born is None and s3 > 150: foot = 3
         splat(P, A, T, s3, cx / SUB, cy / SUB, depth, buf, foot, limit, pale, 1)
-    # Schmetterling
-    fx, fy = fly(t)
-    if -200 < fx < W + 200 and -200 < fy < H + 200:
-        z = 1.9
-        f = S * D / (D - z)
-        T = np.array([(fx - cx) / f, (cy - fy) / f, z])
-        vx, vy = fly(t, 1)
-        flap = .25 + .95 * (.5 + .5 * math.sin(t * TAU_F))
-        base = rot_z(-.5 * math.tanh(vx / 500)) @ rot_x(math.radians(58)) @ rot_y(math.pi)   # Kopf oben, Oberseite zur Kamera
-        k = .27 * 292 / S * (1 + .25 * (S / 292 - 1))
-        for side in (1, -1):
-            A = base @ rot_z(side * flap * .95) @ np.diag([side, 1, 1]) * k
-            splat(wing, A, T, s3, cx / SUB, cy / SUB, depth, buf, 2, 2., 0., 1)
-        splat(body, base * k, T, s3, cx / SUB, cy / SUB, depth, buf, 1, 2., 0., 1)
     return shade(depth, buf, sm, B, S, cx, cy)
-
-
-TAU_F = math.tau * 3.1
 
 
 def shade(depth, buf, sm, B, S, cx, cy):
@@ -255,7 +238,7 @@ def ascii_layer(hit, lin, mat):
 
 @lru_cache(1)
 def dust():
-    protos, items, _, _ = scene()
+    protos, items = scene()
     rng = np.random.default_rng(9)
     P = protos[0]
     a = P[rng.integers(0, len(P), 26000)]
@@ -304,7 +287,14 @@ def name_mask():
     """Glatte Schrift, weicher Schein und Schreibfortschritt (0 links .. 1 rechts, leicht schraeg)."""
     k = 3
     im = Image.new("L", (W * k, H * k))
-    font = ImageFont.truetype(os.path.join(HERE, "schrift", "Allura-Regular.ttf"), 285 * k)
+    path = os.environ.get("SCHRIFT", os.path.join(HERE, "schrift", "Allura-Regular.ttf"))
+    font = ImageFont.truetype(path, 100 * k)
+    box = font.getbbox(NAME)
+    font = ImageFont.truetype(path, round(100 * k * 800 * k / (box[2] - box[0])))       # immer 800 px breit
+    try:
+        font.set_variation_by_axes([600])
+    except OSError:
+        pass
     ImageDraw.Draw(im).text((W * k // 2, NAME_Y * k), NAME, font=font, fill=255, anchor="mm", stroke_width=k, stroke_fill=255)
     m = np.asarray(im.resize((W, H), Image.LANCZOS), np.float32) / 255
     ys, xs = np.nonzero(m > .1)
