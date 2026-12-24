@@ -52,7 +52,7 @@ def evil(who, darkness=0.26):
         if base is None:
             ph = ImageOps.fit(Image.open("assets/src/stage.jpg").convert("RGB"), lit.size, Image.LANCZOS, centering=(0.5, 0.3)).filter(ImageFilter.GaussianBlur(28))
             l2 = np.asarray(ph.convert("L")).astype(np.float32) / 255
-            r = 60 + 120 * l2
+            r = 145 + 85 * l2
             base = Image.fromarray(np.clip(np.dstack([r, r * 0.02, r * 0.12]), 0, 255).astype(np.uint8))
         img = base.convert("RGBA")
         img.alpha_composite(plate)

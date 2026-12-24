@@ -60,6 +60,7 @@ for name, (src, headw, hcx, htop, side) in PEOPLE.items():
     al = cut[..., 3] / 255
     solid = (al > 0.45).astype(np.uint8); solid[-1] = 1   # fill holes inside the person (white phone, black shirt)
     inv = np.pad(1 - solid, 1, constant_values=1); inv[-1] = 0; ff = inv.copy(); cv2.floodFill(ff, None, (0, 0), 0)
+    al = np.maximum(al, cv2.dilate(ff[1:-1, 1:-1], np.ones((13, 13), np.uint8)).astype(np.float32) * (al > 0.1))
     al = np.maximum(al, ff[1:-1, 1:-1].astype(np.float32))
     n, lab, st, _ = cv2.connectedComponentsWithStats((al > 0.2).astype(np.uint8))
     keep = lab[y + fh // 2, x + fw // 2] or 1 + np.argmax(st[1:, cv2.CC_STAT_AREA])   # the face's blob, not other people
