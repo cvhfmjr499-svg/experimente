@@ -11,12 +11,14 @@ W, H = 1920, 1080
 import os
 sess = new_session(os.environ.get("CUT_MODEL", "u2net_human_seg"))   # finer hair edges than u2net_human_seg
 FACE = {"c25": (742, 130, 238, 260), "c26": (755, 235, 310, 370), "c27": (280, 480, 490, 560),
-        "c30": (400, 330, 480, 600), "c31": (290, 270, 540, 620), "c32": (440, 80, 170, 210)}   # x, y, w, h by hand
+        "c30": (400, 330, 480, 600), "c31": (290, 270, 540, 620), "c32": (440, 80, 170, 210),
+        "c28p": (638, 440, 254, 300), "c29l": (300, 440, 480, 560)}   # x, y, w, h by hand
 TINT = np.array([1.0, 0.40, 0.56])
 # name: source, head width on screen (px), head centre x, head top y, key light from the left (+1) / right (-1)
 PEOPLE = {n: (n + ".jpg", 400, 450, 140, 1) for n in FACE}
 GAIN = {"c25": 1.35, "c26": 1.15, "c27": 1.4, "c30": 1.2, "c31": 1.3, "c32": 1.5}   # dark photos: lift before lighting
 PEOPLE["c27"] = ("c27.jpg", 380, 450, 230, 1); PEOPLE["c30"] = ("c30.jpg", 380, 450, 230, 1); PEOPLE["c31"] = ("c31.jpg", 390, 450, 200, 1)
+PEOPLE["c28p"] = ("c28p.jpg", 280, 460, 170, 1); PEOPLE["c29l"] = ("c29l.jpg", 380, 450, 220, 1)
 PEOPLE["c26"] = ("c26.jpg", 300, 470, 130, 1); PEOPLE["c25"] = ("c25.jpg", 300, 460, 130, 1); PEOPLE["c32"] = ("c32.jpg", 260, 460, 130, 1)
 
 
@@ -83,6 +85,7 @@ for name, (src, headw, hcx, htop, side) in PEOPLE.items():
     while (htop + fh * s * 0.62) + (ih - (y + fh / 2)) * s < H + 4:   # the photo must reach the frame bottom
         s *= 1.03
     P, A, M = place(s, hcx, htop + fh * s * 0.62)
+    np.save(f"hf/assets/people/{name}_M.npy", M)   # photo -> plate, used by prep_evil.py
     fx0, fy0 = M[0, 2] + x * s, M[1, 2] + y * s
     if False:  # palantir-only fix (karp stray strand)   # a stray strand of the photo's background beside the ear (left of the face, ear to chin)
         A = A.copy(); A[int(fy0 + 0.55 * fh * s):int(fy0 + 1.1 * fh * s), :int(fx0 + 0.04 * fw * s)] = 0
