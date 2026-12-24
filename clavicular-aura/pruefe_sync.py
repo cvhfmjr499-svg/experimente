@@ -11,7 +11,8 @@ bad = 0
 for (w, t, _), (a, e) in zip(b.TITLES, b.spans(b.TITLES)):
     if not isinstance(w, int) or t == "@NONE" or a == 0: continue
     i = round(a * 24); word = b.W[w] + off
-    d = [np.abs(np.diff(f[j], axis=1)).max(axis=1).mean() for j in (i, i + 1, i + 2)]   # letter edges: soft, soft, sharp
-    ch = np.abs(f[i] - f[i - 1]).mean(); diff = (i + 2) / 24 - word; ok = ch > 0.5 and d[2] > d[0] and -0.05 <= diff <= 0.02; bad += not ok
-    print(f"{t:16s} sharp {(i + 2) / 24:.3f}  word {word:.3f}  {diff * 1000:+4.0f} ms  {'ok' if ok else 'BAD'}")
+    box = (slice(185, 250), slice(90, 390)) if t == "INFINITE AURA" else (slice(118, 152), slice(255, 465)) if any(m[1] == "person" and x <= a < y for m, (x, y) in zip(b.MEDIA, b.spans(b.MEDIA))) else (slice(118, 152), slice(120, 360))
+    d = [np.sort(np.abs(np.diff(f[j][box], axis=1)).ravel())[-400:].mean() for j in (i, i + 1, i + 2)]   # letter edges in the title area: soft, less soft, sharp
+    ch = np.abs(f[i] - f[i - 1]).mean(); diff = (i + 2) / 24 - word; ok = ch > 0.5 and d[2] > 1.2 * d[0] and -0.05 <= diff <= 0.02; bad += not ok
+    print(f"{t:16s} sharp {(i + 2) / 24:.3f}  word {word:.3f}  {diff * 1000:+4.0f} ms  edges {d[0]:.0f} {d[1]:.0f} {d[2]:.0f}  {'ok' if ok else 'BAD'}")
 print(f"voice offset {off * 1000:+.1f} ms, frames {len(f)},", "PASSED" if not bad else f"NOT passed ({bad})")

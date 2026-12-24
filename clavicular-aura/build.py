@@ -1,6 +1,6 @@
 """Clavicular aura video (~32 s) with voice: same grammar and look as clavicular-video/build.py, only the timeline differs.
 The song starts at 154.835 s so its drop lands on beat 11, with JANUARY 2026."""
-import html, json, math, os, subprocess
+import html, json, math, os, re, subprocess
 
 FPS = 24
 BEAT_P, BEAT_0 = 60 / 145.0, 0.0
@@ -204,6 +204,8 @@ def main():
             tw.append(f'tl.fromTo("#{tid}-t .shine",{{backgroundPosition:"81% 0"}},{{backgroundPosition:"16% 0",duration:{6 / FPS:.4f},ease:"none",immediateRender:false}},{round(s + 6 / FPS, 4)});')
             tw.append(f'tl.set("#{tid}-t .shine",{{opacity:0}},{round(s + 12 / FPS, 4)});')   # the band must not stay on the word
 
+    # times rounded up by a hair fired one frame late (title sharp, then blurred, then sharp): shift every tween 2 ms earlier
+    tw = [re.sub(r",([0-9.]+)\);$", lambda m: f",{max(0, float(m[1]) - 0.002):.4f});", x) for x in tw]
     page = f'''<!doctype html>
 <html lang="en" data-resolution="landscape">
   <head>
