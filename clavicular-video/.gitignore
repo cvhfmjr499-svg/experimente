@@ -1,0 +1,17 @@
+*.mp3
+*.mp4
+*.wav
+*.log
+__pycache__/
+work-*/
+.*.hf-transaction-*/
+hf/.hyperframes/
+hf/renders/
+hf/node_modules/
+# the user's photos stay out of the public repo
+assets/src/
+hf/assets/people/
+hf/assets/broll/*
+!hf/assets/broll/dollar_hi.jpg
+!hf/assets/broll/nyt_hi.jpg
+!hf/assets/broll/kick_hi.jpg
