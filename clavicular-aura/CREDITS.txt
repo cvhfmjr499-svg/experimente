@@ -2,3 +2,6 @@ Photos of Clavicular: supplied by the user (screenshots from social media), righ
 Music: Matryoshka II, supplied by the user.
 Font: Bebas Neue, SIL Open Font License.
 Titles such as "+10,000" are meme wording, not facts.
+
+Version 2 with voice: Kick mark (simple-icons, trademark of Kick), New York Times logo, dollar bill and Wall Street photo: same files and sources as ../clavicular-video/CREDITS.txt.
+Voice: ElevenLabs, Leonore, take 2. Facts: see ../clavicular-video/CREDITS.txt ($110,674.67 on his Kick dashboard, one source: win.gg; almost $700,000 for clips is his own statement).
