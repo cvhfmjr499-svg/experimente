@@ -1,0 +1,12 @@
+*.mp3
+*.mp4
+*.wav
+*.log
+__pycache__/
+work-*/
+.*.hf-transaction-*/
+hf/.hyperframes/
+hf/node_modules/
+assets/src/
+hf/assets/people/
+cover*.png
