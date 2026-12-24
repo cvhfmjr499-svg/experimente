@@ -227,7 +227,7 @@ def main():
         word = f'<span class="w"><span class="ink">{chars}</span>{sh}</span>'
         capdiv = (f'<div class="cap" style="top:{cy + int(size * 0.45) + 18}px{";left:900px" if onp else ""}">{esc(cap)}</div>' if cap else "")
         if i == 0:
-            inner = (f'<div class="t" id="{tid}-t" style="font-size:{size}px">{word}</div><div class="hand" id="{tid}-h" style="top:{540 + int(size * 0.45) + 18}px"><span class="ch">@</span><span class="ch">c</span><span class="ch">k</span></div>')
+            inner = (f'<div class="t" id="{tid}-t" style="font-size:{size}px">{word}</div><div class="hand" id="{tid}-h" style="top:{540 + int(size * 0.45) + 18}px"><span class="ch">c</span><span class="ch">k</span></div>')
         else:
             inner = f'<div class="t" id="{tid}-t" style="font-size:{size}px;top:{cy}px{';left:900px' if onp else ''}">{word}</div>{capdiv}'
         els.append(f'      <div id="{tid}" class="clip ttl" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:5">{inner}</div>')
@@ -241,7 +241,7 @@ def main():
         tw.append(f'tl.set("#{tid}-t",{{filter:"blur(6px)"}},{round(s + 1 / FPS, 4)});')
         tw.append(f'tl.set("#{tid}-t",{{filter:"blur(0px)"}},{round(s + 2 / FPS, 4)});')
         if i == 0:
-            tw.append(f'tl.fromTo("#{tid}-h .ch",{{x:function(i){{return (i-1)*{0.175 * 44:.2f};}}}},{{x:0,duration:{8 / FPS:.4f},ease:"power1.out"}},{s});')
+            tw.append(f'tl.fromTo("#{tid}-h .ch",{{x:function(i){{return (i-0.5)*{0.175 * 44:.2f};}}}},{{x:0,duration:{8 / FPS:.4f},ease:"power1.out"}},{s});')
             for k, bl in enumerate((8, 3, 0)):
                 tw.append(f'tl.set("#{tid}-h",{{filter:"blur({bl}px)"}},{round(s + k / FPS, 4)});')
         org = f"{'1410px' if onp else '50%'} {cy}px"
