@@ -21,7 +21,7 @@ FLASH = []
 
 # media: (word time, kind, source)
 MEDIA = [   # user: photos 1 (c25), 3 (c27) and 4 (c28p) always with red eyes
-    (0.00, "none", ""),
+    (0.00, "person", "c31"),
     (1.89, "person", "c27_evil"),
     (4.36, "person", "c26"),
     (6.46, "person", "c31"),
@@ -226,14 +226,14 @@ def main():
             els.append(f'      <div id="{tid}" class="clip" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:9;background:#000"><div class="typed" style="color:#d3002a">@ck</div></div>')
             continue
         if i == 0:   # opener: the Anduril mark beside the word, both land together
-            size = 290
+            size = 204 if onp else 290
         chars = "".join(f'<span class="ch" data-layout-allow-occlusion>{"&nbsp;" if c == " " else esc(c)}</span>' for c in text)
         shine = d >= 0.8
         sh = f'<span class="shine" aria-hidden="true" data-layout-allow-occlusion>{esc(text)}</span>' if shine else ""
         word = f'<span class="w"><span class="ink">{chars}</span>{sh}</span>'
         capdiv = (f'<div class="cap" style="top:{cy + int(size * 0.45) + 18}px{";left:900px" if onp else ""}">{esc(cap)}</div>' if cap else "")
         if i == 0:
-            inner = (f'<div class="t" id="{tid}-t" style="font-size:{size}px">{word}</div><div class="hand" id="{tid}-h" style="top:{540 + int(size * 0.45) + 18}px"><span class="ch">c</span><span class="ch">k</span></div>')
+            inner = (f'<div class="t" id="{tid}-t" style="font-size:{size}px{';left:900px' if onp else ''}">{word}</div><div class="hand" id="{tid}-h" style="top:{540 + int(size * 0.45) + 18}px{';left:900px' if onp else ''}"><span class="ch">c</span><span class="ch">k</span></div>')
         else:
             inner = f'<div class="t" id="{tid}-t" style="font-size:{size}px;top:{cy}px{';left:900px' if onp else ''}">{word}</div>{capdiv}'
         els.append(f'      <div id="{tid}" class="clip ttl" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:5">{inner}</div>')
