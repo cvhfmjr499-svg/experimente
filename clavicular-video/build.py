@@ -21,7 +21,7 @@ FLASH = []
 
 # media: (word time, kind, source)
 MEDIA = [   # user: photos 1 (c25), 3 (c27) and 4 (c28p) always with red eyes
-    (0.00, "person", "c31"),
+    (0.00, "center", "opener"),
     (1.89, "person", "c27_evil"),
     (4.36, "person", "c26"),
     (6.46, "person", "c31"),
@@ -193,7 +193,7 @@ def main():
             for j, b in enumerate(bts):
                 tw.append(f'tl.set("#{mid}-i",{{scale:{(1.1 if kind == "left" else PUNCH) if (j % 2 == 0) else 1}{',transformOrigin:"0% 45%"' if kind == "left" else ""}}},{b});')
                 punch[b] = j % 2 == 0
-        elif kind == "person":
+        elif kind in ("person", "center"):   # center: opener, title in front of his chest
             # flips every beat: background (darker) <-> cut out on plain red (brighter, a touch closer)
             els.append(f'      <div id="{mid}" class="clip ph" data-start="{s}" data-duration="{d}" data-track-index="0" style="z-index:1">'
                        f'<img src="assets/people/{src}_bg.jpg" alt="" /><img id="{mid}-c" class="cut" src="assets/people/{src}_cut.jpg" alt="" /></div>')
@@ -210,7 +210,7 @@ def main():
         d = round(e - s, 4)
         tid = f"t{i:02d}"
         onp = any(a <= s < b for a, b in pspans)
-        cy = 270 if text in ("GHOST SHARK", "ROBOT SUBMARINE") else 540   # reference: weapon name above the object   # person on the left: title centred in the free right half
+        cy = 882 if i == 0 else 270 if text in ("GHOST SHARK", "ROBOT SUBMARINE") else 540   # reference: weapon name above the object   # person on the left: title centred in the free right half
         size = 200 if len(text) <= 12 else int(200 * 12 / len(text) * 1.05)
         if onp:
             size = min(size, int(860 / (len(text) * 0.42)))
@@ -226,14 +226,14 @@ def main():
             els.append(f'      <div id="{tid}" class="clip" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:9;background:#000"><div class="typed" style="color:#d3002a">@ck</div></div>')
             continue
         if i == 0:   # opener: the Anduril mark beside the word, both land together
-            size = 204 if onp else 290
+            size = 290
         chars = "".join(f'<span class="ch" data-layout-allow-occlusion>{"&nbsp;" if c == " " else esc(c)}</span>' for c in text)
         shine = d >= 0.8
         sh = f'<span class="shine" aria-hidden="true" data-layout-allow-occlusion>{esc(text)}</span>' if shine else ""
         word = f'<span class="w"><span class="ink">{chars}</span>{sh}</span>'
         capdiv = (f'<div class="cap" style="top:{cy + int(size * 0.45) + 18}px{";left:900px" if onp else ""}">{esc(cap)}</div>' if cap else "")
         if i == 0:
-            inner = (f'<div class="t" id="{tid}-t" style="font-size:{size}px{';left:900px' if onp else ''}">{word}</div><div class="hand" id="{tid}-h" style="top:{540 + int(size * 0.45) + 18}px{';left:900px' if onp else ''}"><span class="ch">c</span><span class="ch">k</span></div>')
+            inner = (f'<div class="t" id="{tid}-t" style="font-size:{size}px;top:{cy}px">{word}</div><div class="hand" id="{tid}-h" style="top:{cy + 108}px"><span class="ch">c</span><span class="ch">k</span></div>')
         else:
             inner = f'<div class="t" id="{tid}-t" style="font-size:{size}px;top:{cy}px{';left:900px' if onp else ''}">{word}</div>{capdiv}'
         els.append(f'      <div id="{tid}" class="clip ttl" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:5">{inner}</div>')
