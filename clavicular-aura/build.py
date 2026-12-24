@@ -11,21 +11,22 @@ PUNCH = 1.5
 TPUNCH = 1.15
 FLASH = []
 
-V = 1.1   # voice is take 2 at 1.1x; times below are the word times ElevenLabs returned for take 2
-MEDIA = [(t / V, k, n) for t, k, n in [   # photos 1 (c25), 3 (c27) and 4 (c28p) always with red eyes
-    (0.00, "center", "opener"), (1.92, "person", "c30"), (3.76, "person", "c26"),
-    (5.12, "img", "dollar_hi.jpg"), (10.80, "img", "kick_hi.jpg"), (11.60, "img", "dollar_hi.jpg"),
-    (13.04, "person", "c32"), (15.20, "img", "kick_hi.jpg"), (16.32, "img", "dollar_hi.jpg"), (19.76, "person", "c28p_evil"),
-    (20.96, "img", "wallst_hi.jpg"), (22.16, "person", "c25_evil"), (23.20, "img", "nyt_hi.jpg"),
-    (25.68, "person", "c26"), (27.84, "person", "c27_evil"), (30.08, "person", "c31"), (31.28, "person", "c30"),
-    (32.56, "center", "c27"), (34.10, "none", "")]]
-TITLES = [(t / V, w, c) for t, w, c in [
-    (0.00, "CLAVICULAR", ""), (1.92, "NEVER NEEDED", ""), (2.88, "A STAGE", ""), (3.76, "JUST A CAMERA", ""),
-    (5.12, "JANUARY 2026", ""), (8.36, "$110,000+", "his dashboard"), (10.80, "@NONE", ""), (11.60, "ONE MONTH", ""),
-    (13.04, "CLIPS", ""), (14.08, "EVERYWHERE", ""), (15.20, "@NONE", ""), (16.32, "ALMOST $700,000", "he says"), (18.56, "ONE MONTH", ""),
-    (19.76, "FOR CLIPS", ""), (20.96, "NEW YORK", ""), (22.16, "FASHION WEEK", ""), (23.20, "@NONE", ""),
-    (25.68, "MOST PEOPLE", ""), (26.48, "CHASE ATTENTION", ""), (27.84, "ATTENTION", ""), (28.64, "CHASES HIM", ""),
-    (30.08, "SAME FACE", ""), (31.28, "SAME STARE", ""), (32.56, "INFINITE AURA", ""), (34.10, "@TYPE", ""), (34.65, "@END", "")]]
+W = [w["start"] for w in json.load(open("zeiten.json"))["worte"]]   # measured word starts, the only source for title times
+STOP = 31.0                                                          # voice is over: black
+MEDIA = [   # (word index, kind, source); photos 1 (c25), 3 (c27) and 4 (c28p) always with red eyes
+    (0, "center", "opener"), (3, "person", "c30"), (8, "person", "c26"),
+    (11, "img", "dollar_hi.jpg"), (25, "img", "kick_hi.jpg"), (26, "img", "dollar_hi.jpg"),
+    (29, "person", "c32"), (33, "img", "kick_hi.jpg"), (37, "img", "dollar_hi.jpg"), (46, "person", "c28p_evil"),
+    (48, "img", "wallst_hi.jpg"), (52, "person", "c25_evil"), (54, "img", "nyt_hi.jpg"),
+    (62, "person", "c26"), (66, "person", "c27_evil"), (69, "person", "c31"), (71, "person", "c30"),
+    (73, "center", "c27"), (None, "none", "")]
+TITLES = [
+    (0, "CLAVICULAR", ""), (4, "NEVER NEEDED", ""), (6, "A STAGE", ""), (8, "JUST A CAMERA", ""),
+    (12, "JANUARY 2026", ""), (17, "$110,000+", "his dashboard"), (25, "@NONE", ""), (27, "ONE MONTH", ""),
+    (30, "CLIPS", ""), (32, "EVERYWHERE", ""), (33, "@NONE", ""), (37, "ALMOST $700,000", "he says"), (44, "ONE MONTH", ""),
+    (46, "FOR CLIPS", ""), (50, "NEW YORK", ""), (52, "FASHION WEEK", ""), (54, "@NONE", ""),
+    (62, "MOST PEOPLE", ""), (64, "CHASE ATTENTION", ""), (66, "ATTENTION", ""), (67, "CHASES HIM", ""),
+    (69, "SAME FACE", ""), (71, "SAME STARE", ""), (73, "INFINITE AURA", ""), (None, "@TYPE", ""), (STOP + 0.5, "@END", "")]
 
 
 NOSNAP = set()   # the talking clip sits exactly on its own audio (lip sync), not on the beat
@@ -42,17 +43,36 @@ def snap(t):
 
 
 def beats_in(s, e):
-    k = math.ceil((s - BEAT_0) / BEAT_P - 1e-6)
-    out = []
+    """Beats inside a slot; one that falls right after the start is skipped, or picture and title would twitch."""
+    out, k = [], math.ceil((s - BEAT_0) / BEAT_P - 1e-6)
     while BEAT_0 + k * BEAT_P < e - 0.05:
-        out.append(round(math.floor((BEAT_0 + k * BEAT_P) * FPS + 0.5) / FPS, 4))
+        t = round(math.floor((BEAT_0 + k * BEAT_P) * FPS + 0.5) / FPS, 4)
+        if t > s + 4.5 / FPS:
+            out.append(t)
         k += 1
     return out
 
 
+def word(i):
+    """Frame on which the word starts, minus the 2 blurred frames of the title entrance: it is sharp exactly on the word."""
+    if i is None or isinstance(i, float):
+        return snap(i or STOP)
+    return round(max(0, math.floor(W[i] * FPS + 1e-6) - 2) / FPS, 4)
+
+
+def ends(st):
+    return [(st[i], (st[i + 1] if i + 1 < len(st) else END)) for i in range(len(st))]
+
+
 def spans(items):
-    st = [snap(x[0]) for x in items]
-    return [(st[i], (st[i + 1] if i + 1 < len(st) else END)) for i in range(len(items))]
+    if items is TITLES:
+        return ends([word(x[0]) for x in items])
+    st = []   # picture: on the beat when only the photo changes; with the word when the title has to move to another place
+    for i, (w, kind, src) in enumerate(items):
+        prev = items[i - 1] if i else None
+        same = prev and prev[1] == kind == "person"
+        st.append(0.0 if i == 0 else snap(W[w]) if same else word(w))
+    return ends(st)
 
 
 def fit_clip(name, dur):
@@ -127,7 +147,8 @@ def main():
 
     pspans = [sp for m, sp in zip(MEDIA, spans(MEDIA)) if m[1] in ("person", "video", "left")]
     for i, ((_, text, cap), (s, e)) in enumerate(zip(TITLES, spans(TITLES))):
-        e = min([e] + [a for a, b in pspans if s < a < e])
+        cut = [a for (a, _), m, p in zip(spans(MEDIA)[1:], MEDIA[1:], MEDIA) if not (m[1] == p[1] == "person")]
+        e = min([e] + [a for a in cut if s < a < e])   # a title never stays over the next layout
         d = round(e - s, 4)
         tid = f"t{i:02d}"
         onp = any(a <= s < b for a, b in pspans)

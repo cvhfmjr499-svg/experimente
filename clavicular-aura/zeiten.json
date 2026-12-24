@@ -1,0 +1,529 @@
+{
+ "worte": [
+  {
+   "wort": "This",
+   "start": 0.035,
+   "elevenlabs": 0.0,
+   "sphinx": 0.0,
+   "einsatz": true
+  },
+  {
+   "wort": "is",
+   "start": 0.45,
+   "elevenlabs": 0.509,
+   "sphinx": 0.45,
+   "einsatz": false
+  },
+  {
+   "wort": "Clavicular.",
+   "start": 0.67,
+   "elevenlabs": 0.691,
+   "sphinx": 0.67,
+   "einsatz": false
+  },
+  {
+   "wort": "He",
+   "start": 1.77,
+   "elevenlabs": 1.745,
+   "sphinx": 1.77,
+   "einsatz": true
+  },
+  {
+   "wort": "never",
+   "start": 1.91,
+   "elevenlabs": 1.964,
+   "sphinx": 1.91,
+   "einsatz": false
+  },
+  {
+   "wort": "needed",
+   "start": 2.2,
+   "elevenlabs": 2.255,
+   "sphinx": 2.2,
+   "einsatz": false
+  },
+  {
+   "wort": "a",
+   "start": 2.51,
+   "elevenlabs": 2.509,
+   "sphinx": 2.51,
+   "einsatz": false
+  },
+  {
+   "wort": "stage.",
+   "start": 2.55,
+   "elevenlabs": 2.618,
+   "sphinx": 2.55,
+   "einsatz": false
+  },
+  {
+   "wort": "Just",
+   "start": 3.4,
+   "elevenlabs": 3.418,
+   "sphinx": 3.38,
+   "einsatz": true
+  },
+  {
+   "wort": "a",
+   "start": 3.62,
+   "elevenlabs": 3.6,
+   "sphinx": 3.62,
+   "einsatz": false
+  },
+  {
+   "wort": "camera.",
+   "start": 3.65,
+   "elevenlabs": 3.709,
+   "sphinx": 3.65,
+   "einsatz": false
+  },
+  {
+   "wort": "In",
+   "start": 4.685,
+   "elevenlabs": 4.655,
+   "sphinx": 4.67,
+   "einsatz": true
+  },
+  {
+   "wort": "January",
+   "start": 4.685,
+   "elevenlabs": 4.873,
+   "sphinx": 4.81,
+   "einsatz": true
+  },
+  {
+   "wort": "2026,",
+   "start": 5.28,
+   "elevenlabs": 5.309,
+   "sphinx": 5.28,
+   "einsatz": false
+  },
+  {
+   "wort": "his",
+   "start": 6.515,
+   "elevenlabs": 6.545,
+   "sphinx": 6.49,
+   "einsatz": true
+  },
+  {
+   "wort": "dashboard",
+   "start": 6.68,
+   "elevenlabs": 6.691,
+   "sphinx": 6.68,
+   "einsatz": false
+  },
+  {
+   "wort": "showed",
+   "start": 7.19,
+   "elevenlabs": 7.273,
+   "sphinx": 7.19,
+   "einsatz": false
+  },
+  {
+   "wort": "over",
+   "start": 7.5,
+   "elevenlabs": 7.6,
+   "sphinx": 7.5,
+   "einsatz": false
+  },
+  {
+   "wort": "a",
+   "start": 7.76,
+   "elevenlabs": 7.782,
+   "sphinx": 7.76,
+   "einsatz": false
+  },
+  {
+   "wort": "hundred",
+   "start": 7.79,
+   "elevenlabs": 7.927,
+   "sphinx": 7.79,
+   "einsatz": false
+  },
+  {
+   "wort": "and",
+   "start": 8.21,
+   "elevenlabs": 8.218,
+   "sphinx": 8.21,
+   "einsatz": false
+  },
+  {
+   "wort": "ten",
+   "start": 8.33,
+   "elevenlabs": 8.436,
+   "sphinx": 8.33,
+   "einsatz": false
+  },
+  {
+   "wort": "thousand",
+   "start": 8.6,
+   "elevenlabs": 8.727,
+   "sphinx": 8.6,
+   "einsatz": false
+  },
+  {
+   "wort": "dollars",
+   "start": 9.17,
+   "elevenlabs": 9.164,
+   "sphinx": 9.17,
+   "einsatz": false
+  },
+  {
+   "wort": "from",
+   "start": 9.61,
+   "elevenlabs": 9.6,
+   "sphinx": 9.61,
+   "einsatz": false
+  },
+  {
+   "wort": "Kick.",
+   "start": 9.76,
+   "elevenlabs": 9.818,
+   "sphinx": 9.76,
+   "einsatz": false
+  },
+  {
+   "wort": "In",
+   "start": 10.485,
+   "elevenlabs": 10.545,
+   "sphinx": 10.48,
+   "einsatz": true
+  },
+  {
+   "wort": "one",
+   "start": 10.63,
+   "elevenlabs": 10.764,
+   "sphinx": 10.63,
+   "einsatz": false
+  },
+  {
+   "wort": "month.",
+   "start": 10.92,
+   "elevenlabs": 11.055,
+   "sphinx": 10.92,
+   "einsatz": false
+  },
+  {
+   "wort": "His",
+   "start": 11.84,
+   "elevenlabs": 11.855,
+   "sphinx": 11.81,
+   "einsatz": true
+  },
+  {
+   "wort": "clips",
+   "start": 12.02,
+   "elevenlabs": 12.073,
+   "sphinx": 12.02,
+   "einsatz": false
+  },
+  {
+   "wort": "were",
+   "start": 12.4,
+   "elevenlabs": 12.436,
+   "sphinx": 12.4,
+   "einsatz": false
+  },
+  {
+   "wort": "everywhere.",
+   "start": 12.735,
+   "elevenlabs": 12.8,
+   "sphinx": 12.72,
+   "einsatz": true
+  },
+  {
+   "wort": "He",
+   "start": 13.855,
+   "elevenlabs": 13.818,
+   "sphinx": 13.84,
+   "einsatz": true
+  },
+  {
+   "wort": "says",
+   "start": 13.98,
+   "elevenlabs": 14.036,
+   "sphinx": 13.98,
+   "einsatz": false
+  },
+  {
+   "wort": "Kick",
+   "start": 14.275,
+   "elevenlabs": 14.255,
+   "sphinx": 14.24,
+   "einsatz": false
+  },
+  {
+   "wort": "spent",
+   "start": 14.52,
+   "elevenlabs": 14.545,
+   "sphinx": 14.52,
+   "einsatz": false
+  },
+  {
+   "wort": "almost",
+   "start": 14.8,
+   "elevenlabs": 14.836,
+   "sphinx": 14.8,
+   "einsatz": false
+  },
+  {
+   "wort": "seven",
+   "start": 15.18,
+   "elevenlabs": 15.345,
+   "sphinx": 15.18,
+   "einsatz": false
+  },
+  {
+   "wort": "hundred",
+   "start": 15.59,
+   "elevenlabs": 15.636,
+   "sphinx": 15.59,
+   "einsatz": false
+  },
+  {
+   "wort": "thousand",
+   "start": 15.91,
+   "elevenlabs": 16.073,
+   "sphinx": 15.91,
+   "einsatz": false
+  },
+  {
+   "wort": "dollars",
+   "start": 16.46,
+   "elevenlabs": 16.509,
+   "sphinx": 16.46,
+   "einsatz": false
+  },
+  {
+   "wort": "in",
+   "start": 16.85,
+   "elevenlabs": 16.873,
+   "sphinx": 16.85,
+   "einsatz": false
+  },
+  {
+   "wort": "a",
+   "start": 16.94,
+   "elevenlabs": 16.945,
+   "sphinx": 16.94,
+   "einsatz": false
+  },
+  {
+   "wort": "single",
+   "start": 16.97,
+   "elevenlabs": 17.164,
+   "sphinx": 16.97,
+   "einsatz": false
+  },
+  {
+   "wort": "month",
+   "start": 17.47,
+   "elevenlabs": 17.6,
+   "sphinx": 17.47,
+   "einsatz": false
+  },
+  {
+   "wort": "pushing",
+   "start": 17.97,
+   "elevenlabs": 17.964,
+   "sphinx": 17.92,
+   "einsatz": true
+  },
+  {
+   "wort": "them.",
+   "start": 18.29,
+   "elevenlabs": 18.364,
+   "sphinx": 18.29,
+   "einsatz": false
+  },
+  {
+   "wort": "Then",
+   "start": 19.055,
+   "elevenlabs": 19.055,
+   "sphinx": 19.04,
+   "einsatz": true
+  },
+  {
+   "wort": "came",
+   "start": 19.42,
+   "elevenlabs": 19.491,
+   "sphinx": 19.42,
+   "einsatz": false
+  },
+  {
+   "wort": "New",
+   "start": 19.64,
+   "elevenlabs": 19.709,
+   "sphinx": 19.69,
+   "einsatz": false
+  },
+  {
+   "wort": "York",
+   "start": 19.87,
+   "elevenlabs": 19.927,
+   "sphinx": 19.87,
+   "einsatz": false
+  },
+  {
+   "wort": "Fashion",
+   "start": 20.1,
+   "elevenlabs": 20.145,
+   "sphinx": 20.12,
+   "einsatz": false
+  },
+  {
+   "wort": "Week.",
+   "start": 20.48,
+   "elevenlabs": 20.509,
+   "sphinx": 20.48,
+   "einsatz": false
+  },
+  {
+   "wort": "And",
+   "start": 21.03,
+   "elevenlabs": 21.091,
+   "sphinx": 21.01,
+   "einsatz": true
+  },
+  {
+   "wort": "a",
+   "start": 21.22,
+   "elevenlabs": 21.236,
+   "sphinx": 21.22,
+   "einsatz": false
+  },
+  {
+   "wort": "profile",
+   "start": 21.26,
+   "elevenlabs": 21.309,
+   "sphinx": 21.26,
+   "einsatz": false
+  },
+  {
+   "wort": "in",
+   "start": 21.76,
+   "elevenlabs": 21.782,
+   "sphinx": 21.76,
+   "einsatz": false
+  },
+  {
+   "wort": "the",
+   "start": 21.84,
+   "elevenlabs": 21.855,
+   "sphinx": 21.84,
+   "einsatz": false
+  },
+  {
+   "wort": "New",
+   "start": 21.9,
+   "elevenlabs": 21.964,
+   "sphinx": 21.9,
+   "einsatz": false
+  },
+  {
+   "wort": "York",
+   "start": 22.05,
+   "elevenlabs": 22.109,
+   "sphinx": 22.05,
+   "einsatz": false
+  },
+  {
+   "wort": "Times.",
+   "start": 22.26,
+   "elevenlabs": 22.327,
+   "sphinx": 22.26,
+   "einsatz": false
+  },
+  {
+   "wort": "Most",
+   "start": 23.325,
+   "elevenlabs": 23.345,
+   "sphinx": 23.31,
+   "einsatz": true
+  },
+  {
+   "wort": "people",
+   "start": 23.62,
+   "elevenlabs": 23.636,
+   "sphinx": 23.62,
+   "einsatz": false
+  },
+  {
+   "wort": "chase",
+   "start": 23.985,
+   "elevenlabs": 24.073,
+   "sphinx": 23.96,
+   "einsatz": false
+  },
+  {
+   "wort": "attention.",
+   "start": 24.36,
+   "elevenlabs": 24.364,
+   "sphinx": 24.36,
+   "einsatz": false
+  },
+  {
+   "wort": "Attention",
+   "start": 25.305,
+   "elevenlabs": 25.309,
+   "sphinx": 25.3,
+   "einsatz": true
+  },
+  {
+   "wort": "chases",
+   "start": 26.005,
+   "elevenlabs": 26.036,
+   "sphinx": 25.97,
+   "einsatz": true
+  },
+  {
+   "wort": "him.",
+   "start": 26.43,
+   "elevenlabs": 26.473,
+   "sphinx": 26.43,
+   "einsatz": false
+  },
+  {
+   "wort": "Same",
+   "start": 27.28,
+   "elevenlabs": 27.345,
+   "sphinx": 27.28,
+   "einsatz": true
+  },
+  {
+   "wort": "face.",
+   "start": 27.59,
+   "elevenlabs": 27.636,
+   "sphinx": 27.59,
+   "einsatz": false
+  },
+  {
+   "wort": "Same",
+   "start": 28.32,
+   "elevenlabs": 28.436,
+   "sphinx": 28.31,
+   "einsatz": true
+  },
+  {
+   "wort": "stare.",
+   "start": 28.66,
+   "elevenlabs": 28.727,
+   "sphinx": 28.66,
+   "einsatz": false
+  },
+  {
+   "wort": "Infinite",
+   "start": 29.6,
+   "elevenlabs": 29.6,
+   "sphinx": 29.59,
+   "einsatz": true
+  },
+  {
+   "wort": "aura.",
+   "start": 30.2,
+   "elevenlabs": 30.182,
+   "sphinx": 30.16,
+   "einsatz": true
+  }
+ ]
+}
