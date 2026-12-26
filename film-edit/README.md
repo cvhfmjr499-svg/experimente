@@ -69,4 +69,6 @@ Querformat filmen, 2 bis 3 Sekunden pro Szene reichen. Farblook und Korn kommen 
 | `beben` | S_Shake | Wackeln auf den Schlag, Liste `HITS` in `build.py` |
 | `raus`, `skurve` | Graph Editor | Tempo: schnell rein, weich ausrollen |
 
+**Neues Lied:** `python3 ton.py lied.mp3 30` findet die Schläge und schlägt Schnitte vor. Die Regeln dazu stehen in `TON.md`. Die Schnittzeiten in `build.py` passen sich nicht von selbst an.
+
 **Text ändern:** in `build.py` bei `T1`, `T2` und `T3`.
