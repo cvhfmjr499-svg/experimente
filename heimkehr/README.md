@@ -5,8 +5,13 @@ Farbregel: alles schwarz-weiß, nur Feuer bleibt orange, nur der Ozean bleibt bl
 
 1. `python3 clips_holen.py` holt die Clips (rund 750 MB, liegen nicht im Repo).
 2. Den Sound als `a.wav` in diesen Ordner legen (liegt nicht im Repo).
-3. `python3 edit.py 0 430` rendert alle Bilder, `bash enc.sh` macht das Video mit Ton.
+3. `python3 ton_holen.py` holt echtes Raketengrollen und Kapselgeräusche von der NASA nach `son/`.
+4. Soundeffekte mit earshot nach `sfx/` rechnen: `mkdir -p sfx; xargs -a klaenge.txt -L 1 sh -c 'earshot make --sound $0 --seed $2 -o sfx/$1.wav'`
+5. `python3 sfx.py` mischt Song und Effekte zu `mix.wav` und misst, ob jeder Effekt über dem Song hörbar ist.
+6. `python3 edit.py 0 430` rendert alle Bilder, `bash enc.sh` macht das Video mit Ton.
 
+In `sfx.py` steht in `E` jeder Effekt mit Bildnummer, Klang, Pegel, Seite und wie stark der Song kurz leiser wird.
+In `edit.py` steht der Text in `TX` und `plan`, der schnelle Anfang in `anfang`.
 In `edit.py`: `S` = Szenen, `BASS` = Schläge mit Stärke, `U` = Übergänge, `OF` = Ein-Bild-Effekte. Zeiten sind Rasterpunkte des Songs (0,2048 s).
 
 ## Quellen

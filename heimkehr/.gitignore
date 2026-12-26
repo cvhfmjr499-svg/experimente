@@ -1,5 +1,7 @@
 cl/
 fr/
+son/
+sfx/
 *.wav
 *.mp4
 __pycache__/
