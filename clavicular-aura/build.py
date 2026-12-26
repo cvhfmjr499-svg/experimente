@@ -1,9 +1,9 @@
 """Clavicular aura video (~32 s) with voice: same grammar and look as clavicular-video/build.py, only the timeline differs.
-The song starts at 154.835 s so its drop lands on beat 11, with JANUARY 2026."""
+Music: DARK ENLIGHTENMENT (slowed), 140 BPM, see musik.py; its drop lands on the Kick logo at 13.75 s."""
 import html, json, math, os, re, subprocess
 
 FPS = 24
-BEAT_P, BEAT_0 = 60 / 145.0, 0.0
+BEAT_P, BEAT_0 = 60 / 140.0, 13.75 - 32 * 60 / 140.0
 VOICE = 30.76
 END = math.floor(32.3 * FPS) / FPS
 INK = "#14000a"
