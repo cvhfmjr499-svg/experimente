@@ -394,7 +394,7 @@ def frame(f):
         elif art=='hell': i=expo(wisch(i,8,70),1.0) if s1-f==2 else mix(expo(wisch(i,8,150),2.6),WHITE,.8)
         elif art=='scharf': i=blur(i,[14,7,3][s1-f-1])
         elif art=='wechsel': i=sz(k+1,s1) if s1-f in(4,2) else i
-        elif art=='schwarz2': c_=s1-f; i=i*{6:0,5:1,4:.3}.get(c_,0) if c_!=1 else expo(i,1.6)
+        elif art=='schwarz2': c_=s1-f; i=i*({6:.8,5:.62,4:.3} if st==60 else {6:0,5:1,4:.3}).get(c_,0) if c_!=1 else expo(i,1.6)
         elif art=='spur': i=spuren(i,p,st)
         elif art=='schmier': c_=s1-f; i=schmier(i,.55 if c_==5 else 1.) if c_>=4 else wisch(schnipsel(FREMD[st][0],.45),w,90) if c_==3 else wisch(schnipsel(FREMD[st][1 if c_==1 else 0],.45),w,230)
         elif art=='grell': i=grell(i,.8) if s1-f==2 else np.clip(pal(ton(sz(k+1,s1),k+1),PF)*1.05,0,1)
