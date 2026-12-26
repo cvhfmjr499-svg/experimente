@@ -228,10 +228,11 @@ def wisch(i,w,l,v=0): # Wischer ohne Zoom: nur verschieben und in Laufrichtung v
     c,s_=np.cos(np.radians(w)),np.sin(np.radians(w)); return dirblur(tf(i,1,0,v*c,-v*s_),w,int(l))
 def leck(i,p,seed=0): # Lichtleck: Film kurz ueberbelichtet, rosa-orange Schein von der Seite
     x=XX/W if seed%2 else 1-XX/W; g=np.exp(-((x-.12)/.55)**2)*(.75+.25*np.sin(YY/H*4+seed)); return np.clip(screen(expo(i,2.3*p),np.clip(g[...,None]*np.float32([.62,.66,1.])*1.25*p**.8,0,1)),0,1)
-def spuren(i,p,seed): # Lichtspuren: helle Punkte ziehen Boegen, wie bei bewegter Kamera nachts
-    l=i*sm(lum(i),.50,.80)[...,None]; o=np.zeros_like(i)
-    for t in np.linspace(0,1,26): o=np.maximum(o,tf(l,1,0,.30*p*t,-.16*p*np.sin(t*2.6+seed)*.8))
-    return np.clip(screen(wisch(i,20,30+170*p)*(1-.45*p),blur(o,1.2)*1.5),0,1)
+def spuren(i,p,seed): # Lichtspuren: nur kleine helle Lichter ziehen feine Boegen, wie bei bewegter Kamera nachts
+    h=cv2.resize(i,(W//2,H//2),interpolation=cv2.INTER_AREA); g=lum(h).astype(np.float32); klein=np.clip(g-cv2.morphologyEx(g,cv2.MORPH_OPEN,np.ones((19,19),np.uint8)),0,1); l=(h*sm(klein,.22,.50)[...,None]).astype(np.float32); o=np.zeros_like(l); n=int(40+150*p)
+    for t in np.linspace(0,1,n):
+        M=np.float32([[1,0,W*.5*.22*p*t],[0,1,-H*.5*.13*p*np.sin(t*2.4+seed%2*.5)]]); o=np.maximum(o,cv2.warpAffine(l,M,(W//2,H//2),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT)*(1-.6*t))
+    o=cv2.resize(cv2.GaussianBlur(o,(0,0),1.1),(W,H),interpolation=cv2.INTER_CUBIC); return np.clip(screen(wisch(i,18,30+150*p)*(1-.30*p),o*1.1),0,1)
 def schmier(i,p):     # die Randpixel der Mitte werden schraeg nach aussen gezogen
     x0=(W*(.52+.10*np.sin(YY/H*5))).astype(np.float32); mx=np.where(XX<x0,x0-(x0-XX)*(1-p)**2,XX).astype(np.float32); my=np.clip(YY+np.maximum(0,x0-XX)*.30*p,0,H-1).astype(np.float32); return cv2.remap(i,mx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT_101)
 def grell(i,p):       # Farben knallen, Geisterbilder versetzt
