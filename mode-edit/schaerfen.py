@@ -12,6 +12,7 @@ def balken(p):
     else: y0+=2; y1-=2
     if x0<30 and w-x1<30: x0,x1=0,w
     return y0,y1,x0,x1
+R+=[('ZEBRA',120,146)]
 if __name__=='__main__':
     L=[(n,k) for n,a,b in R for k in range(a,b)]; L=sorted(set(L)); print(len(L),flush=True); n=lade(); B={}; akt=None
     for z,(c,k) in enumerate(L):
