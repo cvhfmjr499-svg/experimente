@@ -1,0 +1,1 @@
+ffmpeg -v error -y -framerate 30 -i fr/%04d.png -i mix.wav -map 0:v -map 1:a -t 19.2 -c:v libx264 -preset medium -tune grain -b:v 14M -maxrate 20M -bufsize 28M -pix_fmt yuv420p -vf scale=out_color_matrix=bt709:out_range=tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 256k -movflags +faststart cool_like_the_ocean.mp4
