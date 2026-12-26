@@ -10,7 +10,7 @@ def lade(p):
 def filt(y,typ,f,o=4): return sosfilt(butter(o,f,typ,fs=SR,output='sos'),y,axis=0)
 # (Bild, Klang, Pegel dB, links/rechts -1..1, Ducken dB)  -- der lauteste Moment des Klangs liegt auf dem Bild
 E=[(20,'r_rush',-2,0,2),(22,'x_huge',0,0,5),(22,'i_deep',0,0,0),(64,'w_gust',-4,-.3,1),(163,'w_cape',-4,.3,1),
-(256,'r_snatch',-4,0,1),(261,'g_burst',-2,-.2,2),(273,'w_deep',-1,.3,2),(274,'i_sub',-2,0,3),(347,'i_deep',-3,0,3),
+(256,'r_snatch',-4,0,1),(261,'g_burst',-2,-.2,2),(274,'i_sub',-2,0,3),(347,'i_deep',-3,0,3),
 (372,'w_gust',-4,.4,1),(397,'i_deep',-4,0,2),(457,'w_deep',-4,-.3,1),(513,'w_cloth',-4,-.4,1),(538,'b_wide',-2,0,2)]
 HK=lambda pts:np.interp(np.arange(N)/SR*30,[p[0] for p in pts],[db(p[1]) for p in pts])[:,None]      # Pegelkurve ueber Bildnummern
 def mischen(E=E):

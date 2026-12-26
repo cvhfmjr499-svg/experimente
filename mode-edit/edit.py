@@ -5,7 +5,7 @@ from fx import *
 from PIL import Image,ImageDraw,ImageFont
 HERE=os.path.dirname(os.path.abspath(__file__)); FPS=30; N=576; T0,DT=.12,.2048
 fr=lambda k:int((T0+DT*k)*FPS+.1)       # Rasterpunkt -> Bild
-BASS={3:.8,14:.22,22:.28,38:.22,44:.35,56:.35,64:.28}      # nur wenige, kleine Stoesse
+BASS={3:.5}
 HITS={fr(k):v for k,v in BASS.items()}
 # Szene: (von,bis, Clip, Quellbild von, bis, Zoom von, bis, Mitte x (oder von,bis), y, Farbe, Tempo-Kurve)
 S=[(-1,3,'HAND',134,158,1.04,1.08,.42,.52,'film',1),
@@ -18,6 +18,8 @@ S=[(-1,3,'HAND',134,158,1.04,1.08,.42,.52,'film',1),
 (64,67,'SCHUHE',60,102,1.10,1.16,.48,.55,'film',1),(67,70,'NOIR',410,474,1.10,1.04,(.50,.53),.45,'sw',1),
 (70,74,'ZEBRA',100,143,1.12,1.04,.52,.5,'film',1),(74,80,'GARTEN',279,348,1.02,1.10,(.44,.42),.5,'sw',1),
 (80,83,'NOIR',504,552,1.16,1.08,.40,.62,'sw',1),(83,86,'ANZUG',366,411,1.0,1.10,.49,.5,'swrot',1.),(86,99,'RAU',165,280,1.05,1.12,.55,.5,'rauch',1.)]
+_1=lambda v:v if np.isscalar(v) else sum(v)/len(v)
+S=[(*r[:5],_1(r[5:7]),_1(r[5:7]),_1(r[7]),_1(r[8]),'natur',r[10]) for r in S]      # kein Zoom: das Bild steht fest, nur der Clip selbst bewegt sich
 S=[(max(0,fr(a)) if a>=0 else 0,min(N,fr(b)),*r) for a,b,*r in S]; NS=len(S)
 # Extrabilder: blitzen nur kurz auf (Anfang, Wischer, Filmrolle)
 E=[('ROSEN',200,.5,'swrot'),('BUCH',60,.5,'film'),('PLATTEN',100,.42,'film'),('RAD',100,.55,'film'),('TIRAMISU',90,.5,'gold'),('TASCHE',206,.55,'kalt'),('KOPF',60,.5,'film'),('VALENCIA',540,.5,'gold'),('GASSE_',400,.5,'kalt'),('BERG',60,.55,'kalt'),('SONNE',12,.4,'gold')]
@@ -82,8 +84,15 @@ def ton(i,k,g=1.12):
 def look(i,k,schatten,lichter,s):      # natuerliche Farben, aber alle Clips auf denselben dunklen Filmlook gebracht
     n=S[k][2]; lo,hi=punkte(k); j=np.clip((i-lo)/(hi-lo),0,1)**GAMMA.get(n,1.); j=con(j,KONTR.get(n,1.12),.44); l=lum(j)[...,None]; j=np.clip(l+(j-l)*s,0,1); w=sm(l,.12,.75)
     return np.clip(j*(np.float32(schatten)*(1-w)+np.float32(lichter)*w)+np.float32([.012,.008,.007]),0,1)
+TX=[0,.12,.35,.62,.86,1.]
+TB,TG,TR=[.95,.86,.74,.74,.82,.95],[1.,1.,1.,1.,1.,1.],[1.02,1.06,1.10,1.05,1.01,1.]      # gemessen am Vorbild: warmes Dunkel, Lichter cremig gelb
+SATT=dict(CABRIO=.80,PAAR=.80,GASSE=.80,PRAG=.78,WEL=.75,MAT=.95)
+def natur(i,k):        # ein einziger warmer Filmlook fuer alle Clips
+    n=S[k][2]; lo,hi=punkte(k); j=np.clip((i-lo)/(hi-lo),0,1.05)**(GAMMA.get(n,1.)*1.04); l=lum(j)[...,None]; j=np.clip(l+(j-l)*SATT.get(n,.86),0,1); j=mix(j,skurve(j).astype(np.float32),.30); l=lum(j)
+    t=np.dstack([np.interp(l,TX,q) for q in(TB,TG,TR)]).astype(np.float32); return np.clip(j*t*.985+np.float32([.014,.016,.017]),0,1)
 def farbe(i,k,f=0):    # Kapitel: kuehl beim Meer, golden beim Feuer, am Ende schwarz-weiss. Rot bleibt immer rot
     art=S[k][9]
+    if art=='natur': return mix(natur(i,k),pal(ton(i,k),PF),.5) if S[k][2]=='MAT' else natur(i,k)
     if art=='sw': g=ton(i,k,1.05); g=mix(g,skurve(g).astype(np.float32),.45); return np.repeat(g[...,None],3,2)*np.float32([1.02,1.,.985])
     if art=='swrot':
         g=np.repeat(ton(i,k,1.02)[...,None],3,2); r=i[...,2]; o=np.maximum(i[...,0],i[...,1]); m=blur(sm(r/(o+.03),1.55,2.15)*sm(r,.10,.22),1.5)[...,None]; return g*(1-m)+np.clip(r[...,None]*np.float32([.16,.05,1.])*1.55,0,1)*m
@@ -98,7 +107,7 @@ def welche(f): return next(k for k,s in enumerate(S[:NS]) if s[0]<=f<s[1])
 K={S[i][0]:i for i in range(NS)}
 I=lambda st:K[max(0,fr(st)) if st>=0 else 0]
 # ---- Uebergaenge: an Schnitt st: (Art, Bilder davor, Bilder danach, Winkel) ----
-U={10:('blende',4,4,0),26:('blende',4,4,0),44:('hin',4,5,1),60:('blende',4,4,0),74:('blende',5,5,0)}     # nur an den Wendepunkten, sonst harte Schnitte im Takt
+U={10:('doppel',11,9,0),44:('licht2',7,7,0),60:('doppel',10,8,0),74:('blende',5,5,0)}     # nur an den Wendepunkten, sonst harte Schnitte im Takt
 FREMD={51:('ROSEN','TIRAMISU'),80:('ROSEN','BUCH')}                   # welche Szenen im Wischer kurz durchblitzen
 VOR={}
 VOR={fr(k):v for k,v in VOR.items()}
@@ -153,7 +162,7 @@ def name(i,f):
     m=np.zeros((H,W),np.float32); z=zeichen(b); y,x=H//2-z.shape[0]//2,W//2-b//2; m[y:y+z.shape[0],x:x+b]=z
     if ende and a<9:    # wie mit dem Pinsel gezogen: von oben links nach unten rechts
         u=(YY-y)/z.shape[0]*.72+(XX-x)/b*.28; m=m*sm((a+1)/9*1.25-u,0,.16)
-    s=np.clip(cv2.GaussianBlur(m,(0,0),22)*1.2,0,.45)[...,None]; i=i*(1-s); c=np.float32([.06,.05,1.] if a in hell else [.17,.015,.70])
+    s=np.clip(cv2.GaussianBlur(m,(0,0),22)*1.2,0,.45)[...,None]; i=i*(1-s); c=np.float32([.06,.05,1.] if a in hell else [.15,.015,.80])
     o=i*(1-m[...,None])+m[...,None]*c
     if a in hell: o=screen(o,cv2.GaussianBlur(m,(0,0),26)[...,None]*c*.45)
     return o
@@ -213,6 +222,8 @@ def lichtpunkt(i):
     l=cv2.GaussianBlur(cv2.resize(lum(i),(W//10,H//10),interpolation=cv2.INTER_AREA),(0,0),3)*np.exp(-(((XX[::10,::10]/W-.5)/.55)**4+((YY[::10,::10]/H-.5)/.55)**4)); y,x=np.unravel_index(int(l.argmax()),l.shape); return float(np.clip((x+.5)*10/W,.12,.88)),float(np.clip((y+.5)*10/H,.12,.88))
 def hinein(i,c,p,farbe):              # p 0..1: Zoom auf c, Lichtstrahlen, Weiss
     z=1+5.*p**2.2; o=tf(i,z,c=c); o=radial(expo(o,1.6*p),.55*p,c=c,scharf=.05); d=np.hypot((XX-W*c[0])/W,(YY-H*c[1])/W); m=sm(p*1.35-d,-.12,.55)[...,None]*p; return np.clip(screen(o,m*np.float32(farbe)*1.15),0,1)
+def doppel(a,b,u,w):   # b erscheint in den dunklen Flaechen von a (Kopf, Mantel); u = Staerke, w = wie weit a schon weg ist
+    m=(1-sm(blur(lum(a),2.5),.16,.62))[...,None]; o=np.clip(a*(1-m*u*.80)+b*m*u*1.02,0,1); return mix(o,b,w)
 def eineinzig(i,art,f):
     if art=='neg': return np.repeat((1-lum(i))[...,None],3,2)*.94
     if art=='mini': return minimax(i,19)
@@ -223,7 +234,7 @@ def anfang(i,f): return i*0 if f>=fr(3)-4 else i
 def frame(f):
     k=welche(f); s0,s1=S[k][:2]; i=sz(k,f) if s0<fr(86) else sz(k-1,s0-1)
     q=(f-s0)/max(1,s1-s0)
-    if s0==fr(86): i=tf(i,1+.05*q)*(1-.9*sm(f,s0,s0+16))        # Tuer ist zu und wird langsam schwarz
+    if s0==fr(86): i=i*(1-.9*sm(f,s0,s0+16))        # Tuer ist zu und wird langsam schwarz
     g=next((v for q,v in GEIST.items() if fr(q)==s0),None)
     if g: i=geist(i,k,f,*g)
     if f in OF and f not in(s0,s1-1): i=eineinzig(i,OF[f],f)
@@ -239,6 +250,8 @@ def frame(f):
         elif art=='grau': i=con(gr(radial(i,.10+.45*p,scharf=.10)),1.25) if p<1 else 1-gr(radial(i,.8,scharf=.10))*.92
         elif art=='zieh': i=expo(i,1.)
         elif art=='hin': i=hinein(i,lichtpunkt(sz(k,s1-1)),1-(s1-f-1)/v*.92-.08*(s1-f>1),[[.98,.98,.96],[.55,.86,1.]][w])
+        elif art=='doppel': i=doppel(i,sz(k+1,s1),float(sm(p,0,.55)),0)
+        elif art=='licht2': i=mix(i,screen(i,sz(k+1,s1)),.8*p)
         elif art=='blende': i=mix(i,sz(k+1,s1),.5*p*p*(3-2*p)*(1-.5/v))
         elif art=='licht': i=lichtrein(i,1-p)*(1-p)
         elif art=='fremd':
@@ -259,6 +272,8 @@ def frame(f):
         if art=='whip': c,s_=np.cos(np.radians(w)),np.sin(np.radians(w)); i=dirblur(tf(i,1.04+.10*p,0,-.13*p*p*c,.13*p*p*s_),w,30+230*p*p)
         elif art=='radial': i=radial(drall(tf(i,1+.16*p*p),0,-.5*p*p,R=.45),.55*p,scharf=.12)
         elif art=='ws': i=lichtrein(expo(i,.9*p),[.30,.62,.85,.95,1.][min(4,f-s0)])
+        elif art=='doppel': i=doppel(sz(k-1,s0-1),i,1.,float(sm(1-p,.15,1.)))
+        elif art=='licht2': i=mix(i,screen(i,sz(k-1,s0-1)),.8*p)
         elif art=='blende': i=mix(i,sz(k-1,s0-1),.5*p*p*(3-2*p)*(1-.5/n))
         elif art=='licht': i=lichtrein(i,[.30,.58,.80,.94][f-s0])
         elif art=='grau': i=radial(mix(expo(i,1.5*p),con(gr(i),1.3),p>.99),.5*p*p,scharf=.12)
@@ -271,12 +286,12 @@ def frame(f):
         elif art=='weiss': i=mix(expo(i,2.2*p),WHITE,.85*p**2)
         elif art=='sort': i=sortieren(i,w,.06,.7,seed=f,lang=700,zahn=220,zf=1.6)
         elif art=='zug': i=zug(i,90,W*.5,H*.45,f=.4,zahn=(0,220),seed=st)
-    if s0==fr(3): a=f-s0; i=radial(expo(i,2.9*np.exp(-a/1.5)),.55*np.exp(-a/2.2)) if a<8 else i
-    x,y,r,z=beben(f,HITS,1.15)
+    if s0==fr(3): a=f-s0; i=expo(i,2.0*np.exp(-a/1.6)) if a<8 else i
+    x=y=r=z=0
     leise=1-sm(f,fr(74),fr(86)); x,y,r,z=x*leise,y*leise,r*leise,z*leise
     if abs(x)+abs(y)+abs(r)+z>2e-4: i=tf(i,1+z*1.6,r,x,y)
     h=max([v*np.exp(-(f-a)/1.7) for a,v in HITS.items() if 0<=f-a<6],default=0); i=expo(i,.55*h)
-    if h>.35 and f<fr(6): d=int(round(h*5)); i=np.pad(i,((0,0),(d,d),(0,0)),'edge'); i=np.dstack([i[:,:-2*d,0],i[:,d:-d,1],i[:,2*d:,2]])
+    if False: d=int(round(h*5)); i=np.pad(i,((0,0),(d,d),(0,0)),'edge'); i=np.dstack([i[:,:-2*d,0],i[:,d:-d,1],i[:,2*d:,2]])
     i=name(text(i,f),f)
     if f>=N-9: i=i*max(0,(N-1-f)/9)**1.1
     return np.clip(i,0,1)
