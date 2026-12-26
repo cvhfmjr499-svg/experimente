@@ -4,3 +4,5 @@ lied.*
 __pycache__/
 meine_clips/*
 !meine_clips/.gitkeep
+*.npy
+modell.onnx

@@ -1,6 +1,6 @@
 # Film-Edit-Baukasten
 
-Macht den Edit (551 Bilder, 20 fps, 27,55 s, 1920x810) mit allen Effekten: Weißblitze, Whip-Blur, Doppelbelichtung, Bild-im-Kopf, Pixel-Stretch, Light Leaks, Film-Korn, Farblook, Flacker-Text.
+Macht den Edit (551 Bilder, 20 fps, 27,55 s, 1920x810) mit allen Effekten: Weißblitze, Whip-Blur, Radial-Blur, Doppelbelichtung, Bild-im-Kopf, Pixel-Sorter, Tiefen-Blitz, Lichtmalerei, Optical Flares, Shakes auf den Schlag, Film-Korn, Farblook, Flacker-Text.
 
 ## So machst du dein eigenes Video
 
@@ -10,6 +10,8 @@ Macht den Edit (551 Bilder, 20 fps, 27,55 s, 1920x810) mit allen Effekten: Weiß
 
 Braucht `ffmpeg` und `pip install opencv-python-headless numpy pillow`. Oder du schickst Claude deine Clips und sagst „ersetze Szene D“.
 
+Aus einem Foto wird automatisch eine bewegte Einstellung. Für echte Tiefe dabei: `pip install onnxruntime` und das Modell einmal laden: `curl -L -o modell.onnx https://huggingface.co/onnx-community/depth-anything-v2-small/resolve/main/onnx/model.onnx` (99 MB). Ohne Modell gibt es eine einfache Kamerafahrt.
+
 Querformat filmen, 2 bis 3 Sekunden pro Szene reichen. Farblook und Korn kommen automatisch.
 
 ## Szenen
@@ -18,6 +20,7 @@ Querformat filmen, 2 bis 3 Sekunden pro Szene reichen. Farblook und Korn kommen 
 |---|---|---|
 | A, A2 | 0,0 s / 27,0 s | Landschaft, Hügel, Wald (Anfang und Ende gleich) |
 | B | 0,8 s | Gesicht ganz nah, Cap, ernster Blick |
+| EY | 2,2 s | ein Auge ganz nah (blendet über D) |
 | C | 1,7 s | Schienen oder Straße |
 | D | 2,1 s | Person von hinten vor Landschaft (erscheint bei 11,9 s auch im Kopf von O) |
 | E | 3,0 s | Felsen, Schlucht |
@@ -49,5 +52,21 @@ Querformat filmen, 2 bis 3 Sekunden pro Szene reichen. Farblook und Korn kommen 
 | P1, P2, P3 | 24,5 / 24,9 / 25,2 s | drei Bäume oder Palmen, P3 bei Sonnenuntergang |
 
 **Feineinstellung** in `szenen.json`: bei der Szene `"eigener": {"start": 2.5, "tempo": 1, "zoom": 1.2, "x": 0.5, "y": 0.4}` ergänzen. `start` ist die Sekunde im Clip, `x` und `y` sind die Bildmitte (0 bis 1).
+
+## Die Effekte (`fx.py`) und ihr Name in After Effects
+
+| Baustein | After Effects | Wofür |
+|---|---|---|
+| `dirblur` | Directional Blur | Kamera-Wischer am Anfang und Ende einer Szene („Flick“) |
+| `radial` | Radial Blur / CC Radial Fast Blur | Zoom-Blitz, die Mitte bleibt scharf |
+| `sortieren` | Pixel Sorter | Glitch für genau ein Bild |
+| `zug` | CC Scale Wipe / Pixel Stretch | Motiv wird in Linien lang gezogen |
+| `minimax` | Minimax | helle Flecken wachsen, für ein Bild |
+| `tk` in `build.py` | Depth Scanner | grauer Tiefen-Blitz, Kopf freistellen |
+| `flare` | Optical Flares | Sonne mit Strahlen und Linsenflecken |
+| `lichtmalen` | langsamer Verschluss (1/8 s) | geschwungene Lichtspuren |
+| `lf` in `build.py` | S_HotSpots + Blur | Aufblende, helle Stellen zuerst |
+| `beben` | S_Shake | Wackeln auf den Schlag, Liste `HITS` in `build.py` |
+| `raus`, `skurve` | Graph Editor | Tempo: schnell rein, weich ausrollen |
 
 **Text ändern:** in `build.py` bei `T1`, `T2` und `T3`.

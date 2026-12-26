@@ -15,13 +15,18 @@
   "start": 0,
   "ab_frame": 15,
   "frames": 24,
-  "tempo": 0.6,
-  "zoom": 2.2,
-  "x": 0.72,
-  "y": 0.17,
+  "tempo": 1,
+  "zoom": 1.38,
+  "x": 0.6,
+  "y": 0.4,
   "push": 0.004,
-  "spiegeln": 1,
-  "look": 25
+  "spiegeln": 0,
+  "look": 25,
+  "parallaxe": [
+   22,
+   0
+  ],
+  "art": ""
  },
  "C": {
   "start": 0,
@@ -63,25 +68,35 @@
   "start": 0,
   "ab_frame": 72,
   "frames": 22,
-  "tempo": 1.2,
-  "zoom": 1.05,
+  "tempo": 1,
+  "zoom": 1.02,
   "x": 0.5,
-  "y": 0.45,
-  "push": 0.002,
+  "y": 0.33,
+  "push": 0.004,
   "spiegeln": 0,
-  "look": 88
+  "look": 88,
+  "parallaxe": [
+   14,
+   10
+  ],
+  "art": ""
  },
  "G": {
   "start": 0,
   "ab_frame": 92,
   "frames": 16,
-  "tempo": 0.8,
-  "zoom": 1.55,
-  "x": 0.68,
-  "y": 0.36,
-  "push": 0.001,
+  "tempo": 1,
+  "zoom": 1.0,
+  "x": 0.5,
+  "y": 0.52,
+  "push": 0.003,
   "spiegeln": 0,
-  "look": 98
+  "look": 98,
+  "parallaxe": [
+   20,
+   0
+  ],
+  "art": ""
  },
  "H": {
   "start": 0,
@@ -111,13 +126,18 @@
   "start": 0,
   "ab_frame": 133,
   "frames": 40,
-  "tempo": 0.55,
+  "tempo": 1,
   "zoom": 1.02,
-  "x": 0.5,
-  "y": 0.6,
-  "push": 0.0008,
+  "x": 0.6,
+  "y": 0.39,
+  "push": 0.0014,
   "spiegeln": 0,
-  "look": 500
+  "look": 165,
+  "parallaxe": [
+   10,
+   0
+  ],
+  "art": "wind"
  },
  "K1": {
   "start": 0,
@@ -291,13 +311,18 @@
   "start": 0,
   "ab_frame": 219,
   "frames": 44,
-  "tempo": 0.95,
-  "zoom": 1.7,
-  "x": 0.76,
-  "y": 0.36,
-  "push": 0.0009,
-  "spiegeln": 0,
-  "look": 230
+  "tempo": 1,
+  "zoom": 1.04,
+  "x": 0.5,
+  "y": 0.42,
+  "push": 0.002,
+  "spiegeln": 1,
+  "look": 230,
+  "parallaxe": [
+   14,
+   0
+  ],
+  "art": ""
  },
  "P": {
   "start": 0,
@@ -316,24 +341,34 @@
   "ab_frame": 277,
   "frames": 26,
   "tempo": 1,
-  "zoom": 1.15,
-  "x": 0.55,
-  "y": 0.45,
-  "push": 0.001,
+  "zoom": 1.1,
+  "x": 0.4,
+  "y": 0.62,
+  "push": 0.002,
   "spiegeln": 0,
-  "look": 290
+  "look": 290,
+  "parallaxe": [
+   26,
+   0
+  ],
+  "art": "wasser:.73"
  },
  "R": {
   "start": 0,
   "ab_frame": 301,
   "frames": 20,
-  "tempo": 0.22,
-  "zoom": 1.25,
-  "x": 0.5,
-  "y": 0.42,
-  "push": 0.001,
+  "tempo": 1,
+  "zoom": 1.4,
+  "x": 0.52,
+  "y": 0.5,
+  "push": 0.003,
   "spiegeln": 0,
-  "look": 312
+  "look": 312,
+  "parallaxe": [
+   16,
+   0
+  ],
+  "art": "wasser:.60"
  },
  "S": {
   "start": 0,
@@ -447,13 +482,18 @@
   "start": 0,
   "ab_frame": 430,
   "frames": 19,
-  "tempo": 0.8,
-  "zoom": 1.15,
-  "x": 0.42,
-  "y": 0.5,
-  "push": 0.0012,
-  "spiegeln": 1,
-  "look": 442
+  "tempo": 1,
+  "zoom": 1.22,
+  "x": 0.52,
+  "y": 0.46,
+  "push": 0.003,
+  "spiegeln": 0,
+  "look": 442,
+  "parallaxe": [
+   9,
+   0
+  ],
+  "art": ""
  },
  "BZ": {
   "start": 0,
@@ -484,12 +524,17 @@
   "ab_frame": 463,
   "frames": 20,
   "tempo": 1,
-  "zoom": 1.1,
-  "x": 0.5,
+  "zoom": 1.18,
+  "x": 0.52,
   "y": 0.5,
-  "push": 0.0012,
+  "push": 0.003,
   "spiegeln": 0,
-  "look": 478
+  "look": 478,
+  "parallaxe": [
+   16,
+   0
+  ],
+  "art": ""
  },
  "EE": {
   "start": 0,
@@ -562,5 +607,22 @@
   "push": 0.0012,
   "spiegeln": 0,
   "look": 546
+ },
+ "EY": {
+  "start": 0,
+  "ab_frame": 40,
+  "frames": 24,
+  "tempo": 1,
+  "zoom": 1.02,
+  "x": 0.6,
+  "y": 0.5,
+  "push": 0.004,
+  "spiegeln": 0,
+  "look": 25,
+  "parallaxe": [
+   8,
+   0
+  ],
+  "art": ""
  }
 }
