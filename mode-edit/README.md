@@ -28,7 +28,7 @@ Nie zwei Szenen durchsichtig übereinander (keine Blenden, keine Doppelbelichtun
 - **Time Remap** (`remap`): am Schnitt kurz schneller, in der Mitte langsamer, insgesamt nicht schneller als echt.
 - **One Framers** (`OFR`): 1 bis 2 Bilder mitten in der Szene, schwarz-weiß oder warm überbelichtet. Kein Glitch.
 - **Shakes** (`SHAKE`): klein, je nach Härte des Schlags, klingen in 0,2 s ab. Der Text wackelt nicht mit.
-- **Optical Flares** (`FLARE`): Linsenlicht auf der hellsten Stelle, schwillt mit dem Beat an.
+- **Optical Flares** (`FLARE`): nur noch ein weiches, ruhiges Leuchten, siehe unten.
 - Ton: Whoosh auf jeden Flick, Schlag auf den Schnitt.
 
 ## Aus dem Referenzvideo gemessen
