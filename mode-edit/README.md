@@ -23,10 +23,10 @@ Das Bild steht fest, kein Zoom und kein Kreisel. Jeder Schnitt bekommt einen and
 Nie zwei Szenen durchsichtig übereinander (keine Blenden, keine Doppelbelichtung). Dazu sechs kleine Akzente auf dem Beat mitten in längeren Szenen (`AK`). Alle Clips laufen in echtem Tempo, nicht beschleunigt. `einheit` bringt alle Clips in dieselbe Farbwelt.
 
 ## Flow-Stil (aus einem Tutorial gelernt)
-- **Slow Shutter** (`schweif`, `seide`): Bewegungsunschärfe wie bei 1/8 s Belichtung, berechnet entlang der gemessenen Bewegung. Zwischen Szenen auch als Lichtstreifen.
-- **Flick** (`flick` in `U`): Szenenende reißt in eine Richtung weg, die nächste Szene läuft in dieselbe Richtung aus.
+- **Slow Shutter** (`schweif`): Bewegungsunschärfe wie bei 1/8 s Belichtung, berechnet entlang der gemessenen Bewegung.
+- **Flick** (`flick` in `U`): weicher, schräger Kameraschwenk (`wisch`), die nächste Szene läuft in dieselbe Richtung aus. Dazu Schärfewechsel, Lichtleck, Vorausblitzen und Aufblenden aus Schwarz.
 - **Time Remap** (`remap`): am Schnitt kurz schneller, in der Mitte langsamer, insgesamt nicht schneller als echt.
-- **One Framers** (`OFR`): 1 bis 2 Bilder mitten in der Szene, schwarz-weiß, Negativ, zerrissen, überbelichtet oder als Umriss.
+- **One Framers** (`OFR`): 1 bis 2 Bilder mitten in der Szene, schwarz-weiß oder warm überbelichtet. Kein Glitch.
 - **Shakes** (`SHAKE`): klein, je nach Härte des Schlags, klingen in 0,2 s ab. Der Text wackelt nicht mit.
 - **Optical Flares** (`FLARE`): Linsenlicht auf der hellsten Stelle, schwillt mit dem Beat an.
 - Ton: Whoosh auf jeden Flick, Schlag auf den Schnitt.

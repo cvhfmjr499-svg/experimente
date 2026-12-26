@@ -142,16 +142,16 @@ def welche(f): return next(k for k,s in enumerate(S[:NS]) if s[0]<=f<s[1])
 K={S[i][0]:i for i in range(NS)}
 I=lambda st:K[max(0,fr(st)) if st>=0 else 0]
 # ---- Uebergaenge: an Schnitt st: (Art, Bilder davor, Bilder danach, Winkel) ----
-U={6:('voraus',6,1,0),10:('leck',2,5,0),14:('flick',4,5,0),16:('neg',2,3,0),19:('schwarz2',6,3,0),22:('fremd',6,3,12),26:('licht',3,6,0),29:('slow',3,2,-14),32:('flick',4,5,90),34:('flick',4,4,180),36:('heiss',2,4,0),38:('licht',3,6,0),
-44:('heiss',2,5,1),48:('flick',4,3,0),50:('slow',3,2,20),53:('flick',4,5,270),56:('leck',2,6,0),58:('flick',4,4,180),60:('schwarz2',6,3,0),63:('fremd',6,3,0),65:('flick',4,4,0),67:('slow',3,2,12),70:('schmier',5,5,10),72:('spur',3,3,0),
-74:('flick',4,5,90),77:('voraus',6,1,0),80:('neg',2,3,0),83:('licht',3,6,0)}     # jeder Schnitt 0,1 bis 0,3 s Effekt, nie zwei Szenen durchsichtig uebereinander
-AK={24:('welle',3),40:('schwarz',4),61:('spur',4)}     # kleine Akzente auf dem Beat mitten in laengeren Szenen
+U={6:('voraus',6,1,0),10:('leck',2,5,0),14:('flick',4,5,24),16:('hell',2,4,0),19:('schwarz2',6,3,0),22:('fremd',6,3,12),26:('licht',3,6,0),29:('flick',4,5,155),32:('scharf',3,5,0),34:('flick',4,4,68),36:('heiss',2,4,0),38:('licht',3,6,0),
+44:('heiss',2,5,1),48:('flick',4,3,14),50:('scharf',3,5,0),53:('flick',4,5,250),56:('leck',2,6,0),58:('flick',4,4,198),60:('schwarz2',6,3,0),63:('fremd',6,3,0),65:('wechsel',4,1,0),67:('flick',4,5,-20),70:('fremd',6,3,10),72:('flick',4,4,28),
+74:('licht',3,6,0),77:('voraus',6,1,0),80:('leck',2,5,0),83:('licht',3,6,0)}     # jeder Schnitt 0,1 bis 0,3 s Effekt, nie zwei Szenen durchsichtig uebereinander
+AK={24:('welle',3),40:('schwarz',4)}     # kleine Akzente auf dem Beat mitten in laengeren Szenen
 # One Framers: 1 bis 2 Bilder mitten in der Szene, auf halbe Schritte gelegt (Schritt: Art, Bilder)
-OFR={1:('grau',2),2:('riss',1),4.5:('grau',1),7.5:('heiss',2),8.5:('neg',1),9.2:('duo',1),11.5:('riss',1),12.6:('heiss',2),15:('riss',1),17.3:('neg',1),20.5:('grau',2),23.3:('grau',2),25:('riss',1),27.5:('grau',2),28.3:('umriss',1),30.5:('grau',1),31:('grau',1),
-33:('grau',2),35:('grau',1),37:('riss',1),39:('grau',1),41.2:('grau',2),43:('heiss',2),45.3:('grau',2),46.3:('heiss',2),47.2:('grau',1),49:('grau',1),51.3:('grau',2),54:('grau',2),55:('grau',1),57:('heiss',1),59.1:('grau',2),60.7:('grau',1),63.8:('grau',2),66:('grau',1),68:('grau',2),69:('riss',1),71:('grau',1),73:('grau',1),75:('grau',2),78.2:('grau',2),79:('heiss',1),81:('umriss',2),84.6:('grau',2),85.3:('grau',1)}
+OFR={1:('grau',2),4.5:('grau',1),7.5:('heiss',2),12.6:('heiss',2),20.5:('grau',2),23.3:('grau',2),27.5:('grau',2),30.5:('grau',1),31:('grau',1),
+33:('grau',2),35:('grau',1),39:('grau',1),41.2:('grau',2),43:('heiss',2),45.3:('grau',2),46.3:('heiss',2),47.2:('grau',1),49:('grau',1),51.3:('grau',2),54:('grau',2),55:('grau',1),57:('heiss',1),59.1:('grau',2),60.7:('grau',1),63.8:('grau',2),66:('grau',1),68:('grau',2),71:('grau',1),73:('grau',1),75:('grau',2),78.2:('grau',2),79:('heiss',1),84.6:('grau',2),85.3:('grau',1)}
 SHAKE={3:.013,6:.004,10:.009,16:.005,22:.011,26:.005,32:.008,38:.005,44:.013,56:.008,60:.009,63:.006,67:.005,70:.008,80:.009,83:.006}      # Staerke je nach Haerte des Schlags, klingt in 0,2 s ab
 FLARE={17:1.,20:.7,21:.8,22:.8,24:.9,27:.7}      # Linsenlicht auf Sonne, Laternen und Lampe (Szenennummer: Staerke)
-FREMD={22:('RAD','ROSEN','BUCH','PLATTEN'),63:('KOPF','PALME','UHREN','TASCHE'),70:('PLATTEN','KOPF')}      # welche Clips im Wischer durchblitzen
+FREMD={22:('RAD','ROSEN','BUCH','PLATTEN'),63:('KOPF','PALME','UHREN','TASCHE'),70:('TASCHE','GASSE_','BUCH','RAD')}      # welche Clips im Wischer durchblitzen
 VOR={}
 VOR={fr(k):v for k,v in VOR.items()}
 # ---- Ein-Bild-Effekte auf den hellen Schlaegen ----
@@ -265,8 +265,14 @@ def lichtpunkt(i):
     l=cv2.GaussianBlur(cv2.resize(lum(i),(W//10,H//10),interpolation=cv2.INTER_AREA),(0,0),3)*np.exp(-(((XX[::10,::10]/W-.5)/.55)**4+((YY[::10,::10]/H-.5)/.55)**4)); y,x=np.unravel_index(int(l.argmax()),l.shape); return float(np.clip((x+.5)*10/W,.12,.88)),float(np.clip((y+.5)*10/H,.12,.88))
 def hinein(i,c,p,farbe):              # p 0..1: Zoom auf c, Lichtstrahlen, Weiss
     z=1+5.*p**2.2; o=tf(i,z,c=c); o=radial(expo(o,1.6*p),.55*p,c=c,scharf=.05); d=np.hypot((XX-W*c[0])/W,(YY-H*c[1])/W); m=sm(p*1.35-d,-.12,.55)[...,None]*p; return np.clip(screen(o,m*np.float32(farbe)*1.15),0,1)
-def wisch(i,w,l,v=0): # Wischer ohne Zoom: nur verschieben und in Laufrichtung verwischen
-    c,s_=np.cos(np.radians(w)),np.sin(np.radians(w)); return dirblur(tf(i,1,0,v*c,-v*s_),w,int(l))
+def wisch(i,w,l,v=0): # Schwenk ohne Zoom: verschieben und in Laufrichtung weich verwischen
+    c,s_=np.cos(np.radians(w)),np.sin(np.radians(w)); j=tf(i,1,0,v*c,-v*s_); l=int(l)
+    if l<3: return j
+    q=2 if l>40 else 1; h=cv2.resize(j,(W//q,H//q),interpolation=cv2.INTER_AREA) if q>1 else j; h=np.clip(h,0,1)**2.2; h=h+2.2*np.clip(h-.55,0,1); L=l/q*1.35
+    n=int(np.clip(L/2.2,7,130))|1; o=0; g=0; X,Y=np.meshgrid(np.arange(h.shape[1],dtype=np.float32),np.arange(h.shape[0],dtype=np.float32))
+    for t in np.linspace(-1,1,n):
+        a=np.cos(t*np.pi/2)**1.5+.02; b=.022*L*(t*t-.3); o=o+a*cv2.remap(h.astype(np.float32),X+np.float32(t*L/2*c+b*s_),Y+np.float32(-t*L/2*s_+b*c),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT_101); g+=a
+    o=np.clip(o/g,0,1)**(1/2.2); return np.clip(cv2.resize(o,(W,H),interpolation=cv2.INTER_CUBIC) if q>1 else o,0,1).astype(np.float32)
 def leck(i,p,seed=0): # Lichtleck: Film kurz ueberbelichtet, rosa-orange Schein von der Seite
     x=XX/W if seed%2 else 1-XX/W; g=np.exp(-((x-.12)/.55)**2)*(.75+.25*np.sin(YY/H*4+seed)); return np.clip(screen(expo(i,2.3*p),np.clip(g[...,None]*np.float32([.62,.66,1.])*1.25*p**.8,0,1)),0,1)
 def spuren(i,p,seed): # Lichtspuren: nur kleine helle Lichter ziehen feine Boegen, wie bei bewegter Kamera nachts
@@ -330,7 +336,7 @@ def natur_(k,f): return sz(k,f)
 def frame(f):
     k=welche(f); s0,s1=S[k][:2]; i=sz(k,f) if s0<fr(86) else sz(k-1,s0-1)
     q=(f-s0)/max(1,s1-s0)
-    if s0==fr(86): i=i*(1-.9*sm(f,s0,s0+16))        # Tuer ist zu und wird langsam schwarz
+    if s0==fr(86): i=i*0        # Ende: ganz schwarzer Hintergrund, nur das Zeichen
     g=next((v for q,v in GEIST.items() if fr(q)==s0),None)
     if g: i=geist(i,k,f,*g)
     if f in OF and f not in(s0,s1-1): i=eineinzig(i,OF[f],f)
@@ -363,15 +369,18 @@ def frame(f):
         elif art=='blende': i=mix(i,sz(k+1,s1),.5*p*p*(3-2*p)*(1-.5/v))
         elif art=='licht': i=lichtrein(i,1-.7*p)*(1-.75*p)
         elif art=='fremd':
-            c_=s1-f; i=wisch(i,w,60+110*(7-c_),.05*(7-c_)) if c_>4 else wisch(schnipsel(FREMD[st][4-c_],.45),w,150); i=mix(i,gr(i)*np.float32([.93,1.,1.02]),.85) if c_<=2 else i
+            c_=s1-f; i=wisch(i,w,60+110*(7-c_),.05*(7-c_)) if c_>4 else wisch(schnipsel(FREMD[st][4-c_],.45),w,130); i=mix(i,gr(i)*np.float32([.93,1.,1.02]),.85) if c_<=2 else i
         elif art=='voraus':
-            c_=s1-f; b_=sz(k+1,s1); i=b_ if c_==6 else i if c_==5 else dirblur(i,8,110) if c_==4 else dirblur(b_,8,170) if c_==3 else i*0 if c_==2 else lichtrein(b_,.45)
+            c_=s1-f; b_=sz(k+1,s1); i=b_ if c_==6 else i if c_==5 else wisch(i,8,110) if c_==4 else wisch(b_,8,170) if c_==3 else i*0 if c_==2 else lichtrein(b_,.45)
         elif art=='neg': i=np.full_like(i,.95)*np.float32([.97,.99,1.]) if s1-f==2 else dirblur(i,0,150)
         elif art=='leck': i=leck(i,.35 if s1-f==2 else .8,st)
         elif art=='flick': c_=s1-f; i=wisch(i,w,{4:26,3:90,2:230,1:430}[c_],{4:.010,3:.045,2:.13,1:.29}[c_])
         elif art=='slow': c_=s1-f; i=wisch(i,w,150,.03) if c_==3 else seide(i if c_==2 else sz(k+1,s1),w,st*.7+(.12 if c_==1 else 0),2-c_)
         elif art=='riss': c_=s1-f; i=riss(i,{3:.35,2:1.}[c_],f) if c_>1 else expo(gr(riss(sz(k+1,s1),1.,f)),.5)
         elif art=='heiss': i=heiss(i,.5 if s1-f==2 else 1.,w)
+        elif art=='hell': i=expo(wisch(i,8,70),1.0) if s1-f==2 else mix(expo(wisch(i,8,150),2.6),WHITE,.8)
+        elif art=='scharf': i=blur(i,[14,7,3][s1-f-1])
+        elif art=='wechsel': i=sz(k+1,s1) if s1-f in(4,2) else i
         elif art=='schwarz2': c_=s1-f; i=i*{6:0,5:1,4:.3}.get(c_,0)
         elif art=='spur': i=spuren(i,p,st)
         elif art=='schmier': c_=s1-f; i=schmier(i,.55 if c_==5 else 1.) if c_>=4 else wisch(schnipsel(FREMD[st][0],.45),w,90) if c_==3 else wisch(schnipsel(FREMD[st][1 if c_==1 else 0],.45),w,230)
@@ -405,6 +414,8 @@ def frame(f):
         elif art=='slow': i=wisch(i,w,150*p*p+20,-.04*p)
         elif art=='riss': i=riss(i,.6*p,f)
         elif art=='heiss': i=heiss(i,p,w)
+        elif art=='hell': i=expo(blur(i,7*p*p),2.0*p*p)
+        elif art=='scharf': i=expo(blur(i,[18,11,6,2.5,1][f-s0]),.7*p)
         elif art=='schwarz2': i=expo(i,2.2*p*p)
         elif art=='spur': i=spuren(i,p*.8,st+2)
         elif art=='schmier': i=leck(wisch(i,w,140*p*p),.9*p,st)
