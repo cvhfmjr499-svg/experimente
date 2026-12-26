@@ -11,15 +11,17 @@ def dirblur(i,ang,L):
     """Whip-Blur: Winkel in Grad, Laenge in Pixel"""
     L=int(L)
     if L<3: return i
+    i=np.clip(i,0,1)**2.2; i=(i+1.6*np.clip(i-.62,0,1)).astype(np.float32)   # im Licht-Raum: helle Stellen ziehen echte Streifen
     s=2 if L>50 else 1; j=cv2.resize(i,None,fx=1/s,fy=1/s,interpolation=cv2.INTER_AREA) if s>1 else i; n=max(3,L//s)|1
     k=np.zeros((n,n),np.float32); c=n//2; a=np.deg2rad(ang); d=(np.cos(a)*c,-np.sin(a)*c)
     cv2.line(k,(int(round(c-d[0])),int(round(c-d[1]))),(int(round(c+d[0])),int(round(c+d[1]))),1,1); k/=k.sum()
     r=cv2.filter2D(j,-1,k,borderType=cv2.BORDER_REFLECT_101)
-    return cv2.resize(r,(i.shape[1],i.shape[0])) if s>1 else r
+    r=cv2.resize(r,(i.shape[1],i.shape[0])) if s>1 else r
+    return np.clip(r,0,1)**(1/2.2)
 def zoomblur(i,amt,c=(.5,.5),n=16,spin=0):
-    r=np.zeros_like(i)
+    i=np.clip(i,0,1)**2.2; i=(i+1.6*np.clip(i-.62,0,1)).astype(np.float32); r=np.zeros_like(i)
     for k in range(n): r+=tf(i,1+amt*k/(n-1),spin*k/(n-1),c=c)
-    return r/n
+    return np.clip(r/n,0,1)**(1/2.2)
 def blur(i,s): return cv2.GaussianBlur(i,(0,0),s) if s>.3 else i
 def expo(i,ev): 
     """Belichtung wie Kamera, mit weichem Ausbrennen"""

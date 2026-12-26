@@ -3,7 +3,7 @@
 Alle Clips wurden gekürzt, zugeschnitten und farblich verändert.
 
 **CC BY 3.0 (Namen beim Posten nennen), über Wikimedia Commons**
-- David Hurlburt – Fall Foliage Along the Lake in Massachusetts by Drone (IN, P)
+- David Hurlburt – Fall Foliage Along the Lake in Massachusetts by Drone (P)
 - Reza Rafizadeh – Foggy day of hyrcanian forest of iran (J, m189, P2)
 - HIKE & FLY – Fall colors from vermont (E, AA)
 - Superfly Guys – Penshaw Monument Autumn Sunset (F)

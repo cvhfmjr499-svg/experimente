@@ -19,7 +19,7 @@ Querformat filmen, 2 bis 3 Sekunden pro Szene reichen. Farblook und Korn kommen 
 | A, A2 | 0,0 s / 27,0 s | Landschaft, Hügel, Wald (Anfang und Ende gleich) |
 | B | 0,8 s | Gesicht ganz nah, Cap, ernster Blick |
 | C | 1,7 s | Schienen oder Straße |
-| D | 2,1 s | Person von hinten vor Landschaft |
+| D | 2,1 s | Person von hinten vor Landschaft (erscheint bei 11,9 s auch im Kopf von O) |
 | E | 3,0 s | Felsen, Schlucht |
 | F | 3,9 s | Ruine, altes Gebäude |
 | G | 4,7 s | Porträt im Grünen |
@@ -31,8 +31,7 @@ Querformat filmen, 2 bis 3 Sekunden pro Szene reichen. Farblook und Korn kommen 
 | m187 bis m194 | 9,3 s | acht Einzelbilder für das Schnellfeuer |
 | M | 9,7 s | Person sitzt oder steht vor weitem Blick |
 | N | 10,5 s | Person seitlich in Landschaft |
-| O | 11,0 s | Kopf mit Cap vor hellem Himmel, Kopf etwas rechts der Mitte |
-| IN | 11,9 s | Bild, das im Kopf von O erscheint |
+| O | 11,0 s | Kopf mit Cap vor hellem Himmel, Kopf füllt die Bildmitte |
 | P, Q | 13,0 / 13,9 s | See, Boot, Berg |
 | R | 15,1 s | Straße bei Nacht |
 | S | 16,0 s | Tier oder Wald im Gegenlicht |
