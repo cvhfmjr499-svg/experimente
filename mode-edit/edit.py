@@ -8,23 +8,23 @@ fr=lambda k:int((T0+DT*k)*FPS+.1)       # Rasterpunkt -> Bild
 BASS={3:.5}
 HITS={fr(k):v for k,v in BASS.items()}
 # Szene: (von,bis, Clip, Quellbild von, bis, Zoom von, bis, Mitte x (oder von,bis), y, Farbe, Tempo-Kurve)
-S=[(-1,3,'HAND',134,158,1.04,1.08,.42,.52,'film',1),
-(3,6,'NOIR',27,46,1.22,1.12,.50,.62,'sw',1.2),(6,10,'NOIR',74,146,1.04,1.10,(.44,.42),.42,'sw',1.1),
-(10,14,'WEL',165,268,1.10,1.16,.50,.62,'meer',1),(14,16,'ANZUG',62,99,1.04,1.08,(.55,.45),.45,'kalt',1),(16,19,'WEL',282,350,1.32,1.38,.50,.80,'meer',1),(19,22,'VILLA',28,57,1.16,1.10,.62,.62,'kalt',1),
-(22,26,'CABRIO',272,320,1.0,1.04,.56,.45,'film',1),(26,32,'MANTEL',10,92,1.06,1.20,.50,(.52,.55),'kalt',1),(32,35,'ANZUG',293,326,1.10,1.22,.60,.45,'swrot',1),(35,38,'PRAG',197,228,1.24,1.20,.60,.62,'film',1),
-(38,42,'MAT',62,133,1.20,1.10,(.36,.38),.62,'glut',1),(42,44,'MAT',138,176,1.12,1.16,(.36,.42),.42,'glut',.9),
-(44,48,'PAAR',84,135,1.06,1.0,.56,.42,'gold',1),(48,53,'WEIN',18,62,1.18,1.08,.52,.55,'gold',1),(53,56,'VILLA',122,172,1.04,1.14,.50,.62,'gold',1),
-(56,60,'GARTEN',110,172,1.02,1.08,(.42,.40),.55,'gold',1),(60,64,'GASSE',18,92,1.14,1.06,.44,.62,'gold',1),
-(64,67,'SCHUHE',60,102,1.10,1.16,.48,.55,'film',1),(67,70,'NOIR',410,474,1.10,1.04,(.50,.53),.45,'sw',1),
-(70,74,'ZEBRA',100,143,1.12,1.04,.52,.5,'film',1),(74,80,'GARTEN',279,348,1.02,1.10,(.44,.42),.5,'sw',1),
-(80,83,'NOIR',504,552,1.16,1.08,.40,.62,'sw',1),(83,86,'ANZUG',366,411,1.0,1.10,.49,.5,'swrot',1.),(86,99,'RAU',165,280,1.05,1.12,.55,.5,'rauch',1.)]
+S=[(-1,3,'HAND',134,158,1.06,1.06,.42,.52,'film',1),(3,6,'NOIR',27,46,1.17,1.17,.50,.62,'sw',1.2),(6,10,'NOIR',74,146,1.07,1.07,.43,.42,'sw',1.1),
+(10,14,'WEL',165,268,1.13,1.13,.50,.62,'meer',1),(14,16,'ANZUG',62,99,1.06,1.06,.50,.45,'kalt',1),(16,19,'WEL',282,350,1.35,1.35,.50,.80,'meer',1),(19,22,'VILLA',28,54,1.13,1.13,.62,.62,'kalt',1),
+(22,26,'CABRIO',272,320,1.0,1.0,.56,.45,'film',1),(26,29,'MANTEL',10,55,1.08,1.08,.50,.52,'kalt',1),(29,32,'TASCHE',150,182,1.0,1.0,.5,.5,'film',1),
+(32,34,'ANZUG',293,312,1.12,1.12,.60,.45,'natur',1),(34,36,'ANZUG',217,240,1.0,1.0,.5,.5,'natur',1),(36,38,'PRAG',197,220,1.22,1.22,.60,.62,'film',1),
+(38,42,'MAT',62,133,1.15,1.15,.37,.62,'glut',1),(42,44,'MAT',138,176,1.14,1.14,.39,.42,'glut',.9),
+(44,48,'PAAR',84,135,1.03,1.03,.56,.42,'gold',1),(48,50,'WEIN',18,45,1.13,1.13,.52,.55,'gold',1),(50,53,'GARTEN',220,244,1.0,1.0,.56,.5,'gold',1),(53,56,'VILLA',122,172,1.09,1.09,.50,.62,'gold',1),
+(56,58,'VILLA',3,21,1.0,1.0,.5,.5,'gold',1),(58,60,'GARTEN',112,150,1.05,1.05,.41,.55,'gold',1),(60,63,'GASSE',18,75,1.10,1.10,.44,.62,'gold',1),(63,65,'RAD',64,94,1.0,1.0,.55,.5,'film',1),
+(65,67,'SCHUHE',60,92,1.13,1.13,.48,.55,'film',1),(67,70,'NOIR',410,474,1.07,1.07,.51,.45,'sw',1),(70,72,'ZEBRA',100,122,1.08,1.08,.52,.5,'film',1),(72,74,'ANZUG',131,156,1.0,1.0,.5,.5,'natur',1),
+(74,77,'GARTEN',279,315,1.06,1.06,.43,.5,'sw',1),(77,80,'ANZUG',259,282,1.0,1.0,.55,.5,'natur',1),
+(80,83,'NOIR',504,552,1.12,1.12,.40,.62,'sw',1),(83,86,'ANZUG',366,411,1.05,1.05,.49,.5,'swrot',1.),(86,99,'RAU',165,280,1.05,1.12,.55,.5,'rauch',1.)]
 _1=lambda v:v if np.isscalar(v) else sum(v)/len(v)
 S=[(*r[:5],_1(r[5:7]),_1(r[5:7]),_1(r[7]),_1(r[8]),'natur',r[10]) for r in S]      # kein Zoom: das Bild steht fest, nur der Clip selbst bewegt sich
 S=[(max(0,fr(a)) if a>=0 else 0,min(N,fr(b)),*r) for a,b,*r in S]; NS=len(S)
 # Extrabilder: blitzen nur kurz auf (Anfang, Wischer, Filmrolle)
-E=[('ROSEN',200,.5,'swrot'),('BUCH',60,.5,'film'),('PLATTEN',100,.42,'film'),('RAD',100,.55,'film'),('TIRAMISU',90,.5,'gold'),('TASCHE',206,.55,'kalt'),('KOPF',60,.5,'film'),('VALENCIA',540,.5,'gold'),('GASSE_',400,.5,'kalt'),('BERG',60,.55,'kalt'),('SONNE',12,.4,'gold')]
+E=[('ROSEN',200,.5,'swrot'),('BUCH',60,.5,'film'),('PLATTEN',100,.42,'film'),('RAD',100,.55,'film'),('TIRAMISU',90,.5,'gold'),('TASCHE',206,.55,'kalt'),('KOPF',60,.5,'film'),('VALENCIA',540,.5,'gold'),('GASSE_',400,.5,'kalt'),('BERG',60,.55,'kalt'),('SONNE',12,.4,'gold'),('PALME',192,.5,'film'),('PAAR2',229,.5,'film'),('BLICK',250,.4,'film'),('UHREN',150,.5,'film')]
 X={e[0]:NS+k for k,e in enumerate(E)}
-S+=[(0,10,dict(GASSE_='VALENCIA',SONNE='VILLA').get(n,n),q-2,q+2,1.05,1.12,x,.5,a,1) for n,q,x,a in E]
+S+=[(0,10,dict(GASSE_='VALENCIA',SONNE='VILLA',PALME='VALENCIA',PAAR2='PAAR',BLICK='SPIEGEL').get(n,n),q-2,q+2,1.05,1.05,x,.5,'natur',1) for n,q,x,a in E]
 _v={}; _j={}; _f0={}
 ECHT={'ROC','MAT','RAU','WEL'}   # eigene freie Clips in voller Groesse; alle anderen sind vorab geschaerfte Einzelbilder in kr/
 def roh(n,q):          # Quellbild q als uint8, Zwischenspeicher je Clip
@@ -86,7 +86,7 @@ def look(i,k,schatten,lichter,s):      # natuerliche Farben, aber alle Clips auf
     return np.clip(j*(np.float32(schatten)*(1-w)+np.float32(lichter)*w)+np.float32([.012,.008,.007]),0,1)
 TX=[0,.12,.35,.62,.86,1.]
 TB,TG,TR=[.95,.86,.74,.74,.82,.95],[1.,1.,1.,1.,1.,1.],[1.02,1.06,1.10,1.05,1.01,1.]      # gemessen am Vorbild: warmes Dunkel, Lichter cremig gelb
-SATT=dict(CABRIO=.80,PAAR=.80,GASSE=.80,PRAG=.78,WEL=.75,MAT=.95)
+SATT=dict(CABRIO=.66,PAAR=.80,GASSE=.80,PRAG=.78,WEL=.75,MAT=.95)
 def natur(i,k):        # ein einziger warmer Filmlook fuer alle Clips
     n=S[k][2]; lo,hi=punkte(k); j=np.clip((i-lo)/(hi-lo),0,1.05)**(GAMMA.get(n,1.)*1.04); l=lum(j)[...,None]; j=np.clip(l+(j-l)*SATT.get(n,.86),0,1); j=mix(j,skurve(j).astype(np.float32),.30); l=lum(j)
     t=np.dstack([np.interp(l,TX,q) for q in(TB,TG,TR)]).astype(np.float32); return np.clip(j*t*.985+np.float32([.014,.016,.017]),0,1)
@@ -107,8 +107,10 @@ def welche(f): return next(k for k,s in enumerate(S[:NS]) if s[0]<=f<s[1])
 K={S[i][0]:i for i in range(NS)}
 I=lambda st:K[max(0,fr(st)) if st>=0 else 0]
 # ---- Uebergaenge: an Schnitt st: (Art, Bilder davor, Bilder danach, Winkel) ----
-U={10:('doppel',11,9,0),44:('licht2',7,7,0),60:('doppel',10,8,0),74:('blende',5,5,0)}     # nur an den Wendepunkten, sonst harte Schnitte im Takt
-FREMD={51:('ROSEN','TIRAMISU'),80:('ROSEN','BUCH')}                   # welche Szenen im Wischer kurz durchblitzen
+U={6:('voraus',6,1,0),10:('doppel',11,9,0),14:('whip',3,3,0),16:('neg',2,3,0),19:('leck',2,5,0),22:('fremd',6,3,12),26:('licht',3,6,0),29:('voraus',6,1,0),32:('schwarz2',6,3,0),34:('whip',3,3,90),36:('spur',3,3,0),38:('licht',3,6,0),
+44:('licht2',7,7,0),48:('blende',2,2,0),50:('whip',3,3,20),53:('voraus',6,1,0),56:('leck',2,6,0),58:('blende',3,3,0),60:('doppel',10,8,0),63:('fremd',6,3,0),65:('schwarz2',6,3,0),67:('neg',2,3,0),70:('schmier',5,5,10),72:('voraus',6,1,0),
+74:('blende',5,5,0),77:('whip',3,3,180),80:('grell',2,3,0),83:('licht',3,6,0)}     # jeder Schnitt 0,1 bis 0,3 s Effekt, dazwischen steht das Bild ruhig (nach dem Vorbild)
+FREMD={22:('RAD','ROSEN','BUCH','PLATTEN'),63:('KOPF','PALME','UHREN','PAAR2'),70:('TIRAMISU','BLICK')}      # welche Clips im Wischer durchblitzen
 VOR={}
 VOR={fr(k):v for k,v in VOR.items()}
 # ---- Ein-Bild-Effekte auf den hellen Schlaegen ----
@@ -151,7 +153,7 @@ _a={}
 def zeichen(b):        # b = Breite in Pixeln
     if b not in _a: a=cv2.imread(HERE+'/A2.png',0).astype(np.float32)/255; _a[b]=cv2.resize(a,(b,int(b*a.shape[0]/a.shape[1])),interpolation=cv2.INTER_AREA)
     return _a[b]
-NAME=[(3,5.8),(32,34.6)]
+NAME=[(3,4.9),(32,33.4)]
 def name(i,f):
     ende=f>=fr(86)+4
     if ende: b,a,hell=200,f-fr(86)-4,(0,1,5,14)
@@ -222,6 +224,18 @@ def lichtpunkt(i):
     l=cv2.GaussianBlur(cv2.resize(lum(i),(W//10,H//10),interpolation=cv2.INTER_AREA),(0,0),3)*np.exp(-(((XX[::10,::10]/W-.5)/.55)**4+((YY[::10,::10]/H-.5)/.55)**4)); y,x=np.unravel_index(int(l.argmax()),l.shape); return float(np.clip((x+.5)*10/W,.12,.88)),float(np.clip((y+.5)*10/H,.12,.88))
 def hinein(i,c,p,farbe):              # p 0..1: Zoom auf c, Lichtstrahlen, Weiss
     z=1+5.*p**2.2; o=tf(i,z,c=c); o=radial(expo(o,1.6*p),.55*p,c=c,scharf=.05); d=np.hypot((XX-W*c[0])/W,(YY-H*c[1])/W); m=sm(p*1.35-d,-.12,.55)[...,None]*p; return np.clip(screen(o,m*np.float32(farbe)*1.15),0,1)
+def wisch(i,w,l,v=0): # Wischer ohne Zoom: nur verschieben und in Laufrichtung verwischen
+    c,s_=np.cos(np.radians(w)),np.sin(np.radians(w)); return dirblur(tf(i,1,0,v*c,-v*s_),w,int(l))
+def leck(i,p,seed=0): # Lichtleck: Film kurz ueberbelichtet, rosa-orange Schein von der Seite
+    x=XX/W if seed%2 else 1-XX/W; g=np.exp(-((x-.12)/.55)**2)*(.75+.25*np.sin(YY/H*4+seed)); return np.clip(screen(expo(i,2.3*p),np.clip(g[...,None]*np.float32([.62,.66,1.])*1.25*p**.8,0,1)),0,1)
+def spuren(i,p,seed): # Lichtspuren: helle Punkte ziehen Boegen, wie bei bewegter Kamera nachts
+    l=i*sm(lum(i),.50,.80)[...,None]; o=np.zeros_like(i)
+    for t in np.linspace(0,1,26): o=np.maximum(o,tf(l,1,0,.30*p*t,-.16*p*np.sin(t*2.6+seed)*.8))
+    return np.clip(screen(wisch(i,20,30+170*p)*(1-.45*p),blur(o,1.2)*1.5),0,1)
+def schmier(i,p):     # die Randpixel der Mitte werden schraeg nach aussen gezogen
+    x0=(W*(.52+.10*np.sin(YY/H*5))).astype(np.float32); mx=np.where(XX<x0,x0-(x0-XX)*(1-p)**2,XX).astype(np.float32); my=np.clip(YY+np.maximum(0,x0-XX)*.30*p,0,H-1).astype(np.float32); return cv2.remap(i,mx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT_101)
+def grell(i,p):       # Farben knallen, Geisterbilder versetzt
+    j=sum(tf(i,1,0,d,d*.3) for d in(-.03,-.012,.012,.03))/4; l=lum(j)[...,None]; return np.clip(expo(l+(j-l)*2.6,1.1*p)*np.float32([.55,.95,1.12]),0,1)
 def doppel(a,b,u,w):   # b erscheint in den dunklen Flaechen von a (Kopf, Mantel); u = Staerke, w = wie weit a schon weg ist
     m=(1-sm(blur(lum(a),2.5),.16,.62))[...,None]; o=np.clip(a*(1-m*u*.80)+b*m*u*1.02,0,1); return mix(o,b,w)
 def eineinzig(i,art,f):
@@ -240,11 +254,15 @@ def frame(f):
     if f in OF and f not in(s0,s1-1): i=eineinzig(i,OF[f],f)
     if f in VOR: i=expo(radial(schnipsel(VOR[f],.4),.12),.5)
     if f<fr(3): i=anfang(i,f)
+    if fr(24)<=f<fr(25)+3:
+        d,n_=f-fr(24),fr(25)+3-fr(24); m=np.clip(sum(maske(k,max(s0,min(s1-1,f+j))) for j in(-1,0,1))/3,0,1)[...,None]; w_=natur(bild(3,S[3][0]+4+d),3); i=i*m+w_*(1-m); i=expo(i,[1.6,.6][d]) if d<2 else expo(i,.9) if d==n_-1 else i
+    if f==fr(28): i=i*0
+    if f==fr(46): i=np.full_like(i,.95)
     # Uebergang am Szenenende / Szenenanfang
     st=next((q for q in U if fr(q)==s1),None)
     if st is not None and s1-f<=U[st][1]:
         art,v,n,w=U[st]; p=1-(s1-f-1)/v if v>1 else 1.   # 0..1 zum Schnitt hin
-        if art=='whip': c,s_=np.cos(np.radians(w)),np.sin(np.radians(w)); i=dirblur(tf(i,1.04+.10*p,0,.16*p*p*c,-.16*p*p*s_),w,40+260*p*p)
+        if art=='whip': i=wisch(i,w,40+260*p*p,.16*p*p)
         elif art=='radial': i=radial(drall(tf(i,1+.22*p*p),0,.55*p*p,R=.45),.25+.5*p,scharf=.12)
         elif art=='ws': i=mix(expo(i,3.2),WHITE,.55) if s1-f==2 else i*0
         elif art=='grau': i=con(gr(radial(i,.10+.45*p,scharf=.10)),1.25) if p<1 else 1-gr(radial(i,.8,scharf=.10))*.92
@@ -253,11 +271,17 @@ def frame(f):
         elif art=='doppel': i=doppel(i,sz(k+1,s1),float(sm(p,0,.55)),0)
         elif art=='licht2': i=mix(i,screen(i,sz(k+1,s1)),.8*p)
         elif art=='blende': i=mix(i,sz(k+1,s1),.5*p*p*(3-2*p)*(1-.5/v))
-        elif art=='licht': i=lichtrein(i,1-p)*(1-p)
+        elif art=='licht': i=lichtrein(i,1-.7*p)*(1-.75*p)
         elif art=='fremd':
-            c,s_=np.cos(np.radians(w)),np.sin(np.radians(w)); r=s1-f
-            if r<=2: i=schnipsel(FREMD[st][2-r],.45)
-            i=dirblur(tf(i,1.06+.10*p,0,.10*p*p*c,-.10*p*p*s_),w,60+330*p*p)
+            c_=s1-f; i=wisch(i,w,60+110*(7-c_),.05*(7-c_)) if c_>4 else wisch(schnipsel(FREMD[st][4-c_],.45),w,150); i=mix(i,gr(i)*np.float32([.93,1.,1.02]),.85) if c_<=2 else i
+        elif art=='voraus':
+            c_=s1-f; b_=sz(k+1,s1); i=b_ if c_==6 else i if c_==5 else dirblur(i,8,110) if c_==4 else dirblur(b_,8,170) if c_==3 else i*0 if c_==2 else lichtrein(b_,.45)
+        elif art=='neg': i=np.full_like(i,.95)*np.float32([.97,.99,1.]) if s1-f==2 else dirblur(i,0,150)
+        elif art=='leck': i=leck(i,.35 if s1-f==2 else .8,st)
+        elif art=='schwarz2': c_=s1-f; i=i*{6:0,5:1,4:.3}.get(c_,0)
+        elif art=='spur': i=spuren(i,p,st)
+        elif art=='schmier': c_=s1-f; i=schmier(i,.55 if c_==5 else 1.) if c_>=4 else schnipsel(FREMD[st][0],.45) if c_==3 else wisch(schnipsel(FREMD[st][1 if c_==1 else 0],.45),w,230)
+        elif art=='grell': i=grell(i,.8) if s1-f==2 else np.clip(pal(ton(sz(k+1,s1),k+1),PF)*1.05,0,1)
         elif art=='rolle': i=rolle([i,schnipsel('RAD'),schnipsel('KOPF'),schnipsel('GASSE_'),schnipsel('TASCHE')],[.35,1.25,2.3,3.4][v-(s1-f)],[70,150,190,170][v-(s1-f)])
         elif art=='luma': i=lumarein(i,sz(k+1,s1),p*.72)
         elif art=='sort': i=sortieren(i,w,.06,.75,seed=f,lang=int(300+700*p),zahn=220,zf=1.6)
@@ -269,17 +293,24 @@ def frame(f):
     st=next((q for q in U if fr(q)==s0),None)
     if st is not None and f-s0<U[st][2]:
         art,v,n,w=U[st]; p=1-(f-s0)/n
-        if art=='whip': c,s_=np.cos(np.radians(w)),np.sin(np.radians(w)); i=dirblur(tf(i,1.04+.10*p,0,-.13*p*p*c,.13*p*p*s_),w,30+230*p*p)
+        if art=='whip': i=wisch(i,w,30+230*p*p,-.13*p*p)
         elif art=='radial': i=radial(drall(tf(i,1+.16*p*p),0,-.5*p*p,R=.45),.55*p,scharf=.12)
         elif art=='ws': i=lichtrein(expo(i,.9*p),[.30,.62,.85,.95,1.][min(4,f-s0)])
         elif art=='doppel': i=doppel(sz(k-1,s0-1),i,1.,float(sm(1-p,.15,1.)))
         elif art=='licht2': i=mix(i,screen(i,sz(k-1,s0-1)),.8*p)
         elif art=='blende': i=mix(i,sz(k-1,s0-1),.5*p*p*(3-2*p)*(1-.5/n))
-        elif art=='licht': i=lichtrein(i,[.30,.58,.80,.94][f-s0])
+        elif art=='licht': i=lichtrein(i,[.18,.38,.58,.76,.90,.97][f-s0])
         elif art=='grau': i=radial(mix(expo(i,1.5*p),con(gr(i),1.3),p>.99),.5*p*p,scharf=.12)
         elif art=='zieh': i=zieh(i,p,st)
         elif art=='hin': i=hinein(i,lichtpunkt(sz(k,s0)),p**1.7*.92,[[.98,.98,.96],[.55,.86,1.]][w])
-        elif art=='fremd': c,s_=np.cos(np.radians(w)),np.sin(np.radians(w)); i=dirblur(tf(i,1.04+.12*p,0,-.13*p*p*c,.13*p*p*s_),w,20+230*p*p)
+        elif art=='fremd': i=wisch(i,w,20+230*p*p,-.10*p*p)
+        elif art=='voraus': i=expo(i,.5)
+        elif art=='neg': i=(1-gr(dirblur(i,0,60)))*.94 if f==s0 else expo(wisch(i,0,60*p),.6*p)
+        elif art=='leck': i=leck(i,.95*p,st)
+        elif art=='schwarz2': i=expo(i,2.2*p*p)
+        elif art=='spur': i=spuren(i,p*.8,st+2)
+        elif art=='schmier': i=leck(wisch(i,w,140*p*p),.9*p,st)
+        elif art=='grell': i=wisch(i,0,90*p*p,-.04*p)
         elif art=='rolle': i=rolle([schnipsel('TASCHE'),i],1-.30*p*p*p,150*p*p)
         elif art=='blitz': j=expo(i,2.6*p*p); i=radial(mix(j,np.repeat(lum(j)[...,None],3,2),.35*p),.35*p)
         elif art=='schlag': i=radial(expo(i,3.2*p*p),.5*p)

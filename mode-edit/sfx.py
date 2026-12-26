@@ -9,9 +9,43 @@ def lade(p):
     return resample_poly(y,SR//np.gcd(SR,sr),sr//np.gcd(SR,sr),axis=0) if sr!=SR else y
 def filt(y,typ,f,o=4): return sosfilt(butter(o,f,typ,fs=SR,output='sos'),y,axis=0)
 # (Bild, Klang, Pegel dB, links/rechts -1..1, Ducken dB)  -- der lauteste Moment des Klangs liegt auf dem Bild
-E=[(20,'r_rush',-2,0,2),(22,'x_huge',0,0,5),(22,'i_deep',0,0,0),(64,'w_gust',-4,-.3,1),(163,'w_cape',-4,.3,1),
-(256,'r_snatch',-4,0,1),(261,'g_burst',-2,-.2,2),(274,'i_sub',-2,0,3),(347,'i_deep',-3,0,3),
-(372,'w_gust',-4,.4,1),(397,'i_deep',-4,0,2),(457,'w_deep',-4,-.3,1),(513,'w_cloth',-4,-.4,1),(538,'b_wide',-2,0,2)]
+E=[(20, 'r_rush', -2, 0, 2),
+(22, 'i_deep', 0, 0, 0),
+(22, 'x_huge', 0, 0, 5),
+(40, 's_cam', -5, 0.3, 0),
+(64, 'w_gust', -4, -0.3, 1),
+(88, 'w_cape', -3, 0.4, 1),
+(101, 'w_blade', -4, -0.4, 1),
+(119, 'w_lang', -4, 0.3, 1),
+(137, 'w_fast', -2, -0.5, 2),
+(138, 'i_deep', -4, 0, 2),
+(151, 's_mirr', -6, 0.4, 0),
+(162, 'w_deep', -5, -0.3, 1),
+(181, 's_cam', -5, 0.3, 0),
+(200, 'i_short', -5, 0, 2),
+(211, 'w_cape', -5, -0.4, 1),
+(223, 'w_blade', -4, 0.4, 1),
+(236, 'w_lang', -6, -0.3, 1),
+(256, 'r_snatch', -4, 0, 1),
+(261, 'g_burst', -2, -0.2, 2),
+(274, 'i_sub', -2, 0, 3),
+(286, 's_cam', -6, 0.3, 0),
+(297, 'w_cloth', -6, 0.3, 0),
+(309, 'w_fast', -4, -0.5, 1),
+(329, 's_cam', -5, 0.3, 0),
+(346, 'w_gust', -6, 0.4, 0),
+(347, 'i_deep', -3, 0, 3),
+(371, 'w_gust', -5, -0.4, 1),
+(389, 'w_fast', -3, 0.5, 2),
+(403, 'i_short', -5, 0, 2),
+(414, 'w_blade', -5, -0.4, 1),
+(432, 'w_cape', -4, 0.4, 1),
+(446, 's_cam', -6, -0.3, 0),
+(457, 'w_deep', -5, -0.3, 1),
+(475, 'w_cape', -6, 0.4, 0),
+(494, 'w_fast', -5, -0.4, 1),
+(512, 'w_cloth', -5, 0.3, 0),
+(538, 'b_wide', -2, 0, 2)]
 HK=lambda pts:np.interp(np.arange(N)/SR*30,[p[0] for p in pts],[db(p[1]) for p in pts])[:,None]      # Pegelkurve ueber Bildnummern
 def mischen(E=E):
     song=lade('song.wav')[:N]; song=np.pad(song,((0,max(0,N-len(song))),(0,0)))

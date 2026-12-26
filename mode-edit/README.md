@@ -12,10 +12,15 @@ Mode-Edit im Format 3:2 (1620x1080, 19,2 s, 30 Bilder/s) auf denselben Song wie 
 Farben: ein warmer Filmlook für alle Clips (`natur` in `edit.py`), dunkle Schatten, cremig gelbe Lichter, Korn.
 
 ## Bildsprache
-Kein Zoom und kein Wackeln, das Bild steht fest und nur der Clip selbst bewegt sich. Meist harte Schnitte im Takt. Übergänge (`U` in `edit.py`):
-- `doppel`: Doppelbelichtung, das nächste Bild erscheint in den dunklen Flächen (Wellen im Kopf, Altstadt im Abendhimmel)
-- `licht2`: die Flamme liegt kurz über dem Paar
-- `blende`: weiche Überblendung bei „Fooled"
+Das Bild steht fest, kein Zoom und kein Kreisel. Jeder Schnitt bekommt einen anderen kurzen Effekt von 0,1 bis 0,3 s (`U` in `edit.py`):
+- `voraus`: die nächste Szene blitzt ein Bild lang auf, dann zurück, Schwarz, Schnitt
+- `fremd`: Wischer, in dem vier andere Clips durchlaufen
+- `neg`: weißes Bild, Wischer, Negativ
+- `leck`: Lichtleck, rosa überbelichtet
+- `schwarz2`, `licht`: Schwarzflackern, das neue Bild kommt mit den Lichtern zuerst
+- `spur`: Lichtspuren, `schmier`: gezogene Randpixel, `grell`: knallige Farben und Feuer-Duoton
+- `doppel`, `licht2`, `blende`: Doppelbelichtungen und weiche Blenden
+Bei Schritt 24 steht kurz das Meer hinter dem Paar im Cabrio (Person freigestellt).
 
 `beweg.py` misst, wie viel sich in jeder Szene bewegt, damit keine wie ein Standbild wirkt.
 
