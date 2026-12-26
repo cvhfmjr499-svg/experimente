@@ -20,7 +20,7 @@ Das Bild steht fest, kein Zoom und kein Kreisel. Jeder Schnitt bekommt einen and
 - `schwarz2`, `licht`: Schwarzflackern, das neue Bild kommt mit den Lichtern zuerst
 - `spur`: Lichtspuren, `schmier`: gezogene Randpixel, `grell`: knallige Farben und Feuer-Duoton
 
-Nie zwei Szenen durchsichtig übereinander (keine Blenden, keine Doppelbelichtung). Dazu sechs kleine Akzente auf dem Beat mitten in längeren Szenen (`AK`). `einheit` bringt alle Clips in dieselbe Farbwelt.
+Nie zwei Szenen durchsichtig übereinander (keine Blenden, keine Doppelbelichtung). Dazu sechs kleine Akzente auf dem Beat mitten in längeren Szenen (`AK`). Alle Clips laufen in echtem Tempo, nicht beschleunigt. `einheit` bringt alle Clips in dieselbe Farbwelt.
 
 `beweg.py` misst, wie viel sich in jeder Szene bewegt, damit keine wie ein Standbild wirkt.
 
