@@ -50,3 +50,6 @@ Nie zwei Szenen durchsichtig übereinander (keine Blenden, keine Doppelbelichtun
 5. `python3 edit.py 0 576` und `bash enc.sh`.
 
 Freie Zusatzclips: Wellen von Dareful (CC BY 4.0), Streichholz von Jeffrey Beach / Beachfront Productions (CC BY 3.0), bearbeitet.
+
+## Cover
+`cover.py` baut aus der Mantel-Szene zwei Cover: 1920x1280 und 1080x1920 (Name und Titel bleiben auch im 3:4-Ausschnitt des Profils sichtbar).
