@@ -11,7 +11,8 @@ Farbregel: alles schwarz-weiß, nur Feuer bleibt orange, nur der Ozean bleibt bl
 6. `python3 edit.py 0 430` rendert alle Bilder, `bash enc.sh` macht das Video mit Ton.
 
 In `sfx.py` steht in `E` jeder Effekt mit Bildnummer, Klang, Pegel, Seite und wie stark der Song kurz leiser wird.
-In `edit.py` steht der Text in `TX` und `plan`, der schnelle Anfang in `anfang`.
+Regel für den Ton: der Song bleibt vorne, `grenze` hält alle Effekte mindestens 5 dB darunter.
+In `edit.py` steht der Text in `ZEILEN` (Liedzeile, Wort für Wort auf dem Gesang), der schnelle Anfang in `anfang`.
 In `edit.py`: `S` = Szenen, `BASS` = Schläge mit Stärke, `U` = Übergänge, `OF` = Ein-Bild-Effekte. Zeiten sind Rasterpunkte des Songs (0,2048 s).
 
 ## Quellen

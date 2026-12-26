@@ -9,10 +9,10 @@ HITS={fr(k):v for k,v in BASS.items()}
 # Szene: (von,bis, Clip, Quellbild von, bis, Zoom von, bis, Mitte x, y, Farbe, Tempo-Kurve)
 S=[(-1,3,'IGN',0,104,1.7,1.5,.43,.58,'feuer',1),(3,5,'IGN',146,239,1.32,1.18,.43,.60,'feuer',1.3),(5,6,'BOO',62,104,1.36,1.24,.42,.60,'feuer',1),
 (6,10,'PLU',116,268,1.32,1.06,.45,.5,'feuer',2.2),(10,11,'TOW',122,164,1.24,1.16,.42,.5,'feuer',1.5),(11,14,'CRO',228,300,1.10,1.24,.52,.5,'sw',1),
-(14,16,'ROC',168,329,1.55,1.30,.47,.42,'feuer',1.8),(16,17,'HOR',190,270,1.42,1.18,.36,.5,'feuer',1.6),(17,19,'SEP',150,280,3.0,2.5,.49,.5,'glut',1),
-(19,22,'OZ',4,100,1.62,1.36,.30,.42,'blau',2.),(22,26,'SUN',60,400,1.10,1.28,.55,.55,'blau',1.6),(26,30,'AST',108,228,1.55,1.18,.47,.45,'blau',2.2),
+(14,16,'ROC',168,329,1.55,1.30,.47,.42,'feuer',1.8),(16,17,'HOR',190,270,1.42,1.18,.36,.5,'feuer',1.6),(17,19,'OZ',4,56,1.20,1.12,.42,.5,'blau',1.5),
+(19,22,'OZ',56,110,1.75,1.48,.30,.42,'blau',2.),(22,26,'SUN',60,400,1.10,1.28,.55,.55,'blau',1.6),(26,30,'AST',108,228,1.55,1.18,.47,.45,'blau',2.2),
 (30,32,'CUP',0,330,1.05,1.32,.50,.49,'blau',1.4),(32,35,'AU2',250,418,1.22,1.05,.52,.55,'aurora',1.6),(35,38,'MOO',250,659,1.22,1.05,.60,.5,'sw',1.6),
-(38,42,'SOL',60,410,1.05,1.30,.58,.5,'glut',1.8),(42,44,'HEL',44,72,1.50,1.18,.42,.5,'blau',2.),(44,46,'MOD',74,158,1.18,1.42,.60,.5,'sw',1.3),
+(38,42,'HEL',40,72,1.50,1.16,.42,.5,'blau',1.6),(42,46,'SOL',60,410,1.05,1.32,.58,.5,'glut',1.6),
 (46,48,'HZ',150,215,1.25,1.12,.52,.55,'blau',1.4),(48,51,'PL1',210,475,1.12,1.40,.50,.42,'glut',1.),(51,52,'PL2',60,230,1.15,1.3,.45,.45,'glut',1),(52,53,'PL2',230,330,1.5,1.35,.45,.3,'glut',1),
 (53,56,'PL2',330,655,1.12,1.75,.42,.36,'glut',.8),(56,58,'CH1',300,419,1.60,1.22,.45,.42,'beide',1.8),(58,62,'CH2',0,230,1.45,1.16,.44,.42,'beide',1.8),
 (62,64,'SPL',88,150,1.10,1.25,.50,.5,'meer',1.),(64,67,'W236',20,149,1.05,1.02,.5,.474,'beide',1.8),(67,71,'W243',0,60,1.10,1.06,.50,.46,'beide',1.6)]
@@ -59,38 +59,43 @@ def welche(f): return next(k for k,s in enumerate(S) if s[0]<=f<s[1])
 K={S[i][0]:i for i in range(len(S))}
 I=lambda st:K[max(0,fr(st)) if st>=0 else 0]
 # ---- Uebergaenge: an Schnitt st: (Art, Bilder davor, Bilder danach, Winkel) ----
-U={5:('radial',1,2,0),6:('ws',2,4,0),10:('whip',2,3,90),11:('grau',2,2,0),14:('fremd',3,3,78),16:('zieh',1,3,0),17:('radial',1,2,0),19:('licht',3,5,0),22:('luma',4,0,0),26:('fremd',4,3,12),30:('grau',2,3,0),32:('ws',2,5,0),
-35:('rolle',4,3,0),38:('luma',4,0,0),42:('sort',2,1,25),44:('ws',2,3,0),46:('fremd',3,3,8),48:('ws',2,4,0),51:('zieh',1,2,0),52:('radial',1,2,0),53:('whip',1,2,60),56:('weiss',5,5,0),58:('fremd',4,3,150),62:('schlag',2,4,90),64:('luma',3,0,0),67:('grau',2,3,0)}
-FREMD={14:(38,26),26:(6,58),46:(56,38),58:(48,19)}      # welche Szenen im Wischer kurz durchblitzen
+U={5:('radial',1,2,0),6:('ws',2,4,0),10:('whip',2,3,90),11:('grau',2,2,0),14:('fremd',3,3,78),16:('zieh',1,3,0),17:('licht',2,4,0),19:('radial',1,3,0),22:('luma',4,0,0),26:('fremd',4,3,12),30:('grau',2,3,0),32:('ws',2,5,0),
+35:('rolle',4,3,0),38:('luma',4,0,0),42:('sort',2,1,25),46:('fremd',3,3,8),48:('ws',2,4,0),51:('zieh',1,2,0),52:('radial',1,2,0),53:('whip',1,2,60),56:('weiss',5,5,0),58:('fremd',4,3,150),62:('schlag',2,4,90),64:('luma',3,0,0),67:('grau',2,3,0)}
+FREMD={14:(38,26),26:(6,58),46:(56,6),58:(48,19)}      # welche Szenen im Wischer kurz durchblitzen
 VOR={9:11,31:32,41:42,55:56,66:67}                       # Rasterpunkt: naechste Szene blitzt ein Bild lang vor
 VOR={fr(k):v for k,v in VOR.items()}
 # ---- Ein-Bild-Effekte auf den hellen Schlaegen ----
-OF={7:'sort90',15:'sort90',23:'mini',25:'sort0',27:'neg',29:'radial',33:'sort90',37:'neg',39:'mini',43:'radial',45:'neg',47:'sort0',49:'mini',50:'neg',54:'sort90',57:'radial',59:'sort90',61:'neg',65:'mini'}
+OF={7:'sort90',15:'sort90',18:'sort0',23:'mini',25:'sort0',27:'neg',29:'radial',33:'sort90',37:'neg',43:'radial',45:'neg',47:'sort0',49:'mini',50:'neg',54:'sort90',57:'radial',59:'sort90',61:'neg',65:'mini'}
 OF={fr(k):v for k,v in OF.items()}
 # ---- Text: winzig, weiss, Bildmitte, Wort fuer Wort (Stil wie im ersten Video) ----
 FO=ImageFont.truetype(HERE+'/Cabin.ttf',300)
 try: FO.set_variation_by_axes([100,700])
 except Exception: pass
-TX=dict(ALL=(.470,.462,40),THE=(.531,.459,26),WAY=(.490,.503,33),OUT=(.572,.500,42),JUST=(.463,.466,30),TO=(.510,.466,30),COME=(.468,.506,33),HOME=(.566,.503,42))   # Mitte x, y, Hoehe in Pixeln
+# Gesang gemessen an der getrennten Stimme: (Wort, erstes Bild, Hoehe in Pixeln), je Zeile; letztes Bild der Zeile
+ZEILEN=[([[('COOL',63,34),('LIKE',82,24)],[('THE',102,24),('OCEAN',107,42)]],131,'blau'),([[('BURNED',260,40),('LIKE',279,24)],[('A',303,24),('SUMMER',309,30),('HOME',333,42)]],347,'rot')]
 _w={}
-def wort(w):
-    if w not in _w:
-        x,y,h=TX[w]; im=Image.new('L',(1600,500),0); ImageDraw.Draw(im).text((60,60),w,font=FO,fill=255,stroke_width=12,stroke_fill=255); a=np.array(im.crop(im.getbbox())); a=cv2.GaussianBlur(a,(0,0),5); s=h/a.shape[0]; a=np.clip((cv2.resize(a,None,fx=s,fy=s,interpolation=cv2.INTER_AREA).astype(np.float32)/255-.5)*1.9+.5,0,1); m=np.zeros((H,W),np.float32); X,Y=int(W*x-a.shape[1]/2),int(H*y-a.shape[0]/2); m[Y:Y+a.shape[0],X:X+a.shape[1]]=a; _w[w]=m
-    return _w[w]
+def rohwort(w,h):
+    im=Image.new('L',(1900,500),0); ImageDraw.Draw(im).text((60,60),w,font=FO,fill=255,stroke_width=12,stroke_fill=255); a=np.array(im.crop(im.getbbox())); a=cv2.GaussianBlur(a,(0,0),5); s=h/a.shape[0]; return np.clip((cv2.resize(a,None,fx=s,fy=s,interpolation=cv2.INTER_AREA).astype(np.float32)/255-.5)*1.9+.5,0,1)
+def setzen(z):         # jede Zeile mittig, Woerter stehen von Anfang an auf ihrem endgueltigen Platz
+    if z not in _w:
+        D={}; y=H*.478
+        for r,reihe in enumerate(ZEILEN[z][0]):
+            A=[rohwort(w,h) for w,_,h in reihe]; x=W/2-(sum(a.shape[1] for a in A)+15*(len(A)-1))/2+(-14 if r==0 else 10)
+            for (w,_,h),a in zip(reihe,A): m=np.zeros((H,W),np.float32); X,Y=int(x),int(y-a.shape[0]); m[Y:Y+a.shape[0],X:X+a.shape[1]]=a; D[w]=m; x+=a.shape[1]+15
+            y+=max(h for _,_,h in ZEILEN[z][0][min(r+1,1)])+11
+        _w[z]=D
+    return _w[z]
 def plan(f):           # welche Woerter in Bild f stehen, dazu die Art
-    for start,ende,ws in((fr(20)+3,fr(26)-1,('ALL','THE','WAY','OUT')),(fr(60),fr(62)-2,('JUST','TO')),(fr(65),N-3,('JUST','TO','COME','HOME'))):
-        if start<=f<=ende:
-            d=f-start; n=(3,2,2,5) if len(ws)==4 else (3,2); an=[]; t=0
-            for j,w in enumerate(ws):
-                if start==fr(65) and j<2: t0=0
-                else: t0=t; t+=n[j]
-                if d>=t0 and not(d-t0==1): an.append(w)         # jedes Wort flackert beim Erscheinen einmal weg
-            return an,('glitch' if f==ende and ende<N-3 else 'blau' if d in(t,) and len(ws)==4 and start==fr(20)+3 else 'rot' if d==t else 'weiss')
-    return [],''
+    for z,(R,ende,farbe) in enumerate(ZEILEN):
+        L=[q for r in R for q in r]
+        if L[0][1]<=f<=ende:
+            stark=dict(blau='OCEAN',rot='BURNED')[farbe]; s=next(q[1] for q in L if q[0]==stark)
+            return z,[w for w,a,_ in L if f>=a and f!=a+2],('glitch' if f==ende else farbe if f in(s,s+3) else 'weiss')
+    return 0,[],''
 def text(i,f):
-    ws,art=plan(f)
+    z,ws,art=plan(f)
     if not ws: return i
-    m=np.clip(sum(wort(w) for w in ws),0,1)
+    m=np.clip(sum(setzen(z)[w] for w in ws),0,1)
     if art=='glitch': m=np.clip(dirblur(np.repeat(m[...,None],3,2),0,150)[...,0]*2.2,0,1)
     schatten=np.clip(cv2.GaussianBlur(m,(0,0),16)*2.6,0,.72)[...,None]; i=i*(1-schatten); far=dict(rot=[.05,.03,.88],blau=[.95,.35,.05]).get(art,[.985]*3); m=m[...,None]; return i*(1-m)+m*np.float32(far)
 # ---- Uebergangs-Bausteine aus den Referenzen ----
@@ -121,7 +126,7 @@ def eineinzig(i,art,f):
     w=int(art[4:]); return sortieren(i,w,.10,.62,seed=f,lang=520,zahn=160,zf=1.6)
 # ---- Anfang: Bilder aus dem ganzen Video blitzen durch, dann kurz dunkel, dann zuendet es ----
 def anfang(i,f):
-    A=[(0,48,.5,0),(1,48,.6,0),(2,22,.5,25),(3,26,.5,8),(4,26,.55,8),(5,56,.6,60),(6,58,.7,90),(7,58,.72,90),(8,6,.8,90),(9,35,.5,0),(10,35,.55,0),(11,38,.6,150),(12,67,.4,150),(13,19,.7,8),(14,19,.75,8)]
+    A=[(0,48,.5,0),(1,48,.6,0),(2,22,.5,25),(3,26,.5,8),(4,26,.55,8),(5,56,.6,60),(6,58,.7,90),(7,58,.72,90),(8,6,.8,90),(9,35,.5,0),(10,35,.55,0),(11,42,.6,150),(12,67,.4,150),(13,19,.7,8),(14,19,.75,8)]
     if f<15:
         _,st,q,w=A[f]; j=schnipsel(st,q); neu=f==0 or A[f-1][1]!=st; return expo(dirblur(tf(j,1.08),w,190 if neu and f else 22),.8 if neu and f else .1)
     if f<fr(3)-2: d=f-15; return i*(.55+.12*d)
@@ -135,7 +140,7 @@ def frame(f):
     if s0==fr(35): i=tf(i,1.10,-5+9*kurve(q,1.7),.02-.03*q,0)
     if s0==fr(26) and f<s0+9: i=screen(i,sz(I(22),s0-1)*(1-(f-s0)/9)**1.5*.8)
     if s0==fr(22): i=flare(i,.60-.0*(f-s0),.60,.35+.25*np.exp(-(f-s0)/5),farbe=(1.,.86,.66),geist=.55)
-    if s0==fr(42): i=mix(i,screen(i,sz(I(38),s0-1)),max(0,1-(f-s0)/7)*.8)
+    if s0==fr(42): i=mix(i,screen(i,sz(I(38),s0-1)),max(0,1-(f-s0)/6)*.6)
     if s0==fr(64) and f<s0+8: i=screen(i,sz(I(62),s0-1)*(1-(f-s0)/8)*.7)
     if f in OF and f not in(s0,s1-1): i=eineinzig(i,OF[f],f)
     if f in VOR: i=expo(radial(schnipsel(VOR[f],.4),.12),.5)
@@ -168,7 +173,7 @@ def frame(f):
         if art=='whip': c,s_=np.cos(np.radians(w)),np.sin(np.radians(w)); i=dirblur(tf(i,1.04+.10*p,0,-.13*p*p*c,.13*p*p*s_),w,30+230*p*p)
         elif art=='radial': i=radial(tf(i,1+.16*p*p),.55*p,scharf=.12)
         elif art=='ws': i=lichtrein(expo(i,.9*p),[.30,.62,.85,.95,1.][min(4,f-s0)])
-        elif art=='licht': i=lichtrein(i,[.12,.38,.62,.82,.95][f-s0])
+        elif art=='licht': i=lichtrein(i,[.30,.58,.80,.94][f-s0])
         elif art=='grau': i=radial(mix(expo(i,1.5*p),con(gr(i),1.3),p>.99),.5*p*p,scharf=.12)
         elif art=='zieh': i=zieh(i,p,st)
         elif art=='fremd': c,s_=np.cos(np.radians(w)),np.sin(np.radians(w)); i=dirblur(tf(i,1.04+.12*p,0,-.13*p*p*c,.13*p*p*s_),w,20+230*p*p)
