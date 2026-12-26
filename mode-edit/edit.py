@@ -135,7 +135,7 @@ K={S[i][0]:i for i in range(NS)}
 I=lambda st:K[max(0,fr(st)) if st>=0 else 0]
 # ---- Uebergaenge: an Schnitt st: (Art, Bilder davor, Bilder danach, Winkel) ----
 U={6:('voraus',6,1,0),10:('leck',2,5,0),14:('whip',3,3,0),16:('neg',2,3,0),19:('schwarz2',6,3,0),22:('fremd',6,3,12),26:('licht',3,6,0),29:('voraus',6,1,0),32:('schwarz2',6,3,0),34:('whip',3,3,90),36:('leck',2,5,0),38:('licht',3,6,0),
-44:('leck',2,6,0),48:('whip',3,3,0),50:('voraus',6,1,0),53:('whip',3,3,20),56:('leck',2,6,0),58:('whip',3,3,180),60:('schwarz2',6,3,0),63:('fremd',6,3,0),65:('voraus',6,1,0),67:('leck',2,5,0),70:('schmier',5,5,10),72:('spur',3,3,0),
+44:('leck',2,6,0),48:('whip',3,2,0),50:('whip',2,3,160),53:('whip',3,3,20),56:('leck',2,6,0),58:('whip',3,3,180),60:('schwarz2',6,3,0),63:('fremd',6,3,0),65:('voraus',6,1,0),67:('leck',2,5,0),70:('schmier',5,5,10),72:('spur',3,3,0),
 74:('whip',3,3,90),77:('voraus',6,1,0),80:('neg',2,3,0),83:('licht',3,6,0)}     # jeder Schnitt 0,1 bis 0,3 s Effekt, nie zwei Szenen durchsichtig uebereinander
 AK={8:('leck',4),24:('welle',3),40:('schwarz',4),46:('leck',4),61:('spur',4),82:('neg',3)}     # kleine Akzente auf dem Beat mitten in laengeren Szenen
 FREMD={22:('RAD','ROSEN','BUCH','PLATTEN'),63:('KOPF','PALME','UHREN','TASCHE'),70:('PLATTEN','KOPF')}      # welche Clips im Wischer durchblitzen
