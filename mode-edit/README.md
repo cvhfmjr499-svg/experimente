@@ -32,6 +32,7 @@ Nie zwei Szenen durchsichtig übereinander (keine Blenden, keine Doppelbelichtun
 - Ton: Whoosh auf jeden Flick, Schlag auf den Schnitt.
 
 ## Aus dem Referenzvideo gemessen
+- **Licht** (`flare`): ruhiges Leuchten um helle Lichter, kein Stern und keine wandernden Strahlen. `strahl.py` nimmt die Linsenstreifen an den Laternen aus dem Clip GASSE und muss vor `edit.py` einmal laufen.
 - **Richtung** (`GLEIT`): 2 bis 4 Szenen laufen hintereinander gleich, erst dann wechselt die Richtung.
 - **Nachgleiten** (`gleit`): nach dem Schwenk läuft das Bild gut 0,5 s aus und treibt dann langsam weiter.
 - **Ruhe**: Effekte sitzen fast nur am Schnitt, mitten in der Szene nur wenige.

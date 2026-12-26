@@ -53,7 +53,7 @@ def roh(n,q):          # Quellbild q als uint8, Zwischenspeicher je Clip
         if (n,q) in _j: return _j[n,q]
         i=None; e=q
         for e in(q,q-1,q+1,q-2,q+2,q-3,q+3):
-            i=cv2.imread(f'{HERE}/kr/{n}/{e:04d}.jpg')
+            i=cv2.imread(f'{HERE}/kr/{dict(GASSE='GASSE_OS').get(n,n)}/{e:04d}.jpg')
             if i is not None: break
         if i is None:        # noch nicht geschaerft: nur fuer die Vorschau
             print('UNSCHARF',n,q,file=sys.stderr)
@@ -319,21 +319,9 @@ def heiss(i,p,art=0): # heisser gelb-orangener Belichtungsstoss
     l=lum(i)[...,None]; j=mix(i,l*np.float32([.30,.72,1.]) if art else l*np.float32([.50,.90,1.]),.7*p); return np.clip(expo(j,2.2*p)+np.float32([.0,.05,.10])*p,0,1)
 def graubild(i): g=np.clip((lum(i)-.03)*1.16,0,1)[...,None]; return g*np.float32([.93,.92,.965])+np.float32([.018,.012,.018])
 def duo(i): l=blur(lum(i),2.2); m=sm(l,float(np.median(l))-.02,float(np.median(l))+.02)[...,None]; return m*np.float32([.62,.86,.98])+(1-m)*np.float32([.02,.025,.035])
-_fl={}
-def flare(i,k,f,st):  # Linsenlicht: Stern und langer Lichtstreif auf der hellsten Stelle, schwillt mit dem Beat an
-    s0,s1=S[k][:2]
-    if k not in _fl:
-        P=[]
-        for q in(s0,(s0+s1)//2,s1-1):
-            l=blur(cv2.resize(lum(sz(k,q)),(W//6,H//6),interpolation=cv2.INTER_AREA),4); l[int(l.shape[0]*.72):]=0; _,m,_,xy=cv2.minMaxLoc(l); P.append((xy[0]*6,xy[1]*6,m))
-        _fl[k]=P
-    P=_fl[k]; t=2*(f-s0)/max(1,s1-1-s0); a,b=(P[0],P[1]) if t<1 else (P[1],P[2]); u=t%1 if t<2 else 1.
-    if abs(P[0][0]-P[2][0])>W*.3 or abs(P[0][1]-P[2][1])>H*.3: a=b=P[1]
-    x,y,m=[a[c]+(b[c]-a[c])*u for c in range(3)]
-    if m<.45: return i
-    beat=((f/30-.12)/.2048)%2; g=st*(1.05+.95*np.exp(-beat*2.2)); X,Y=(XX-x)/H,(YY-y)/H; d=np.hypot(X,Y)+1e-4; an=np.arctan2(Y,X)
-    o=.55*np.exp(-(d/.055)**1.2)+.20*np.exp(-d/.22)+(np.abs(np.cos(an*3+.5))**60*.55+np.abs(np.cos(an*4+1.1))**90*.35)*np.exp(-d/.27)+.55*np.exp(-np.abs(Y)/.0045)*np.exp(-np.abs(X)/.55)
-    return np.clip(screen(i,np.clip(o[...,None]*g*np.float32([.62,.86,1.]),0,1)),0,1)
+def flare(i,k,f,st):  # ruhiges, weiches Leuchten um helle Lichter: kommt aus dem Bild selbst, keine Strahlen, kein Pulsieren
+    h=cv2.resize(i,(W//6,H//6),interpolation=cv2.INTER_AREA).astype(np.float32); h=h*sm(lum(h),.68,.95)[...,None]
+    g=.55*cv2.GaussianBlur(h,(0,0),5)+.75*cv2.GaussianBlur(h,(0,0),16); g=cv2.resize(g,(W,H),interpolation=cv2.INTER_CUBIC); return np.clip(screen(i,np.clip(g*np.float32([.55,.82,1.])*.6*st,0,1)),0,1)
 def einzel(i,k,f,art,d,n):
     if art=='weiss': return np.full_like(i,.97)*np.float32([.97,.99,1.])
     if art=='grau': return graubild(i)
