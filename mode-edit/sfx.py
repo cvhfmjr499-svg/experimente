@@ -64,6 +64,7 @@ E=[(20, 'r_rush', -2, 0, 2),
 (512, 'w_cloth', -5, 0.3, 0),
 (538, 'b_wide', -2, 0, 2)]
 HK=lambda pts:np.interp(np.arange(N)/SR*30,[p[0] for p in pts],[db(p[1]) for p in pts])[:,None]      # Pegelkurve ueber Bildnummern
+LEISER=-8      # alle Geraeusche zusammen, in dB
 def mischen(E=E):
     song=lade('song.wav')[:N]; song=np.pad(song,((0,max(0,N-len(song))),(0,0)))
     fx=np.zeros((N,2)); sp=[]; duck=np.zeros(N)
@@ -77,9 +78,9 @@ def mischen(E=E):
     bett=np.zeros((N,2)); u=lade('sfx/u_deep.wav')[SR*12:]; u=u/np.abs(u).max(); h=np.zeros((N,2)); a=F(100); h[a:F(121)]=u[:F(121)-a]; bett+=h*HK([(100,-40),(103,0),(116,-1),(120,-40),(NB,-60)])
     b=lade('feuer.wav'); b=b/np.abs(b).max(); h=np.zeros((N,2)); a=F(260); L=min(len(b),F(350)-a); h[a:a+L]=b[:L]; bett+=h*HK([(259,-40),(262,-1),(300,-1),(340,-2),(350,-50),(NB,-60)])
     d=np.interp(np.arange(N)/SR*30,[0,19.4,19.9,21.6,22,NB],[0,0,7,7,0,0])            # Loch direkt vor dem Einschlag
-    s=song*db(-1.2)*db(-(np.minimum(duck*.25,1.5)+d))[:,None]
+    s=song*db(-1.2)*db(-(np.minimum(duck*.12,.7)+d))[:,None]
     w=np.interp(np.arange(N)/SR*30,[100.5,102,112,119.5,NB],[0,.0,.0,0,0])[:,None]; s=s*(1-w)+filt(s,'low',420,2)*w*1.4   # unter Wasser klingt der Song dumpfer
-    return s,fx*db(-7),bett*db(-13),sp
+    return s,fx*db(-7+LEISER),bett*db(-13+LEISER),sp
 K=lambda x:filt(filt(x,'high',90,2).mean(1),'high',60,1)          # grob wie das Ohr: tiefe Baesse zaehlen weniger
 def grenze(s,x,abstand=5.):      # Effekte und Grollen bleiben ueberall mindestens 'abstand' dB unter dem Song
     from scipy.ndimage import uniform_filter1d,minimum_filter1d
@@ -98,7 +99,7 @@ if __name__=='__main__':
     s,fx,b,sp=mischen(); plus=[]
     for (f,n,g,p,d),r in zip(E,verhaeltnis(s,sp)):      # zu leise Effekte bis zu 9 dB anheben
         ziel=-6 if g<=-9 else 0; plus.append(float(np.clip(ziel-max(r),0,8)))
-    E=[(f,n,g+q,p,d) for (f,n,g,p,d),q in zip(E,plus)]; s,fx,b,sp=mischen(E); alle=grenze(s,fx+b); wavfile.write('_s.wav',SR,s.astype(np.float32)); wavfile.write('_f.wav',SR,alle.astype(np.float32))
+    E=[(f,n,g+q,p,d) for (f,n,g,p,d),q in zip(E,plus)]; s,fx,b,sp=mischen(E); alle=grenze(s,fx+b,12.); wavfile.write('_s.wav',SR,s.astype(np.float32)); wavfile.write('_f.wav',SR,alle.astype(np.float32))
     y,g=limiter((s+alle)*db(1.0)); y*=ausklang()[:,None]; wavfile.write('mix.wav',SR,(y*32767).astype(np.int16))
     print('Limiter: Mittel %.1f dB, max %.1f dB, Anteil >3 dB: %.0f%%'%(20*np.log10(g).mean(),-20*np.log10(g.min()),100*(g<db(-3)).mean()))
     R=verhaeltnis(s,sp); print('zu leise:',[(e[0],e[1],round(max(r))) for e,r in zip(E,R) if max(r)<-3],'von',len(E)); print('angehoben:',[(e[0],e[1],round(q)) for e,q in zip(E,plus) if q>.5])
