@@ -53,3 +53,11 @@ Freie Zusatzclips: Wellen von Dareful (CC BY 4.0), Streichholz von Jeffrey Beach
 
 ## Cover
 `cover.py` baut aus der Mantel-Szene zwei Cover: 1920x1280 und 1080x1920 (Name und Titel bleiben auch im 3:4-Ausschnitt des Profils sichtbar).
+
+## Neue Übergänge für die nächsten Edits
+`uebergaenge.py` ist ein eigener Baustein mit fünf Übergängen, Bild für Bild aus drei Lernvideos gemessen: Gleiten, überbelichteter Einstieg, aus dem Schatten, Abblenden und Vorblitz. In `edit.py` ist er noch nicht eingebaut. Selbsttest: `python3 uebergaenge.py`.
+
+- Nie zweimal hintereinander dieselbe Art, die Richtung wechselt.
+- Beim Gleiten verwischt nur ein Bild der alten Szene, die neue ist fast sofort scharf.
+- Den echten Rand des Clips nutzen, sonst sieht man Spiegelungen.
+- Soundeffekte rund 17 bis 19 dB unter dem Song.
