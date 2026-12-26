@@ -12,7 +12,7 @@ def balken(p):
     else: y0+=2; y1-=2
     if x0<30 and w-x1<30: x0,x1=0,w
     return y0,y1,x0,x1
-R+=[('ZEBRA',120,146),('ANZUG',129,159),('ANZUG',215,243),('ANZUG',257,285),('TASCHE',148,184),('RAD',62,97),('VILLA',1,25),('PAAR',226,233),('VALENCIA',189,196),('SPIEGEL',247,253)]
+R+=[('ZEBRA',120,146),('ANZUG',129,159),('ANZUG',215,243),('ANZUG',257,285),('TASCHE',148,184),('RAD',62,97),('VILLA',1,25),('PAAR',226,233),('VALENCIA',189,196),('SPIEGEL',247,253),('ANZUG',171,197),('PAAR',281,306)]
 if __name__=='__main__':
     L=[(n,k) for n,a,b in R for k in range(a,b)]; L=sorted(set(L)); print(len(L),flush=True); n=lade(); B={}; akt=None
     for z,(c,k) in enumerate(L):

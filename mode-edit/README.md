@@ -19,8 +19,8 @@ Das Bild steht fest, kein Zoom und kein Kreisel. Jeder Schnitt bekommt einen and
 - `leck`: Lichtleck, rosa überbelichtet
 - `schwarz2`, `licht`: Schwarzflackern, das neue Bild kommt mit den Lichtern zuerst
 - `spur`: Lichtspuren, `schmier`: gezogene Randpixel, `grell`: knallige Farben und Feuer-Duoton
-- `doppel`, `licht2`, `blende`: Doppelbelichtungen und weiche Blenden
-Bei Schritt 24 steht kurz das Meer hinter dem Paar im Cabrio (Person freigestellt).
+
+Nie zwei Szenen durchsichtig übereinander (keine Blenden, keine Doppelbelichtung). Dazu sechs kleine Akzente auf dem Beat mitten in längeren Szenen (`AK`). `einheit` bringt alle Clips in dieselbe Farbwelt.
 
 `beweg.py` misst, wie viel sich in jeder Szene bewegt, damit keine wie ein Standbild wirkt.
 
