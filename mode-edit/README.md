@@ -31,6 +31,14 @@ Nie zwei Szenen durchsichtig übereinander (keine Blenden, keine Doppelbelichtun
 - **Optical Flares** (`FLARE`): Linsenlicht auf der hellsten Stelle, schwillt mit dem Beat an.
 - Ton: Whoosh auf jeden Flick, Schlag auf den Schnitt.
 
+## Aus dem Referenzvideo gemessen
+- **Richtung** (`GLEIT`): 2 bis 4 Szenen laufen hintereinander gleich, erst dann wechselt die Richtung.
+- **Nachgleiten** (`gleit`): nach dem Schwenk läuft das Bild gut 0,5 s aus und treibt dann langsam weiter.
+- **Ruhe**: Effekte sitzen fast nur am Schnitt, mitten in der Szene nur wenige.
+- **Einstiege**: überbelichtet und schwarz-weiß, dann kommt Farbe (`farbein`), glühender Lichtrand (`saum`), Helles zuerst (`lichtrein`).
+- **Ton**: tiefes Grollen schwillt an und bricht am Schnitt ab, kurze Wischer, Klicks auf Blitzbildern.
+- **Farbe** (`einheit`): mehr Mitteltöne, olivgelb, weniger Rot.
+
 `beweg.py` misst, wie viel sich in jeder Szene bewegt, damit keine wie ein Standbild wirkt.
 
 ## Bauen
