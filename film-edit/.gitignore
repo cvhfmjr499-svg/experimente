@@ -1,0 +1,6 @@
+bilder/
+fertig.mp4
+lied.*
+__pycache__/
+meine_clips/*
+!meine_clips/.gitkeep
