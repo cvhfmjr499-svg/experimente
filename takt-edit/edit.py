@@ -7,7 +7,7 @@ import uebergaenge as U
 from plan import P,fr
 HERE=os.path.dirname(os.path.abspath(__file__)); N=444; ENDE=fr(24)
 # je Szene (Startschlag): Ausschnitt Mitte x, y, Zoom, Helligkeit (Gamma), Saettigung
-A={0:(.52,.5,1.,.70,.88),1:(.50,.5,1.,.72,.85),2:(.56,.45,1.12,1.45,.48),2.5:(.42,.5,1.,.80,.85),3:(.40,.5,1.,.92,.90),5:(.62,.46,1.05,.80,.80),6:(.52,.5,1.,.76,.80),8:(.45,.5,1.,.84,.90),
+A={0:(.52,.5,1.,.70,.88),1:(.52,.5,1.,.92,.74),2:(.50,.5,1.,.88,.66),2.5:(.42,.5,1.,.80,.85),3:(.40,.5,1.,.92,.90),5:(.62,.46,1.05,.80,.80),6:(.52,.5,1.,.76,.80),8:(.45,.5,1.,.84,.90),
 9:(.42,.5,1.,1.0,.68),11:(.52,.45,1.,1.0,.80),12:(.42,.5,1.,.88,.80),13:(.56,.48,1.,1.05,.68),14:(.45,.55,1.,.95,.75),15:(.45,.5,1.12,.95,.85),17:(.5,.5,1.,.92,.75),18:(.5,.5,1.,.78,.85),19:(.5,.5,1.,1.0,.92),20:(.42,.52,1.05,.92,.85),21:(.5,.5,1.,.74,.80),23:(.60,.5,1.,.72,.95)}
 # Uebergang an jedem Schnitt: g Gleiten(Winkel, Weg), b ueberbelichtet, s aus dem Schatten, v Vorblitz, z abblenden + ueberbelichtet
 UE={0:('n',),1:('g',180,.26),2:('b',),2.5:('s',),3:('g',0,.26),5:('s',),6:('g',180,.24),8:('b',),9:('z',),11:('g',270,.22),12:('v',),13:('b',),14:('g',180,.22),15:('s',),17:('g',90,.24),18:('s',),19:('b',),20:('v',),21:('g',0,.24),23:('s',)}
@@ -48,13 +48,13 @@ def remap(t,n):         # Time Remap: am Schnitt etwas schneller, in der Mitte r
     x=np.linspace(0,1,201); v=.78+.7*np.exp(-x*n/3)+.6*np.exp(-(1-x)*n/3); c=np.cumsum(v); return float(np.interp(np.clip(t,0,1),x,(c-c[0])/(c[-1]-c[0])))
 def bild(k,f):
     a,b,c,q0,q1,j=S[k]; n=b-a; t=(f-a)/n; q=q0+(q1-q0)*remap(t,n); v=(q1-q0)*(remap(t+1/n,n)-remap(t,n)) if f<b-1 else (q1-q0)/n
-    I=roh(c,round(q)) if j==2 else slow_shutter(c,q,.9*v); h,w=I.shape[:2]; cx,cy,z=A[j][:3]; e=UE[j]; g=e[0]=='g'; z*=1.10 if g else 1
+    I=slow_shutter(c,q,.9*v); h,w=I.shape[:2]; cx,cy,z=A[j][:3]; e=UE[j]; g=e[0]=='g'; z*=1.10 if g else 1
     ch=min(h,w*H/W)/z; cw=ch*W/H; x0=np.clip(w*cx-cw/2,0,w-cw); y0=np.clip(h*cy-ch/2,0,h-ch); M=np.float32([[W/cw,0,-x0*W/cw],[0,H/ch,-y0*H/ch]])
     if g: dx,dy=U.versatz((f-a)/30,e[1],e[2]); M[0,2]+=dx*W; M[1,2]+=dy*H
     return np.clip(cv2.warpAffine(I,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT_101).astype(np.float32)/255,0,1)
 _p={}
 def punkte(k):          # Schwarz- und Weisspunkt je Szene fest, damit nichts pumpt
-    if k not in _p: a,b=S[k][:2]; L=np.concatenate([lum(cv2.resize(roh(S[k][2],q),(160,90),interpolation=cv2.INTER_AREA).astype(np.float32)/255).ravel() for q in np.linspace(S[k][3],S[k][4]-1,4)]); lo,hi=np.percentile(L,[1.,99.6]); _p[k]=(min(lo,.12)*.8,max(hi,lo+.45))
+    if k not in _p: a,b=S[k][:2]; L=np.concatenate([lum(cv2.resize(roh(S[k][2],q),(160,90),interpolation=cv2.INTER_AREA).astype(np.float32)/255).ravel() for q in np.linspace(S[k][3],S[k][4]-1,4)]); lo,hi=np.percentile(L,[1.,99.6]); _p[k]=(min(lo,.12)*.8,max(hi,lo+.45)*(1.4 if S[k][5]==1 else 1))     # Gesicht im harten Licht nicht ausbrennen
     return _p[k]
 TX=[0,.12,.35,.62,.86,1.]; TB,TR=[.98,.90,.80,.79,.85,.95],[1.01,1.04,1.07,1.04,1.01,1.]
 def farbe(i,k):         # ein warmer, dunkler Filmlook fuer alles: cremige Lichter, ruhige Farben
