@@ -7,7 +7,7 @@ import uebergaenge as U
 from plan import P,fr
 HERE=os.path.dirname(os.path.abspath(__file__)); N=444; ENDE=fr(24)
 # je Szene (Startschlag): Ausschnitt Mitte x, y, Zoom, Helligkeit (Gamma), Saettigung
-A={0:(.52,.5,1.,.70,.88),1:(.52,.5,1.,.92,.74),2:(.50,.5,1.,.88,.66),2.5:(.42,.5,1.,.80,.85),3:(.40,.5,1.,.92,.90),5:(.62,.46,1.05,.80,.80),6:(.52,.5,1.,.76,.80),8:(.45,.5,1.,.84,.90),
+A={0:(.49,.5,1.05,.88,.74),1:(.42,.30,1.24,.80,.80),2:(.50,.5,1.,.88,.66),2.5:(.42,.5,1.,.80,.85),3:(.40,.5,1.,.92,.90),5:(.62,.46,1.05,.80,.80),6:(.52,.5,1.,.76,.80),8:(.45,.5,1.,.84,.90),
 9:(.42,.5,1.,1.0,.68),11:(.52,.45,1.,1.0,.80),12:(.42,.5,1.,.88,.80),13:(.56,.48,1.,1.05,.68),14:(.45,.55,1.,.95,.75),15:(.45,.5,1.12,.95,.85),17:(.5,.5,1.,.92,.75),18:(.5,.5,1.,.78,.85),19:(.5,.5,1.,1.0,.92),20:(.42,.52,1.05,.92,.85),21:(.5,.5,1.,.74,.80),23:(.60,.5,1.,.72,.95)}
 # Uebergang an jedem Schnitt: g Gleiten(Winkel, Weg), b ueberbelichtet, s aus dem Schatten, v Vorblitz, z abblenden + ueberbelichtet
 UE={0:('n',),1:('g',180,.26),2:('b',),2.5:('s',),3:('g',0,.26),5:('s',),6:('g',180,.24),8:('b',),9:('z',),11:('g',270,.22),12:('v',),13:('b',),14:('g',180,.22),15:('s',),17:('g',90,.24),18:('s',),19:('b',),20:('v',),21:('g',0,.24),23:('s',)}
@@ -54,7 +54,7 @@ def bild(k,f):
     return np.clip(cv2.warpAffine(I,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT_101).astype(np.float32)/255,0,1)
 _p={}
 def punkte(k):          # Schwarz- und Weisspunkt je Szene fest, damit nichts pumpt
-    if k not in _p: a,b=S[k][:2]; L=np.concatenate([lum(cv2.resize(roh(S[k][2],q),(160,90),interpolation=cv2.INTER_AREA).astype(np.float32)/255).ravel() for q in np.linspace(S[k][3],S[k][4]-1,4)]); lo,hi=np.percentile(L,[1.,99.6]); _p[k]=(min(lo,.12)*.8,max(hi,lo+.45)*(1.4 if S[k][5]==1 else 1))     # Gesicht im harten Licht nicht ausbrennen
+    if k not in _p: a,b=S[k][:2]; L=np.concatenate([lum(cv2.resize(roh(S[k][2],q),(160,90),interpolation=cv2.INTER_AREA).astype(np.float32)/255).ravel() for q in np.linspace(S[k][3],S[k][4]-1,4)]); lo,hi=np.percentile(L,[1.,99.6]); _p[k]=(min(lo,.12)*.8,max(hi,lo+.45)*(1.4 if S[k][2]==9 else 1))     # Gesicht im harten Licht nicht ausbrennen
     return _p[k]
 TX=[0,.12,.35,.62,.86,1.]; TB,TR=[.98,.90,.80,.79,.85,.95],[1.01,1.04,1.07,1.04,1.01,1.]
 def farbe(i,k):         # ein warmer, dunkler Filmlook fuer alles: cremige Lichter, ruhige Farben
