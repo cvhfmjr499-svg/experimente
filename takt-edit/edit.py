@@ -7,13 +7,14 @@ import uebergaenge as U
 from plan import P,fr
 HERE=os.path.dirname(os.path.abspath(__file__)); N=444; ENDE=fr(24)
 # je Szene (Startschlag): Ausschnitt Mitte x, y, Zoom, Helligkeit (Gamma), Saettigung
-A={0:(.52,.5,1.,.70,.88),2:(.50,.5,1.,.72,.85),3:(.40,.5,1.,.92,.90),5:(.62,.46,1.05,.80,.80),6:(.52,.5,1.,.76,.80),8:(.45,.5,1.,.84,.90),
+A={0:(.52,.5,1.,.70,.88),1:(.50,.5,1.,.72,.85),2:(.56,.45,1.12,1.45,.48),2.5:(.42,.5,1.,.80,.85),3:(.40,.5,1.,.92,.90),5:(.62,.46,1.05,.80,.80),6:(.52,.5,1.,.76,.80),8:(.45,.5,1.,.84,.90),
 9:(.42,.5,1.,1.0,.68),11:(.52,.45,1.,1.0,.80),12:(.42,.5,1.,.88,.80),13:(.56,.48,1.,1.05,.68),14:(.45,.55,1.,.95,.75),15:(.45,.5,1.12,.95,.85),17:(.5,.5,1.,.92,.75),18:(.5,.5,1.,.78,.85),19:(.5,.5,1.,1.0,.92),20:(.42,.52,1.05,.92,.85),21:(.5,.5,1.,.74,.80),23:(.60,.5,1.,.72,.95)}
 # Uebergang an jedem Schnitt: g Gleiten(Winkel, Weg), b ueberbelichtet, s aus dem Schatten, v Vorblitz, z abblenden + ueberbelichtet
-UE={0:('b',),2:('v',),3:('g',0,.26),5:('s',),6:('g',180,.24),8:('b',),9:('z',),11:('g',270,.22),12:('v',),13:('b',),14:('g',180,.22),15:('s',),17:('g',90,.24),18:('s',),19:('b',),20:('v',),21:('g',0,.24),23:('s',)}
-ONE={1:'dunkel',4:'hell',7:'dunkel',10:'hell',16:'hell',22:'dunkel'}      # One Framers: nur Bilder der eigenen Szene
-SHAKE={0:.005,3:.007,9:.006,15:.005,21:.006}                                      # auf den vier grossen Snares
-FLARE={3:.5,8:.5,19:.6,23:.4}      # Lampen, Kerzen, Sonne, Fenster
+UE={0:('n',),1:('g',180,.26),2:('b',),2.5:('s',),3:('g',0,.26),5:('s',),6:('g',180,.24),8:('b',),9:('z',),11:('g',270,.22),12:('v',),13:('b',),14:('g',180,.22),15:('s',),17:('g',90,.24),18:('s',),19:('b',),20:('v',),21:('g',0,.24),23:('s',)}
+ONE={1.43:'dunkel',4:'hell',7:'dunkel',10:'hell',16:'hell',22:'dunkel'}      # One Framers: nur Bilder der eigenen Szene
+SHAKE={3:.007,9:.006,15:.005,21:.006}                                      # auf den vier grossen Snares
+START={5:.013,21:.006,37:.008,45:.006,48:.007,51:.008}                    # Bild: Staerke. Erster Bassschlag, Hi-Hats und Trommelwirbel vor dem Auto
+FLARE={0:.6,3:.5,8:.5,19:.6,23:.4}      # Lampen, Kerzen, Sonne, Fenster
 S=[(fr(a),fr(b),c,q,q+(fr(b)-fr(a))*s/30*.98,a) for a,b,c,q,s in P]
 def welche(f): return next((k for k,s in enumerate(S) if s[0]<=f<s[1]),len(S)-1)
 _j={}
@@ -47,7 +48,7 @@ def remap(t,n):         # Time Remap: am Schnitt etwas schneller, in der Mitte r
     x=np.linspace(0,1,201); v=.78+.7*np.exp(-x*n/3)+.6*np.exp(-(1-x)*n/3); c=np.cumsum(v); return float(np.interp(np.clip(t,0,1),x,(c-c[0])/(c[-1]-c[0])))
 def bild(k,f):
     a,b,c,q0,q1,j=S[k]; n=b-a; t=(f-a)/n; q=q0+(q1-q0)*remap(t,n); v=(q1-q0)*(remap(t+1/n,n)-remap(t,n)) if f<b-1 else (q1-q0)/n
-    I=slow_shutter(c,q,.9*v); h,w=I.shape[:2]; cx,cy,z=A[j][:3]; e=UE[j]; g=e[0]=='g'; z*=1.10 if g else 1
+    I=roh(c,round(q)) if j==2 else slow_shutter(c,q,.9*v); h,w=I.shape[:2]; cx,cy,z=A[j][:3]; e=UE[j]; g=e[0]=='g'; z*=1.10 if g else 1
     ch=min(h,w*H/W)/z; cw=ch*W/H; x0=np.clip(w*cx-cw/2,0,w-cw); y0=np.clip(h*cy-ch/2,0,h-ch); M=np.float32([[W/cw,0,-x0*W/cw],[0,H/ch,-y0*H/ch]])
     if g: dx,dy=U.versatz((f-a)/30,e[1],e[2]); M[0,2]+=dx*W; M[1,2]+=dy*H
     return np.clip(cv2.warpAffine(I,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT_101).astype(np.float32)/255,0,1)
@@ -90,7 +91,10 @@ def frame(f):
         elif n[0]=='z': i=U.abblenden(i,c)
         if e[0]=='g': i=U.gleitschaerfe(i,e[1],t,e[2])
         elif e[0] in 'bz' and t<1.2: i=U.licht_ab(i,t)
-        elif e[0]=='s': i=U.schatten(i,t*(.6 if j==0 else 1))
+        elif e[0]=='s': i=U.schatten(i,t*(3 if j==2.5 else 1))
+        if j==0: i=U.schatten(i*.8,.05+.02*f) if f<5 else U.licht_ab(i,(f-5)/30)      # der erste Bassschlag macht das Licht an
+        z=max((x for x in START if x<=f),default=None) if f<fr(3) else None
+        if z is not None and f-z<7: d=f-z; w=z*1.3; Q=START[z]*np.exp(-d/2.3); i=tf(i,1+2.2*Q,Q*28*np.sin(d*2.3+w),Q*np.cos(d*2.6+w),Q*1.3*np.sin(d*2.9+w))
         q=next((q for q in SHAKE if 0<=f-fr(q)<7),None)
         if q is not None: d=f-fr(q); w=q*1.7; Q=SHAKE[q]*np.exp(-d/2.1); i=tf(i,1+2.2*SHAKE[q]*np.exp(-d/3.),Q*28*np.sin(d*2.3+w),Q*np.cos(d*2.6+w),Q*1.3*np.sin(d*2.9+w))
     return np.clip(name(i,f),0,1)
