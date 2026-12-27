@@ -12,8 +12,8 @@ A={0:(.49,.5,1.05,.88,.74),1:(.42,.30,1.24,.80,.80),2:(.50,.5,1.,.88,.66),2.5:(.
 # Uebergang an jedem Schnitt: g Gleiten(Winkel, Weg), b ueberbelichtet, s aus dem Schatten, v Vorblitz, z abblenden + ueberbelichtet
 UE={0:('n',),1:('g',180,.26),2:('b',),2.5:('s',),3:('g',0,.26),5:('s',),6:('g',180,.24),8:('b',),9:('z',),11:('g',270,.22),12:('v',),13:('b',),14:('g',180,.22),15:('s',),17:('g',90,.24),18:('s',),19:('b',),20:('v',),21:('g',0,.24),23:('s',)}
 ONE={1.43:'dunkel',4:'hell',7:'dunkel',10:'hell',16:'hell',22:'dunkel'}      # One Framers: nur Bilder der eigenen Szene
-SHAKE={3:.007,9:.006,15:.005,21:.006}                                      # auf den vier grossen Snares
-START={5:.013,21:.006,37:.008,45:.006,48:.007,51:.008}                    # Bild: Staerke. Erster Bassschlag, Hi-Hats und Trommelwirbel vor dem Auto
+SHAKE={3:.016,5:.007,6:.006,8:.008,9:.016,11:.009,12:.006,13:.008,15:.015,17:.008,18:.007,19:.008,20:.006,21:.016,23:.008}                                      # auf den vier grossen Snares
+START={5:.018,21:.009,28:.006,37:.012,45:.008,48:.011,51:.012}                    # Bild: Staerke. Erster Bassschlag, Hi-Hats und Trommelwirbel vor dem Auto
 FLARE={0:.6,3:.5,8:.5,19:.6,23:.4}      # Lampen, Kerzen, Sonne, Fenster
 S=[(fr(a),fr(b),c,q,q+(fr(b)-fr(a))*s/30*.98,a) for a,b,c,q,s in P]
 def welche(f): return next((k for k,s in enumerate(S) if s[0]<=f<s[1]),len(S)-1)
@@ -63,6 +63,10 @@ def farbe(i,k):         # ein warmer, dunkler Filmlook fuer alles: cremige Licht
     return np.clip(cv2.cvtColor(L,cv2.COLOR_LAB2BGR),0,1)
 def leuchten(i,st):     # Optical Flare: weiches, stilles Leuchten, keine Strahlen
     h=cv2.resize(i,(W//6,H//6),interpolation=cv2.INTER_AREA).astype(np.float32); h=h*sm(lum(h),.68,.95)[...,None]; g=.55*cv2.GaussianBlur(h,(0,0),5)+.75*cv2.GaussianBlur(h,(0,0),16); return np.clip(screen(i,np.clip(cv2.resize(g,(W,H),interpolation=cv2.INTER_CUBIC)*np.float32([.55,.82,1.])*.6*st,0,1)),0,1)
+def weg(d,A,w):          # Shake: harter Ruck auf den Schlag, schwingt in rund 10 Bildern aus
+    Q=A*np.exp(-d/2.9); return Q*28*np.sin(d*2.3+w),Q*np.cos(d*2.6+w),Q*1.3*np.sin(d*2.9+w)
+def wackeln(i,d,A,w):   # mit echter Bewegungsunschaerfe: Mittel ueber die halbe Belichtungszeit; leicht groesser, damit kein Rand ins Bild kommt
+    z=1+2.6*A*np.exp(-d/4.); return sum(tf(i,z,*weg(d+u,A,w)) for u in(0,.12,.24,.36))/4
 def szene(k,f): i=farbe(bild(k,f),k); st=FLARE.get(S[k][5]); return leuchten(i,st) if st else i
 _a={}
 def zeichen(b):
@@ -94,9 +98,9 @@ def frame(f):
         elif e[0]=='s': i=U.schatten(i,t*(3 if j==2.5 else 1))
         if j==0: i=U.schatten(i*.8,.05+.02*f) if f<5 else U.licht_ab(i,(f-5)/30)      # der erste Bassschlag macht das Licht an
         z=max((x for x in START if x<=f),default=None) if f<fr(3) else None
-        if z is not None and f-z<7: d=f-z; w=z*1.3; Q=START[z]*np.exp(-d/2.3); i=tf(i,1+2.2*Q,Q*28*np.sin(d*2.3+w),Q*np.cos(d*2.6+w),Q*1.3*np.sin(d*2.9+w))
-        q=next((q for q in SHAKE if 0<=f-fr(q)<7),None)
-        if q is not None: d=f-fr(q); w=q*1.7; Q=SHAKE[q]*np.exp(-d/2.1); i=tf(i,1+2.2*SHAKE[q]*np.exp(-d/3.),Q*28*np.sin(d*2.3+w),Q*np.cos(d*2.6+w),Q*1.3*np.sin(d*2.9+w))
+        if z is not None and f-z<7: i=wackeln(i,f-z,START[z],z*1.3)
+        q=next((q for q in SHAKE if 0<=f-fr(q)<11),None)
+        if q is not None: i=wackeln(i,f-fr(q),SHAKE[q],q*1.7)
     return np.clip(name(i,f),0,1)
 def render(f): return (np.clip(film(frame(f).astype(np.float32),f,grain=.026 if f<ENDE else .012,hal=.20,vig=.24),0,1)*255+.5).astype(np.uint8)
 if __name__=='__main__':
