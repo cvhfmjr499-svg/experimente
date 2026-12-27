@@ -7,12 +7,12 @@ import uebergaenge as U
 from plan import P,fr
 HERE=os.path.dirname(os.path.abspath(__file__)); N=444; ENDE=fr(24)
 # je Szene (Startschlag): Ausschnitt Mitte x, y, Zoom, Helligkeit (Gamma), Saettigung
-A={0:(.56,.5,1.,.80,.92),2:(.42,.5,1.,.86,.85),3:(.40,.5,1.,.92,.90),5:(.62,.46,1.05,.80,.80),6:(.52,.5,1.,.76,.80),8:(.45,.5,1.,.84,.90),
+A={0:(.52,.5,1.,.70,.88),2:(.50,.5,1.,.72,.85),3:(.40,.5,1.,.92,.90),5:(.62,.46,1.05,.80,.80),6:(.52,.5,1.,.76,.80),8:(.45,.5,1.,.84,.90),
 9:(.42,.5,1.,1.0,.68),11:(.52,.45,1.,1.0,.80),12:(.42,.5,1.,.88,.80),13:(.56,.48,1.,1.05,.68),14:(.45,.55,1.,.95,.75),15:(.45,.5,1.12,.95,.85),17:(.5,.5,1.,.92,.75),18:(.5,.5,1.,.78,.85),19:(.5,.5,1.,1.0,.92),20:(.42,.52,1.05,.92,.85),21:(.5,.5,1.,.74,.80),23:(.60,.5,1.,.72,.95)}
 # Uebergang an jedem Schnitt: g Gleiten(Winkel, Weg), b ueberbelichtet, s aus dem Schatten, v Vorblitz, z abblenden + ueberbelichtet
-UE={0:('s',),2:('v',),3:('g',0,.26),5:('s',),6:('g',180,.24),8:('b',),9:('z',),11:('g',270,.22),12:('v',),13:('b',),14:('g',180,.22),15:('s',),17:('g',90,.24),18:('s',),19:('b',),20:('v',),21:('g',0,.24),23:('s',)}
-ONE={4:'hell',7:'dunkel',10:'hell',16:'hell',22:'dunkel'}      # One Framers: nur Bilder der eigenen Szene
-SHAKE={3:.007,9:.006,15:.005,21:.006}                                      # auf den vier grossen Snares
+UE={0:('b',),2:('v',),3:('g',0,.26),5:('s',),6:('g',180,.24),8:('b',),9:('z',),11:('g',270,.22),12:('v',),13:('b',),14:('g',180,.22),15:('s',),17:('g',90,.24),18:('s',),19:('b',),20:('v',),21:('g',0,.24),23:('s',)}
+ONE={1:'dunkel',4:'hell',7:'dunkel',10:'hell',16:'hell',22:'dunkel'}      # One Framers: nur Bilder der eigenen Szene
+SHAKE={0:.005,3:.007,9:.006,15:.005,21:.006}                                      # auf den vier grossen Snares
 FLARE={3:.5,8:.5,19:.6,23:.4}      # Lampen, Kerzen, Sonne, Fenster
 S=[(fr(a),fr(b),c,q,q+(fr(b)-fr(a))*s/30*.98,a) for a,b,c,q,s in P]
 def welche(f): return next((k for k,s in enumerate(S) if s[0]<=f<s[1]),len(S)-1)
