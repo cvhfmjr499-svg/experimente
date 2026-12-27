@@ -1,6 +1,6 @@
 """Uebergaenge wie in den Referenzen: rund 0,3 s lang und ueber beide Szenen. Nur alte und neue Szene, nie fremde Bilder.
-reissen  altes Bild reisst schraeg los (4 Bilder), neues kommt gekippt und verwischt an und rastet ein
-flick    neue Szene blitzt gekippt auf, zurueck zur alten, dann kommt die neue im Schwung
+reissen  altes Bild reisst gerade los (4 Bilder), neues kommt verwischt an und rastet ein
+flick    neue Szene blitzt verwischt auf, zurueck zur alten, dann kommt die neue im Schwung
 flacker  hell, normal, hell, Schnitt, neue Szene ueberbelichtet
 stotter  schwarz, Bild, schwarz, Schnitt
 leck     altes Bild brennt warm aus, neue Szene kommt aus dem warmen Licht
@@ -8,10 +8,10 @@ dunkel   altes Bild sackt verwischt ins Dunkel, neue Szene kommt aus den Schatte
 import numpy as np,cv2
 import uebergaenge as U
 r=lambda t:.90*np.exp(-t/.068)+.10*np.exp(-t/.28)
-AUS={4:(.012,26,.4),3:(.045,90,1.2),2:(.14,230,2.6),1:(.34,430,4.5)}      # Bilder bis zum Schnitt: Weg, Unschaerfe, Kippen
+AUS={4:(.012,26,0),3:(.045,90,0),2:(.14,230,0),1:(.34,430,0)}      # Bilder bis zum Schnitt: Weg, Unschaerfe, Kippen
 def hinein(art,t):       # Weg, Unschaerfe in Pixeln, Kippen in Grad
     if t>1.1: return 0,0,0
-    g={'reissen':(.40,-6.),'flick':(.24,7.),'dunkel':(.07,0.)}.get(art)
+    g={'reissen':(.40,0),'flick':(.24,0),'dunkel':(.07,0.)}.get(art)
     if not g: return 0,0,0
     return g[0]*r(t),g[0]*(r(max(0,t-1/60))-r(t+1/60))*1620*(1.7 if t<.02 else 1.05),g[1]*np.exp(-t/.075)
 def heraus(art,c):

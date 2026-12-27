@@ -9,8 +9,8 @@ HERE=os.path.dirname(os.path.abspath(__file__)); N=444; ENDE=fr(24)
 # je Szene (Startschlag): Ausschnitt Mitte x, y, Zoom, Helligkeit (Gamma), Saettigung
 A={0:(.49,.5,1.05,.88,.74),1:(.42,.30,1.24,.80,.80),2:(.50,.5,1.,.88,.66),2.5:(.42,.5,1.,.80,.85),3:(.40,.5,1.,.92,.90),5:(.62,.46,1.05,.80,.80),6:(.52,.5,1.,.76,.80),8:(.45,.5,1.,.84,.90),
 9:(.42,.5,1.,1.0,.68),11:(.52,.45,1.,1.0,.80),12:(.42,.5,1.,.88,.80),13:(.56,.48,1.,1.05,.68),14:(.45,.55,1.,.95,.75),15:(.45,.5,1.12,.95,.85),17:(.5,.5,1.,.92,.75),18:(.5,.5,1.,.78,.85),19:(.5,.5,1.,1.0,.92),20:(.42,.52,1.05,.92,.85),21:(.5,.5,1.,.74,.80),23:(.60,.5,1.,.72,.95)}
-# Uebergang an jedem Schnitt (ref.py): Art, Laufrichtung (0 rechts, 90 hoch, 180 links, 270 runter)
-UE={0:('n',0),1:('reissen',195),2:('flacker',0),2.5:('dunkel',90),3:('reissen',20),5:('stotter',0),6:('flick',165),8:('leck',0),9:('stotter',0,'hell'),11:('reissen',110),12:('flick',25),13:('flacker',0),14:('reissen',160),15:('dunkel',270),17:('reissen',290),18:('stotter',0),19:('leck',0),20:('flick',200),21:('reissen',340),23:('dunkel',90)}
+# Uebergang an jedem Schnitt (ref.py): Art, Laufrichtung (0 rechts, 90 hoch, 180 links, 270 runter), immer gerade, nie schraeg
+UE={0:('n',0),1:('reissen',180),2:('flacker',0),2.5:('dunkel',90),3:('reissen',0),5:('stotter',0),6:('flick',180),8:('leck',0),9:('stotter',0,'hell'),11:('reissen',90),12:('flick',0),13:('flacker',0),14:('reissen',180),15:('dunkel',270),17:('reissen',90),18:('stotter',0),19:('leck',0),20:('flick',0),21:('reissen',180),23:('dunkel',90)}
 ONE={4:'hell',7:'dunkel',10:'hell',16:'hell',22:'dunkel'}      # One Framers: nur Bilder der eigenen Szene
 SHAKE={3:.007,9:.006,15:.005,21:.006}                                      # auf den vier grossen Snares
 START={5:.013,21:.006,37:.008,45:.006,48:.007,51:.008}                    # Bild: Staerke. Erster Bassschlag, Hi-Hats und Trommelwirbel vor dem Auto
@@ -51,8 +51,8 @@ def bild(k,f,tease=False):
     I=slow_shutter(c,q,.9*v); h,w=I.shape[:2]; cx,cy,z=A[j][:3]; e=UE[j]; z*=1.08 if e[0] in('reissen','flick') else 1.03 if e[0]=='dunkel' else 1
     ch=min(h,w*H/W)/z; cw=ch*W/H; x0=np.clip(w*cx-cw/2,0,w-cw); y0=np.clip(h*cy-ch/2,0,h-ch); M=np.float32([[W/cw,0,-x0*W/cw],[0,H/ch,-y0*H/ch]])
     n_=UE[S[k+1][5]] if k+1<len(S) else ('n',0); L=[]; dx=dy=ro=0
-    for (g,l,o),w_,sg in(((.13,70,5.) if tease else R.hinein(e[0],(f-a)/30),e[1],-1),(R.heraus(n_[0],b-f),n_[1],1)):      # neue Szene kommt an, alte reisst los
-        u=np.radians(w_); dx+=sg*g*np.cos(u); dy-=sg*g*np.sin(u)*W/H*.8; ro+=o*(1 if np.cos(u)>=0 else -1)
+    for (g,l,o),w_,sg in(((.13,70,0) if tease else R.hinein(e[0],(f-a)/30),e[1],-1),(R.heraus(n_[0],b-f),n_[1],1)):      # neue Szene kommt an, alte reisst los
+        u=np.radians(w_); dx+=sg*g*np.cos(u); dy-=sg*g*np.sin(u)*W/H*.42; ro+=o*(1 if np.cos(u)>=0 else -1)
         if l>=3: L.append((w_,l))
     if ro or dx or dy: D=np.vstack([cv2.getRotationMatrix2D((W/2,H/2),ro,1),[0,0,1]]); D[0,2]+=dx*W; D[1,2]+=dy*H; M=(D@np.vstack([M,[0,0,1]]))[:2].astype(np.float32)
     i=np.clip(cv2.warpAffine(I,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT_101).astype(np.float32)/255,0,1)
@@ -89,7 +89,7 @@ def name(i,f):
 def frame(f):
     if f>=ENDE: i=np.zeros((H,W,3),np.float32)
     else:
-        k=welche(f); a,b,_,_,_,j=S[k]; i=szene(k,f); t=(f-a)/30; c=b-f; nj=S[k+1][5] if k+1<len(S) else 24; n=UE.get(nj,('dunkel',90)); e=UE[j]
+        k=welche(f); a,b,_,_,_,j=S[k]; i=szene(k,f); t=(f-a)/30; c=b-f; nj=S[k+1][5] if k+1<len(S) else 24; n=UE.get(nj,('dunkel',0)); e=UE[j]
         o=next(((v,f-fr(q)) for q,v in ONE.items() if 0<=f-fr(q)<2),None)
         if o: i=U.licht_ab(i,.03+.10*o[1]) if o[0]=='hell' else i*.10
         if n[0]=='flick' and c in(5,4): i=szene(k+1,S[k+1][0]+5-c,True)

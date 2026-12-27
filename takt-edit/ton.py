@@ -19,8 +19,8 @@ def klang(n_,vor):       # vor: so viele ms darf der Klang vor dem Bildwechsel s
 C,Dis,D=65.4,77.8,73.4
 B=[(4.8,Dis,-3),(37.7,C,-9),(53.6,C,0),(85.8,C,-8),(149.5,C,0),(245.2,D,0),(292.6,D,-8),(341.0,D,0),(372.6,D,-8)]
 # Klang je Uebergang, passend zu UE in edit.py
-W=[(fr(j),'w_cape',g,p) for j,g,p in((1,-5,-.3),(3,-3,.3),(11,-5,.2),(14,-6,-.3),(17,-6,.1),(21,-3,.3))]                                    # reissen
-W+=[(fr(j)-5,'s_cam',-13,-p) for j,p in((6,-.4),(12,.3),(20,-.3))]+[(fr(j),'w_fast',-5,p) for j,p in((6,-.4),(12,.3),(20,-.3))]             # flick
+W=[(fr(j),'w_cape',g,p) for j,g,p in((1,-5,-.3),(3,-3,.3),(11,-5,0),(14,-6,-.3),(17,-6,0),(21,-3,-.3))]                                    # reissen
+W+=[(fr(j)-5,'s_cam',-13,p) for j,p in((6,-.3),(12,.3),(20,.3))]+[(fr(j),'w_fast',-5,p) for j,p in((6,-.3),(12,.3),(20,.3))]             # flick
 W+=[(fr(j)+d,'s_cam',g,.1) for j in(2,13) for d,g in((-6,-13),(-2,-10))]+[(fr(j),'w_fast',-8,.1) for j in(2,13)]                            # flacker
 W+=[(fr(j)+d,'s_cam',g,-.1) for j in(5,9,18) for d,g in((-5,-12),(0,-9))]                                                                  # stotter
 W+=[(fr(j),'w_fast',-6,0) for j in(8,19)]                                                                                                  # leck
