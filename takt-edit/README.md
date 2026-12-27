@@ -1,0 +1,11 @@
+# Takt-Edit
+
+Fashion-Edit, 3:2 (1620x1080, 30 Bilder/s, 14,8 s), jeder Schnitt liegt auf dem Schlag des Songs.
+
+- `plan.py`: welche Szene auf welchem Schlag beginnt (Raster: 0,5322 s)
+- `scharf.py`: Szenen hochrechnen
+- `edit.py`: Bild, Farblook, Übergänge, rotes Zeichen (braucht `fx.py`, `uebergaenge.py` und `A2.png` aus `../mode-edit`)
+- `ton.py`: Song, leise Effekte und Ausklang
+- `takt.py`: misst am fertigen Video, wie weit die Schnitte vom Schlag weg sind
+
+Clips und Song liegen absichtlich nicht hier. Die Pfade in den Dateien zeigen auf den Arbeitsordner.
