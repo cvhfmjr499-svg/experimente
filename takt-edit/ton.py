@@ -18,8 +18,14 @@ def klang(n_,vor):       # vor: so viele ms darf der Klang vor dem Bildwechsel s
     y=q.lade(H+f'm/v9/sfx/{n_}.wav'); y=y/np.abs(y).max(); e=np.convolve(np.abs(y).max(1),np.ones(480)/480,'same'); k=int(np.argmax(e)); v=int(vor/1000*SR); y=y[max(0,k-v):].copy(); w=min(v,k); y[:w]*=np.linspace(0,1,w)[:,None]**1.5; return y,w
 C,Dis,D=65.4,77.8,73.4
 B=[(4.8,Dis,-3),(37.7,C,-9),(53.6,C,0),(85.8,C,-8),(149.5,C,0),(245.2,D,0),(292.6,D,-8),(341.0,D,0),(372.6,D,-8)]
-W=[(K(1),'w_cape',-6,-.3),(28,'s_cam',-13,.2),(K(2),'w_fast',-7,.2),(K(3),'w_cape',-3,.3),(K(4),'s_cam',-11,0),(K(6),'w_cape',-5,-.4),(K(7),'s_cam',-12,.2),(K(8),'w_fast',-6,0),(K(9),'r_dark',-6,0),(K(10),'s_cam',-11,0),(K(11),'w_cape',-6,.2),(K(12),'s_cam',-9,-.2),(K(13),'w_fast',-7,.2),(K(14),'w_cape',-6,-.3),(K(16),'s_cam',-11,0),(K(17),'w_cape',-6,0),(K(19),'w_fast',-6,0),(K(20),'s_cam',-9,-.2),(K(21),'w_cape',-3,-.3),(K(22),'s_cam',-12,0),(K(24),'r_dark',-6,0)]
-VOR=dict(w_cape=35,w_fast=20,s_cam=8,r_dark=170); fx=np.zeros((N,2))
+# Klang je Uebergang, passend zu UE in edit.py
+W=[(fr(j),'w_cape',g,p) for j,g,p in((1,-5,-.3),(3,-3,.3),(11,-5,.2),(14,-6,-.3),(17,-6,.1),(21,-3,.3))]                                    # reissen
+W+=[(fr(j)-5,'s_cam',-13,-p) for j,p in((6,-.4),(12,.3),(20,-.3))]+[(fr(j),'w_fast',-5,p) for j,p in((6,-.4),(12,.3),(20,-.3))]             # flick
+W+=[(fr(j)+d,'s_cam',g,.1) for j in(2,13) for d,g in((-6,-13),(-2,-10))]+[(fr(j),'w_fast',-8,.1) for j in(2,13)]                            # flacker
+W+=[(fr(j)+d,'s_cam',g,-.1) for j in(5,9,18) for d,g in((-5,-12),(0,-9))]                                                                  # stotter
+W+=[(fr(j),'w_fast',-6,0) for j in(8,19)]                                                                                                  # leck
+W+=[(K(k),'s_cam',-12,0) for k in(4,7,10,16,22)]+[(K(24),'r_dark',-6,0)]                                                                   # One Framers, Schluss
+VOR=dict(w_cape=60,w_fast=20,s_cam=8,r_dark=170); fx=np.zeros((N,2))
 def lege(y,t0,g,p):
     y=y*db(g)*np.array([np.cos((p*.6+1)*np.pi/4),np.sin((p*.6+1)*np.pi/4)])*1.3; a=int(round(t0*SR)); o=max(0,-a); a=max(0,a); l=min(len(y)-o,N-a); fx[a:a+l]+=y[o:o+l]
 for f,t_,g in B: lege(bumm(t_),f/30-.010,g-1.5,0)

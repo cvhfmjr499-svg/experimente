@@ -3,17 +3,17 @@ python3 edit.py a b  oder  python3 edit.py -l 1 2 3   -> fr/%04d.png"""
 import cv2 as _c; _c.setNumThreads(1)
 import sys,os,cv2,numpy as np
 from fx import *
-import uebergaenge as U
+import uebergaenge as U, ref as R
 from plan import P,fr
 HERE=os.path.dirname(os.path.abspath(__file__)); N=444; ENDE=fr(24)
 # je Szene (Startschlag): Ausschnitt Mitte x, y, Zoom, Helligkeit (Gamma), Saettigung
 A={0:(.49,.5,1.05,.88,.74),1:(.42,.30,1.24,.80,.80),2:(.50,.5,1.,.88,.66),2.5:(.42,.5,1.,.80,.85),3:(.40,.5,1.,.92,.90),5:(.62,.46,1.05,.80,.80),6:(.52,.5,1.,.76,.80),8:(.45,.5,1.,.84,.90),
 9:(.42,.5,1.,1.0,.68),11:(.52,.45,1.,1.0,.80),12:(.42,.5,1.,.88,.80),13:(.56,.48,1.,1.05,.68),14:(.45,.55,1.,.95,.75),15:(.45,.5,1.12,.95,.85),17:(.5,.5,1.,.92,.75),18:(.5,.5,1.,.78,.85),19:(.5,.5,1.,1.0,.92),20:(.42,.52,1.05,.92,.85),21:(.5,.5,1.,.74,.80),23:(.60,.5,1.,.72,.95)}
-# Uebergang an jedem Schnitt: g Gleiten(Winkel, Weg), b ueberbelichtet, s aus dem Schatten, v Vorblitz, z abblenden + ueberbelichtet
-UE={0:('n',),1:('g',180,.26),2:('b',),2.5:('s',),3:('g',0,.26),5:('s',),6:('g',180,.24),8:('b',),9:('z',),11:('g',270,.22),12:('v',),13:('b',),14:('g',180,.22),15:('s',),17:('g',90,.24),18:('s',),19:('b',),20:('v',),21:('g',0,.24),23:('s',)}
-ONE={1.43:'dunkel',4:'hell',7:'dunkel',10:'hell',16:'hell',22:'dunkel'}      # One Framers: nur Bilder der eigenen Szene
-SHAKE={3:.016,5:.007,6:.006,8:.008,9:.016,11:.009,12:.006,13:.008,15:.015,17:.008,18:.007,19:.008,20:.006,21:.016,23:.008}                                      # auf den vier grossen Snares
-START={5:.018,21:.009,28:.006,37:.012,45:.008,48:.011,51:.012}                    # Bild: Staerke. Erster Bassschlag, Hi-Hats und Trommelwirbel vor dem Auto
+# Uebergang an jedem Schnitt (ref.py): Art, Laufrichtung (0 rechts, 90 hoch, 180 links, 270 runter)
+UE={0:('n',0),1:('reissen',195),2:('flacker',0),2.5:('dunkel',90),3:('reissen',20),5:('stotter',0),6:('flick',165),8:('leck',0),9:('stotter',0,'hell'),11:('reissen',110),12:('flick',25),13:('flacker',0),14:('reissen',160),15:('dunkel',270),17:('reissen',290),18:('stotter',0),19:('leck',0),20:('flick',200),21:('reissen',340),23:('dunkel',90)}
+ONE={4:'hell',7:'dunkel',10:'hell',16:'hell',22:'dunkel'}      # One Framers: nur Bilder der eigenen Szene
+SHAKE={3:.007,9:.006,15:.005,21:.006}                                      # auf den vier grossen Snares
+START={5:.013,21:.006,37:.008,45:.006,48:.007,51:.008}                    # Bild: Staerke. Erster Bassschlag, Hi-Hats und Trommelwirbel vor dem Auto
 FLARE={0:.6,3:.5,8:.5,19:.6,23:.4}      # Lampen, Kerzen, Sonne, Fenster
 S=[(fr(a),fr(b),c,q,q+(fr(b)-fr(a))*s/30*.98,a) for a,b,c,q,s in P]
 def welche(f): return next((k for k,s in enumerate(S) if s[0]<=f<s[1]),len(S)-1)
@@ -46,12 +46,18 @@ def slow_shutter(n,q,L):
     return np.clip(o/T,0,255).astype(np.uint8)
 def remap(t,n):         # Time Remap: am Schnitt etwas schneller, in der Mitte ruhiger, insgesamt Echtzeit
     x=np.linspace(0,1,201); v=.78+.7*np.exp(-x*n/3)+.6*np.exp(-(1-x)*n/3); c=np.cumsum(v); return float(np.interp(np.clip(t,0,1),x,(c-c[0])/(c[-1]-c[0])))
-def bild(k,f):
+def bild(k,f,tease=False):
     a,b,c,q0,q1,j=S[k]; n=b-a; t=(f-a)/n; q=q0+(q1-q0)*remap(t,n); v=(q1-q0)*(remap(t+1/n,n)-remap(t,n)) if f<b-1 else (q1-q0)/n
-    I=slow_shutter(c,q,.9*v); h,w=I.shape[:2]; cx,cy,z=A[j][:3]; e=UE[j]; g=e[0]=='g'; z*=1.10 if g else 1
+    I=slow_shutter(c,q,.9*v); h,w=I.shape[:2]; cx,cy,z=A[j][:3]; e=UE[j]; z*=1.08 if e[0] in('reissen','flick') else 1.03 if e[0]=='dunkel' else 1
     ch=min(h,w*H/W)/z; cw=ch*W/H; x0=np.clip(w*cx-cw/2,0,w-cw); y0=np.clip(h*cy-ch/2,0,h-ch); M=np.float32([[W/cw,0,-x0*W/cw],[0,H/ch,-y0*H/ch]])
-    if g: dx,dy=U.versatz((f-a)/30,e[1],e[2]); M[0,2]+=dx*W; M[1,2]+=dy*H
-    return np.clip(cv2.warpAffine(I,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT_101).astype(np.float32)/255,0,1)
+    n_=UE[S[k+1][5]] if k+1<len(S) else ('n',0); L=[]; dx=dy=ro=0
+    for (g,l,o),w_,sg in(((.13,70,5.) if tease else R.hinein(e[0],(f-a)/30),e[1],-1),(R.heraus(n_[0],b-f),n_[1],1)):      # neue Szene kommt an, alte reisst los
+        u=np.radians(w_); dx+=sg*g*np.cos(u); dy-=sg*g*np.sin(u)*W/H*.8; ro+=o*(1 if np.cos(u)>=0 else -1)
+        if l>=3: L.append((w_,l))
+    if ro or dx or dy: D=np.vstack([cv2.getRotationMatrix2D((W/2,H/2),ro,1),[0,0,1]]); D[0,2]+=dx*W; D[1,2]+=dy*H; M=(D@np.vstack([M,[0,0,1]]))[:2].astype(np.float32)
+    i=np.clip(cv2.warpAffine(I,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT_101).astype(np.float32)/255,0,1)
+    for w_,l in L: i=U.wischen(i,w_,l)
+    return i
 _p={}
 def punkte(k):          # Schwarz- und Weisspunkt je Szene fest, damit nichts pumpt
     if k not in _p: a,b=S[k][:2]; L=np.concatenate([lum(cv2.resize(roh(S[k][2],q),(160,90),interpolation=cv2.INTER_AREA).astype(np.float32)/255).ravel() for q in np.linspace(S[k][3],S[k][4]-1,4)]); lo,hi=np.percentile(L,[1.,99.6]); _p[k]=(min(lo,.12)*.8,max(hi,lo+.45)*(1.4 if S[k][2]==9 else 1))     # Gesicht im harten Licht nicht ausbrennen
@@ -63,11 +69,7 @@ def farbe(i,k):         # ein warmer, dunkler Filmlook fuer alles: cremige Licht
     return np.clip(cv2.cvtColor(L,cv2.COLOR_LAB2BGR),0,1)
 def leuchten(i,st):     # Optical Flare: weiches, stilles Leuchten, keine Strahlen
     h=cv2.resize(i,(W//6,H//6),interpolation=cv2.INTER_AREA).astype(np.float32); h=h*sm(lum(h),.68,.95)[...,None]; g=.55*cv2.GaussianBlur(h,(0,0),5)+.75*cv2.GaussianBlur(h,(0,0),16); return np.clip(screen(i,np.clip(cv2.resize(g,(W,H),interpolation=cv2.INTER_CUBIC)*np.float32([.55,.82,1.])*.6*st,0,1)),0,1)
-def weg(d,A,w):          # Shake: harter Ruck auf den Schlag, schwingt in rund 10 Bildern aus
-    Q=A*np.exp(-d/2.9); return Q*28*np.sin(d*2.3+w),Q*np.cos(d*2.6+w),Q*1.3*np.sin(d*2.9+w)
-def wackeln(i,d,A,w):   # mit echter Bewegungsunschaerfe: Mittel ueber die halbe Belichtungszeit; leicht groesser, damit kein Rand ins Bild kommt
-    z=1+2.6*A*np.exp(-d/4.); return sum(tf(i,z,*weg(d+u,A,w)) for u in(0,.12,.24,.36))/4
-def szene(k,f): i=farbe(bild(k,f),k); st=FLARE.get(S[k][5]); return leuchten(i,st) if st else i
+def szene(k,f,tease=False): i=farbe(bild(k,f,tease),k); st=FLARE.get(S[k][5]); return leuchten(i,st) if st else i
 _a={}
 def zeichen(b):
     if b not in _a: a=cv2.imread(HERE+'/A2.png',0).astype(np.float32)/255; _a[b]=cv2.resize(a,(b,int(b*a.shape[0]/a.shape[1])),interpolation=cv2.INTER_AREA)
@@ -87,20 +89,16 @@ def name(i,f):
 def frame(f):
     if f>=ENDE: i=np.zeros((H,W,3),np.float32)
     else:
-        k=welche(f); a,b,_,_,_,j=S[k]; i=szene(k,f); t=(f-a)/30; c=b-f; nj=S[k+1][5] if k+1<len(S) else 24; n=UE.get(nj,('z',)); e=UE[j]
+        k=welche(f); a,b,_,_,_,j=S[k]; i=szene(k,f); t=(f-a)/30; c=b-f; nj=S[k+1][5] if k+1<len(S) else 24; n=UE.get(nj,('dunkel',90)); e=UE[j]
         o=next(((v,f-fr(q)) for q,v in ONE.items() if 0<=f-fr(q)<2),None)
         if o: i=U.licht_ab(i,.03+.10*o[1]) if o[0]=='hell' else i*.10
-        if n[0]=='g': i=U.ruck(i,n[1],c)
-        elif n[0]=='v' and c in(4,3): i=szene(k+1,S[k+1][0]+4-c)
-        elif n[0]=='z': i=U.abblenden(i,c)
-        if e[0]=='g': i=U.gleitschaerfe(i,e[1],t,e[2])
-        elif e[0] in 'bz' and t<1.2: i=U.licht_ab(i,t)
-        elif e[0]=='s': i=U.schatten(i,t*(3 if j==2.5 else 1))
+        if n[0]=='flick' and c in(5,4): i=szene(k+1,S[k+1][0]+5-c,True)
+        i=R.licht_heraus(n[0],i,c); i=R.licht_hinein(e[0],i,t,e[2] if len(e)>2 else None)
         if j==0: i=U.schatten(i*.8,.05+.02*f) if f<5 else U.licht_ab(i,(f-5)/30)      # der erste Bassschlag macht das Licht an
         z=max((x for x in START if x<=f),default=None) if f<fr(3) else None
-        if z is not None and f-z<7: i=wackeln(i,f-z,START[z],z*1.3)
-        q=next((q for q in SHAKE if 0<=f-fr(q)<11),None)
-        if q is not None: i=wackeln(i,f-fr(q),SHAKE[q],q*1.7)
+        if z is not None and f-z<7: d=f-z; w=z*1.3; Q=START[z]*np.exp(-d/2.3); i=tf(i,1+2.2*Q,Q*28*np.sin(d*2.3+w),Q*np.cos(d*2.6+w),Q*1.3*np.sin(d*2.9+w))
+        q=next((q for q in SHAKE if 0<=f-fr(q)<7),None)
+        if q is not None: d=f-fr(q); w=q*1.7; Q=SHAKE[q]*np.exp(-d/2.1); i=tf(i,1+2.2*SHAKE[q]*np.exp(-d/3.),Q*28*np.sin(d*2.3+w),Q*np.cos(d*2.6+w),Q*1.3*np.sin(d*2.9+w))
     return np.clip(name(i,f),0,1)
 def render(f): return (np.clip(film(frame(f).astype(np.float32),f,grain=.026 if f<ENDE else .012,hal=.20,vig=.24),0,1)*255+.5).astype(np.uint8)
 if __name__=='__main__':
