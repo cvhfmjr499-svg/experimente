@@ -10,14 +10,14 @@ def fnt(f,g): return ImageFont.truetype(glob.glob(f'{ORT}/{f}.*')[0],g)
 @lru_cache(99)
 def glyph(text,f,gr=400,rand=0):
     q=fnt(f,gr); z=dict(features=['-liga','-dlig','-calt','-clig']) if f=='S' and features.check('raqm') else {}; b=q.getbbox(text,**z); i=Image.new('L',(b[2]-b[0]+8,b[3]-b[1]+8)); ImageDraw.Draw(i).text((4-b[0],4-b[1]),text,255,font=q,**z); return np.asarray(i,np.float32)/255
-BILD=1001/24000; OFFEN=.9*BILD      # Verschluss: so lange "belichtet" ein Bild
+BILD=1001/24000; OFFEN=.5*BILD      # Verschluss: so lange "belichtet" ein Bild. Groesser = mehr Bewegungsunschaerfe
 def teile(e):
     """Buchstaben (an Luecken getrennt) mit Startzeit; in Zeilen hat jedes Wort seine gemessene Zeit"""
     f=e.get('f','V'); a=glyph(e['text'],f); q=fnt(f,400); ww=e['text'].split(' '); zz=e.get('wann',[e['t']]*len(ww)); x0=4-q.getbbox(e['text'])[0]; o=[]
     for n,(w,z) in enumerate(zip(ww,zz)):
         l=int(x0+q.getlength(' '.join(ww[:n]))+(q.getlength(' ')*.55 if n else 0)) if n else 0; r=int(x0+q.getlength(' '.join(ww[:n+1]))+q.getlength(' ')*.55) if n<len(ww)-1 else a.shape[1]
         voll=(a[:,l:r].max(0)>.1).astype(int); k=[l]+[l+int(c) for c in np.where(np.diff(voll)==1)[0][1:]+1]+[r] if voll[0]==0 else [l]+[l+int(c) for c in np.where(np.diff(voll)==1)[0]+1]+[r]
-        s=min(.6*BILD,min(.10,.22*(e['bis']-z))/max(1,len(k)-1)); o+=[(k[j],k[j+1],z+j*s) for j in range(len(k)-1)]
+        s=min(.33*BILD,min(.10,.22*(e['bis']-z))/max(1,len(k)-1)); o+=[(k[j],k[j+1],z+j*s) for j in range(len(k)-1)]
     return a,o
 def lage(e,a,ts,tau,bis):
     """Maske des Textes zu einem Zeitpunkt. Neuer Text kommt mit Schwung herein, alter geht in den letzten zwei Bildern hinaus"""
@@ -72,20 +72,11 @@ def chat(i,u,v,wo,wer=''):
     zz=[[x for x in z if x[1]] for z in wo]; w=1180; k,a=platte(w,250,84,np.float32(F['blase'])/255)
     for n,z in enumerate(zz): satz(k,z,u,74,70,104+n*88,(1,1,1))
     return stell(o,k,a,W*.60,H*.87+(1-e)*60-v*26,1.,ry,rx)
-def wecker(i,u,v,wo,druck=None):
-    """Wecker. Mit druck (Sekunde) wird auf Schlummern gedrueckt und die Uhr rollt auf 07:09"""
-    o=np.zeros((H,W,3),np.float32); k,a=platte(1500,900,90,(.035,.035,.04)); q=fnt('D',330); X=750-q.getlength('07:00')/2; g=0 if druck is None else np.clip((u-druck)/.10,0,1)*np.clip((druck+.26-u)/.12,0,1)
-    if druck is None or u<druck+.12-BILD: t2(k,'07:00','D',330,X,390,(1,1,1))
-    else:
-        t2(k,'07:0','D',330,X,390,(1,1,1)); x1=int(X+q.getlength('07:0')); A=np.zeros((900,1500),np.float32); n=8
-        for j in range(n):      # letzte Ziffer rollt mit Unschaerfe weiter
-            p=min(max((u-druck-.12+OFFEN*j/n)/.25,0),1); p=1-(1-p)**2.6
-            for z,dy in(('0',-p*330),('9',(1-p)*330)): im=Image.new('L',(1500,900)); ImageDraw.Draw(im).text((x1,390+dy),z,255,font=q,anchor='ls'); A+=np.asarray(im,np.float32)/255/n
-        f=np.clip((np.arange(900)-118)/26,0,1)*np.clip((420-np.arange(900))/26,0,1); A=(np.clip(A,0,1)*f[:,None])[...,None]; k=k*(1-A)+A
-    satz(k,wo,u,72,750,520,(.75,.75,.75),True)
-    for s,x,c,tc in(('Schlummern',395,np.float32(F['orange'])/255*(1-.45*g),(1,1,1)),('Stopp',1105,(.2,.2,.21),(1,1,1))):
-        q,qa=platte(620,170,85,c); t2(q,s,'N',68,310,108,tc,True); y,xx=650,x-310; k[y:y+170,xx:xx+620]=k[y:y+170,xx:xx+620]*(1-qa[...,None])+q*qa[...,None]
-    return stell(o,k,a,W/2,H/2+(1-auf(v*.8))*260,1.06-.02*g,-11+6*auf(v)+5*min(v,1.2)+1.5*v,5,0,0)
+def wecker(i,u,v,wo):
+    o=np.zeros((H,W,3),np.float32); k,a=platte(1500,900,90,(.035,.035,.04)); t2(k,'07:00','D',330,750-fnt('D',330).getlength('07:00')/2,390,(1,1,1)); satz(k,wo,u,72,750,520,(.75,.75,.75),True)
+    for s,x,c,tc in(('Schlummern',395,'orange',(1,1,1)),('Stopp',1105,(.2,.2,.21),(1,1,1))):
+        q,qa=platte(620,170,85,farbe(c) if isinstance(c,str) else c); t2(q,s,'N',68,310,108,tc,True); y,xx=650,x-310; k[y:y+170,xx:xx+620]=k[y:y+170,xx:xx+620]*(1-qa[...,None])+q*qa[...,None]
+    return stell(o,k,a,W/2,H/2+(1-auf(v*.8))*260,1.06,-11+6*auf(v)+5*min(v,1.2)+1.5*v,5,0,0)
 def linie(name,ziel,col,v):
     o=np.ones((H,W,3),np.float32)*farbe(col); cv2.line(o,(int(W*.07),int(H*.83)),(int(W*.93),int(H*.83)),(1,1,1),10,cv2.LINE_AA)
     for x in np.linspace(.07,.93,9): cv2.circle(o,(int(W*x),int(H*.83)),17,(1,1,1),-1,cv2.LINE_AA); cv2.circle(o,(int(W*x),int(H*.83)),8,tuple(map(float,farbe(col))),-1,cv2.LINE_AA)

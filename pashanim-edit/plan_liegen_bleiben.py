@@ -21,11 +21,10 @@ SZENEN=[
  sz(z(56)+.16,look='player',cover=D+'cover.png',titel='liegen bleiben freestyle',name='Pashanim',p=.5,woerter=[wo(57,58,59),wo(60,61,62)]),
  m(z(63),2113), m(z(66),2255,look='blau',ziel=.24), m(z(66)+.625,2180), m(z(70),220,look='fischauge'), m(z(72),1569,look='fischauge'), m(z(73),1861),
  m(z(75)-.042,486,look='poster',versatz=.24,farben=[(0,'gelb')]), m(z(76),942,look='poster',versatz=-.22,farben=[(0,'rot')]),
- # Outro: Wecker auf Schlummern, dann der Name
- sz(19.15,look='wecker',druck=T(34),woerter=[(19.15,'liegen'),(19.15,'bleiben'),(19.15,'freestyle')]),
- m(T(36),1293,eng=1.12,dunkler=.6), m(T(37),536,eng=1.04,dunkler=.4),
- sz(T(40),look='wort',text='.',farben=('schwarz','schwarz'))]
-LAENGE=T(41)/B
+ # Outro: nach dem letzten Wort MADE BY und der Name
+ m(19.15,1293,eng=1.12,dunkler=.6), m(T(33.5),536,eng=1.04,dunkler=.4),
+ sz(T(36),look='wort',text='.',farben=('schwarz','schwarz'))]
+LAENGE=T(37)/B
 H=dict(hinter=True); S=dict(schatten=1)
 def w(t,bis,text,b,**k): return dict(t=t,bis=bis,text=text,b=b,**k)
 def zeile(von,nach,bis,b,**k): return dict(t=z(von),bis=bis,text=' '.join(Z[n]['wort'] for n in range(von,nach+1)),wann=[z(n) for n in range(von,nach+1)],b=b,art='fest',**{'schatten':1,**k})
@@ -52,6 +51,6 @@ TEXTE=[
  zeile(63,65,z(66),.66,x=.60,y=.82), fl(z(66),z(66)+.625,'STREIFENWAGEN',b=.94,y=.5),
  zeile(67,69,z(70),.62,y=.84), zeile(70,71,z(72),.34,y=.5), w(z(72),z(73),'WELT',.50,h=.62,y=.5), zeile(73,74,z(75)-.042,.48,y=.82),
  w(z(75),z(76),'NEUE',.49,x=.26,h=.98,c='blau',**H), w(z(76),z(77),'NIKES',.62,x=.68,h=.98,**H), w(z(77),19.15,'TRAGEN',.62,x=.68,h=.98,**H),
- w(T(36),T(37),'MADE BY',.98,h=.44,y=.25,**H), w(T(37),T(40),ICH,.98,h=.40,y=.22,weg=False,**rot)]
+ w(19.15,T(33.5),'MADE BY',.98,h=.44,y=.25,**H), w(T(33.5)-.022,T(36),ICH,.98,h=.40,y=.22,weg=False,**rot)]
 for e in TEXTE:
     if e.get('f','V')=='V': e['text']=e['text'].replace('ß','\0').upper().replace('\0','ß')

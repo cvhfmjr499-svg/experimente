@@ -83,7 +83,7 @@ def szene(k,nur=None):      # nur = Liste von Bildern: Vorschau statt Video
             for e in hinten: o=G.text(o,None,T,e)
             mm=np.clip((m-.35)*3,0,1)[...,None]; i=o*(1-mm)+L.stempel(i,m)*mm; hinten=[]
         elif art=='chat': bi=i; i=G.weich(lambda v:G.chat(bi,T,v,s['woerter'],s.get('wer','')),u)
-        elif art=='wecker': i=G.weich(lambda v:G.wecker(None,T,v,s['woerter'],s.get('druck')),u)
+        elif art=='wecker': i=G.weich(lambda v:G.wecker(None,T,v,s['woerter']),u)
         elif art=='linie': i=G.linie(*s['linie'],u)
         elif art=='beleg': i=G.weich(lambda v:G.beleg(T,v,s.get('wer','')),u)
         elif art=='player': i=G.weich(lambda v:G.player(T,v,s['woerter'],s['cover'],s['titel'],s['name'],s['p']),u)
