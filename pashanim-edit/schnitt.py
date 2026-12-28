@@ -82,10 +82,10 @@ def szene(k,nur=None):      # nur = Liste von Bildern: Vorschau statt Video
             g=[g for t0,g in s['farben'] if T>=t0-.5/FPS][-1]; o=np.ones_like(i)*L.farbe(g)
             for e in hinten: o=G.text(o,None,T,e)
             mm=np.clip((m-.35)*3,0,1)[...,None]; i=o*(1-mm)+L.stempel(i,m)*mm; hinten=[]
-        elif art=='chat': i=G.chat(i,T,u,s['woerter'])
+        elif art=='chat': i=G.chat(i,T,u,s['woerter'],s.get('wer',''))
         elif art=='wecker': i=G.wecker(i,T,u,s['woerter'])
         elif art=='linie': i=G.linie(*s['linie'],u)
-        elif art=='beleg': i=G.beleg(T,u)
+        elif art=='beleg': i=G.beleg(T,u,s.get('wer',''))
         elif art=='player': i=G.player(T,u,s['woerter'],s['cover'],s['titel'],s['name'],s['p'])
         elif art=='blau': l=(i@np.float32([.114,.587,.299]))[...,None]; i=np.clip(l*np.float32([1.75,.62,.12])+np.clip(l-.55,0,1)*np.float32([.2,1.3,1.6]),0,1)
         elif art=='kachel': i=L.kachel(i,u,s['text'],s['titel'],n/FPS)
