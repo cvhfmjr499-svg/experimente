@@ -14,6 +14,10 @@ Baukasten für einen Edit nach neun Referenz-Edits (16:9, 1920x1080), gemischt m
 Clips, Song, gekaufte oder private Schriften und das Freistell-Modell (`u2net_human_seg.onnx` von rembg) liegen nicht hier. Schrift: Archivo (OFL, siehe `OFL.txt`).
 Pakete: numpy, opencv-python-headless, pillow, onnxruntime, dazu ffmpeg.
 
+## Cover
+
+`python3 cover.py plan_liegen_bleiben.py ausgabe/cover_liegen_bleiben.png` baut das Cover aus einem Bild des Musikvideos.
+
 ## Text, Schrift und Outro
 
 - **Bewegungsunschärfe:** Neuer Text wird über die Belichtungszeit eines Bildes gemittelt (`grafik.text`, `lage`, `weich`). Hohe Wörter kommen von unten, flache von der Seite. Die Clips selbst bleiben unverändert.
