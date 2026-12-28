@@ -10,6 +10,8 @@ def mische(P,A,ENDE,ziel,ab=18.):
         a=int(t*SR); o=max(0,-a); a=max(a,0); n=min(len(y)-o,N-a)
         if n>0: z[a:a+n]+=y[o:o+n]*g
     if P.get('SONG'): y=lade(P['SONG'],P['START'],N/SR); s[:len(y)]=y
+    if P.get('SONG') and P.get('SONG_BIS'):      # Song endet mit kurzem Hall statt hart
+        a=int(P['SONG_BIS']*SR); z=s[max(0,a-int(1.0*SR)):a].copy(); z[:4800]*=np.linspace(0,1,4800)[:,None]; n=int(1.6*SR); h=band(r.normal(0,1,(n,2)),180,4200)*np.exp(-np.arange(n)/SR/.42)[:,None]; h/=np.sqrt((h**2).sum(0)); M=len(z)+n; w=np.fft.irfft(np.fft.rfft(z,M,axis=0)*np.fft.rfft(h,M,axis=0),M,axis=0)[len(z):]; s[a-2400:a]*=np.linspace(1,0,2400)[:,None]; s[a:]=0; x=np.minimum(1,np.arange(n)/480)[:,None]; k=min(n,N-a); s[a:a+k]+=(w[:n]*x)[:k]*.8
     else:
         t=np.arange(int(.35*SR))/SR; kick=np.repeat((np.sin(2*np.pi*(48*t+9*(1-np.exp(-t/.03))))*np.exp(-t/.11))[:,None],2,1); hat=band(r.normal(0,1,(int(.06*SR),2)),6000,16000)*np.exp(-np.arange(int(.06*SR))/SR/.012)[:,None]
         for k in range(int(P['TESTTAKT_BIS']*2)): lege(s,hat,k*B/2,.25); (k%2==0) and lege(s,kick,k*B/2,.8)
@@ -18,5 +20,6 @@ def mische(P,A,ENDE,ziel,ab=18.):
         if e in('l','r','h','u'): n=int(.26*SR); q=np.arange(n)/n; y=band(r.normal(0,1,(n,2)),500,5200)*(np.where(q<.45,(q/.45)**2,((1-q)/.55)**1.6))[:,None]; p=.3 if e=='r' else -.3 if e=='l' else 0; lege(fx,y*[1-p,1+p],t-.11)
         elif e in('hell','schlag'): n=int(.3*SR); q=np.arange(n)/SR; lege(fx,(np.sin(2*np.pi*62*q)*np.exp(-q/.07))[:,None]*np.ones(2)*1.1,t); lege(fx,band(r.normal(0,1,(n,2)),1500,9000)*np.exp(-q/.02)[:,None],t,.6)
         for b in z.get('blitz',[]): n=int(.03*SR); lege(fx,band(r.normal(0,1,(n,2)),2500,9000)*np.exp(-np.arange(n)/SR/.005)[:,None],t+b/F,.6)
+    [lege(fx,band(r.normal(0,1,(int(.025*SR),2)),2500,8000)*np.exp(-np.arange(int(.025*SR))/SR/.004)[:,None],t0,.28) for z in P['SZENEN'] if z.get('look') in('chat','player') for zz in z['woerter'] for t0,_ in zz]      # leises Tippen
     w=lambda x:np.sqrt((x**2).mean()+1e-12); fx*=w(s)/w(fx)*10**(-ab/20); m=s+fx; m*=.80/max(np.abs(m).max(),1e-9); f=int(.4*SR); m[-f:]*=np.linspace(1,0,f)[:,None]
     print('Effekte %.1f dB unter Song'%(20*np.log10(w(s)/w(fx)))); h=wave.open(ziel,'wb'); h.setnchannels(2); h.setsampwidth(2); h.setframerate(SR); h.writeframes((m*32767).astype('<i2').tobytes()); h.close()

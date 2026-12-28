@@ -1,7 +1,7 @@
 """Rendert einen Plan: python3 schnitt.py plan.py ausgabe.mp4   (Plan: BPM, FPS, START, SZENEN, optional SONG)"""
 import cv2,numpy as np,sys,os,hashlib,subprocess,runpy,tempfile
 from multiprocessing import Pool
-import looks as L,uebergaenge as U
+import looks as L,uebergaenge as U,grafik as G
 W,H=L.W,L.H; P=runpy.run_path(sys.argv[1]); FPS=P['FPS']; B=60/P['BPM']; S=P['SZENEN']; HIER=os.path.dirname(os.path.abspath(__file__))
 bild=lambda b:int(round(b*B*FPS)); A=[bild(s['ab']) for s in S]; ENDE=bild(P['LAENGE']); E=A[1:]+[ENDE]
 RI=dict(l=(-1,0),r=(1,0),h=(0,-1),u=(0,1))
@@ -15,7 +15,7 @@ def maske(i):
     y=_s.run(None,{_s.get_inputs()[0].name:x.transpose(2,0,1)[None].astype(np.float32)})[0][0,0]; y=(y-y.min())/(y.max()-y.min()+1e-6); y=cv2.resize(y,(W,H),interpolation=cv2.INTER_CUBIC); return np.clip((cv2.GaussianBlur(y,(0,0),2)-.3)/.4,0,1)
 def quelle(s,n):
     """n Bilder in Echtzeit, auf 16:9 gefuellt, 8 % enger als Rand fuer Bewegung"""
-    c=cv2.VideoCapture(P['CLIPS']+s['clip']+'.mp4'); f=c.get(5); a=s.get('von',0); o=[]; c.set(1,a); j=a-1; b=None
+    c=cv2.VideoCapture(P['CLIPS']+s['clip']+'.mp4' if s['clip']!='MV' else P['MV']); f=c.get(5); a=s.get('von',0); o=[]; c.set(1,a); j=a-1; b=None
     for k in range(n):
         z=a+int(k*f/FPS+1e-6)
         while j<z:
@@ -43,14 +43,19 @@ def heraus(i,s,c):   # c = Bilder bis zum Schnitt
     if a=='brennt': return hell(i,{3:2.4,2:6,1:14}[c]) if c<=3 else i
     if a=='dunkel': return i*{4:.8,3:.5,2:.22,1:.05}.get(c,1)
     return i
+def heb(q,s):
+    z=np.mean([np.percentile(x@np.float32([.114,.587,.299]),62) for x in q[::5]]); g=float(np.clip(np.log(s.get('ziel',.30))/np.log(max(z,.02)),.56,1.05)); return [np.clip(x,0,1)**g for x in q]
 def ton(i):      # ein Filmlook fuer alles Gefilmte
     l=(i@np.float32([.114,.587,.299]))[...,None]; i=l+(i-l)*.92; i=np.clip((i-.45)*1.12+.44,0,1); return i*(1-(1-l)*np.float32([.02,.03,.0]))*np.float32([.955,.995,1.02])
 def korn(i,f): r=np.random.default_rng(f); n=cv2.resize(r.normal(0,1,(H//2,W//2)).astype(np.float32),(W,H)); return i+(n*.022)[...,None]
-CODE=''.join(open(HIER+'/'+f).read() for f in('looks.py','schnitt.py','uebergaenge.py'))
+TX=P.get('TEXTE',[])
+def texte(k): return [e for e in TX if e['t']<(E[k]-.5)/FPS and e['bis']>(A[k]+.5)/FPS]
+CODE=''.join(open(HIER+'/'+f).read() for f in('grafik.py','looks.py','schnitt.py','uebergaenge.py'))
 def datei(k):      # fertige Szenen bleiben liegen, nur Geaendertes wird neu gerechnet
-    s={a:b for a,b in S[k].items() if a!='ab'}; return P['CACHE']+'/'+hashlib.md5(repr((sorted(s.items()),E[k]-A[k],A[k],FPS,B,P['CLIPS'],CODE)).encode()).hexdigest()+'.mkv'
+    s={a:b for a,b in S[k].items() if a!='ab'}; return P['CACHE']+'/'+hashlib.md5(repr((sorted(s.items()),E[k]-A[k],A[k],FPS,B,P['CLIPS'],texte(k),CODE)).encode()).hexdigest()+'.mkv'
 def szene(k,nur=None):      # nur = Liste von Bildern: Vorschau statt Video
     cv2.setNumThreads(1); s=S[k]; n=E[k]-A[k]; art=s.get('look'); q=quelle(s,n) if 'clip' in s else [None]*n
+    if 'clip' in s: q=heb(q,s) if P.get('HEBEN') else q
     aus=[]; C={}
     def ruhig(j):      # Maske ueber 5 Bilder beruhigt (Median), sonst flackert die Person
         z=[min(max(x,0),n-1) for x in range(j-2,j+3)]
@@ -59,23 +64,41 @@ def szene(k,nur=None):      # nur = Liste von Bildern: Vorschau statt Video
         [C.pop(x) for x in list(C) if x<j-2]; return np.median([C[x] for x in z],0).astype(np.float32)
     if nur is None: d=datei(k)
     if nur is None and os.path.exists(d): return k
-    if nur is None: ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-threads','1','-c:v','libx264','-preset','ultrafast','-qp','6','-pix_fmt','yuv420p',d+'.teil.mkv'],stdin=subprocess.PIPE)
+    if nur is None: ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',P.get('RATE',str(FPS)),'-i','-','-threads','1','-c:v','libx264','-preset','ultrafast','-qp','6','-pix_fmt','yuv420p',d+'.teil.mkv'],stdin=subprocess.PIPE)
     for j,i in enumerate(q):
         if nur is not None and j not in nur(n): continue
-        u=j/FPS; film=i is not None and art not in('plakat','kachel')
+        u=j/FPS; film=i is not None and art not in('plakat','kachel','poster','chat')
         if i is not None: i=ton(i)
+        TT=[e for e in texte(k) if e['t']-.5/FPS<=(A[k]+j)/FPS<e['bis']-.5/FPS]; hinten=[e for e in TT if e.get('hinter')]; T=(A[k]+j)/FPS
         if art in('riese','teppich','plakat'):
             m=ruhig(j); beat=int(u/(B/2)+1e-6); v=s['text'][beat%len(s['text'])] if isinstance(s['text'],list) else s['text']; ul=u-beat*B/2 if isinstance(s['text'],list) else u
             if art=='plakat': g=s['farben'][beat%len(s['farben'])]; i=L.plakat(i,m,ul,v,*g)
             else:
                 if j in s.get('blitz',[]): i=L.stempel(i)
                 i=getattr(L,art)(i,m,ul,v,s.get('farbe','weiss'))
+        elif art=='poster':      # Stempel-Person auf Farbflaeche, Woerter nach Gesang
+            m=ruhig(j); v=int(s.get('versatz',0)*W)      # Person zur Seite, damit das Wort lesbar bleibt
+            if v: M=np.float32([[1,0,v],[0,1,0]]); m=cv2.warpAffine(m,M,(W,H)); i=cv2.warpAffine(i,M,(W,H))
+            g=[g for t0,g in s['farben'] if T>=t0-.5/FPS][-1]; o=np.ones_like(i)*L.farbe(g)
+            for e in hinten: o=G.text(o,None,T,e)
+            mm=np.clip((m-.35)*3,0,1)[...,None]; i=o*(1-mm)+L.stempel(i,m)*mm; hinten=[]
+        elif art=='chat': i=G.chat(i,T,u,s['woerter'])
+        elif art=='wecker': i=G.wecker(i,T,u,s['woerter'])
+        elif art=='linie': i=G.linie(*s['linie'],u)
+        elif art=='beleg': i=G.beleg(T,u)
+        elif art=='player': i=G.player(T,u,s['woerter'],s['cover'],s['titel'],s['name'],s['p'])
+        elif art=='blau': l=(i@np.float32([.114,.587,.299]))[...,None]; i=np.clip(l*np.float32([1.75,.62,.12])+np.clip(l-.55,0,1)*np.float32([.2,1.3,1.6]),0,1)
         elif art=='kachel': i=L.kachel(i,u,s['text'],s['titel'],n/FPS)
         elif art=='wort': i=L.wort(s['text'],u,*s.get('farben',('weiss','schwarz')),b=s.get('breit',.5))
         elif art=='zeichen': i=L.zeichen(u)
         if j in s.get('blitz',[]) and art not in('riese','teppich','plakat'): i=L.stempel(i)        # One Framer: dieselbe Szene als Stempel
+        mt=ruhig(j) if hinten else None
+        if hinten and s.get('dunkler'): i=i*(1-(1-s['dunkler'])*(1-mt[...,None]))      # Hintergrund ruhiger, damit das Wort lesbar bleibt
+        for e in hinten: i=G.text(i,mt,T,e)
+        vorn=[e for e in TT if not e.get('hinter')]
         if art in('fischauge','super8'): i=getattr(L,art)(hinein(heraus(i,s,n-j),s,u),u)
-        else: i=hinein(heraus(i,s,n-j),s,u)
+        for e in vorn: i=G.text(i,None,T,e)
+        if art not in('fischauge','super8'): i=hinein(heraus(i,s,n-j),s,u)
         if film: i=korn(i,A[k]+j)
         b=(np.clip(i,0,1)*255+.5).astype(np.uint8)
         if nur is None: ff.stdin.write(b.tobytes())
