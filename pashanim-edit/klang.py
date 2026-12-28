@@ -12,7 +12,9 @@ def mische(P,A,ENDE,ziel,ab=18.):
     if P.get('SONG'): y=lade(P['SONG'],P['START'],N/SR); s[:len(y)]=y
     if P.get('SONG') and P.get('SONG_BIS'):      # Song endet mit kurzem Hall statt hart
         a=int(P['SONG_BIS']*SR); z=s[max(0,a-int(1.0*SR)):a].copy(); z[:4800]*=np.linspace(0,1,4800)[:,None]; n=int(1.6*SR); h=band(r.normal(0,1,(n,2)),180,4200)*np.exp(-np.arange(n)/SR/.42)[:,None]; h/=np.sqrt((h**2).sum(0)); M=len(z)+n; w=np.fft.irfft(np.fft.rfft(z,M,axis=0)*np.fft.rfft(h,M,axis=0),M,axis=0)[len(z):]; s[a-2400:a]*=np.linspace(1,0,2400)[:,None]; s[a:]=0; x=np.minimum(1,np.arange(n)/480)[:,None]; k=min(n,N-a); s[a:a+k]+=(w[:n]*x)[:k]*.8
-    if P.get('SONG_ENDE'): a=int(P['SONG_ENDE']*SR); k=int(.08*SR); s[a-k:a]*=np.linspace(1,0,k)[:,None]; s[a:]=0      # endet vor der naechsten Zeile
+    if P.get('SONG_ENDE'):      # Stimme endet hier; mit BEAT laeuft der Song ohne Stimme weiter bis ENDE
+        a=int(P['SONG_ENDE']*SR); k=int(.08*SR); s[a-k:a]*=np.linspace(1,0,k)[:,None]; s[a:]=0
+        if P.get('BEAT'): b=lade(P['BEAT'],P['START']+(a-k)/SR-P['BEAT_AB'],(N-a+k)/SR); b[:k]*=np.linspace(0,1,k)[:len(b),None]; s[a-k:a-k+len(b)]+=b[:N-a+k]
     if not P.get('SONG'):
         t=np.arange(int(.35*SR))/SR; kick=np.repeat((np.sin(2*np.pi*(48*t+9*(1-np.exp(-t/.03))))*np.exp(-t/.11))[:,None],2,1); hat=band(r.normal(0,1,(int(.06*SR),2)),6000,16000)*np.exp(-np.arange(int(.06*SR))/SR/.012)[:,None]
         for k in range(int(P['TESTTAKT_BIS']*2)): lege(s,hat,k*B/2,.25); (k%2==0) and lege(s,kick,k*B/2,.8)
