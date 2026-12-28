@@ -33,8 +33,23 @@ def lage(e,a,ts,tau,bis):
         p=(1-min((tau-t0)/dauer,1))**2.4; dx,dy=(ri*p*.13*W-ri*weg*.10*W,0) if art=='breit' else (0,p*D-weg*D*.7); l,r=int(l*f),min(iw,int(r*f)+1); X,Y=int(round(x-b/2+dx))+l,int(round(y-h/2+dy)); x0,y0,x1,y1=max(X,0),max(Y,0),min(X+r-l,W),min(Y+ih,H)
         if x1>x0 and y1>y0: M[y0:y1,x0:x1]=np.maximum(M[y0:y1,x0:x1],R[y0-Y:y1-Y,l+x0-X:l+x1-X])
     return M
+def unscharf(e,a,ts,tau):
+    """Buchstaben kommen einzeln und durcheinander aus der Unschaerfe (Wort-Stapel wie in seinem Video)"""
+    M=np.zeros((H,W),np.float32); iw,ih=int(e['b']*W),int(e['h']*H); R=cv2.resize(a,(iw,ih),interpolation=cv2.INTER_AREA); f=iw/a.shape[1]; X0,Y0=int(e['x']*W-iw/2),int(e['y']*H-ih/2); r=np.random.default_rng(len(e['text'])*7+int(e['t']*100)); zz=[t for _,_,t in ts]; o=r.permutation(len(ts))
+    for (l,q,_),k in zip(ts,o):
+        t0=zz[k]; p=np.clip((tau-t0+.5*BILD)/(4*BILD),0,1)
+        if p<=0: continue
+        l,q=int(l*f),min(iw,int(q*f)+1); g=70; k=cv2.copyMakeBorder(R[:,l:q],g,g,g,g,cv2.BORDER_CONSTANT); sg=34*(1-p)**2
+        if sg>.6: k=cv2.GaussianBlur(k,(0,0),sg)
+        X,Y=X0+l-g,Y0-g; x0,y0,x1,y1=max(X,0),max(Y,0),min(X+k.shape[1],W),min(Y+k.shape[0],H)
+        if x1>x0 and y1>y0: M[y0:y1,x0:x1]=np.maximum(M[y0:y1,x0:x1],k[y0-Y:y1-Y,x0-X:x1-X]*min(1,.35+p))
+    return M
 def text(i,m,u,e):
     """e: t, bis, text, f=Schrift, b=Breite (Anteil), h=Hoehe (Anteil, sonst natuerlich), x,y=Mitte, c=Farbe, hinter, art (zieh, breit, fest, umfallen)"""
+    if e.get('art')=='unscharf':
+        a,ts=teile(e); M=unscharf(e,a,ts,u); s=cv2.resize(cv2.GaussianBlur(cv2.resize(M,(W//4,H//4)),(0,0),7),(W,H)); i=i*(1-.5*np.clip(s*1.3,0,1))[...,None]
+        if e.get('hinter') and m is not None: M=M*(1-m)
+        M=M[...,None]; return i*(1-M)+np.float32(farbe(e.get('c','weiss')))*M
     a,ts=teile(e); d=u-max([t0 for _,_,t0 in ts if t0<=u+OFFEN] or [u]); los=e.get('nach'); bewegt=d<.24 or u<e['t']+.30 or u>e['bis']-2.5*BILD or(los is not None and u<e['t']+los+.26)
     n=(22 if d<.10 else 9) if bewegt else 1; M=sum(lage(e,a,ts,u+OFFEN*k/n,e['bis']) for k in range(n))/n
     if e.get('schatten'): s=cv2.resize(cv2.GaussianBlur(cv2.resize(M,(W//4,H//4)),(0,0),7),(W,H)); i=i*(1-.6*np.clip(s*1.4,0,1))[...,None]
@@ -55,7 +70,7 @@ def stell(o,k,a,cx,cy,gr=1.,ry=0,rx=0,rz=0,schatten=.25):
     for X,Y in((-w/2,-h/2),(w/2,-h/2),(w/2,h/2),(-w/2,h/2)):
         X,Y=X*np.cos(rz)-Y*np.sin(rz),X*np.sin(rz)+Y*np.cos(rz); z=X*np.sin(ry)+Y*np.sin(rx); s=f/(f+z)*gr; P.append([cx+X*np.cos(ry)*s,cy+Y*np.cos(rx)*s])
     M=cv2.getPerspectiveTransform(np.float32([[0,0],[w,0],[w,h],[0,h]]),np.float32(P)); K=cv2.warpPerspective(k,M,(W,H),flags=cv2.INTER_AREA,borderMode=cv2.BORDER_REPLICATE); A=cv2.warpPerspective(a,M,(W,H),flags=cv2.INTER_LINEAR)
-    if schatten: q=cv2.resize(cv2.GaussianBlur(cv2.resize(A,(W//4,H//4)),(0,0),13),(W,H)); o=o*(1-schatten*np.roll(q,30,0))[...,None]
+    if schatten: q=cv2.resize(cv2.GaussianBlur(cv2.resize(A,(W//4,H//4)),(0,0),13),(W,H)); o=o*(1-schatten*np.vstack([np.zeros((30,W),np.float32),q[:-30]]))[...,None]
     A=A[...,None]; return o*(1-A)+K*A
 def satz(k,wo,u,gr,x,y,col,mitte=False):
     q=fnt('N',gr); al=' '.join(w for _,w in wo); x=x-q.getlength(al)/2 if mitte else x; y0=max(0,y-gr); A=np.zeros((min(k.shape[0],y+gr//2)-y0,k.shape[1]),np.float32)

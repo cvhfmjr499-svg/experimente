@@ -43,6 +43,13 @@ def fischauge(i,u=0,r=.56):
     o=cv2.remap(i,(W/2+dx*k*W*.50).astype(np.float32),(H/2+dy*k*H*.56).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT_101)
     v=np.clip((1-d)*26,0,1)*(1-.55*np.clip((d-.72)/.28,0,1)**2); ring=np.exp(-((d-1.012)/.012)**2)*.16
     return o*v[...,None]+ring[...,None]*np.float32([1,.55,.45])
+def band(i,j,n,x,y,b=.09,dreh=-20,ab=0,zu=None,hub=.045,welle=.36,ph=0.):
+    """Pashas Trick: ein Streifen des Bildes wird an (x,y) angefasst und wellig aus dem Bild gezogen, am Ende schnappt er zurueck. ab, zu = Bilder"""
+    zu=n if zu is None else zu; k=[.45,1][min(j-ab,1)] if j>=ab else 0; r=zu-j; k*={3:.62,2:.30,1:.10}.get(r,1 if r>3 else 0)
+    if k<=0: return i
+    t=np.radians(dreh); c,s=np.cos(t),np.sin(t); dx,dy=_x-x*W,_y-y*H; l=dx*c+dy*s; q=-dx*s+dy*c; a=2*np.pi*l/(welle*W)+ph+j*.05
+    o=hub*W*(1-np.exp(-np.maximum(l,0)/150))*(np.sin(a)); v=q-o; bb=b*H; m=np.clip(bb/2-np.abs(v)+.5,0,1)*np.clip(l+1,0,1)*np.clip((k*1.25*W-l)/60,0,1)
+    z=cv2.remap(cv2.GaussianBlur(i,(0,0),1.2),(x*W-v*s).astype(np.float32),(y*H+v*c).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT_101); z=np.clip(z*(1.10+.22*np.cos(a))[...,None],0,1); m=m[...,None]; return i*(1-m)+z*m
 def super8(i,u=0):
     """Filmstreifen: Perforation links, runde Ecken, lila Schwarz"""
     o=np.ones_like(i)*np.float32([.10,.012,.045]); def_=lambda x0,y0,x1,y1,r:np.clip(.5-(np.hypot(np.maximum(np.abs(_x-(x0+x1)/2)-(x1-x0)/2+r,0),np.maximum(np.abs(_y-(y0+y1)/2)-(y1-y0)/2+r,0))-r)/3,0,1)[...,None]

@@ -15,7 +15,13 @@ def maske(i):
     y=_s.run(None,{_s.get_inputs()[0].name:x.transpose(2,0,1)[None].astype(np.float32)})[0][0,0]; y=(y-y.min())/(y.max()-y.min()+1e-6); y=cv2.resize(y,(W,H),interpolation=cv2.INTER_CUBIC); return np.clip((cv2.GaussianBlur(y,(0,0),2)-.3)/.4,0,1)
 def quelle(s,n):
     """n Bilder in Echtzeit, auf 16:9 gefuellt, 8 % enger als Rand fuer Bewegung"""
-    c=cv2.VideoCapture(P['CLIPS']+s['clip']+'.mp4' if s['clip']!='MV' else P['MV']); f=c.get(5); a=s.get('von',0); o=[]; c.set(1,a); j=a-1; b=None
+    if 'teile' in s:      # mehrere Clips nebeneinander, dazwischen schmaler schwarzer Strich
+        k=len(s['teile']); g=[quelle(dict(clip=x[0],von=x[1],x=(x+(.5,))[2],breit=W//k,**{a:b for a,b in s.items() if a in('eng','tempo')}),n) for x in s['teile']]
+        for q in g[1:]: 
+            for x in q: x[:,:6]=0
+        return [np.hstack(z) for z in zip(*g)]
+    c=cv2.VideoCapture(P['CLIPS']+s['clip']+'.mp4' if s['clip']!='MV' else P['MV']); f=c.get(5); a=s.get('von',0); o=[]; c.set(1,a); j=a-1; b=None; B=s.get('breit',W); rand=None
+    if s['clip']!='MV': f=FPS      # fremde Bildraten: Bild fuer Bild uebernehmen, sonst ruckelt es
     for k in range(n):
         z=a+int(k*f/FPS*s.get('tempo',1)+1e-6)
         while j<z:
@@ -23,7 +29,13 @@ def quelle(s,n):
             if not ok: break
             b=q; j+=1
         if j<z: raise SystemExit(f"{s['clip']}: Clip zu kurz bei Bild {z}")
-        h,w=b.shape[:2]; g=max(W/w,H/h)*s.get('eng',1.08); q=cv2.resize(b,None,fx=g,fy=g,interpolation=cv2.INTER_CUBIC); x=int((q.shape[1]-W)*s.get('x',.5)); y=int((q.shape[0]-H)*s.get('y',.5)); q=q[y:y+H,x:x+W].astype(np.float32)/255
+        if s['clip']!='MV':      # schwarze Kinobalken weg
+            if rand is None: l=np.where(b.max((1,2))>26)[0]; rand=(int(l[0])+2,int(l[-1])-2) if len(l)>b.shape[0]*.5 and (l[0]>8 or l[-1]<b.shape[0]-9) else (0,b.shape[0])
+            q0=b[rand[0]:rand[1]]
+        else: q0=b
+        if s.get('spiegel')=='x': q0=np.hstack([q0[:,:q0.shape[1]//2],q0[:,:q0.shape[1]//2][:,::-1]])
+        if s.get('spiegel')=='r': q0=q0[:,::-1]
+        h,w=q0.shape[:2]; g=max(B/w,H/h)*s.get('eng',1.08); q=cv2.resize(q0,None,fx=g,fy=g,interpolation=cv2.INTER_CUBIC); x=int((q.shape[1]-B)*s.get('x',.5)); y=int((q.shape[0]-H)*s.get('y',.5)); q=q[y:y+H,x:x+B].astype(np.float32)/255
         o.append(np.clip(q+.45*(q-cv2.GaussianBlur(q,(0,0),1.6)),0,1))
     return o
 def standbild(s,n):
@@ -116,6 +128,7 @@ def szene(k,nur=None):      # nur = Liste von Bildern: Vorschau statt Video
         if dim: i=i*(1-(1-s['dunkler'])*(1-mt[...,None]))      # Hintergrund ruhiger, damit das Wort lesbar bleibt
         for e in hinten: i=G.text(i,mt,T,e)
         vorn=[e for e in TT if not e.get('hinter')]
+        if 'band' in s: i=L.band(i,j,n,**s['band'])
         if art in('fischauge','super8'): i=getattr(L,art)(hinein(heraus(i,s,n-j),s,u),u)
         for e in vorn: i=G.text(i,None,T,e)
         if art not in('fischauge','super8'): i=hinein(heraus(i,s,n-j),s,u)
