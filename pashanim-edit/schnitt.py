@@ -26,6 +26,15 @@ def quelle(s,n):
         h,w=b.shape[:2]; g=max(W/w,H/h)*s.get('eng',1.08); q=cv2.resize(b,None,fx=g,fy=g,interpolation=cv2.INTER_CUBIC); x=int((q.shape[1]-W)*s.get('x',.5)); y=int((q.shape[0]-H)*s.get('y',.5)); q=q[y:y+H,x:x+W].astype(np.float32)/255
         o.append(np.clip(q+.45*(q-cv2.GaussianBlur(q,(0,0),1.6)),0,1))
     return o
+def standbild(s,n):
+    """Foto auf 16:9 mit Tiefe: Hintergrund rueckt langsam naeher, die Person etwas schneller. Gibt Bilder und Masken zurueck"""
+    p=[P['BILDER']+s['clip'][2:]+e for e in('.png','.jpg','.img') if os.path.exists(P['BILDER']+s['clip'][2:]+e)][0]; b=cv2.imread(p); h,w=b.shape[:2]; g=max(W/w,H/h)*s.get('eng',1.0); q=cv2.resize(b,None,fx=g,fy=g,interpolation=cv2.INTER_LANCZOS4 if g>1 else cv2.INTER_AREA); x=int((q.shape[1]-W)*s.get('x',.5)); y=int((q.shape[0]-H)*s.get('y',.5)); q=q[y:y+H,x:x+W].astype(np.float32)/255; q=np.clip(q+.55*(q-cv2.GaussianBlur(q,(0,0),2.)),0,1)
+    if s.get('maske')=='himmel': z=cv2.cvtColor(q,cv2.COLOR_BGR2HSV); m=((z[...,0]>185)&(z[...,0]<250)&(z[...,1]>.16)&(z[...,2]>.45)|(z[...,1]<.16)&(z[...,2]>.86)).astype(np.uint8); m[int(H*.62):]=0; m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((9,9))); _,l=cv2.connectedComponents(m); ok=np.unique(l[0]); m=1-cv2.GaussianBlur((np.isin(l,ok[ok>0])*1).astype(np.float32),(0,0),1.2)
+    else: m=maske(ton(q)) if s.get('person',True) else np.zeros((H,W),np.float32)
+    voll=s.get('maske')=='himmel'; ys,xs=np.where(m>.5); cx,cy=(xs.mean(),min(H,ys.mean()+H*.2)) if len(xs)>999 and not voll else (W/2,H/2); o=[];M=[]
+    for j in range(n):
+        t=j/FPS; f=lambda z,b:cv2.warpAffine(b,np.float32([[z,0,(1-z)*cx],[0,z,(1-z)*cy]]),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT_101); zh=1+.030*t; zv=zh if voll else 1+.085*t; a=f(zv,m); k=a[...,None]; o.append(f(zh,q)*(1-k)+f(zv,q)*k if zv!=zh else f(zh,q)); M.append(a)
+    return o,M
 def schieb(i,x,y): return i if abs(x)+abs(y)<1e-4 else cv2.warpAffine(i,np.float32([[1,0,x*W],[0,1,y*H]]),(W,H),borderMode=cv2.BORDER_REFLECT_101)
 def hell(i,x): x=np.clip(i,0,1)**2.2*x; return (x/(1+x**5)**.2)**(1/2.2)
 def hinein(i,s,t):
@@ -54,10 +63,11 @@ CODE=''.join(open(HIER+'/'+f).read() for f in('grafik.py','looks.py','schnitt.py
 def datei(k):      # fertige Szenen bleiben liegen, nur Geaendertes wird neu gerechnet
     s={a:b for a,b in S[k].items() if a!='ab'}; return P['CACHE']+'/'+hashlib.md5(repr((sorted(s.items()),E[k]-A[k],A[k],FPS,B,P['CLIPS'],texte(k),CODE)).encode()).hexdigest()+'.mkv'
 def szene(k,nur=None):      # nur = Liste von Bildern: Vorschau statt Video
-    cv2.setNumThreads(1); s=S[k]; n=E[k]-A[k]; art=s.get('look'); q=quelle(s,n) if 'clip' in s else [None]*n
+    cv2.setNumThreads(1); s=S[k]; n=E[k]-A[k]; art=s.get('look'); foto=s.get('clip','').startswith('B:'); q,MK=standbild(s,n) if foto else (quelle(s,n) if 'clip' in s else [None]*n,None)
     if 'clip' in s: q=heb(q,s) if P.get('HEBEN') else q
     aus=[]; C={}
     def ruhig(j):      # Maske ueber 5 Bilder beruhigt (Median), sonst flackert die Person
+        if foto: return MK[j]
         z=[min(max(x,0),n-1) for x in range(j-2,j+3)]
         for x in z:
             if x not in C: C[x]=maske(ton(q[x]))
@@ -83,6 +93,14 @@ def szene(k,nur=None):      # nur = Liste von Bildern: Vorschau statt Video
             for e in hinten: o=G.text(o,None,T,e)
             mm=np.clip((m-.35)*3,0,1)[...,None]; i=o*(1-mm)+L.stempel(i,m)*mm; hinten=[]
         elif art=='chat': bi=i; i=G.weich(lambda v:G.chat(bi,T,v,s['woerter'],s.get('wer','')),u)
+        elif art=='objekt':
+            o=np.ones((H,W,3),np.float32)*L.farbe(s['grund'])
+            for e in hinten: o=G.text(o,None,T,e)
+            i=G.weich(lambda v:G.objekt(o,P['OBJEKTE']+s['ding']+'.png',v,**s.get('wie',{})),u); hinten=[]
+        elif art=='schalter': i=G.weich(lambda v:G.schalter(T+v-u,v,s['an']),u) if u<.3 else sum(G.schalter(T+G.OFFEN*x/6,u,s['an']) for x in range(6))/6
+        elif art=='notiz': i=G.weich(lambda v:G.notiz(T,v,s['titel'],s['woerter']),u)
+        elif art=='regler': i=sum(G.regler(T+G.OFFEN*x/8,u+G.OFFEN*x/8,s['an']) for x in range(8))/8
+        elif art=='nummer': i=G.nummer(u)
         elif art=='wecker': i=G.weich(lambda v:G.wecker(None,T,v,s['woerter']),u)
         elif art=='linie': i=G.linie(*s['linie'],u)
         elif art=='beleg': i=G.weich(lambda v:G.beleg(T,v,s.get('wer','')),u)
@@ -92,8 +110,9 @@ def szene(k,nur=None):      # nur = Liste von Bildern: Vorschau statt Video
         elif art=='wort': i=L.wort(s['text'],u,*s.get('farben',('weiss','schwarz')),b=s.get('breit',.5))
         elif art=='zeichen': i=L.zeichen(u)
         if j in s.get('blitz',[]) and art not in('riese','teppich','plakat'): i=L.stempel(i)        # One Framer: dieselbe Szene als Stempel
-        mt=ruhig(j) if hinten else None
-        if hinten and s.get('dunkler'): i=i*(1-(1-s['dunkler'])*(1-mt[...,None]))      # Hintergrund ruhiger, damit das Wort lesbar bleibt
+        dim=s.get('dunkler') and (hinten or foto)      # bei Fotos die ganze Szene lang, sonst springt die Helligkeit
+        mt=ruhig(j) if hinten or dim else None
+        if dim: i=i*(1-(1-s['dunkler'])*(1-mt[...,None]))      # Hintergrund ruhiger, damit das Wort lesbar bleibt
         for e in hinten: i=G.text(i,mt,T,e)
         vorn=[e for e in TT if not e.get('hinter')]
         if art in('fischauge','super8'): i=getattr(L,art)(hinein(heraus(i,s,n-j),s,u),u)

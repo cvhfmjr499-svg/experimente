@@ -26,7 +26,12 @@ Pakete: numpy, opencv-python-headless, pillow, onnxruntime, dazu ffmpeg.
 
 ## Zweiter Song: chanel charmant
 
-Anderer Stil: zu jedem Wort ein Bild, nur harte Schnitte, kein Text.
+**Fassung im Stil vom ersten Edit (die gewünschte):** große Wörter hinter der Person, Farbposter, Karten, Musikvideo und Fotos gemischt.
+
+- `plan_chanel_charmant_text.py`: `MATERIAL=ordner SCHRIFTEN=ordner NAME_IM_VIDEO=... python3 schnitt.py plan_chanel_charmant_text.py ausgabe/ziel.mp4` (Ziel `.jpg` = Vorschaubogen)
+- Fotos als Szene: `clip='B:name'`. Hintergrund und Person zoomen verschieden schnell, das Wort steht dazwischen.
+
+**Erste Fassung:** zu jedem Wort ein Bild, nur harte Schnitte, kein Text.
 
 - `plan_chanel_charmant.py`: Wortzeit, Bild, Ausschnitt
 - `grafik_chanel.js`: eigene Grafiken (Schalter, Anruf, Schild, Notiz). `F=schriftordner NAME_IM_VIDEO=... node grafik_chanel.js` im Ordner `eig/`

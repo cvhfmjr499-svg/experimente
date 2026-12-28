@@ -100,3 +100,35 @@ def player(u,v,wo,cover,titel,name,p):
         for d in(0,40): cv2.fillConvexPoly(k,np.int32([[X+s*(d-40),458],[X+s*(d-40),522],[X+s*d,490]]),(1,1,1),cv2.LINE_AA)
     cv2.rectangle(k,(915,452),(932,528),(1,1,1),-1); cv2.rectangle(k,(948,452),(965,528),(1,1,1),-1); t2(k,name,'N',40,80,570,(.66,.66,.66)); e=auf(v*.6)
     return stell(o,k,a,W/2,H/2+(1-e)*260,1.14,-22+13*e+4*v,13-7*e)
+# ---- Karten und Objekte fuer "chanel charmant"
+kurve=lambda p:(lambda q:q*q*(3-2*q))(float(np.clip(p,0,1)))
+@lru_cache(12)
+def obj(p): a=cv2.imread(p,-1).astype(np.float32)/255; return a[...,:3],a[...,3]
+def objekt(o,p,v,x=.5,y=.5,h=.9,dreh=0,ry=-9,schatten=.28,von='u'):
+    """Freigestelltes Ding vor der Schrift: kommt kurz herein und dreht sich langsam weiter"""
+    k,a=obj(p); r=40; k=cv2.copyMakeBorder(k,r,r,r,r,cv2.BORDER_REPLICATE); a=cv2.copyMakeBorder(a,r,r,r,r,cv2.BORDER_CONSTANT); e=auf(v*.8); d=(1-e)*.30; return stell(o,k,a,W*x+(d*W if von=='r' else 0),H*y+(d*H if von=='u' else 0),h*H/(k.shape[0]-2*r),ry+9*v,4-3*e,dreh+2.5*v,schatten)
+def schalter(u,v,an):
+    """Schalter geht auf dem Wort an (Zeit an)"""
+    p=kurve((u-an)/.17); k,a=platte(900,500,250,np.float32([.92,.915,.915])*(1-p)+np.float32([.349,.78,.204])*p); q,b=platte(440,440,220,(1,1,1)); x=int(30+400*p); s=cv2.GaussianBlur(cv2.copyMakeBorder(b,30,30,30,30,cv2.BORDER_CONSTANT),(0,0),13)
+    for K,A,X,Y,c in((None,s*.22,x-30,14,0.),(q,b,x,30,1.)):
+        y0,x0=max(Y,0),max(X,0); y1,x1=min(Y+A.shape[0],500),min(X+A.shape[1],900); A=A[y0-Y:y1-Y,x0-X:x1-X,None]; k[y0:y1,x0:x1]=k[y0:y1,x0:x1]*(1-A)+c*A
+    e=auf(v*.7); return stell(np.full((H,W,3),.965,np.float32),k,a,W/2,H*.43+(1-e)*240,1.,-20+13*e+5*v,10-6*e)
+def notiz(u,v,titel,wo):
+    """Notizblock am Handy, Woerter kommen auf ihre Zeit"""
+    o=np.ones((H,W,3),np.float32)*np.float32([.10,.78,1.]); k,a=platte(1420,880,70,(1,1,1)); c=(.0,.62,.88); cv2.polylines(k,[np.int32([[98,78],[78,100],[98,122]])],False,c,7,cv2.LINE_AA); t2(k,'Notizen','N',46,116,117,c); t2(k,titel,'N',92,76,265,(.07,.07,.07)); n0=sum(1 for z in wo for t,_ in z if u>=t-.02)
+    for n,z in enumerate(wo): satz(k,z,u,78,76,410+n*122,(.12,.12,.12))
+    da=[(n,z) for n,z in enumerate(wo) if u>=z[0][0]-.02]
+    if da: n,z=da[-1]; b=fnt('N',78).getlength(' '.join(w for t,w in z if u>=t-.02)); x=int(76+b+12); cv2.rectangle(k,(x,345+n*122),(x+6,430+n*122),c,-1)
+    e=auf(v*.6); return stell(o,k,a,W/2,H/2+(1-e)*260,1.06,-20+12*e+4*v,12-7*e)
+def regler(u,v,t0):
+    """Lautstaerke geht auf dem Wort auf null"""
+    p=.72*(1-kurve((u-t0)/.40)); k,a=platte(320,840,96,(.235,.225,.225)); y=int(840*(1-p)); k[y:]=1; c=(.42,.40,.40) if p>.16 else (1,1,1); cv2.fillPoly(k,[np.int32([[92,712],[124,712],[166,674],[166,790],[124,752],[92,752]])],c,cv2.LINE_AA)
+    if p>.01: [cv2.ellipse(k,(166,732),(r,r),0,-48,48,c,9,cv2.LINE_AA) for r in(34,62)]
+    else: cv2.line(k,(190,712),(230,752),c,9,cv2.LINE_AA); cv2.line(k,(230,712),(190,752),c,9,cv2.LINE_AA)
+    e=auf(v*.7); return stell(np.zeros((H,W,3),np.float32),k,a,W*.76,H/2+(1-e)*240,1.08,-20+10*e+4*v,8-5*e)
+def nummer(v):
+    """Berliner Hausnummer: blaues Emailschild, bildfuellend"""
+    o=np.ones((H,W,3),np.float32)*np.float32([.52,.22,.09]); r=np.sqrt(((np.mgrid[0:H,0:W][1]-W*.35)/W)**2+((np.mgrid[0:H,0:W][0]-H*.2)/H)**2)[...,None]; o=o*(1.18-.42*r); k,a=platte(W-70,H-70,60,(1,1,1)); q,b=platte(W-98,H-98,48,(1,1,1)); R=np.zeros((H,W),np.float32); R[35:H-35,35:W-35]=a; R[49:H-49,49:W-49]-=b; o=o*(1-R[...,None])+.94*R[...,None]
+    for x in(120,W-120):
+        for y in(120,H-120): cv2.circle(o,(x,y+4),25,(.18,.08,.04),-1,cv2.LINE_AA); cv2.circle(o,(x,y),23,(.72,.72,.70),-1,cv2.LINE_AA); cv2.circle(o,(x-6,y-6),8,(.95,.95,.95),-1,cv2.LINE_AA)
+    return o
