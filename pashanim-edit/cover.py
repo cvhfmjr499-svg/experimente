@@ -18,8 +18,8 @@ def hoch():
     V=cv2.VideoCapture(R.P['MV']); V.set(1,166); b=cv2.resize(V.read()[1],(W,H),interpolation=cv2.INTER_CUBIC).astype(np.float32)/255
     m=R.maske(R.ton(R.heb([b],dict(ziel=.34))[0])); i=R.heb([b],dict(ziel=.40))[0]; i=np.clip(i+.4*(i-cv2.GaussianBlur(i,(0,0),1.6)),0,1); i=R.ton(i)
     i,m=[np.rot90(q).copy() for q in(i,m)]      # Kopf zeigt nach links
-    d=i*.72; d=d/(1+(np.maximum(d.max(2,keepdims=True)-.30,0)*1.1)); i=i*m[...,None]+d*(1-m[...,None])      # Lichter hinter der Schrift gedaempft
-    i=wort(i,m,'LIEGEN',.92,.30,.5,.305,'weiss'); i=wort(i,m,'BLEIBEN',.92,.30,.5,.683,'rot'); y=np.arange(i.shape[0])/i.shape[0]; i=i*(1-.55*np.exp(-((y-.86)/.018)**2))[:,None,None]; return wort(i,None,'MADE BY '+ICH,.54,None,.5,.859,'weiss')
+    d=np.clip(i,0,1)**1.35*.74; i=i*m[...,None]+d*(1-m[...,None])      # Lichter hinter der Schrift gedaempft
+    i=wort(i,m,'LIEGEN',.92,.30,.5,.305,'weiss'); y=np.arange(i.shape[0])/i.shape[0]; y=np.clip((y-.74)/.11,0,1); i=i*(1-.6*y*y*(3-2*y))[:,None,None]; i=wort(i,m,'BLEIBEN',.92,.30,.5,.683,'rot'); return wort(i,None,'MADE BY '+ICH,.54,None,.5,.859,'weiss')
 if __name__=='__main__' and 'hoch' in sys.argv: cv2.imwrite(sys.argv[2],(np.clip(hoch(),0,1)*255+.5).astype(np.uint8))
 elif __name__=='__main__':
     V=cv2.VideoCapture(R.P['MV']); V.set(1,BILD); b=V.read()[1]; m=person(b); g=1.12; A=np.float32([[g,0,.02*W],[0,g,-.015*H]]); k=W/b.shape[1]
