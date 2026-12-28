@@ -16,7 +16,7 @@ Pakete: numpy, opencv-python-headless, pillow, onnxruntime, dazu ffmpeg.
 
 ## Cover
 
-`python3 cover.py plan_liegen_bleiben.py ausgabe/cover_liegen_bleiben.png` baut das Cover aus einem Bild des Musikvideos.
+`python3 cover.py plan_liegen_bleiben.py ausgabe/cover_liegen_bleiben.png` baut das Cover aus einem Bild des Musikvideos. Mit `hoch` am Ende kommt das Cover für TikTok (1080x1920).
 
 ## Text, Schrift und Outro
 
