@@ -23,3 +23,13 @@ Pakete: numpy, opencv-python-headless, pillow, onnxruntime, dazu ffmpeg.
 - **Bewegungsunschärfe:** Neuer Text wird über die Belichtungszeit eines Bildes gemittelt (`grafik.text`, `lage`, `weich`). Hohe Wörter kommen von unten, flache von der Seite. Die Clips selbst bleiben unverändert.
 - **Eine Hauptschrift:** Alles in `V`, nur anders gestreckt. `N` gibt es nur auf Karten und Schildern.
 - **Outro:** Ab `SONG_ENDE` läuft der Song ohne Stimme weiter (`BEAT` = Datei ohne Gesang im Ordner `MATERIAL`, `BEAT_AB` = ihre Startzeit im Musikvideo).
+
+## Zweiter Song: chanel charmant
+
+Anderer Stil: zu jedem Wort ein Bild, nur harte Schnitte, kein Text.
+
+- `plan_chanel_charmant.py`: Wortzeit, Bild, Ausschnitt
+- `grafik_chanel.js`: eigene Grafiken (Schalter, Anruf, Schild, Notiz). `F=schriftordner NAME_IM_VIDEO=... node grafik_chanel.js` im Ordner `eig/`
+- `bilder_schnitt.py`: `MATERIAL=ordner python3 bilder_schnitt.py plan_chanel_charmant.py ausgabe/ziel.mp4 --blatt blatt.jpg`
+
+Fotos, Song und Name liegen nicht im Repo.
