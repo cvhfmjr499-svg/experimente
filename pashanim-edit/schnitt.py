@@ -17,7 +17,7 @@ def quelle(s,n):
     """n Bilder in Echtzeit, auf 16:9 gefuellt, 8 % enger als Rand fuer Bewegung"""
     c=cv2.VideoCapture(P['CLIPS']+s['clip']+'.mp4' if s['clip']!='MV' else P['MV']); f=c.get(5); a=s.get('von',0); o=[]; c.set(1,a); j=a-1; b=None
     for k in range(n):
-        z=a+int(k*f/FPS+1e-6)
+        z=a+int(k*f/FPS*s.get('tempo',1)+1e-6)
         while j<z:
             ok,q=c.read()
             if not ok: break
@@ -68,6 +68,7 @@ def szene(k,nur=None):      # nur = Liste von Bildern: Vorschau statt Video
     aus=[]; C={}
     def ruhig(j):      # Maske ueber 5 Bilder beruhigt (Median), sonst flackert die Person
         if foto: return MK[j]
+        if s.get('maske')=='hell': return cv2.GaussianBlur(np.clip(q[j].max(2)*6-1.2,0,1),(0,0),3)      # leuchtendes Ding vor Schwarz
         z=[min(max(x,0),n-1) for x in range(j-2,j+3)]
         for x in z:
             if x not in C: C[x]=maske(ton(q[x]))

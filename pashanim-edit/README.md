@@ -26,7 +26,7 @@ Pakete: numpy, opencv-python-headless, pillow, onnxruntime, dazu ffmpeg.
 
 ## Zweiter Song: chanel charmant
 
-**Fassung im Stil vom ersten Edit (die gewünschte):** große Wörter hinter der Person, Farbposter, Karten, Musikvideo und Fotos gemischt.
+**Fassung im Stil vom ersten Edit (die gewünschte):** große Wörter hinter der Person, Farbposter, alles aus dem Musikvideo. Einziges Bild ist der Anruf mit dem Namen (`obj/handy.png`).
 
 - `plan_chanel_charmant_text.py`: `MATERIAL=ordner SCHRIFTEN=ordner NAME_IM_VIDEO=... python3 schnitt.py plan_chanel_charmant_text.py ausgabe/ziel.mp4` (Ziel `.jpg` = Vorschaubogen)
 - Fotos als Szene: `clip='B:name'`. Hintergrund und Person zoomen verschieden schnell, das Wort steht dazwischen.
