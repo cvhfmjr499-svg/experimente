@@ -1,9 +1,9 @@
-"""Cover zum Edit: python3 cover.py plan.py ausgabe.png [hoch]   (Name aus NAME_IM_VIDEO)
+"""Cover zum Edit: python3 cover.py plan.py ausgabe.png [hoch]
 hoch = 1080x1920 fuer TikTok: Strassenbild um 90 Grad gedreht, der Mann liegt. Alles Wichtige steht im 3:4-Ausschnitt des Profils.
 Die Person steht vor LIEGEN und hinter BLEIBEN. Der Umriss ist fuer dieses eine Standbild grob von Hand vorgegeben und wird mit GrabCut nachgezogen."""
-import cv2,numpy as np,os,sys
+import cv2,numpy as np,sys
 import schnitt as R,grafik as G
-W,H=G.W,G.H; ICH=os.environ.get('NAME_IM_VIDEO','name').upper(); BILD=513
+W,H=G.W,G.H; BILD=513
 UMRISS=[(15,360),(45,328),(100,285),(166,250),(147,235),(142,180),(152,125),(170,82),(190,63),(205,50),(235,42),(265,45),(287,62),(296,95),(316,108),(326,150),(332,190),(333,245),(372,266),(412,302),(442,360)]      # bei 640x360
 def person(b):
     k=1280/640; h=cv2.resize(b,(1280,720),interpolation=cv2.INTER_AREA); h=(np.power(h/255.,.5)*255).astype(np.uint8); p=np.zeros((720,1280),np.uint8); cv2.fillPoly(p,[np.int32(np.float32(UMRISS)*k)],1)
@@ -19,12 +19,12 @@ def hoch():
     m=R.maske(R.ton(R.heb([b],dict(ziel=.34))[0])); i=R.heb([b],dict(ziel=.40))[0]; i=np.clip(i+.4*(i-cv2.GaussianBlur(i,(0,0),1.6)),0,1); i=R.ton(i)
     i,m=[np.rot90(q).copy() for q in(i,m)]      # Kopf zeigt nach links
     d=np.clip(i,0,1)**1.35*.74; i=i*m[...,None]+d*(1-m[...,None])      # Lichter hinter der Schrift gedaempft
-    i=wort(i,m,'LIEGEN',.92,.30,.5,.305,'weiss'); y=np.arange(i.shape[0])/i.shape[0]; y=np.clip((y-.74)/.11,0,1); i=i*(1-.6*y*y*(3-2*y))[:,None,None]; i=wort(i,m,'BLEIBEN',.92,.30,.5,.683,'rot'); return wort(i,None,'MADE BY '+ICH,.54,None,.5,.859,'weiss')
+    i=wort(i,m,'LIEGEN',.92,.30,.5,.305,'weiss'); y=np.arange(i.shape[0])/i.shape[0]; y=np.clip((y-.74)/.11,0,1); i=i*(1-.6*y*y*(3-2*y))[:,None,None]; i=wort(i,m,'BLEIBEN',.92,.30,.5,.683,'rot'); return i
 if __name__=='__main__' and 'hoch' in sys.argv: cv2.imwrite(sys.argv[2],(np.clip(hoch(),0,1)*255+.5).astype(np.uint8))
 elif __name__=='__main__':
     V=cv2.VideoCapture(R.P['MV']); V.set(1,BILD); b=V.read()[1]; m=person(b); g=1.12; A=np.float32([[g,0,.02*W],[0,g,-.015*H]]); k=W/b.shape[1]
     legen=lambda q:cv2.warpAffine(cv2.resize(q,(W,H),interpolation=cv2.INTER_CUBIC),A,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT_101)
     i=legen(b.astype(np.float32)/255); m=np.clip(legen(m),0,1); i=np.clip(i+.4*(i-cv2.GaussianBlur(i,(0,0),1.6)),0,1); hell=R.heb([i],dict(ziel=.40))[0]; i=R.ton(hell)*m[...,None]+R.ton(i)*.8*(1-m[...,None])
     i=wort(i,m,'LIEGEN',.96,.50,.5,.285,'weiss'); i=i*(1-.45*np.clip((np.arange(H)/H-.5)/.3,0,1))[:,None,None]
-    i=wort(i,None,'BLEIBEN',.96,.32,.5,.735,'rot'); i=wort(i,None,'MADE BY '+ICH,.30,None,.5,.948,'weiss')
+    i=wort(i,None,'BLEIBEN',.96,.375,.5,.773,'rot')
     cv2.imwrite(sys.argv[2],(np.clip(i,0,1)*255+.5).astype(np.uint8))
