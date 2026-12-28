@@ -25,3 +25,5 @@ def mische(P,A,ENDE,ziel,ab=18.):
     if P.get('EFFEKTE') is False: fx[:]=0      # nur der Song
     w=lambda x:np.sqrt((x**2).mean()+1e-12); fx*=w(s)/w(fx)*10**(-ab/20); m=s+fx; m*=P.get('PEGEL',.80)/max(np.abs(m).max(),1e-9); f=int(.4*SR); m[-f:]*=np.linspace(1,0,f)[:,None]
     print('Effekte %.1f dB unter Song'%(20*np.log10(w(s)/w(fx))) if fx.any() else 'nur Song, keine Effekte'); h=wave.open(ziel,'wb'); h.setnchannels(2); h.setsampwidth(2); h.setframerate(SR); h.writeframes((m*32767).astype('<i2').tobytes()); h.close()
+    if P.get('LAUTER'):      # dB lauter, ein Begrenzer faengt die Spitzen ab (4-fach abgetastet, damit nichts kratzt)
+        subprocess.run(['ffmpeg','-v','error','-y','-i',ziel,'-af',f"aresample={4*SR},volume={P['LAUTER']}dB,alimiter=limit=0.82:attack=3:release=80:level=false:latency=true,aresample={SR}",'-c:a','pcm_s16le',ziel+'.l.wav'],check=True); __import__('os').replace(ziel+'.l.wav',ziel)

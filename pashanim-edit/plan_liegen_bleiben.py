@@ -2,7 +2,7 @@
 # zeiten.json (gemessen an der getrennten Stimme) ist die einzige Quelle fuer die Woerter: z(i) = Bild, auf dem Wort i beginnt
 import os,json,math
 D=os.environ.get('MATERIAL','material')+'/'
-CACHE=D+'szenen'; CLIPS=D+'clips/'; MV=D+'mv/video.mp4'; MODELL=D+'u2h.onnx'; SONG=MV; START=47.12; SONG_ENDE=19.15; EFFEKTE=False; PEGEL=.60
+CACHE=D+'szenen'; CLIPS=D+'clips/'; MV=D+'mv/video.mp4'; MODELL=D+'u2h.onnx'; SONG=MV; START=47.12; SONG_ENDE=19.15; EFFEKTE=False; PEGEL=.60; LAUTER=6.5
 BPM=102; FPS=24000/1001; RATE='24000/1001'; HEBEN=True; B=60/BPM; ICH=os.environ.get('NAME_IM_VIDEO','name')
 Z=json.load(open(D+'zeiten.json')); z=lambda i:math.floor(Z[i]['start']*FPS+1e-6)/FPS; T=lambda s:round(s*4)/4*B   # T = Schlag
 def sz(t,clip=None,von=0,**k): return dict(ab=t/B,**(dict(clip=clip,von=von) if clip else {}),**k)
@@ -37,7 +37,7 @@ TEXTE=[
  w(z(30),z(31),'Wollt',.34,f='A',x=.56,y=.24,art='fest',**S), dict(w(z(31),z(33),'NIE WIEDER',.98,h=.50,f='V',**H),wann=[z(31),z(32)]), w(z(33),z(34),'IN',.60,h=.80,f='V'),
  w(z(35),z(36),'ODER',.98,h=.80,f='V',c='rot'), w(z(37),T(16),'STEIGEN',.80,h=.13,f='S',y=.83,art='breit',**S),
  *NAME, w(z(38),z(39),'MANCHMAL',.80,h=.13,f='S',y=.82,art='breit',**S), zeile(39,40,z(41),.40,f='G',y=.80), w(z(41),z(42),'mittlerweile',.52,f='G',y=.80,art='fest',**S),
- zeile(42,43,z(44),.26,f='I',x=.54,y=.50), zeile(44,45,T(20),.52,f='I',x=.54,y=.50), w(z(42),T(20),ICH,.17,f='N',x=.80,y=.93,art='fest'),
+ zeile(42,43,z(44),.26,f='I',x=.54,y=.50), zeile(44,45,T(20),.52,f='I',x=.54,y=.50),
  w(z(46),z(47),'BAHN',.98,h=.98,f='V',c='schwarz'),
  w(z(47),z(51),'KONTROLLEUR',.94,h=.30,f='S',y=.22,c='schwarz',art='breit'), dict(zeile(48,50,z(51),.36,f='G',x=.25,y=.68,c='schwarz'),schatten=0),
  w(z(51),z(52),'LAUFEN',.86,h=.16,f='S',y=.80,art='breit',**S), w(z(52),z(53),'damals',.40,f='I',y=.78,art='fest',**S), zeile(53,54,z(55),.34,f='G',x=.27,y=.80),
