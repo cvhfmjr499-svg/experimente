@@ -1,8 +1,8 @@
 # "liegen bleiben freestyle": 8 Takte ab "Denkst du ich hab Zeit", 102 bpm. ab = Schlag, t/bis = Sekunden im Edit
 import os
 D=os.environ.get('MATERIAL','material')+'/'
-CACHE=D+'szenen'; CLIPS=D+'clips/'; MV=D+'mv/video.mp4'; MODELL=D+'u2h.onnx'; SONG=MV; START=47.12; SONG_BIS=18.93
-BPM=102; FPS=24000/1001; RATE='24000/1001'; LAENGE=35; HEBEN=True
+CACHE=D+'szenen'; CLIPS=D+'clips/'; MV=D+'mv/video.mp4'; MODELL=D+'u2h.onnx'; SONG=MV; START=47.12; SONG_ENDE=18.98; EFFEKTE=False; PEGEL=.60
+BPM=102; FPS=24000/1001; RATE='24000/1001'; LAENGE=33; HEBEN=True
 B=60/BPM; m=lambda ab,von,**k:dict(ab=ab,clip='MV',von=von,**k); w=lambda t,bis,text,b,**k:dict(t=t,bis=bis,text=text,b=b,**k)
 SZENEN=[
  m(0,2341),
@@ -36,7 +36,7 @@ SZENEN=[
  m(29,220,look='fischauge',rein='l',raus='brennt'),
  m(30.5,486,look='poster',versatz=.24,farben=[(0,'gelb')],rein='schlag'),
  m(31.25,942,look='poster',versatz=-.22,farben=[(0,'rot')],rein='schlag'),
- dict(ab=32.25,look='zeichen')]
+ dict(ab=32.25,look='wort',text='.',farben=('schwarz','schwarz'))]
 H=dict(hinter=True)
 TEXTE=[
  w(.02,.44,'DENKST',.98,h=.62,f='V',**H), w(.42,.72,'DU',.9,h=1.0,f='V',c='rot',**H),
