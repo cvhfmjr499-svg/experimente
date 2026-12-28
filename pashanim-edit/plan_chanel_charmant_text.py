@@ -19,7 +19,7 @@ SZENEN=[      # alles aus dem Musikvideo, einzige Karte ist der Anruf
  m(z(27),1703), m(z(29),1833,dunkler=.6), sz(z(30),look='objekt',ding='handy',grund='weiss',wie=dict(x=.70,y=.54,h=.98,ry=-17,dreh=2)),
  m(z(33),750), m(z(35),2661), m(z(36),1282,maske='hell',ziel=.1), m(hb,1241,dunkler=.7),
  m(z(37),814), m(z(39),2162), m(z(40),85,dunkler=.65), m(z(43),201), m(z(46),1661,dunkler=.5),
- m(z(47),662,eng=1.2), m(z(50),1437), m(z(52),2766,look='super8',eng=1.5), m(z(55),2471), P(z(58),2615,'blau',-.27),
+ m(z(47),662,eng=1.2), m(z(50),1437), m(z(52),2766,look='super8',eng=1.5), m(z(55),2471), P(z(58),944,'blau',-.22),
  m(z(59),224), m(z(62),463,dunkler=.6), m(z(66),2216,eng=1.0),
  m(z(71),2182,dunkler=.65), m(z(72),1293,dunkler=.6), m(z(74),1135,dunkler=.7), m(z(76),2291,look='fischauge'), P(z(78),1989,'gelb',.2),
  m(z(81),135), m(z(85),918,dunkler=.6), m(z(87),865), m(z(90),2739,eng=1.42),
