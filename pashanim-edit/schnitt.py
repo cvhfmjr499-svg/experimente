@@ -70,7 +70,7 @@ def ton(i):      # ein Filmlook fuer alles Gefilmte
     l=(i@np.float32([.114,.587,.299]))[...,None]; i=l+(i-l)*.92; i=np.clip((i-.45)*1.12+.44,0,1); return i*(1-(1-l)*np.float32([.02,.03,.0]))*np.float32([.955,.995,1.02])
 def korn(i,f): r=np.random.default_rng(f); n=cv2.resize(r.normal(0,1,(H//2,W//2)).astype(np.float32),(W,H)); return i+(n*.022)[...,None]
 TX=P.get('TEXTE',[])
-def texte(k): return [e for e in TX if e['t']<(E[k]-.5)/FPS and e['bis']>(A[k]+.5)/FPS]
+def texte(k): return [e for e in TX if e.get('ab',e['t'])<(E[k]-.5)/FPS and e['bis']>(A[k]+.5)/FPS]
 CODE=''.join(open(HIER+'/'+f).read() for f in('grafik.py','looks.py','schnitt.py','uebergaenge.py'))
 def datei(k):      # fertige Szenen bleiben liegen, nur Geaendertes wird neu gerechnet
     s={a:b for a,b in S[k].items() if a!='ab'}; return P['CACHE']+'/'+hashlib.md5(repr((sorted(s.items()),E[k]-A[k],A[k],FPS,B,P['CLIPS'],texte(k),CODE)).encode()).hexdigest()+'.mkv'
@@ -92,7 +92,7 @@ def szene(k,nur=None):      # nur = Liste von Bildern: Vorschau statt Video
         if nur is not None and j not in nur(n): continue
         u=j/FPS; film=i is not None and art not in('plakat','kachel','poster','chat')
         if i is not None: i=ton(i)
-        TT=[e for e in texte(k) if e['t']-.5/FPS<=(A[k]+j)/FPS<e['bis']-.5/FPS]; hinten=[e for e in TT if e.get('hinter')]; T=(A[k]+j)/FPS
+        TT=[e for e in texte(k) if e.get('ab',e['t'])-.5/FPS<=(A[k]+j)/FPS<e['bis']-.5/FPS]; hinten=[e for e in TT if e.get('hinter')]; T=(A[k]+j)/FPS
         if art in('riese','teppich','plakat'):
             m=ruhig(j); beat=int(u/(B/2)+1e-6); v=s['text'][beat%len(s['text'])] if isinstance(s['text'],list) else s['text']; ul=u-beat*B/2 if isinstance(s['text'],list) else u
             if art=='plakat': g=s['farben'][beat%len(s['farben'])]; i=L.plakat(i,m,ul,v,*g)
@@ -128,7 +128,6 @@ def szene(k,nur=None):      # nur = Liste von Bildern: Vorschau statt Video
         if dim: i=i*(1-(1-s['dunkler'])*(1-mt[...,None]))      # Hintergrund ruhiger, damit das Wort lesbar bleibt
         for e in hinten: i=G.text(i,mt,T,e)
         vorn=[e for e in TT if not e.get('hinter')]
-        if 'band' in s: i=L.band(i,j,n,**s['band'])
         if art in('fischauge','super8'): i=getattr(L,art)(hinein(heraus(i,s,n-j),s,u),u)
         for e in vorn: i=G.text(i,None,T,e)
         if art not in('fischauge','super8'): i=hinein(heraus(i,s,n-j),s,u)

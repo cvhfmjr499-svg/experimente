@@ -28,7 +28,7 @@ Pakete: numpy, opencv-python-headless, pillow, onnxruntime, dazu ffmpeg.
 
 **Fassung im Stil vom ersten Edit (die gewünschte):** große Wörter hinter der Person, Farbposter, alles aus dem Musikvideo. Einziges Bild ist der Anruf mit dem Namen (`obj/handy.png`).
 
-- `plan_chanel_charmant_mix.py`: neueste Fassung. Mischung aus unserem Stil und Tricks aus seinen eigenen Musikvideos: `band` (Streifen wellig aus dem Bild gezogen), `teile` (geteiltes Bild), `spiegel`, Text-Art `unscharf` (Wort-Stapel, Buchstaben einzeln aus der Unschärfe). Clips liegen in `MATERIAL/pv/`
+- `plan_chanel_charmant_mix.py`: neueste Fassung. Mischung aus unserem Stil und Tricks aus seinen eigenen Musikvideos: `teile` (geteiltes Bild), `spiegel`, Text-Art `unscharf` (Wort-Stapel, Buchstaben einzeln aus der Unschärfe). Etwa jede zweite Szene aus dem neuen Musikvideo (MV), der Rest liegt in `MATERIAL/pv/`. Text startet 1 bis 2 Bilder vor dem Wort, damit er lesbar ist, wenn es gesprochen wird
 - `plan_chanel_charmant_text.py`: `MATERIAL=ordner SCHRIFTEN=ordner NAME_IM_VIDEO=... python3 schnitt.py plan_chanel_charmant_text.py ausgabe/ziel.mp4` (Ziel `.jpg` = Vorschaubogen)
 - Fotos als Szene: `clip='B:name'`. Hintergrund und Person zoomen verschieden schnell, das Wort steht dazwischen.
 
