@@ -1,4 +1,4 @@
 # Nacht-Edit
 
-Zweiter Edit mit dem Baukasten aus `takt-edit/`: 24 Szenen, 140 BPM. Schnitte auf den harten Schlaegen und auf jedem gesungenen Wort (`MAD` in plan.py).
+Zweiter Edit mit dem Baukasten aus `takt-edit/`: 15 Szenen, 140 BPM. Schnitte nur auf den 14 harten Schlaegen. Der Song wird rund um jeden Schnitt kurz leiser, damit die Effekte hoerbar sind (ton.py).
 Braucht `ref.py` aus dem Ordner darueber und `fx.py`, `uebergaenge.py` wie der erste Edit. Clips und Song liegen nicht im Repository.
