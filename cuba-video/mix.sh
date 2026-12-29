@@ -8,7 +8,7 @@ ffmpeg -nostdin -v error -y -i voice.wav -i hf/assets/music/dark.wav -i sfx.wav 
 [m1]volume='if(lt(t,17.8),0.24,0)':eval=frame,afade=t=in:d=0.2[q];
 [q][key]sidechaincompress=threshold=0.05:ratio=2.5:attack=10:release=200[calm];
 [m2]volume='if(lt(t,17.8),0,0.56)':eval=frame,afade=t=out:st=$F:d=2.4,acompressor=threshold=-24dB:ratio=3:attack=10:release=120:makeup=4,volume=2dB[drop];
-[2:a]aresample=44100,aformat=channel_layouts=stereo,volume=${SFX:--5}dB,asplit=2[fx][fs];
+[2:a]aresample=44100,aformat=channel_layouts=stereo,volume=${SFX:--2}dB,asplit=2[fx][fs];
 [calm][drop]amix=inputs=2:duration=longest:normalize=0,asplit=2[mu][ms];
 [v][mu][fx]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.62:attack=5:release=60:level=disabled[a]" \
  -map "[a]" -t $D -ar 44100 mix.wav -map "[vs]" -t $D stem_voice.wav -map "[ms]" -t $D stem_music.wav -map "[fs]" -t $D stem_sfx.wav
