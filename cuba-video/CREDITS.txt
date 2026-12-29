@@ -36,3 +36,4 @@ Version 9: opening with clips 995585 and 18031 instead of photos (capitol photo 
   The missile launch in it is from that naval demonstration, not from the strike on Cuba. Not used: 969811, 18031 (edit part), photo "night".
 Transitions and sounds from the user's own kit (grunge.py, sauber.py, klang/: own synthesis).
 Version 10: 4:3 (1440x1080); Trump speaks in one take without cuts; camera sound klang/s_cam.flac (own synthesis, earshot "camera/shutter").
+Version 11: cuts after the drop follow the hits measured in the song (pruefe_schlaege.py); opening again with the photos "port" and "night", see photos.json.

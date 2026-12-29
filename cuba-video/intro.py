@@ -5,7 +5,7 @@ Every piece is placed so that its stressed word falls on a beat. Speed and pitch
 import json, subprocess as sp, sys, cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from grunge import grunge
-from sauber import streifen, belichten
+from sauber import streifen
 from intro_plan import V
 CLIP, DIR, DV = sys.argv[1:4]; SR, P, FPS, SF, N = 44100, 60 / 140, 24, 24000 / 1001, 206
 # source start, source end, stressed word at (source), its beat, words with source starts
@@ -47,7 +47,7 @@ def pic(k, n):   # picture k at frame n, with its edges
         w = 1440 / z; g = crop(ph[k][int(np.clip((j / FPS + .25) * sf + .5, 0, len(ph[k]) - 1))], v[3] * 1920, v[4] * 1080, w)
     else:
         if k not in ph: im = cv2.imread(f"assets/src/{v[1]}.jpg"); q = min(1, 2300 / im.shape[1]); ph[k] = cv2.resize(im, None, fx=q, fy=q, interpolation=cv2.INTER_AREA)
-        im = ph[k]; H, B = im.shape[:2]; w = min(B, H * 4 / 3) / v[2] / (1.02 + .003 * j); g = crop(im, v[3] * B, v[4] * H, w)
+        im = ph[k]; H, B = im.shape[:2]; w = min(B, H * 4 / 3) / v[2]; g = crop(im, np.clip(v[3] * B + (j - 5) * .006 * w, w * .56, B - w * .56), v[4] * H, w)   # photo: slow pan
     return np.clip((g.astype(np.float32) / 255) ** 1.08 * 1.04, 0, 1)
 def cut(f, l=0, r=0, o=0, u=0): return f[RY - o:RY + 1080 + u, RX - l:RX + BW + r]
 for n in range(N):
@@ -56,8 +56,7 @@ for n in range(N):
         if 0 < q < len(V) and V[q][-1][:5] in ("wisch", "flick") and -4.9 <= (n - fr(V[q][0])) * 1.25 <= 6.2:
             w = int(V[q][-1][5:]); a, z = {0: ("l", "r"), 180: ("r", "l"), 90: ("u", "o"), 270: ("o", "u")}[w]; m = RX if w in (0, 180) else RY; g = streifen(cut(pic(q - 1, n), **{a: m}), cut(pic(q, n), **{z: m}), w, V[q][-1][:5], (n - fr(V[q][0])) * 1.25)
     if g is None:
-        g = belichten(cut(pic(k + 1, n)), 2.2) if k + 1 < len(V) and V[k + 1][-1] == "blitz" and fr(V[k + 1][0]) - n in (3, 4) else cut(pic(k, n)); j = n - fr(V[k][0])
-        if V[k][-1] == "blitz" and j < 4: g = belichten(g, (2.4, 1.8, 1.4, 1.15)[j])
+        g = cut(pic(k, n))
     for v in V:
         if v[-1] == "grunge": g = grunge(g, n - fr(v[0]), FPS)
     g = np.ascontiguousarray(g * 255 * vg).astype(np.float32)

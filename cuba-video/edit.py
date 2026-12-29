@@ -1,5 +1,5 @@
 """Part after the drop: fast edit from real Trump and military footage, no text, no cars.   python3 edit.py CLIP_DIR -> clips/outro.mp4, sfx.wav, duck.wav, edit.json
-One shot per beat. Transitions from the user's own kit: Grunge (grunge.py), camera flash with click, whip and flick (sauber.py), head match. Sounds from klang/.
+Every cut on an audible hit of the song. Transitions from the user's own kit: Grunge (grunge.py), camera flash with click, whip and flick (sauber.py), all peaking on the beat. Sounds from klang/.
 Every shot: slow shutter (blur along measured motion), time remap (real speed overall). No zoom, no tilt, no glitch, no see-through layers, never the same transition twice in a row."""
 import json, subprocess as sp, sys, cv2, numpy as np
 from multiprocessing import Pool
@@ -7,20 +7,21 @@ from sauber import streifen, belichten
 from grunge import grunge
 D = sys.argv[1]; P, DROP, FPS, SR = 60 / 140, 9.0, 24, 44100; W, H = 1440, 1080; BASS = 55.8; RX, RY = 86, 65; CW, CH = W + 2 * RX, H + 2 * RY; PRE, POST = 6, 9
 # beat after the drop, clip, first second, size of the cut-out (1 = full height), centre x, y, transition into the shot, glow
-E = [(0, "984844", 70.9, .66, 0.42, .35, "grunge", 0), (1, "984844", 551.8, 1., 0.6, .5, "wisch0", 0), (2, "968110", 80.0, .50, 0.56, .46, "grunge", 0), (3, "988279", 5.5, 1., 0.42, .5, "blitz", 0),
-     (4, "1008295", .6, 1., 0.5, .5, "flick180", 0), (5, "cnn", 17.4, .54, 0.478, .30, "grunge", 0), (5.5, "991789", 219.1, .54, 0.575, .37, "kopf", 0), (6, "984844", 239.0, .54, 0.645, .58, "grunge", 0),
-     (7, "984844", 10.7, 1., 0.56, .5, "wisch90", 0), (8, "1006234", 5.35, .50, 0.37, .50, "flick0", 0), (9, "984844", 345.0, .85, 0.42, .5, "blitz", 0), (10, "984844", 132.2, .68, 0.56, .42, "grunge", 0),
-     (11, "988279", 30.0, 1., 0.42, .5, "wisch180", 0), (12, "995585", 73.0, .50, 0.55, .45, "blitz", 0), (13, "991789", 214.4, .74, 0.58, .42, "grunge", 0), (14, "988279", 96.0, 1., 0.42, .5, "flick270", .6),
-     (15, "988279", 113.0, 1., 0.48, .5, "blitz", .6), (16, "984844", 318.5, .85, 0.66, .5, "grunge", 0), (17, "988279", 55.9, 1., 0.4, .5, "wisch0", 0), (18, "995585", 36.0, 1., 0.42, .5, "blitz", 0),
-     (19, "988279", 107.0, 1., 0.45, .5, "flick180", .6), (20, "991789", 44.6, .78, .31, .42, "grunge", 0), (21, None, 0, 0, 0, 0, "", 0)]
-SHAKE = {0: .014, 2: .008, 5: .008, 6: .012, 10: .010, 13: .012, 16: .010, 20: .010}   # hard hits only, gone after 0.2 s
-GR = [e[0] for e in E if e[6] == "grunge"]
+# The cuts follow the hits that can be heard in the song (measured on every half beat), not the counted beats: 0 1.5 2 3 4.5 5 6 6.5 8 9.5 11 12 13 14.5 15, then again from 16.
+E = [(0, "984844", 70.9, .66, .42, .35, "grunge", 0), (1.5, "984844", 551.8, 1., .60, .5, "blitz", 0), (2, "968110", 80.0, .50, .56, .46, "grunge", 0), (3, "988279", 5.5, 1., .42, .5, "wisch180", 0),
+     (4.5, "1008295", .6, 1., .5, .5, "blitz", 0), (5, "cnn", 17.4, .54, .478, .30, "grunge", 0), (6, "991789", 219.1, .54, .575, .37, "blitz", 0), (6.5, "984844", 238.9, .54, .645, .58, "grunge", 0),
+     (8, "984844", 10.6, 1., .56, .5, "wisch90", 0), (9.5, "1006234", 5.35, .50, .37, .50, "flick0", 0), (11, "984844", 345.0, .85, .42, .5, "wisch180", 0), (12, "984844", 132.2, .68, .56, .42, "grunge", 0),
+     (13, "988279", 30.0, 1., .42, .5, "flick90", 0), (14.5, "995585", 73.0, .50, .55, .45, "blitz", 0), (15, "991789", 214.4, .74, .58, .42, "grunge", 0), (16, "984844", 318.5, .85, .66, .5, "blitz", 0),
+     (17.5, "988279", 96.0, 1., .42, .5, "grunge", .6), (18, "988279", 55.9, 1., .40, .5, "blitz", 0), (19, "995585", 36.0, 1., .42, .5, "wisch0", 0), (20.5, "991789", 44.6, .78, .31, .42, "blitz", 0), (21, None, 0, 0, 0, 0, "", 0)]
+SHAKE = {0: .014, 5: .010, 6.5: .012, 12: .010, 15: .008, 16: .012}   # hard hits only, gone after 0.2 s
+BOOM = {0: 0, 1.5: -3, 5: 0, 6.5: -2, 8: 0, 9.5: -1, 13: 0, 14.5: -2, 16: 0, 17.5: -3}
+GR = [e[0] for e in E if e[6] == "grunge"] + [21]   # the last shot goes out with it too
 fr = lambda b: int((DROP + b * P) * FPS + .5); F0, F1 = fr(0), fr(E[-1][0]); N = len(E) - 1; BEG = [fr(e[0]) for e in E]
 def probe(c): a = sp.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,r_frame_rate", "-of", "csv=p=0", f"{D}/{c}.mp4"], capture_output=True, text=True).stdout.strip().split(","); u, v = a[2].split("/"); return int(a[0]), int(a[1]), int(u) / int(v)
 def remap(n):   # seconds of source shown at each output frame, before and after the shot it runs on at real speed
     x = np.arange(n + 1); v = .72 + .75 * np.exp(-x[:-1] / 2.2) + .75 * np.exp(-(n - 1 - x[:-1]) / 2.2); v *= min(1, n / v.sum()) if v.sum() > n else 1; s = np.r_[0, np.cumsum(v)]
     return np.r_[np.arange(-PRE, 0), s[:-1], s[-1] + np.arange(POST)] / FPS
-LIFT = {0: .55, 2: .15, 10: .2, 16: .15}   # opens the shadows where the face is backlit
+LIFT = {0: .55, 2: .15, 12: .2, 16: .15}   # opens the shadows where the face is backlit
 def grade(fs, lift=0.):   # one film look: deep but open shadows, creamy lights, less blue and turquoise, fine grain
     g = cv2.cvtColor(fs[len(fs) // 2], cv2.COLOR_BGR2GRAY); lo, hi = np.percentile(g, (2, 99)); lo = min(lo, 90); gain = min(2.6, 236 / max(hi - lo, 1)); x = np.arange(256, dtype=np.float32); v = np.clip((x - lo) * gain / 255, 0, 1)
     m = float(np.median(np.clip((g - lo) * gain / 255, 0, 1))); v = v ** np.clip(np.interp(m, (.08, .35, .75), (.82, .98, 1.3)), .8, 1.3); v = v + .5 * v * (1 - v) * (2 * v - 1); v = v + lift * v * (1 - v) ** 3 * 2.2 + lift * .10 * np.clip(x / 40, 0, 1) * (1 - v) ** 4; lut = np.clip(v * 255, 0, 255).astype(np.uint8); out = []; sm = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
@@ -43,7 +44,7 @@ def shot(i):   # all frames of a shot, with real picture around the frame (for t
     for k, s in enumerate(T):
         q = (s - T[0]) * sf; a = min(int(q), n - 2); u = q - a; v = cv2.resize(cv2.GaussianBlur(dis.calc(sg[a], sg[a + 1], None), (0, 0), 3), (CW, CH)) * 4; m = float(np.percentile(np.hypot(v[..., 0], v[..., 1])[::8, ::8], 97))
         if m < .4 or c == "1006234": out.append(A[int(q + .5)]); continue   # the flying jet keeps its own blur, else its tail doubles
-        L = min(1.4 * sf / FPS, CW * (.008 if b in (0, 10) else .035) / m); o = 0; K = 1 if m * L < 2 else 9   # slow shutter: open for longer than one frame
+        L = min(1.4 * sf / FPS, CW * (.008 if b in (0, 12) else .035) / m); o = 0; K = 1 if m * L < 2 else 9   # slow shutter: open for longer than one frame
         for z in (np.linspace(-.5, .5, K) if K > 1 else [0.]): z = np.float32(z * L - u); o = o + cv2.remap(A[a], xx + v[..., 0] * z, yy + v[..., 1] * z, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
         out.append(np.clip(o / K, 0, 255).astype(np.uint8))
     out = grade(out, LIFT.get(b, 0)); return [glow(f, gl) for f in out] if gl else out
@@ -58,9 +59,9 @@ def frame(f):
             j = (f - BEG[k]) * 1.25; w = int(E[k][6][5:])
             if -4.9 <= j <= 6.2 and min(abs(f - fr(b)) for b in GR) > 2: a, n = get(k - 1, f), get(k, f); mx, my = RX, RY; side = {0: ("l", "r"), 180: ("r", "l"), 90: ("u", "o"), 270: ("o", "u")}[w]; m = mx if w in (0, 180) else my; return streifen(cut(a, **{side[0]: m}), cut(n, **{side[1]: m}), w, E[k][6][:5], j)
     k = i + 1
-    if k < N and E[k][6] == "blitz" and BEG[k] - f in (3, 4): x = belichten(cut(get(k, f)), 2.2)   # camera: the next shot flashes for two frames, then the old one again
-    else: x = cut(get(i, f), dx=dx, dy=dy)
-    if E[i][6] == "blitz" and d < 4: x = belichten(x, (2.4, 1.8, 1.4, 1.15)[d])
+    x = cut(get(i, f), dx=dx, dy=dy)   # camera: the shutter closes on the frame before the beat, the new shot flashes on the beat itself
+    if k < N and E[k][6] == "blitz" and BEG[k] - f in (1, 2): x = x * (.12, .5)[BEG[k] - f - 1]
+    if E[i][6] == "blitz" and d < 5: x = belichten(x, (3.0, 2.2, 1.6, 1.3, 1.1)[d])
     j = min((f - fr(b) for b in GR), key=abs); return grunge(x, j, FPS)
 def done(f): return (np.clip(frame(f), 0, 1) * 255 + .5).astype(np.uint8).tobytes()
 def pictures():
@@ -81,18 +82,19 @@ if __name__ == "__main__":
         a = max(0, int((fr(b) + df) / FPS * SR) - v); n = min(len(y), L - a); fx[a:a + n] += y[:n] * db(g) * [np.cos((pan * .6 + 1) * np.pi / 4) * 1.41, np.sin((pan * .6 + 1) * np.pi / 4) * 1.41]
     def boom(b, g): n = int(.8 * SR); u = np.arange(n) / SR; a = int(fr(b) / FPS * SR); fx[a:a + n] += (np.sin(2 * np.pi * np.cumsum(BASS * (1 + 1.6 * np.exp(-u / .018))) / SR) * np.exp(-u / .26) * np.minimum(1, u / .002) * db(g))[:len(fx[a:a + n]), None]
     PAN = {"0": .4, "180": -.4, "90": 0, "270": 0}
-    CLICK = {9: -3, 12: -6, 15: 5, 18: 6}   # equally loud against the song at each place
-    PANC = (.25, -.25)   # camera sound of the year review: one click, on the flash
+    CLICK = {1.5: 6, 4.5: 8, 6.0: 5, 14.5: 6, 16.0: 5, 18.0: 6, 20.5: 7}   # equally loud against the song at each place
+    PANC = (.25, -.25)   # camera sound of the year review: one click, on the beat
     def sound(b, k, g):
         if k == "grunge": put(b, "i_deep", g); put(b, "i_short", g - 1); put(b, "korn", g + 1, pre=.10)
         elif k[:5] == "wisch": put(b, "w_pass", g + 3, PAN[k[5:]], .15); put(b, "i_short", g - 2)
         elif k[:5] == "flick": put(b, "w_cape", g + 7, PAN[k[5:]], .10); put(b, "i_short", g - 2)
-        elif k == "blitz": put(b, "s_cam", g + 6 + CLICK.get(b, 0), PANC[b % 2], .17, -4); put(b, "i_deep", g - 1)
+        elif k == "blitz": put(b, "s_cam", g + 6 + CLICK.get(b, 0), PANC[int(b * 2) % 2], .17); put(b, "i_deep", g - 1)
         elif k == "kopf": put(b, "i_short", g - 1); put(b, "w_cape", g - 3, 0, .05)
     for e in E[:-1]: sound(e[0], e[6], 0)
-    for b in SHAKE: boom(b, 0 if b in (0, 6, 13, 16) else -3)
+    for b, g in BOOM.items(): boom(b, g)
     from intro_plan import V as VI
     for b, k in [(v[0] - 21, v[-1]) for v in VI[1:]]: sound(b, k, -5)
+    put(21, "i_deep", 0); put(21, "korn", 0, pre=.10)
     put(0, "r_dark", -4, 0, .5, -10.5); q0, q1 = int(8.56 * SR), int(8.86 * SR); fx[q0 - 441:q0] *= np.linspace(1, 0, 441)[:, None]; fx[q0:q1] = 0   # rises and breaks off before the silent beat
     t = np.arange(L) / SR * FPS; du = np.zeros(L)   # the song steps back a little just before and after each cut, never on the beat itself
     for b in [e[0] for e in E[:-1]]: q = fr(b); du = np.minimum(du, np.interp(t, [q - 4, q - 3, q - .8, q - .3, q + 2, q + 3, q + 5, q + 6], [0, -3.5, -3.5, 0, 0, -2, -2, 0]))

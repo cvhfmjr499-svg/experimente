@@ -19,9 +19,9 @@ for w in Z["worte"]:   # white word: comes on the frame in which the word is hea
     d = i / 24 - w["start"] - off; ok = c[1] > .004 and c[1] >= max(c) and -.06 <= d <= .02; bad += not ok
     if not ok: print(w["wort"], "BAD", round(d * 1000), [round(x, 3) for x in c])
 KIND = {v[0]: v[-1] for v in __import__("intro_plan").V}
-for n in Z["schnitte"]:   # picture changes of the calm part, exactly on the frame of their beat; a whip peaks there or one frame earlier, a camera cut flashes the next picture 4 and 3 frames before
+for n in Z["schnitte"]:   # picture changes of the calm part, exactly on the frame of their beat; a whip peaks there or one frame beside it
     d = cut(n * b.BEAT_P); k = KIND[n]
-    ok = d[3] > 3 and (d[3] == max(d) or (k[:5] in ("wisch", "flick") and max(d) == d[2] and d[3] > .7 * d[2]) or (k == "blitz" and d[3] == max(d[2:])))
+    ok = d[3] > 3 and (d[3] == max(d) or (k[:5] in ("wisch", "flick") and max(d) == max(d[2:5]) and d[3] > .7 * max(d)))
     if not ok: bad += 1; print("calm beat", n, k, "wrong:", [round(float(x), 1) for x in d])
 # after the drop: the finished video shows exactly the frames of edit.py (no shift), and there every cut starts on the frame of its beat
 g = np.frombuffer(sp.run(["ffmpeg", "-v", "error", "-i", "clips/outro.mp4", "-vf", "scale=360:270,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout, np.uint8).reshape(-1, 270, 360).astype(np.float32)
