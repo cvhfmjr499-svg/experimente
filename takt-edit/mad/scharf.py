@@ -1,10 +1,10 @@
 import torch; torch.set_num_threads(1); import cv2,numpy as np,os,sys,time
 from srnet import lade
-import sys; sys.path.insert(0,'v4')
+import sys; sys.path.insert(0,'v6')
 from plan import P,quell
 t=time.time(); n=lade(); B={}; L=[(p[2],k) for p in P for k in range(*quell(p))][int(sys.argv[1])::1]; m=len(L); L=sum([[(p[2],k) for k in range(*quell(p))] for p in P[int(sys.argv[1])::4]],[]); print(len(L),flush=True); akt=None
 for z,(c,k) in enumerate(L):
-    o=f'v2/q/{c}/{k:04d}.jpg'; os.makedirs(f'v2/q/{c}',exist_ok=True)
+    o=f'v6/q_s/{c}/{k:04d}.jpg'; os.makedirs(f'v6/q_s/{c}',exist_ok=True)
     if os.path.exists(o): continue
     if akt!=c: v=cv2.VideoCapture(f'../m/samm/clips/{c}.mp4'); akt=c; pp=-9
     if k!=pp+1: v.set(1,k)
