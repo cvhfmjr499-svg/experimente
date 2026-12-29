@@ -30,3 +30,7 @@ Wie test15, im Flur bleibt der Mann beim Licht-aus-Effekt hell (mann.py stellt i
 ## test17
 
 Wie test16, aber neuer Anfang: erst der Mann vor dem Spiegel, dann am Fenster, danach Startknopf und Straße. Der vorbeifahrende Wagen wischt jetzt die nächste Szene herein.
+
+## test18
+
+Wie test17, die Spiegelszene läuft 1,3 statt 0,43 Sekunden. Auf dem ersten Schlag blitzt der Grunge-Look in der laufenden Szene auf. Die Straßenszene ist dafür raus.
