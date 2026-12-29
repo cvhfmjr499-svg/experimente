@@ -35,3 +35,9 @@ def dunkel(i,d):
     r=AUF.get(d,1.)
     if r==1: return i
     l=np.clip(cv2.GaussianBlur(cv2.cvtColor(i.astype(np.float32),cv2.COLOR_BGR2GRAY),(0,0),9),0,1)[...,None]; return i*(r+(1-r)*.55*l*l)      # Lichter kommen einen Hauch frueher
+
+ZU=PI([-6,-5,-4,-3,-2,-1.4,-.6,0,1,2,3,4,5],[0,0,.05,.26,.74,1,1,.62,.20,.05,.01,0,0])
+def verschluss(i,d):                     # Kameraverschluss: zwei Blenden schliessen gerade von oben und unten, zu ist er genau am Schnitt, dann geht er wieder auf
+    H,W=i.shape[:2]; y=(np.arange(H,dtype=np.float32)+.5)/H; y=np.minimum(y,1-y)*2; o=0
+    for t in np.linspace(-.25,.25,31): c=float(ZU(np.clip(d+t,-6,5)))*1.01; o=o+np.clip((y-c)/.006+.5,0,1)*(c<1)
+    return i*(o/31)[:,None,None]+.004

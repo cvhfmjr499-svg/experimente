@@ -10,8 +10,10 @@ HERE=os.path.dirname(os.path.abspath(__file__)); N=448; ENDE=fr(29)
 A={-1:(.5,.5,1.,.95,.8),0:(.5,.42,1.,1.0,.75),2:(.5,.5,1.,1.0,.75),4:(.45,.5,1.,1.0,.75),6:(.5,.5,1.,.84,.7),8:(.5,.5,1.,1.0,.8),10:(.5,.5,1.,.95,.65),12:(.45,.5,1.,1.1,.7),
 14:(.45,.5,1.,1.0,.7),16:(.45,.5,1.,.95,.7),18:(.5,.5,1.,.85,.75),20:(.5,.5,1.,1.0,.75),22:(.5,.42,1.,.78,.72),24:(.5,.45,1.,.92,.8),26:(.49,.42,1.28,.82,.8)}
 # Uebergang an jedem Schnitt (sauber.py): Art, Laufrichtung (0 rechts, 90 hoch, 180 links, 270 runter), immer gerade, nie schraeg
-UE={-1:('n',0),0:('wisch',0),2:('licht',0),4:('wisch',180),6:('licht',0),8:('dunkel',0),10:('wisch',90),12:('licht',0),14:('flick',180),16:('dunkel',0),18:('wisch',0),20:('licht',0),22:('flick',180),24:('dunkel',0),26:('licht',0)}
+UE={-1:('n',0),0:('wisch',0),2:('kamera',0),4:('wisch',180),6:('kamera',0),8:('dunkel',0),10:('wisch',90),12:('kamera',0),14:('flick',180),16:('dunkel',0),18:('wisch',0),20:('kamera',0),22:('flick',180),24:('dunkel',0),26:('kamera',0)}
 ONE={0:.22,4:.12,10:.3,14:.22,18:.2,22:.3}      # One Framers: bei den Schwenks ein heller Moment auf dem Beat, der weich abklingt
+BLITZ={26:.3}      # Staerke des Kamerablitzes
+KLICK=[23]         # Foto mitten in der Szene (Modenschau)
 SHAKE={2:.004,6:.004,8:.004,12:.004,16:.005,20:.005,24:.004,26:.005}      # kleine Shakes nur, wo sich das Bild nicht ohnehin bewegt
 START={0:.005}
 FLARE={-1:.4,0:.4,2:.4,4:.4,8:.4,14:.6,16:.5,18:.6,20:.5,22:.6,24:.6,26:.5}      # Lampen, Scheinwerfer, Fenster
@@ -38,10 +40,10 @@ def zwischen(n,q):      # Bild an einer Kommastelle, entlang der gemessenen Bewe
     if t>.88: return Y
     h,w=X.shape[:2]; v,r=fluss(X,Y),fluss(Y,X); y,x=np.mgrid[0:h,0:w].astype(np.float32); m=lambda I,u,s:cv2.remap(I,x-u[...,0]*np.float32(s),y-u[...,1]*np.float32(s),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
     return cv2.addWeighted(m(X,v,t),1-t,m(Y,r,1-t),t,0)
-def slow_shutter(n,q,L):
-    X=zwischen(n,q); a=int(q); v=fluss(roh(n,a),roh(n,a+1))*L; h,w=X.shape[:2]; m=np.percentile(np.hypot(v[...,0],v[...,1]),97)
+def slow_shutter(n,q,L,gr=.03):
+    X=zwischen(n,q); a=int(q); v=fluss(roh(n,a),roh(n,a+1))*np.float32(L); h,w=X.shape[:2]; m=np.percentile(np.hypot(v[...,0],v[...,1]),97)
     if m<3: return X
-    v=cv2.GaussianBlur(v,(0,0),4)*min(1,w*.03/m); y,x=np.mgrid[0:h,0:w].astype(np.float32); o=0; T=9
+    v=cv2.GaussianBlur(v,(0,0),4)*np.float32(min(1,w*gr/m)); y,x=np.mgrid[0:h,0:w].astype(np.float32); o=0; T=9
     for t in np.linspace(-.5,.5,T,dtype=np.float32): o=o+cv2.remap(X,x+v[...,0]*t,y+v[...,1]*t,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT_101).astype(np.float32)
     return np.clip(o/T,0,255).astype(np.uint8)
 def remap(t,n):         # Time Remap: am Schnitt etwas schneller, in der Mitte ruhiger, insgesamt Echtzeit
@@ -51,9 +53,9 @@ def raender(k):         # auf welcher Seite die Szene echtes Bild fuer den Schwe
     if e[0] in R.K: r[{0:1,180:0,90:2,270:3}[e[1]]]=R.RAND
     if n_[0] in R.K: r[{0:0,180:1,90:3,270:2}[n_[1]]]=R.RAND
     return r
-def bild(k,f,ext=(0,0,0,0)):
+def bild(k,f,ext=(0,0,0,0)):      # nach dem Ausloesen der Kamera: lange Belichtung, die schnell scharf wird
     a,b,c,q0,q1,j=S[k]; n=b-a; t=(f-a)/n; q=q0+(q1-q0)*remap(t,n); v=(q1-q0)*(remap(t+1/n,n)-remap(t,n)) if f<b-1 else (q1-q0)/n
-    I=slow_shutter(c,q,.9*v); h,w=I.shape[:2]; cx,cy,z=A[j][:3]; l,r,o,u=raender(k); ch=min(h/z,w*H/W/z,h/(1+o+u),w*H/W/(1+l+r)); cw=ch*W/H
+    lang=5*np.exp(-(f-a)/2.2) if UE[j][0]=='kamera' and f-a<9 else 0; I=slow_shutter(c,q,(.9+lang)*v,.03+.004*lang); h,w=I.shape[:2]; cx,cy,z=A[j][:3]; l,r,o,u=raender(k); ch=min(h/z,w*H/W/z,h/(1+o+u),w*H/W/(1+l+r)); cw=ch*W/H
     x0=np.clip(w*cx-cw/2,l*cw,max(l*cw,w-cw-r*cw)); y0=np.clip(h*cy-ch/2,o*ch,max(o*ch,h-ch-u*ch)); l,r,o,u=ext; g=W/cw
     M=np.float32([[g,0,-x0*g+l*W],[0,g,-y0*g+o*H]]); return np.clip(cv2.warpAffine(I,M,(W+round((l+r)*W),H+round((o+u)*H)),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE).astype(np.float32)/255,0,1)
 _p={}
@@ -79,7 +81,7 @@ def name(i,f):
     ende=f>=ENDE+3
     if ende: b,a,hell=200,f-ENDE-3,(0,1,5,14)
     else:
-        n=next((n for n in NAME if fr(n[0])<=f<fr(n[1])),None)
+        n=next((n for n in NAME if fr(n[0])<=f<fr(n[1])-3),None)      # weg, bevor der Verschluss zugeht
         if n is None: return i
         a=f-fr(n[0]); b,hell=165,range(12)
     m=np.zeros((H,W),np.float32); z=zeichen(b); y,x=int(H*(.5 if ende else n[2]))-z.shape[0]//2,int(W*(.5 if ende else n[3]))-b//2; m[y:y+z.shape[0],x:x+b]=z
@@ -91,17 +93,20 @@ def frame(f):
     else:
         k=welche(f); a,b,_,_,_,j=S[k]; d=f-a; c=f-b; e=UE[j]; n=UE[S[k+1][5]] if k+1<len(S) else ('n',0)
         i=schwenk(k,f) if e[0] in R.K and d<=R.BIS else schwenk(k+1,f) if n[0] in R.K and c>=R.VON else szene(k,f)
-        if e[0]=='licht': i=R.licht(i,d,{26:.4}.get(j,1.))
-        if n[0]=='licht': i=R.licht(i,c)
+        if e[0]=='kamera': i=R.licht(i,d,BLITZ.get(j,.55))      # Blitz erst, wenn der Verschluss aufgeht
+        for x in KLICK:
+            if 0<=f-fr(x)<9: i=R.licht(i,f-fr(x),.35)
         if e[0]=='dunkel': i=R.dunkel(i,d)
         if n[0]=='dunkel': i=R.dunkel(i,c)
         if j in ONE and d<8: i=R.licht(i,d,ONE[j])
-        if j==-1 and f<6: i=U.licht_ab(i,.16+f/30)      # der erste Ton macht das Licht an
         z=max((x for x in START if x<=f),default=None) if f<fr(3.5) else None
         if z is not None and f-z<7: d=f-z; w=z*1.3; Q=START[z]*np.exp(-d/2.3); i=tf(i,1+2.2*Q,Q*28*np.sin(d*2.3+w),Q*np.cos(d*2.6+w),Q*1.3*np.sin(d*2.9+w))
         q=next((q for q in SHAKE if 0<=f-fr(q)<7),None)
         if q is not None: d=f-fr(q); w=q*1.7; Q=SHAKE[q]*np.exp(-d/2.1); i=tf(i,1+2.2*SHAKE[q]*np.exp(-d/3.),Q*28*np.sin(d*2.3+w),Q*np.cos(d*2.6+w),Q*1.3*np.sin(d*2.9+w))
-    return np.clip(name(i,f),0,1)
+    i=np.clip(name(i,f),0,1); v=[f-fr(j) for j in UE if UE[j][0]=='kamera']+[f-fr(x) for x in KLICK]+[f]*(f<4)      # am Anfang geht der Verschluss auf
+    for d in v:
+        if -5<=d<=4: i=R.verschluss(i,d)
+    return i
 def render(f): return (np.clip(film(frame(f).astype(np.float32),f,grain=.026 if f<ENDE else .012,hal=.20,vig=.24),0,1)*255+.5).astype(np.uint8)
 if __name__=='__main__':
     os.makedirs(HERE+'/fr',exist_ok=True)
