@@ -1,6 +1,6 @@
 """Part after the drop: fast edit from real Trump and military footage, no text, no cars.   python3 edit.py CLIP_DIR -> clips/outro.mp4, sfx.wav, duck.wav, edit.json
 Every cut on an audible hit of the song. Transitions from the user's own kit: Grunge (grunge.py), camera flash with click, whip and flick (sauber.py), all peaking on the beat. Sounds from klang/.
-Every shot: slow shutter (blur along measured motion), time remap (real speed overall). No zoom, no tilt, no glitch, no see-through layers, never the same transition twice in a row."""
+Every shot: slow shutter (blur along measured motion), time remap (real speed overall). No zoom, no tilt, no glitch, no see-through layers, grunge is the main transition (wish of the user), the others never twice in a row."""
 import json, subprocess as sp, sys, cv2, numpy as np
 from multiprocessing import Pool
 from sauber import streifen, belichten
@@ -8,13 +8,13 @@ from grunge import grunge
 D = sys.argv[1]; P, DROP, FPS, SR = 60 / 140, 9.0, 24, 44100; W, H = 1440, 1080; BASS = 55.8; RX, RY = 86, 65; CW, CH = W + 2 * RX, H + 2 * RY; PRE, POST = 6, 9
 # beat after the drop, clip, first second, size of the cut-out (1 = full height), centre x, y, transition into the shot, glow
 # The cuts follow the hits that can be heard in the song (measured on every half beat), not the counted beats: 0 1.5 2 3 4.5 5 6 6.5 8 9.5 11 12 13 14.5 15, then again from 16.
-E = [(0, "984844", 70.9, .66, .42, .35, "grunge", 0), (1.5, "984844", 551.8, 1., .60, .5, "blitz", 0), (2, "968110", 80.0, .50, .56, .46, "grunge", 0), (3, "988279", 5.5, 1., .42, .5, "wisch180", 0),
-     (4.5, "1008295", .6, 1., .5, .5, "blitz", 0), (5, "cnn", 17.4, .54, .478, .30, "grunge", 0), (6, "991789", 219.1, .54, .575, .37, "blitz", 0), (6.5, "984844", 238.9, .54, .645, .58, "grunge", 0),
-     (8, "984844", 10.6, 1., .56, .5, "wisch90", 0), (9.5, "1006234", 5.35, .50, .37, .50, "flick0", 0), (11, "984844", 345.0, .85, .42, .5, "wisch180", 0), (12, "984844", 132.2, .68, .56, .42, "grunge", 0),
-     (13, "988279", 30.0, 1., .42, .5, "flick90", 0), (14.5, "995585", 73.0, .50, .55, .45, "blitz", 0), (15, "991789", 214.4, .74, .58, .42, "grunge", 0), (16, "984844", 318.5, .85, .66, .5, "blitz", 0),
-     (17.5, "988279", 96.0, 1., .42, .5, "grunge", .6), (18, "988279", 55.9, 1., .40, .5, "blitz", 0), (19, "995585", 36.0, 1., .42, .5, "wisch0", 0), (20.5, "991789", 44.6, .78, .31, .42, "blitz", 0), (21, None, 0, 0, 0, 0, "", 0)]
-SHAKE = {0: .014, 5: .010, 6.5: .012, 12: .010, 15: .008, 16: .012}   # hard hits only, gone after 0.2 s
-BOOM = {0: 0, 1.5: -3, 5: 0, 6.5: -2, 8: 0, 9.5: -1, 13: 0, 14.5: -2, 16: 0, 17.5: -3}
+E = [(0, "984844", 70.9, .66, .42, .35, "grunge", 0), (1.5, "984844", 551.8, 1., .60, .5, "grunge", 0), (2, "968110", 80.0, .50, .56, .46, "grunge", 0), (3, "988279", 5.5, 1., .42, .5, "wisch180", 0),
+     (4.5, "1008295", .6, 1., .5, .5, "grunge", 0), (5, "cnn", 17.4, .54, .478, .30, "grunge", 0), (6, "991789", 219.1, .54, .575, .37, "blitz", 0), (6.5, "984844", 238.9, .54, .645, .58, "grunge", 0),
+     (8, "984844", 10.6, 1., .56, .5, "grunge", 0), (9.5, "1006234", 5.35, .50, .37, .50, "flick0", 0), (11, "984844", 345.0, .85, .42, .5, "grunge", 0), (12, "984844", 132.2, .68, .56, .42, "grunge", 0),
+     (13, "988279", 30.0, 1., .42, .5, "flick90", 0), (14.5, "995585", 73.0, .50, .55, .45, "grunge", 0), (15, "991789", 214.4, .74, .58, .42, "grunge", 0), (16, "984844", 318.5, .85, .66, .5, "grunge", 0),
+     (17.5, "988279", 96.0, 1., .42, .5, "blitz", .6), (18, "988279", 55.9, 1., .40, .5, "grunge", 0), (19, "995585", 36.0, 1., .42, .5, "wisch0", 0), (20.5, "991789", 44.6, .78, .31, .42, "grunge", 0), (21, None, 0, 0, 0, 0, "", 0)]
+SHAKE = {0: .014, 1.5: .011, 2: .010, 4.5: .011, 5: .012, 6.5: .013, 8: .014, 11: .011, 12: .012, 14.5: .011, 15: .012, 16: .014, 18: .012, 20.5: .012}   # every grunge cut kicks like the first one, gone after 0.2 s
+BOOM = {0: 0, 1.5: -3, 5: 0, 6.5: -2, 8: 0, 11: -3, 13: -2, 14.5: -2, 16: 0, 18: -3, 20.5: -3}
 GR = [e[0] for e in E if e[6] == "grunge"] + [21]   # the last shot goes out with it too
 fr = lambda b: int((DROP + b * P) * FPS + .5); F0, F1 = fr(0), fr(E[-1][0]); N = len(E) - 1; BEG = [fr(e[0]) for e in E]
 def probe(c): a = sp.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,r_frame_rate", "-of", "csv=p=0", f"{D}/{c}.mp4"], capture_output=True, text=True).stdout.strip().split(","); u, v = a[2].split("/"); return int(a[0]), int(a[1]), int(u) / int(v)
@@ -72,7 +72,7 @@ def pictures():
         for q in p.imap(done, range(F0, F1), chunksize=4): assert len(q) == W * H * 3; e.stdin.write(q)
     e.stdin.write(bytes(W * H * 3) * 4); e.stdin.close(); assert e.wait() == 0
 if __name__ == "__main__":
-    kinds = [e[6] for e in E[:-1]]; assert all(a[:5] != b[:5] for a, b in zip(kinds, kinds[1:])); cv2.setNumThreads(1)
+    kinds = [e[6] for e in E[:-1]]; assert all(a[:5] != b[:5] or a == "grunge" for a, b in zip(kinds, kinds[1:])); cv2.setNumThreads(1)
     if sys.argv[2:] != ["ton"]: pictures()   # "ton": only the sound
     # effects: the loudest point of each file sits on the frame of the cut; on hard hits a boom in the bass note of the song
     sys.path.insert(0, "."); rng = np.random.default_rng(5); L = int(19.75 * SR); fx = np.zeros((L, 2)); db = lambda g: 10 ** (g / 20)
@@ -82,7 +82,7 @@ if __name__ == "__main__":
         a = max(0, int((fr(b) + df) / FPS * SR) - v); n = min(len(y), L - a); fx[a:a + n] += y[:n] * db(g) * [np.cos((pan * .6 + 1) * np.pi / 4) * 1.41, np.sin((pan * .6 + 1) * np.pi / 4) * 1.41]
     def boom(b, g): n = int(.8 * SR); u = np.arange(n) / SR; a = int(fr(b) / FPS * SR); fx[a:a + n] += (np.sin(2 * np.pi * np.cumsum(BASS * (1 + 1.6 * np.exp(-u / .018))) / SR) * np.exp(-u / .26) * np.minimum(1, u / .002) * db(g))[:len(fx[a:a + n]), None]
     PAN = {"0": .4, "180": -.4, "90": 0, "270": 0}
-    CLICK = {1.5: 6, 4.5: 8, 6.0: 5, 14.5: 6, 16.0: 5, 18.0: 6, 20.5: 7}   # equally loud against the song at each place
+    CLICK = {6: 5, 17.5: 6}   # equally loud against the song at each place
     PANC = (.25, -.25)   # camera sound of the year review: one click, on the beat
     def sound(b, k, g):
         if k == "grunge": put(b, "i_deep", g); put(b, "i_short", g - 1); put(b, "korn", g + 1, pre=.10)
