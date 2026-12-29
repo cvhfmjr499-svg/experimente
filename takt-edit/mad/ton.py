@@ -21,12 +21,10 @@ import edit as E
 kt=sorted(E.UE)[1:]; W=[]; pan={0:.35,180:-.35,90:0,270:0}
 for j in kt:      # Klang: Bild, Name, Pegel, Seite, Vorlauf in ms (so lange wie die Bewegung vor dem Schnitt)
     a,w=E.UE[j][:2]; f=fr(j); p=pan[w]
-    if a=='reissen': W+=[(f,'w_pass',0,p,140),(f,'i_deep',-3,0,15)]
-    if a=='flick': W+=[(f-5,'s_cam',-3,-p,8),(f,'w_cape',1,p,90),(f,'i_short',-4,0,15)]
-    if a=='flacker': W+=[(f-6,'s_cam',-2,.2,8),(f-2,'s_cam',0,-.2,8),(f,'w_fast',0,.1,25),(f,'i_short',-2,0,15)]
-    if a=='stotter': W+=[(f-7,'s_cam',-2,-.2,8),(f-3,'s_cam',-1,.2,8),(f,'p_big',0,0,8),(f,'i_deep',-8,0,15)]
-    if a=='leck': W+=[(f,'w_gust',2,0,200),(f,'i_deep',-6,0,15)]
-    if a=='dunkel': W+=[(f,'w_lang',2,0,220),(f,'i_deep',-3,0,15)]
+    if a=='wisch': W+=[(f,'w_pass',0,p,140),(f,'i_deep',-3,0,15)]+([(f,'i_short',-2,0,15)] if j==0 else [])
+    if a=='flick': W+=[(f,'w_cape',3,p,90),(f,'i_short',-4,0,15)]
+    if a=='licht': W+=[(f,'w_gust',0,0,200),(f,'i_deep',-4,0,15)]
+    if a=='dunkel': W+=[(f,'w_lang',2,0,220),(f,'i_deep',-7,0,15)]
 W+=[(E0,'r_dark',-14,0,170)]
 # Platz fuer die Effekte: der Song geht kurz vor und kurz nach jedem Schnitt etwas zurueck, auf dem Schlag selbst ist er voll da
 P_=np.zeros(N)
