@@ -26,3 +26,7 @@ Wie test14, drei kurze Szenen gegen andere Clips getauscht.
 ## test16
 
 Wie test15, im Flur bleibt der Mann beim Licht-aus-Effekt hell (mann.py stellt ihn frei).
+
+## test17
+
+Wie test16, aber neuer Anfang: erst der Mann vor dem Spiegel, dann am Fenster, danach Startknopf und Straße. Der vorbeifahrende Wagen wischt jetzt die nächste Szene herein.
