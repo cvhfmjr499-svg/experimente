@@ -28,11 +28,9 @@ for j in kt:      # Klang: Bild, Name, Pegel, Seite, Vorlauf in ms (so lange wie
     if a=='dunkel': W+=[(f,'w_lang',2,0,220),(f,'i_deep',-7,0,15)]
 W+=[(E0,'r_dark',-14,0,170)]
 # Kamera: jeder Klick gehoert zu einem Bild, das hart aufblitzt. Bild, Klang, Seite, Ziel in dB zum Song
-# KS: Klang, Zeit vom ersten Klick bis zum lautesten Moment in ms. Der erste Klick sitzt auf dem Bild, in dem es aufblitzt
-KS={'1':('k_cam3',34),'2':('k_cam2',28),'3':('k_cam4',165)}[next((x[1:] for x in sys.argv if x.startswith('k')),'1')]; KV=KS[1]*.03
-KK=[x for f in [fr(j) for j in kt if E.UE[j][0]=='kamera'] for x in((f+E.SERIE[0]+KV,KS[0],-.25,5),(f+.2+KV,KS[0],.25,4))]+[(fr(x)+KV,KS[0],0,5) for x in E.FOTO]
-import json,os; KG=json.load(open('klick%s.json'%(next((x[1:] for x in sys.argv if x.startswith('k')),'')))) if os.path.exists('klick%s.json'%(next((x[1:] for x in sys.argv if x.startswith('k')),''))) else [0]*len(KK)
-W+=[(f,n,g,p,KS[1]+6) for (f,n,p,z),g in zip(KK,KG)]
+KK=[x for f in [fr(j) for j in kt if E.UE[j][0]=='kamera'] for x in((f+E.SERIE[0]+.2,'s_dslr',-.25,5),(f+.4,'s_dslr',.25,3))]+[(fr(x)+.2,'s_film',0,5) for x in E.FOTO]
+import json,os; KG=json.load(open('klick.json')) if os.path.exists('klick.json') else [0]*len(KK)
+W+=[(f,n,g,p,8) for (f,n,p,z),g in zip(KK,KG)]
 # Platz fuer die Effekte: der Song geht kurz vor und kurz nach jedem Schnitt etwas zurueck, auf dem Schlag selbst ist er voll da
 P_=np.zeros(N)
 for j in [j for j in kt if E.UE[j][0]!='mad']: f=fr(j); P_=np.minimum(P_,np.interp(t,[f-6,f-4,f-.9,f-.4,f+2.2,f+3.5,f+8,f+12],[0,-3.5,-3.5,0,0,-2.5,-2.5,0]))
@@ -45,7 +43,7 @@ for f,n_,g,p,v_ in W:
     y,w=klang(n_,v_)
     if n_=='r_dark': y=y[:w+int(.02*SR)]; y[-960:]*=np.linspace(1,0,960)[:,None]
     lege(y,f/30-w/SR,g,p)
-G=float(sys.argv[1]) if len(sys.argv)>1 else -10.; s=s*db(-2.2); alle=q.grenze(s,fx*db(G),3.5); y,g=q.limiter(s+alle,.86); y*=np.interp(t,[0,NB-20,NB-2],[1,1,0])[:,None]; wavfile.write('mix%s.wav'%(next((x[1:] for x in sys.argv if x.startswith('k')),'')),SR,(y*32767).astype(np.int16)); print('Limiter max %.1f dB'%(-20*np.log10(g.min())))
+G=float(sys.argv[1]) if len(sys.argv)>1 else -10.; s=s*db(-2.2); alle=q.grenze(s,fx*db(G),3.5); y,g=q.limiter(s+alle,.86); y*=np.interp(t,[0,NB-20,NB-2],[1,1,0])[:,None]; wavfile.write('mix.wav',SR,(y*32767).astype(np.int16)); print('Limiter max %.1f dB'%(-20*np.log10(g.min())))
 ee=lambda x,a,b:10*np.log10((q.K(x[int(a*SR/30):int(b*SR/30)])**2).mean()+1e-12)
 print('gesamt: Effekte %.1f dB unter dem Song'%(ee(s,0,E0)-ee(alle,0,E0)))
 for j in kt: f=fr(j); print('%5.2f s %-8s'%(f/30,E.UE[j][0]),*['%s %+5.1f'%(n,ee(alle,f+a,f+b)-ee(s,f+a,f+b)) for n,a,b in(('davor',-5,-.5),('Schlag',-.3,2),('danach',3,8))])
@@ -55,4 +53,4 @@ import numpy as np
 sh,ah=hp(s),hp(alle)
 NG=[]
 for (f,n,p,z),g in zip(KK,KG): d=ee(ah,f-.3,f+2)-ee(sh,f-.3,f+2); NG.append(float(np.clip(g+z-d,-14,20))); print('Klick %5.2f s %-7s %+5.1f dB zum Song (2-9 kHz)'%(f/30,n,d))
-if 'mess' in sys.argv: json.dump(NG,open('klick%s.json'%(next((x[1:] for x in sys.argv if x.startswith('k')),'')),'w'))
+if 'mess' in sys.argv: json.dump(NG,open('klick.json','w'))
