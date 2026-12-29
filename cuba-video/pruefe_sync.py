@@ -15,12 +15,14 @@ for w in K:   # stressed words, as heard in the finished mix, against their beat
     print(f"{w['wort']:12s} beat {w['beat']:2d}  voice {d:+4.0f} ms  {'ok' if ok else 'BAD'}")
 Z = __import__("json").load(open("zeiten.json"))
 for w in Z["worte"]:   # white word: comes on the frame in which the word is heard, one frame early at most
-    i = int(w["start"] * 24 + 1e-6); q = lambda k: (f[k][190:212, 100:380] > 215); c = [float((q(k) & ~q(k - 1)).mean()) for k in (i - 1, i, i + 1)] if i > 1 else [0, 1, 0]
+    i = int(w["start"] * 24 + 1e-6); q = lambda k: (f[k][190:212, 100:380] > 215); c = [float((q(k) & ~q(k - 1) & q(i + 1)).mean()) for k in (i - 1, i, i + 1)] if i > 1 else [0, 1, 0]
     d = i / 24 - w["start"] - off; ok = c[1] > .004 and c[1] >= max(c) and -.06 <= d <= .02; bad += not ok
     if not ok: print(w["wort"], "BAD", round(d * 1000), [round(x, 3) for x in c])
-for n in Z["schnitte"]:   # picture changes of the calm part, exactly on the frame of their beat
-    d = cut(n * b.BEAT_P)
-    if not (d[3] > 3 and d[3] == max(d)): bad += 1; print("calm beat", n, "wrong:", [round(float(x), 1) for x in d])
+KIND = {v[0]: v[-1] for v in __import__("intro_plan").V}
+for n in Z["schnitte"]:   # picture changes of the calm part, exactly on the frame of their beat; a whip peaks there or one frame earlier, a camera cut flashes the next picture 4 and 3 frames before
+    d = cut(n * b.BEAT_P); k = KIND[n]
+    ok = d[3] > 3 and (d[3] == max(d) or (k[:5] in ("wisch", "flick") and max(d) == d[2] and d[3] > .7 * d[2]) or (k == "blitz" and d[3] == max(d[2:])))
+    if not ok: bad += 1; print("calm beat", n, k, "wrong:", [round(float(x), 1) for x in d])
 # after the drop: the finished video shows exactly the frames of edit.py (no shift), and there every cut starts on the frame of its beat
 g = np.frombuffer(sp.run(["ffmpeg", "-v", "error", "-i", "clips/outro.mp4", "-vf", "scale=480:270,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout, np.uint8).reshape(-1, 270, 480).astype(np.float32)
 E = __import__("json").load(open("edit.json")); F = E["frame0"]; m = {s: float(np.mean([np.abs(f[F + k] - g[k + s]).mean() for k in range(5, len(g) - 8, 3)])) for s in (-2, -1, 0, 1, 2)}

@@ -1,16 +1,17 @@
 """Calm part: Trump's own words (press conference, Mar-a-Lago, 28 Dec 2026) up to the drop, one white word at a time, like the user's reference.
-python3 intro.py CLIP.mp4 FRAMES_DIR -> clips/intro.mp4, voice.wav, hf/voice_lola.mp3, zeiten.json
+python3 intro.py CLIP.mp4 FRAMES_DIR CLIP_DIR -> clips/intro.mp4, voice.wav, hf/voice_lola.mp3, zeiten.json
 Text checked against the published transcript. The opening sentence up to "... in Cuba", only pauses shortened.
 Every piece is placed so that its stressed word falls on a beat. Speed and pitch of the voice are untouched."""
 import json, subprocess as sp, sys, cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-CLIP, DIR = sys.argv[1:3]; SR, P, FPS, SF, N = 44100, 60 / 140, 24, 24000 / 1001, 206
+from grunge import grunge
+from sauber import streifen, belichten
+from intro_plan import V
+CLIP, DIR, DV = sys.argv[1:4]; SR, P, FPS, SF, N = 44100, 60 / 140, 24, 24000 / 1001, 206
 # source start, source end, stressed word at (source), its beat, words with source starts
 S = [(0.0, 3.20, .80, 2, "AT .05 MY .16 DIRECTION .29 LAST .80 NIGHT 1.13 THE 1.38 UNITED 1.47 STATES 1.85 MILITARY 2.28"),
      (3.29, 4.68, 3.42, 8, "AND 3.31 SOUTHERN 3.42 COMMAND 3.72 CARRIED 4.08 OUT 4.43"),
      (5.33, 8.62, 5.36, 12, "PRECISION 5.36 STRIKES 5.94 AGAINST 6.42 THE 6.88 COMMUNIST 7.01 REGIME 7.56 IN 8.05 CUBA 8.16")]
-# pictures: beat, what ("T" = Trump, number of the voice piece whose video runs, zoom; else photo, zoom, centre x, y)
-V = [(0, "T", 0, 1.0), (4, "T", 0, 1.2), (8, "T", 1, 1.0), (10, "T", 1, 1.2), (12, "f35", 1.0, .4, .5), (14, "yard1", 1.35, .5, .48), (16, "capitol", 1.9, .62, .33), (18, "port", 1.1, .55, .35)]
 CX = ([0, 3, 4.5, 9.2, 12.8, 14.6, 29.8, 31, 32.5], [624, 612, 610, 594, 600, 610, 776, 806, 820])   # Trump's face, read off the frames
 fr = lambda b: int(b * P * FPS + .5)
 off = [b * P - (a - s) for s, e, a, b, _ in S]
@@ -30,23 +31,36 @@ def label(t, fo, wide=1.18):
     im = im.resize((int(im.width * wide), im.height), Image.LANCZOS); sh = im.filter(ImageFilter.GaussianBlur(9)); return np.asarray(im, np.float32)[..., None] / 255, np.asarray(sh, np.float32)[..., None] / 255
 def stamp(g, t, fo, y):
     m, sh = label(t, fo); h, w = m.shape[:2]; X = (1920 - w) // 2; R = g[y:y + h, X:X + w]; R[:] = R * (1 - .75 * np.roll(sh, 5, 0)) * (1 - m) + 255 * m
+RX, RY = 115, 65   # real picture around the frame, for the whips
 def crop(im, cx, cy, w):   # 16:9 window around a point
-    h = w * 9 / 16; M = np.float32([[1920 / w, 0, -(cx - w / 2) * 1920 / w], [0, 1080 / h, -(cy - h / 2) * 1080 / h]]); return cv2.warpAffine(im, M, (1920, 1080), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    h = w * 9 / 16; M = np.float32([[1920 / w, 0, -(cx - w / 2) * 1920 / w + RX], [0, 1080 / h, -(cy - h / 2) * 1080 / h + RY]]); return cv2.warpAffine(im, M, (1920 + 2 * RX, 1080 + 2 * RY), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
 vg = 1 - .38 * np.clip((np.hypot(*np.meshgrid(np.linspace(-1, 1, 1920), np.linspace(-1, 1, 1080))) - .55) / .85, 0, 1)[..., None]
 ph = {}; enc = sp.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "1920x1080", "-r", "24", "-i", "-", "-c:v", "libx264", "-preset", "fast", "-crf", "12", "-pix_fmt", "yuv420p", "clips/intro.mp4"], stdin=sp.PIPE)
-for n in range(N):
-    k = max(i for i, v in enumerate(V) if fr(v[0]) <= n); v = V[k]; j = n - fr(v[0]); L = (fr(V[k + 1][0]) if k + 1 < len(V) else N) - fr(v[0])
+def pic(k, n):   # picture k at frame n, with its edges
+    v = V[k]; j = n - fr(v[0])
     if v[1] == "T":
-        s, _, _, _, _ = S[v[2]]; ts = max(0, s + n / FPS - off[v[2]]); im = cv2.imread(f"{DIR}/f{int(ts * SF + .5) + 1:04d}.jpg"); cx = np.interp(ts, *CX)
-        late = ts > 20; w0 = 690 if late else 740; w = w0 / v[3]; top = 124 if late else 20
-        g = crop(im, cx, top + w0 * 9 / 32 - (w0 - w) * (.17 if late else .10), w); g = cv2.addWeighted(g, 1.5, cv2.GaussianBlur(g, (0, 0), 3), -.5, 0)
+        s = S[v[2]][0]; ts = max(0, s + n / FPS - off[v[2]]); im = cv2.imread(f"{DIR}/f{int(ts * SF + .5) + 1:04d}.jpg"); cx = np.interp(ts, *CX); w = 740 / v[3]
+        g = crop(im, cx, 20 + 740 * 9 / 32 - (740 - w) * .10, w); g = cv2.addWeighted(g, 1.5, cv2.GaussianBlur(g, (0, 0), 3), -.5, 0)
+    elif isinstance(v[2], tuple):   # film clip: name, (first second, frames per second, zoom), centre
+        t0, sf, z = v[2]
+        if k not in ph: ph[k] = np.frombuffer(sp.run(["ffmpeg", "-v", "error", "-ss", str(t0 - .25), "-i", f"{DV}/{v[1]}.mp4", "-vf", "scale=1920:1080", "-frames:v", "60", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout, np.uint8).reshape(-1, 1080, 1920, 3)
+        w = 1920 / z; g = crop(ph[k][int(np.clip((j / FPS + .25) * sf + .5, 0, len(ph[k]) - 1))], v[3] * 1920, v[4] * 1080, w)
     else:
-        if v[1] not in ph: im = cv2.imread(f"assets/src/{v[1]}.jpg"); q = min(1, 2300 / im.shape[1]); ph[v[1]] = cv2.resize(im, None, fx=q, fy=q, interpolation=cv2.INTER_AREA)
-        im = ph[v[1]]; H, B = im.shape[:2]; w = min(B, H * 16 / 9) / v[2] / (1.02 + .06 * j / L); h = w * 9 / 16
-        g = crop(im, np.clip(v[3] * B, w / 2, B - w / 2), np.clip(v[4] * H, h / 2, H - h / 2), w)
-    if v[0] in (12, 23) and j < 4:   # rushes in: short zoom blur, as in the reference
-        g = np.mean([crop(g, 960, 540, 1920 / (1 + q * (4 - j) * .018)).astype(np.float32) for q in range(9)], 0)
-    g = g.astype(np.float32); g = np.clip((g / 255) ** 1.08 * 1.04, 0, 1) * 255 * vg
+        if k not in ph: im = cv2.imread(f"assets/src/{v[1]}.jpg"); q = min(1, 2300 / im.shape[1]); ph[k] = cv2.resize(im, None, fx=q, fy=q, interpolation=cv2.INTER_AREA)
+        im = ph[k]; H, B = im.shape[:2]; w = min(B, H * 16 / 9) / v[2] / (1.02 + .003 * j); g = crop(im, v[3] * B, v[4] * H, w)
+    return np.clip((g.astype(np.float32) / 255) ** 1.08 * 1.04, 0, 1)
+def cut(f, l=0, r=0, o=0, u=0): return f[RY - o:RY + 1080 + u, RX - l:RX + 1920 + r]
+for n in range(N):
+    k = max(i for i, v in enumerate(V) if fr(v[0]) <= n); g = None
+    for q in (k, k + 1):   # whip: both pictures hang together like a film strip
+        if 0 < q < len(V) and V[q][-1][:5] in ("wisch", "flick") and -4.9 <= (n - fr(V[q][0])) * 1.25 <= 6.2:
+            w = int(V[q][-1][5:]); a, z = {0: ("l", "r"), 180: ("r", "l"), 90: ("u", "o"), 270: ("o", "u")}[w]; m = RX if w in (0, 180) else RY; g = streifen(cut(pic(q - 1, n), **{a: m}), cut(pic(q, n), **{z: m}), w, V[q][-1][:5], (n - fr(V[q][0])) * 1.25)
+    if g is None:
+        g = belichten(cut(pic(k + 1, n)), 2.2) if k + 1 < len(V) and V[k + 1][-1] == "blitz" and fr(V[k + 1][0]) - n in (3, 4) else cut(pic(k, n)); j = n - fr(V[k][0])
+        if V[k][-1] == "blitz" and j < 4: g = belichten(g, (2.4, 1.8, 1.4, 1.15)[j])
+    for v in V:
+        if v[-1] == "grunge": g = grunge(g, n - fr(v[0]), FPS)
+    g = np.ascontiguousarray(g * 255 * vg).astype(np.float32)
     t = [w for w in W if int(w["start"] * FPS + 1e-6) <= n]
     if t:
         i = W.index(t[-1]); nx = [z for z in off if z > W[i]["start"]]; endp = next(o + e - s for (s, e, *_), o in zip(S, off) if o <= W[i]["start"] + .001 < o + e - s)
