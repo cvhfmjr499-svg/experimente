@@ -2,3 +2,7 @@
 
 Zweiter Edit mit dem Baukasten aus `takt-edit/`: 15 Szenen, 140 BPM. Schnitte nur auf den 14 harten Schlaegen. Der Song wird rund um jeden Schnitt kurz leiser, damit die Effekte hoerbar sind (ton.py).
 Die Uebergaenge stehen in `sauber.py`: jeder ist eine durchgehende Kurve mit dem Hoehepunkt auf dem Schlag. Braucht `fx.py`, `uebergaenge.py` wie der erste Edit. Clips und Song liegen nicht im Repository.
+
+## test11
+
+Testfassung mit 20 Szenen und lauterem Ton. Uebrige Module wie oben; `einzig.py` laesst doppelte Bilder der Quellclips aus.
