@@ -10,3 +10,7 @@ Testfassung mit 20 Szenen und lauterem Ton. Uebrige Module wie oben; `einzig.py`
 ## test12
 
 Testfassung mit Schnitten auf den gemessenen Trommeln, Uebergang hinter der Stange, schliessenden Aufzugtueren und dem gesungenen Wort im Bild.
+
+## test13
+
+Testfassung ohne Text: Aufzugtueren gehen auf und am Ende zu, Startknopf, ein Kopf an vier Orten, Taxi wischt vom Tag in die Nacht, Zeichen hinter dem Laeufer, Licht geht im Flur bei jedem "mad" weiter aus.
