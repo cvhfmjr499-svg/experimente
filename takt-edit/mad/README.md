@@ -42,3 +42,7 @@ Wie test18, nach dem vorbeifahrenden Wagen kommt jetzt der Fahrer am Steuer. Im 
 ## test20
 
 Wie test19, im Flur ist der Mann größer im Bild und bekommt eigenes Licht: helles Gesicht, sichtbarer Mantel, weicher Schatten auf dem Zeichen.
+
+## test21
+
+Wie test19, aber der Flur ist wieder wie in test18, ohne das große rote Zeichen.
