@@ -4,16 +4,14 @@ one framers (1-2 frames of the same shot), small shakes, soft still glow. No zoo
 import json, subprocess as sp, sys, cv2, numpy as np
 from multiprocessing import Pool
 from sauber import streifen, licht, dunkel, belichten
-D = sys.argv[1]; P, DROP, FPS, SR = 60 / 140, 18.0, 24, 44100; W, H = 1920, 1080; RX, RY = 115, 65; CW, CH = W + 2 * RX, H + 2 * RY; PRE, POST = 6, 9
+D = sys.argv[1]; P, DROP, FPS, SR = 60 / 140, 9.0, 24, 44100; W, H = 1920, 1080; RX, RY = 115, 65; CW, CH = W + 2 * RX, H + 2 * RY; PRE, POST = 6, 9
 # beat after the drop, clip, first second, width of the cut-out, centre x, y, transition into the shot, glow
 E = [(0, "968110", 76.6, .50, .55, .50, "licht", 0), (2, "mx18031", 2.0, 1., .5, .5, "wisch180", 0), (5, "995585", 22.0, 1., .5, .5, "flick90", 0), (6, "995585", 56.5, .95, .55, .5, "blitz", 0),
      (8, "1006234", 5.35, .50, .47, .50, "wisch0", 0), (10, "988279", 30.0, 1., .5, .5, "dunkel", 0), (12, "968110", 49.0, .86, .5, .52, "flick270", 0), (13, "991789", 212.0, .80, .60, .46, "licht", 0),
-     (16, "988279", 107.0, 1., .5, .5, "dunkel", 1), (18, "969811", 48.7, .82, .40, .62, "wisch180", 0), (21, "988279", 55.9, .68, .38, .5, "licht", 0), (22, "988279", 83.0, .66, .36, .42, "flick0", .6),
-     (23, "988279", 96.0, .88, .45, .53, "blitz", 1), (24, "1008295", .6, 1., .5, .5, "wisch90", 0), (26, "cnn", 14.9, .54, .478, .30, "licht", 0), (28, "mx18031", 6.5, .72, .36, .5, "flick180", 0),
-     (29, "988279", 113.0, .88, .5, .5, "dunkel", 1), (30, "photo:night", 0, .74, .3, .5, "wisch270", .5), (32, None, 0, 0, 0, 0, "", 0)]
-SHAKE = {0: .016, 6: .010, 13: .012, 16: .010, 21: .010, 26: .012}          # hard hits only, gone after 0.2 s
-ONE = {1: "warm", 9: "grau", 14: "warm", 17: "warm", 25: "grau", 27: "warm"}   # one framers on beats inside a shot
-fr = lambda b: int((DROP + b * P) * FPS + .5); F0, F1 = fr(0), fr(32); N = len(E) - 1; BEG = [fr(e[0]) for e in E]
+     (16, "988279", 107.0, 1., .5, .5, "dunkel", 1), (18, "photo:night", 0, .74, .3, .5, "wisch270", .5), (21, None, 0, 0, 0, 0, "", 0)]
+SHAKE = {0: .016, 6: .010, 13: .012, 16: .010}          # hard hits only, gone after 0.2 s
+ONE = {1: "warm", 9: "grau", 14: "warm", 17: "warm"}   # one framers on beats inside a shot
+fr = lambda b: int((DROP + b * P) * FPS + .5); F0, F1 = fr(0), fr(E[-1][0]); N = len(E) - 1; BEG = [fr(e[0]) for e in E]
 def probe(c): a = sp.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,r_frame_rate", "-of", "csv=p=0", f"{D}/{c}.mp4"], capture_output=True, text=True).stdout.strip().split(","); u, v = a[2].split("/"); return int(a[0]), int(a[1]), int(u) / int(v)
 def remap(n):   # seconds of source shown at each output frame, before and after the shot it runs on at real speed
     x = np.arange(n + 1); v = .72 + .75 * np.exp(-x[:-1] / 2.2) + .75 * np.exp(-(n - 1 - x[:-1]) / 2.2); v *= min(1, n / v.sum()) if v.sum() > n else 1; s = np.r_[0, np.cumsum(v)]
@@ -77,7 +75,7 @@ if __name__ == "__main__":
         for q in p.imap(done, range(F0, F1), chunksize=4): assert len(q) == W * H * 3; e.stdin.write(q)
     e.stdin.write(bytes(W * H * 3) * 4); e.stdin.close(); assert e.wait() == 0
     # effects: whoosh on whips (starts with the movement), impact on hard hits, rumble that swells and stops on the cut, camera click on the flash
-    rng = np.random.default_rng(5); x = np.zeros(int(33.75 * SR))
+    rng = np.random.default_rng(5); x = np.zeros(int(19.75 * SR))
     def noise(n, lo, hi): q = np.fft.rfft(rng.standard_normal(n)); fq = np.fft.rfftfreq(n, 1 / SR); q *= np.exp(-((np.log(np.maximum(fq, 1)) - np.log((lo * hi) ** .5)) / np.log((hi / lo) ** .5)) ** 2); y = np.fft.irfft(q, n); return y / np.abs(y).max()
     def put(t, y): a = int(t * SR); x[a:a + len(y)] += y
     for (b, *_, k, g) in E[:-1]:

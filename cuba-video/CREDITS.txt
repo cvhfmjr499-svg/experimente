@@ -30,3 +30,4 @@ DVIDS, public domain, U.S. Department of War (appearance does not imply endorsem
   988279 USS Gerald R. Ford night flight operations, Caribbean (19 Nov 2025), 969811 USS Cole pulls into Guantanamo Bay (July 2025)
 Mixkit (free licence): 18031 Cuban flag (computer-made). CNN clip from the user: Trump, 28 Dec 2026. Night skyline: photo "night", see photos.json.
 None of these clips shows the strike of 28 December 2026. Sound effects: own synthesis (sfx.wav).
+Version 8 is shorter (19.75 s): the opening ends after "... in Cuba"; clips 1008295 and 969811 are not used in it.

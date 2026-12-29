@@ -1,27 +1,27 @@
-"""Cuba video (~33 s): same grammar and look as clavicular-aura/build.py, only the timeline differs.
-Music: DARK ENLIGHTENMENT (slowed), 140 BPM, see stimme.py; drop = \"F-35s\" at 18.000 s. Calm part: picture changes every second beat, after the drop every beat."""
+"""Cuba video (~20 s): same grammar and look as clavicular-aura/build.py, only the timeline differs.
+Music: DARK ENLIGHTENMENT (slowed), 140 BPM, see stimme.py; drop = \"F-35s\" at 9.000 s. Calm part: picture changes every second beat, after the drop every beat."""
 import html, json, math, os, re, subprocess
 
 FPS = 24
 BEAT_P, BEAT_0 = 60 / 140.0, 0.0
-VOICE = 17.9
-END = 33.75
+VOICE = 8.9
+END = 19.75
 INK = "#14000a"
 PUNCH = 1.5
 TPUNCH = 1.15
 FLASH = []
 
 W = [w["start"] for w in json.load(open("zeiten.json"))["worte"]]   # word starts of the calm part, written by intro.py
-DROP = 18.0                                                          # beat 42 of the sound
-HUSH = 41 * 60 / 140                                                 # the silent beat before the drop: black
+DROP = 9.0                                                           # beat 21; the song starts 21 beats (9 s) in, see mix.sh
+HUSH = 20 * 60 / 140                                                 # the silent beat before the drop: black
 B = lambda n: DROP + n * BEAT_P
 C = lambda n: n * BEAT_P
 MEDIA = [   # (word index, kind, source)
     (C(0), "video", "intro"), (None, "none", "hush"),   # calm part: made by intro.py (Trump's own voice, one word at a time)
-    (B(0), "video", "outro"), (B(32), "none", "")]   # after the drop: made by edit.py, no text
+    (B(0), "video", "outro"), (B(21), "none", "")]   # after the drop: made by edit.py, no text
 TITLES = [
     (C(0), "@NONE", ""),
-    (None, "@BLACK", ""), (B(0), "@NONE", ""), (B(32), "@TYPE", ""), (B(34), "@END", "")]
+    (None, "@BLACK", ""), (B(0), "@NONE", ""), (B(21), "@TYPE", ""), (B(23), "@END", "")]
 
 
 NOSNAP = set()   # the talking clip sits exactly on its own audio (lip sync), not on the beat
@@ -42,7 +42,7 @@ def beats_in(s, e):
     out, k = [], math.ceil((s - BEAT_0) / BEAT_P - 1e-6)
     while BEAT_0 + k * BEAT_P < e - 0.05:
         t = round(math.floor((BEAT_0 + k * BEAT_P) * FPS + 0.5) / FPS, 4)
-        if t > s + 4.5 / FPS and (t < DROP - 0.01 or (k - 42) % 16 not in (3, 4, 15)):
+        if t > s + 4.5 / FPS and (t < DROP - 0.01 or (k - 21) % 16 not in (3, 4, 15)):
             out.append(t)
         k += 1
     return out

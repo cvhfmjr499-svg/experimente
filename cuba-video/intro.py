@@ -1,29 +1,21 @@
 """Calm part: Trump's own words (press conference, Mar-a-Lago, 28 Dec 2026) up to the drop, one white word at a time, like the user's reference.
 python3 intro.py CLIP.mp4 FRAMES_DIR -> clips/intro.mp4, voice.wav, hf/voice_lola.mp3, zeiten.json
-Text checked against the published transcript. First sentence complete, only pauses shortened; then the sentence "It was a flawless performance."
+Text checked against the published transcript. The opening sentence up to "... in Cuba", only pauses shortened.
 Every piece is placed so that its stressed word falls on a beat. Speed and pitch of the voice are untouched."""
 import json, subprocess as sp, sys, cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-CLIP, DIR = sys.argv[1:3]; SR, P, FPS, SF, N = 44100, 60 / 140, 24, 24000 / 1001, 422
+CLIP, DIR = sys.argv[1:3]; SR, P, FPS, SF, N = 44100, 60 / 140, 24, 24000 / 1001, 206
 # source start, source end, stressed word at (source), its beat, words with source starts
 S = [(0.0, 3.20, .80, 2, "AT .05 MY .16 DIRECTION .29 LAST .80 NIGHT 1.13 THE 1.38 UNITED 1.47 STATES 1.85 MILITARY 2.28"),
      (3.29, 4.68, 3.42, 8, "AND 3.31 SOUTHERN 3.42 COMMAND 3.72 CARRIED 4.08 OUT 4.43"),
-     (5.33, 8.62, 5.36, 12, "PRECISION 5.36 STRIKES 5.94 AGAINST 6.42 THE 6.88 COMMUNIST 7.01 REGIME 7.56 IN 8.05 CUBA 8.16"),
-     (9.13, 9.82, 9.23, 21, "TO 9.15 ELIMINATE 9.23"),
-     (10.14, 11.62, 10.18, 23, "ATTACK 10.18 DRONES 10.60 OF 11.06 WHICH 11.24"),
-     (11.81, 12.46, 12.08, 28, "THERE 11.83 WERE 11.97 MANY 12.08"),
-     (12.55, 13.32, 12.73, 30, "AND 12.58 POWERFUL 12.73"),
-     (14.05, 15.14, 14.25, 33, "AND 14.08 MISSILE 14.25 PROGRAM 14.56"),
-     (30.06, 32.09, 30.68, 37, "IT 30.10 WAS 30.20 A 30.54 FLAWLESS 30.68 PERFORMANCE 31.36")]
+     (5.33, 8.62, 5.36, 12, "PRECISION 5.36 STRIKES 5.94 AGAINST 6.42 THE 6.88 COMMUNIST 7.01 REGIME 7.56 IN 8.05 CUBA 8.16")]
 # pictures: beat, what ("T" = Trump, number of the voice piece whose video runs, zoom; else photo, zoom, centre x, y)
-V = [(0, "T", 0, 1.0), (4, "T", 0, 1.2), (8, "T", 1, 1.0), (10, "T", 1, 1.2), (12, "f35", 1.0, .4, .5), (14, "yard1", 1.35, .5, .48), (16, "capitol", 1.12, .5, .4), (18, "night", 1.0, .5, .5),
-     (21, "T", 3, 1.2), (23, "drone2", 1.0, .5, .55), (24, "drone4", 1.0, .5, .6), (26, "drone1", 1.0, .5, .5), (28, "drone3", 1.0, .5, .6),
-     (30, "T", 6, 1.0), (33, "T", 7, 1.2), (35, "T", 8, 1.0), (37, "T", 8, 1.2), (39, "T", 8, 1.4)]
+V = [(0, "T", 0, 1.0), (4, "T", 0, 1.2), (8, "T", 1, 1.0), (10, "T", 1, 1.2), (12, "f35", 1.0, .4, .5), (14, "yard1", 1.35, .5, .48), (16, "capitol", 1.9, .62, .33), (18, "port", 1.1, .55, .35)]
 CX = ([0, 3, 4.5, 9.2, 12.8, 14.6, 29.8, 31, 32.5], [624, 612, 610, 594, 600, 610, 776, 806, 820])   # Trump's face, read off the frames
 fr = lambda b: int(b * P * FPS + .5)
 off = [b * P - (a - s) for s, e, a, b, _ in S]
 x = np.frombuffer(sp.run(["ffmpeg", "-v", "error", "-i", CLIP, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout, "<f4")
-out = np.zeros(int(33.75 * SR), "<f4"); W = []; f = int(.012 * SR); last = 0
+out = np.zeros(int(19.75 * SR), "<f4"); W = []; f = int(.012 * SR); last = 0
 for (s, e, a, b, t), o in zip(S, off):
     assert o >= last, (t, o, last)
     last = o + e - s; c = x[int(s * SR):int(e * SR)].copy() * 10 ** (10 / 20); c[:f] *= np.linspace(0, 1, f); c[-f:] *= np.linspace(1, 0, f); q = int(o * SR); out[q:q + len(c)] += c
