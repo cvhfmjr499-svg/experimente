@@ -1,5 +1,5 @@
 """Measures the finished video: python3 pruefe_sync.py cuba_v1_music.mp4 [audio shift in s, for the counter test]
-1. offset of the voice in the final mix against hf/voice_lola.mp3; 2. first frame with new letters against the word start."""
+1. offset of the voice in the final mix against hf/voice_lola.mp3; 2. title words against their beats; 3. picture jumps against the beats, before and after the drop."""
 import importlib.util as u, subprocess as sp, sys, numpy as np
 s = u.spec_from_file_location("b", "build.py"); b = u.module_from_spec(s); s.loader.exec_module(b)
 v, shift = sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 0
@@ -8,19 +8,23 @@ m, r = snd(v), snd("hf/voice_lola.mp3"); m = np.r_[np.zeros(int(shift * 16000)),
 c = np.fft.irfft(np.fft.rfft(m, n) * np.conj(np.fft.rfft(r, n)), n); k = int(np.argmax(np.r_[c[-8000:], c[:8000]])) - 8000; off = k / 16000
 f = np.frombuffer(sp.run(["ffmpeg", "-v", "error", "-i", v, "-vf", "scale=480:270,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout, np.uint8).reshape(-1, 270, 480).astype(np.float32)
 bad = 0
-for (w, t, _), (a, e) in zip(b.TITLES, b.spans(b.TITLES)):
-    if not isinstance(w, int) or t == "@NONE" or a == 0: continue   # titles before the drop: against the voice
-    i = round(a * 24); word = b.W[w] + off
-    box = (slice(118, 152), slice(255, 465)) if any(m[1] == "person" and x <= a < y for m, (x, y) in zip(b.MEDIA, b.spans(b.MEDIA))) else (slice(203, 237) if t in ("JANUARY", "CAPTURED") else slice(30, 85) if t == "F-35" else slice(118, 152), slice(120, 360))
-    d = [np.sort(np.abs(np.diff(f[j][box], axis=1)).ravel())[-400:].mean() for j in (i, i + 1, i + 2)]   # letter edges in the title area: soft, less soft, sharp
-    if a == b.DROP:   # sharp at once
-        d = [0, 0, d[0]]; i -= 2
-    ch = np.abs(f[round(a * 24)][box] - f[round(a * 24) - 1][box]).mean(); diff = (i + 2) / 24 - word; ok = ch > 0.5 and d[2] > 1.2 * d[0] and -0.05 <= diff <= 0.02; bad += not ok
-    print(f"{t:16s} sharp {(i + 2) / 24:.3f}  word {word:.3f}  {diff * 1000:+4.0f} ms  edges {d[0]:.0f} {d[1]:.0f} {d[2]:.0f}  change {ch:.1f}  {'ok' if ok else 'BAD'}")
+cut = lambda t: [np.abs(f[k] - f[k - 1]).mean() for k in range(round(t * 24) - 3, round(t * 24) + 4)]
+K = [w for w in __import__("json").load(open("zeiten.json"))["worte"] if "beat" in w]
+for w in K:   # stressed words, as heard in the finished mix, against their beat
+    d = (w["start"] + off - w["beat"] * b.BEAT_P) * 1000; ok = abs(d) <= 42; bad += not ok
+    print(f"{w['wort']:12s} beat {w['beat']:2d}  voice {d:+4.0f} ms  {'ok' if ok else 'BAD'}")
+Z = __import__("json").load(open("zeiten.json"))
+for w in Z["worte"]:   # white word: comes on the frame in which the word is heard, one frame early at most
+    i = int(w["start"] * 24 + 1e-6); q = lambda k: (f[k][190:212, 100:380] > 215); c = [float((q(k) & ~q(k - 1)).mean()) for k in (i - 1, i, i + 1)] if i > 1 else [0, 1, 0]
+    d = i / 24 - w["start"] - off; ok = c[1] > .004 and c[1] >= max(c) and -.06 <= d <= .02; bad += not ok
+    if not ok: print(w["wort"], "BAD", round(d * 1000), [round(x, 3) for x in c])
+for n in Z["schnitte"]:   # picture changes of the calm part, exactly on the frame of their beat
+    d = cut(n * b.BEAT_P)
+    if not (d[3] > 3 and d[3] == max(d)): bad += 1; print("calm beat", n, "wrong:", [round(float(x), 1) for x in d])
 J = []
-for n in range(32):   # after the drop: the picture must jump on every beat (first frame at most half a frame off), except on the quiet beats 5 and 16 of every 16
+for n in range(32):   # after the drop: the picture must jump on every beat (first frame at most half a frame off), except on the quiet beats 4, 5 and 16 of every 16
     t = b.DROP + n * b.BEAT_P; i = round(t * 24); d = [np.abs(f[k] - f[k - 1]).mean() for k in range(i - 3, i + 4)]
     J.append(d[3]); jump = d[3] > 3 and d[3] == max(d)
-    if jump != (n % 16 not in (4, 15)): bad += 1; print("beat", n + 1, "wrong:", [round(float(x), 1) for x in d])
+    if jump != (n % 16 not in (3, 4, 15)): bad += 1; print("beat", n + 1, "wrong:", [round(float(x), 1) for x in d])
 print("jumps after the drop:", " ".join(f"{x:.0f}" for x in J))
 print(f"voice offset {off * 1000:+.1f} ms, frames {len(f)},", "PASSED" if not bad else f"NOT passed ({bad})")

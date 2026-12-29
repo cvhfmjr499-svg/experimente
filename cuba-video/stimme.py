@@ -1,4 +1,4 @@
-"""Voice take 2 and the sound -> hf/voice_lola.mp3 and hf/assets/music/dark.wav, both aligned to video time.
+"""Run auf_takt.py after this. Voice take 2 and the sound -> hf/voice_lola.mp3 and hf/assets/music/dark.wav, both aligned to video time.
 Voice: 1.1x like the older videos, pauses in the calm part shortened, cut at the silent spot before "F-thirty-fives": no voice after the drop (user's wish).
 Sound (wav given as argument): 140 BPM, drop at 14.607 s -> 18.000 s of the video = beat 42. The calm part repeats after 16 beats, so 12 beats are played twice."""
 import json, subprocess as sp, sys, numpy as np

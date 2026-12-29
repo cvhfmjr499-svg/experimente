@@ -11,26 +11,23 @@ PUNCH = 1.5
 TPUNCH = 1.15
 FLASH = []
 
-W = [w["start"] for w in json.load(open("zeiten.json"))["worte"]]   # measured word starts, the only source for title times
+W = [w["start"] for w in json.load(open("zeiten.json"))["worte"]]   # word starts of the calm part, written by intro.py
 DROP = 18.0                                                          # beat 42 of the sound
 HUSH = 41 * 60 / 140                                                 # the silent beat before the drop: black
 B = lambda n: DROP + n * BEAT_P
+C = lambda n: n * BEAT_P
 MEDIA = [   # (word index, kind, source)
-    (0, "img", "night_hi.jpg"), (1, "img", "port_hi.jpg"), (3, "img", "trump_hi.jpg"), (8, "person", "maduro"),
-    (12, "img", "nasa_hi.jpg"), (15, "img", "refinery_hi.jpg"), (17, "img", "tanks_hi.jpg"), (22, "img", "refinery_hi.jpg"), (24, "img", "dark0_hi.jpg"), (25, "img", "capitol_hi.jpg"),
-    (26, "img", "hospital_hi.jpg"), (29, "img", "yard1_hi.jpg"), (32, "img", "night_hi.jpg"), (None, "none", "hush"),
+    (C(0), "video", "intro"), (None, "none", "hush"),   # calm part: made by intro.py (Trump's own voice, one word at a time)
     # after the drop: B(n) = n-th beat after it, no voice. Beats 3, 4 and 15 of every 16 are the quiet ones: the picture holds
-    (B(0), "img", "f35cut_hi.jpg"), (B(1), "img", "f35_hi.jpg"), (B(2), "img", "yard2_hi.jpg"), (B(3), "img", "nasa_hi.jpg"),
+    (B(0), "img", "f35cut_hi.jpg"), (B(1), "img", "f35_hi.jpg"), (B(2), "img", "yard2_hi.jpg"),
     (B(5), "person", "trumpoff"), (B(7), "img", "drone2_hi.jpg"), (B(8), "img", "drone4_hi.jpg"), (B(9), "img", "drone1_hi.jpg"),
     (B(10), "person", "canel22"), (B(13), "img", "embassy_hi.jpg"),
-    (B(16), "img", "drone1_hi.jpg"), (B(17), "img", "drone3_hi.jpg"), (B(18), "img", "drone2_hi.jpg"), (B(19), "img", "drone4_hi.jpg"),
-    (B(21), "img", "f35cut_hi.jpg"), (B(22), "person", "maduro+"), (B(23), "img", "tanks_hi.jpg"), (B(24), "img", "capitol_hi.jpg"), (B(25), "person", "canel22+"),
+    (B(16), "img", "drone1_hi.jpg"), (B(17), "img", "drone3_hi.jpg"), (B(18), "img", "drone2_hi.jpg"),
+    (B(21), "img", "f35cut_hi.jpg"), (B(22), "img", "port_hi.jpg"), (B(23), "img", "tanks_hi.jpg"), (B(24), "img", "capitol_hi.jpg"), (B(25), "person", "canel22+"),
     (B(26), "person", "trumpoff"), (B(32), "none", "")]
 TITLES = [
-    (0, "CUBA", ""), (1, "2026", ""), (3, "JANUARY", ""), (6, "CAPTURED", ""), (8, "MADURO", ""), (10, "CLOSEST ALLY", ""),
-    (12, "@NONE", ""), (15, "FUEL BLOCKADE", ""), (17, "75%", "of Cuba's crude oil"), (23, "GONE", ""),
-    (24, "NATIONWIDE", ""), (25, "BLACKOUTS", ""), (26, "HOSPITALS", ""), (27, "RATIONING CARE", ""), (29, "@NONE", ""), (30, "DECEMBER 28", ""), (32, "2 A.M.", ""),
-    (None, "@BLACK", ""), (B(0), "F-35", ""), (B(2), "SHIPYARD", ""), (B(3), "HAVANA", ""), (B(5), "TRUMP SAYS", ""),
+    (C(0), "@NONE", ""),
+    (None, "@BLACK", ""), (B(0), "F-35", ""), (B(2), "HAVANA SHIPYARD", ""), (B(5), "TRUMP SAYS", ""),
     (B(7), "ATTACK DRONES", "according to Trump"), (B(10), "CUBA", ""), (B(11), "DENIES IT", ""), (B(13), "CUTS ALL TIES", ""),
     (B(16), "PHOTOS", "released by the U.S."), (B(18), "NO PROOF", "of an imminent attack"), (B(21), "@NONE", ""),
     (B(26), "TRUMP SAYS", ""), (B(29), "NOT THE END", ""), (B(32), "@TYPE", ""), (B(34), "@END", "")]
@@ -54,7 +51,7 @@ def beats_in(s, e):
     out, k = [], math.ceil((s - BEAT_0) / BEAT_P - 1e-6)
     while BEAT_0 + k * BEAT_P < e - 0.05:
         t = round(math.floor((BEAT_0 + k * BEAT_P) * FPS + 0.5) / FPS, 4)
-        if t > s + 4.5 / FPS and (k % 2 == 0 if t < DROP - 0.01 else (k - 42) % 16 not in (3, 4, 15)):
+        if t > s + 4.5 / FPS and (t < DROP - 0.01 or (k - 42) % 16 not in (3, 4, 15)):
             out.append(t)
         k += 1
     return out
@@ -200,10 +197,7 @@ def main():
         if n > 1:
             gap = 0.0875 * n / (n - 1) * size
             tw.append(f'tl.fromTo("#{tid}-t .ch",{{x:function(i){{return (i-{(n - 1) / 2})*{gap:.2f};}}}},{{x:0,duration:{8 / FPS:.4f},ease:"power1.out"}},{s});')
-        if s < DROP:   # from the drop on, picture and title hit at once, sharp from the first frame
-            tw.append(f'tl.set("#{tid}-t",{{filter:"blur(16px)"}},{s});')
-            tw.append(f'tl.set("#{tid}-t",{{filter:"blur(6px)"}},{round(s + 1 / FPS, 4)});')
-        tw.append(f'tl.set("#{tid}-t",{{filter:"blur(0px)"}},{round(s + 2 / FPS, 4)});')
+        # picture and title hit together on the beat, sharp from the first frame
         if i == 0:
             tw.append(f'tl.fromTo("#{tid}-h .ch",{{x:function(i){{return (i-0.5)*{0.175 * 44:.2f};}}}},{{x:0,duration:{8 / FPS:.4f},ease:"power1.out"}},{s});')
             for k, bl in enumerate((8, 3, 0)):
