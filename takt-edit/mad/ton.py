@@ -1,0 +1,41 @@
+"""Ton: Song (Mad), leise echte Atmosphaere der Orte, leise Effekte auf den Schnitten -> mix.wav"""
+import sys; H='/tmp/claude-0/s/668671026897/scratchpad/'; sys.path.append(H+'m/v9')
+import numpy as np, sfx as q
+from scipy.io import wavfile
+from scipy.signal import fftconvolve
+from plan import fr
+SR=48000; NB=448; N=int(NB/30*SR); q.NB,q.N=NB,N; F=q.F; db=q.db
+song=q.lade('../mad.wav'); L=min(len(song),N); s=np.zeros((N,2)); s[:L]=song[:L]; t=np.arange(N)/SR*30
+E0=fr(29)
+s[:200]*=np.linspace(0,1,200)[:,None]; x=s*np.interp(t,[0,E0-30,E0+58],[1,1,0])[:,None]
+r=np.random.default_rng(5); s=x
+K=lambda k,d=0:fr(k)+d
+# Bumm: sitzt auf dem gemessenen Schlag im Song (Bild, Kommazahl) und hat dessen Basston. Alles andere sitzt auf dem Bildwechsel.
+def bumm(ton,laenge=.30):
+    n=int(.9*SR); u=np.arange(n)/SR; f=ton*(1+1.6*np.exp(-u/.018)); y=np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-u/laenge)*np.minimum(1,u/.002)
+    k=q.filt(np.stack([r.normal(0,1,n)*np.exp(-u/.016)]*2,1),'band',(900,4200),2); return y[:,None]*.9+k*.5
+def klang(n_,vor):       # vor: so viele ms darf der Klang vor dem Bildwechsel schon laut sein
+    y=q.lade(H+f'm/v9/sfx/{n_}.wav'); y=y/np.abs(y).max(); e=np.convolve(np.abs(y).max(1),np.ones(480)/480,'same'); k=int(np.argmax(e)); v=int(vor/1000*SR); y=y[max(0,k-v):].copy(); w=min(v,k); y[:w]*=np.linspace(0,1,w)[:,None]**1.5; return y,w
+B=[((.437+.85714*k)*30,69.3,g) for k,g in enumerate((-3,-7,-7,-3,-8,-3,-8,-5,-3,-8,-3,-8,-7,-2))]      # auf den 14 harten Schlaegen, Ton Cis wie der Song
+import edit as E
+kt=sorted(E.UE); W=[]; pan={0:.3,180:-.3,90:0,270:0}
+for j in kt:
+    a,w=E.UE[j][:2]; f=fr(j); p=pan[w]
+    if a=='reissen': W+=[(f,'w_cape',-5,p)]
+    if a=='flick': W+=[(f-5,'s_cam',-13,p),(f,'w_fast',-5,p)]
+    if a=='flacker': W+=[(f-6,'s_cam',-13,.1),(f-2,'s_cam',-10,.1),(f,'w_fast',-8,.1)]
+    if a=='stotter': W+=[(f-5,'s_cam',-12,-.1),(f,'s_cam',-9,-.1)]
+    if a in('leck','dunkel'): W+=[(f,'w_fast',-6 if a=='leck' else -10,0)]
+W+=[(fr(k),'s_cam',-12,0) for k in E.ONE]+[(E0,'r_dark',-14,0)]
+VOR=dict(w_cape=60,w_fast=20,s_cam=8,r_dark=170); fx=np.zeros((N,2))
+def lege(y,t0,g,p):
+    y=y*db(g)*np.array([np.cos((p*.6+1)*np.pi/4),np.sin((p*.6+1)*np.pi/4)])*1.3; a=int(round(t0*SR)); o=max(0,-a); a=max(0,a); l=min(len(y)-o,N-a); fx[a:a+l]+=y[o:o+l]
+for f,t_,g in B: lege(bumm(t_),f/30-.010,g-1.5,0)
+for f,n_,g,p in W:
+    y,w=klang(n_,VOR[n_])
+    if n_=='r_dark': y=y[:w+int(.02*SR)]; y[-960:]*=np.linspace(1,0,960)[:,None]
+    lege(y,f/30-w/SR,g,p)
+np.save('fx.npy',fx); s=s*db(-1.4); G=float(sys.argv[1]) if len(sys.argv)>1 else -10.; alle=q.grenze(s,fx*db(G),9.); y,g=q.limiter(s+alle,.86); y*=np.interp(t,[0,NB-20,NB-2],[1,1,0])[:,None]; wavfile.write('mix.wav',SR,(y*32767).astype(np.int16)); print('Limiter max %.1f dB'%(-20*np.log10(g.min())))
+ee=lambda x,a,b:10*np.log10((q.K(x[F(a):F(b)])**2).mean()+1e-12); D=[]
+for a in range(0,E0,48): b=min(a+48,E0); D.append(ee(s,a,b)-ee(alle,a,b)); print(a,b,'Song %.1f dB, Effekte %.1f dB darunter'%(ee(s,a,b),D[-1]))
+print('Mittel %.1f'%np.mean(D))
