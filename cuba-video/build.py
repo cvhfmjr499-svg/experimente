@@ -18,19 +18,10 @@ B = lambda n: DROP + n * BEAT_P
 C = lambda n: n * BEAT_P
 MEDIA = [   # (word index, kind, source)
     (C(0), "video", "intro"), (None, "none", "hush"),   # calm part: made by intro.py (Trump's own voice, one word at a time)
-    # after the drop: B(n) = n-th beat after it, no voice. Beats 3, 4 and 15 of every 16 are the quiet ones: the picture holds
-    (B(0), "img", "f35cut_hi.jpg"), (B(1), "img", "f35_hi.jpg"), (B(2), "img", "yard2_hi.jpg"),
-    (B(5), "person", "trumpoff"), (B(7), "img", "drone2_hi.jpg"), (B(8), "img", "drone4_hi.jpg"), (B(9), "img", "drone1_hi.jpg"),
-    (B(10), "person", "canel22"), (B(13), "img", "embassy_hi.jpg"),
-    (B(16), "img", "drone1_hi.jpg"), (B(17), "img", "drone3_hi.jpg"), (B(18), "img", "drone2_hi.jpg"),
-    (B(21), "img", "f35cut_hi.jpg"), (B(22), "img", "port_hi.jpg"), (B(23), "img", "tanks_hi.jpg"), (B(24), "img", "capitol_hi.jpg"), (B(25), "person", "canel22+"),
-    (B(26), "person", "trumpoff"), (B(32), "none", "")]
+    (B(0), "video", "outro"), (B(32), "none", "")]   # after the drop: made by edit.py, no text
 TITLES = [
     (C(0), "@NONE", ""),
-    (None, "@BLACK", ""), (B(0), "F-35", ""), (B(2), "HAVANA SHIPYARD", ""), (B(5), "TRUMP SAYS", ""),
-    (B(7), "ATTACK DRONES", "according to Trump"), (B(10), "CUBA", ""), (B(11), "DENIES IT", ""), (B(13), "CUTS ALL TIES", ""),
-    (B(16), "PHOTOS", "released by the U.S."), (B(18), "NO PROOF", "of an imminent attack"), (B(21), "@NONE", ""),
-    (B(26), "TRUMP SAYS", ""), (B(29), "NOT THE END", ""), (B(32), "@TYPE", ""), (B(34), "@END", "")]
+    (None, "@BLACK", ""), (B(0), "@NONE", ""), (B(32), "@TYPE", ""), (B(34), "@END", "")]
 
 
 NOSNAP = set()   # the talking clip sits exactly on its own audio (lip sync), not on the beat
@@ -167,7 +158,7 @@ def main():
             size = min(size, int(860 / (len(text) * 0.42)))
         if text == "@TYPE":   # earlier Anduril video: the handle is typed letter by letter on the red stage
             chars = "".join(f'<span class="tc" id="{tid}-c{j}">{esc(c)}</span>' for j, c in enumerate("@ck"))
-            els.append(f'      <div id="{tid}" class="clip" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:9;background:#000"><div class="typed" style="color:#d3002a">{chars}</div></div>')
+            els.append(f'      <div id="{tid}" class="clip" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:9;background:#000"><div class="typed" style="color:#ffffff">{chars}</div></div>')
             for j in range(3):
                 tw.append(f'tl.set("#{tid}-c{j}",{{opacity:1}},{round(s + 0.12 + j * 0.125, 4)});')
             continue
@@ -177,7 +168,7 @@ def main():
             els.append(f'      <div id="{tid}" class="clip" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:9;background:#000"></div>')
             continue
         if text == "@END":
-            els.append(f'      <div id="{tid}" class="clip" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:9;background:#000"><div class="typed" style="color:#d3002a">@ck</div></div>')
+            els.append(f'      <div id="{tid}" class="clip" data-start="{s}" data-duration="{d}" data-track-index="3" style="z-index:9;background:#000"><div class="typed" style="color:#ffffff">@ck</div></div>')
             continue
         if i == 0:   # opener: the Anduril mark beside the word, both land together
             size = 420

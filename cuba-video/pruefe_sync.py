@@ -21,10 +21,12 @@ for w in Z["worte"]:   # white word: comes on the frame in which the word is hea
 for n in Z["schnitte"]:   # picture changes of the calm part, exactly on the frame of their beat
     d = cut(n * b.BEAT_P)
     if not (d[3] > 3 and d[3] == max(d)): bad += 1; print("calm beat", n, "wrong:", [round(float(x), 1) for x in d])
-J = []
-for n in range(32):   # after the drop: the picture must jump on every beat (first frame at most half a frame off), except on the quiet beats 4, 5 and 16 of every 16
-    t = b.DROP + n * b.BEAT_P; i = round(t * 24); d = [np.abs(f[k] - f[k - 1]).mean() for k in range(i - 3, i + 4)]
-    J.append(d[3]); jump = d[3] > 3 and d[3] == max(d)
-    if jump != (n % 16 not in (3, 4, 15)): bad += 1; print("beat", n + 1, "wrong:", [round(float(x), 1) for x in d])
-print("jumps after the drop:", " ".join(f"{x:.0f}" for x in J))
+# after the drop: the finished video shows exactly the frames of edit.py (no shift), and there every cut starts on the frame of its beat
+g = np.frombuffer(sp.run(["ffmpeg", "-v", "error", "-i", "clips/outro.mp4", "-vf", "scale=480:270,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout, np.uint8).reshape(-1, 270, 480).astype(np.float32)
+E = __import__("json").load(open("edit.json")); F = E["frame0"]; m = {s: float(np.mean([np.abs(f[F + k] - g[k + s]).mean() for k in range(5, 320, 3)])) for s in (-2, -1, 0, 1, 2)}
+if F != round(b.DROP * 24) or min(m, key=m.get) != 0: bad += 1; print("edit shifted:", m)
+for n in E["schnitte"]:
+    i = round((b.DROP + n * b.BEAT_P) * 24); c = [float(np.abs(f[k] - f[k - 1]).mean()) for k in range(i - 1, i + 2)]; r = [np.corrcoef(f[i + 8].ravel(), f[k].ravel())[0, 1] for k in (i - 5, i + 5)]
+    if c[1] < 5 or (c[1] < 25 and r[1] < r[0] + .2): bad += 1; print("cut beat", n, "wrong:", [round(x, 1) for x in c], [round(float(x), 2) for x in r])   # a big jump on this frame, or another scene after it
+print("frame difference by shift:", {k: round(x, 1) for k, x in m.items()})
 print(f"voice offset {off * 1000:+.1f} ms, frames {len(f)},", "PASSED" if not bad else f"NOT passed ({bad})")
