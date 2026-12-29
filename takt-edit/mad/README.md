@@ -18,3 +18,7 @@ Testfassung ohne Text: Aufzugtueren gehen auf und am Ende zu, Startknopf, ein Ko
 ## test14
 
 Testfassung: ein Auto wischt am Anfang die erste Szene herein, sechs Schnitte mit Grunge-Uebergang (Schwarz-Weiss, steile Kurve, Korn, 6 Bilder), Aufzugtueren nur noch am Ende.
+
+## test15
+
+Wie test14, drei kurze Szenen gegen andere Clips getauscht.
