@@ -6,3 +6,7 @@ Die Uebergaenge stehen in `sauber.py`: jeder ist eine durchgehende Kurve mit dem
 ## test11
 
 Testfassung mit 20 Szenen und lauterem Ton. Uebrige Module wie oben; `einzig.py` laesst doppelte Bilder der Quellclips aus.
+
+## test12
+
+Testfassung mit Schnitten auf den gemessenen Trommeln, Uebergang hinter der Stange, schliessenden Aufzugtueren und dem gesungenen Wort im Bild.
