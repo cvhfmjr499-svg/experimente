@@ -22,3 +22,7 @@ Testfassung: ein Auto wischt am Anfang die erste Szene herein, sechs Schnitte mi
 ## test15
 
 Wie test14, drei kurze Szenen gegen andere Clips getauscht.
+
+## test16
+
+Wie test15, im Flur bleibt der Mann beim Licht-aus-Effekt hell (mann.py stellt ihn frei).
