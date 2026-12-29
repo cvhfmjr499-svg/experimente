@@ -38,3 +38,7 @@ Wie test17, die Spiegelszene läuft 1,3 statt 0,43 Sekunden. Auf dem ersten Schl
 ## test19
 
 Wie test18, nach dem vorbeifahrenden Wagen kommt jetzt der Fahrer am Steuer. Im Flur steht das rote Zeichen groß hinter dem Mann und leuchtet bei jedem "mad" kurz auf.
+
+## test20
+
+Wie test19, im Flur ist der Mann größer im Bild und bekommt eigenes Licht: helles Gesicht, sichtbarer Mantel, weicher Schatten auf dem Zeichen.
