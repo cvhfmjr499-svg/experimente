@@ -19,6 +19,9 @@ for w in Z["worte"]:   # white word: comes on the frame in which the word is hea
     d = i / 24 - w["start"] - off; ok = c[1] > .004 and c[1] >= max(c) and -.06 <= d <= .02; bad += not ok
     if not ok: print(w["wort"], "BAD", round(d * 1000), [round(x, 3) for x in c])
 KIND = {v[0]: v[-1] for v in __import__("intro_plan").V}
+J = [(round(float(np.abs(f[k][:185] - f[k - 1][:185]).mean()), 1), k) for k in range(1, round(b.DROP * 24) - 2)]; dark = min(float(q.mean()) for q in f[1:round(b.DROP * 24)])   # opening without a cut and without black up to the drop; rows above the caption only (his own movement gives up to 7, the cuts of version 11 up to 97)
+print("opening: biggest jump", max(J), "darkest picture", round(dark))
+if not Z["schnitte"] and (max(J)[0] > 12 or dark < 15): bad += 1; print("opening does not run through")
 for n in Z["schnitte"]:   # picture changes of the calm part, exactly on the frame of their beat; a whip peaks there or one frame beside it
     d = cut(n * b.BEAT_P); k = KIND[n]
     ok = d[3] > 3 and (d[3] == max(d) or (k[:5] in ("wisch", "flick") and max(d) == max(d[2:5]) and d[3] > .7 * max(d)))

@@ -2,40 +2,39 @@
  "worte": [
   {
    "wort": "AT",
-   "start": 0.107
+   "start": 0.059
   },
   {
    "wort": "MY",
-   "start": 0.217
+   "start": 0.169
   },
   {
    "wort": "DIRECTION",
-   "start": 0.347
+   "start": 0.299
   },
   {
    "wort": "LAST",
-   "start": 0.857,
-   "beat": 2
+   "start": 0.809
   },
   {
    "wort": "NIGHT",
-   "start": 1.187
+   "start": 1.139
   },
   {
    "wort": "THE",
-   "start": 1.437
+   "start": 1.389
   },
   {
    "wort": "UNITED",
-   "start": 1.527
+   "start": 1.479
   },
   {
    "wort": "STATES",
-   "start": 1.907
+   "start": 1.859
   },
   {
    "wort": "MILITARY",
-   "start": 2.337
+   "start": 2.289
   },
   {
    "wort": "AND",
@@ -60,46 +59,36 @@
   },
   {
    "wort": "PRECISION",
-   "start": 5.143,
-   "beat": 12
+   "start": 5.369
   },
   {
    "wort": "STRIKES",
-   "start": 5.723
+   "start": 5.949
   },
   {
    "wort": "AGAINST",
-   "start": 6.203
+   "start": 6.429
   },
   {
    "wort": "THE",
-   "start": 6.663
+   "start": 6.889
   },
   {
    "wort": "COMMUNIST",
-   "start": 6.793
+   "start": 7.019
   },
   {
    "wort": "REGIME",
-   "start": 7.343
+   "start": 7.569
   },
   {
    "wort": "IN",
-   "start": 7.833
+   "start": 8.059
   },
   {
    "wort": "CUBA",
-   "start": 7.943
+   "start": 8.169
   }
  ],
- "schnitte": [
-  12,
-  13,
-  14,
-  15,
-  16,
-  17,
-  18,
-  19
- ]
+ "schnitte": []
 }

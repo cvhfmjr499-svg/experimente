@@ -13,15 +13,15 @@ FLASH = []
 
 W = [w["start"] for w in json.load(open("zeiten.json"))["worte"]]   # word starts of the calm part, written by intro.py
 DROP = 9.0                                                           # beat 21; the song starts 21 beats (9 s) in, see mix.sh
-HUSH = 20 * 60 / 140                                                 # the silent beat before the drop: black
+HUSH = 20 * 60 / 140                                                 # the silent beat before the drop; the picture runs on
 B = lambda n: DROP + n * BEAT_P
 C = lambda n: n * BEAT_P
 MEDIA = [   # (word index, kind, source)
-    (C(0), "video", "intro"), (None, "none", "hush"),   # calm part: made by intro.py (Trump's own voice, one word at a time)
+    (C(0), "video", "intro"),   # calm part: made by intro.py (Trump's own voice, one word at a time)
     (B(0), "video", "outro"), (B(21), "none", "")]   # after the drop: made by edit.py, no text
 TITLES = [
     (C(0), "@NONE", ""),
-    (None, "@BLACK", ""), (B(0), "@NONE", ""), (B(21), "@TYPE", ""), (B(23), "@END", "")]
+    (B(0), "@NONE", ""), (B(21), "@TYPE", ""), (B(23), "@END", "")]
 
 
 NOSNAP = set()   # the talking clip sits exactly on its own audio (lip sync), not on the beat

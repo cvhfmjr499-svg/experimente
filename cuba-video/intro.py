@@ -1,17 +1,14 @@
 """Calm part: Trump's own words (press conference, Mar-a-Lago, 28 Dec 2026) up to the drop, one white word at a time, like the user's reference.
 python3 intro.py CLIP.mp4 FRAMES_DIR CLIP_DIR -> clips/intro.mp4, voice.wav, hf/voice_lola.mp3, zeiten.json
-Text checked against the published transcript. The opening sentence up to "... in Cuba", only pauses shortened.
-Every piece is placed so that its stressed word falls on a beat. Speed and pitch of the voice are untouched."""
+Text checked against the published transcript. The opening sentence up to "... in Cuba", as one uncut piece that runs until the drop. Speed and pitch of the voice are untouched."""
 import json, subprocess as sp, sys, cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from grunge import grunge
 from sauber import streifen
 from intro_plan import V
-CLIP, DIR, DV = sys.argv[1:4]; SR, P, FPS, SF, N = 44100, 60 / 140, 24, 24000 / 1001, 206
+CLIP, DIR, DV = sys.argv[1:4]; SR, P, FPS, SF, N = 44100, 60 / 140, 24, 24000 / 1001, 216
 # source start, source end, stressed word at (source), its beat, words with source starts
-S = [(0.0, 3.20, .80, 2, "AT .05 MY .16 DIRECTION .29 LAST .80 NIGHT 1.13 THE 1.38 UNITED 1.47 STATES 1.85 MILITARY 2.28"),
-     (3.29, 4.68, 3.42, 8, "AND 3.31 SOUTHERN 3.42 COMMAND 3.72 CARRIED 4.08 OUT 4.43"),
-     (5.33, 8.62, 5.36, 12, "PRECISION 5.36 STRIKES 5.94 AGAINST 6.42 THE 6.88 COMMUNIST 7.01 REGIME 7.56 IN 8.05 CUBA 8.16")]
+S = [(0.0, 8.66, 3.42, 8, "AT .05 MY .16 DIRECTION .29 LAST .80 NIGHT 1.13 THE 1.38 UNITED 1.47 STATES 1.85 MILITARY 2.28 AND 3.31 SOUTHERN 3.42 COMMAND 3.72 CARRIED 4.08 OUT 4.43 PRECISION 5.36 STRIKES 5.94 AGAINST 6.42 THE 6.88 COMMUNIST 7.01 REGIME 7.56 IN 8.05 CUBA 8.16")]   # one piece, uncut; "precision" falls on the half beat 12.5 by itself
 CX = ([0, 3, 4.5, 9.2, 12.8, 14.6, 29.8, 31, 32.5], [624, 612, 610, 594, 600, 610, 776, 806, 820])   # Trump's face, read off the frames
 fr = lambda b: int(b * P * FPS + .5)
 off = [b * P - (a - s) for s, e, a, b, _ in S]
@@ -21,7 +18,7 @@ for (s, e, a, b, t), o in zip(S, off):
     assert o >= last, (t, o, last)
     last = o + e - s; c = x[int(s * SR):int(e * SR)].copy() * 10 ** (10 / 20); c[:f] *= np.linspace(0, 1, f); c[-f:] *= np.linspace(1, 0, f); q = int(o * SR); out[q:q + len(c)] += c
     t = t.split()
-    for w, z in zip(t[::2], map(float, t[1::2])): W.append({"wort": w, "start": round(o + z - s, 3), **({"beat": b} if abs(z - a) < .001 or (w == "PRECISION") else {})})
+    for w, z in zip(t[::2], map(float, t[1::2])): W.append({"wort": w, "start": round(o + z - s, 3), **({"beat": b} if abs(z - a) < .001 else {})})
 json.dump({"worte": W, "schnitte": [v[0] for v in V[1:]]}, open("zeiten.json", "w"), indent=1)
 for p, a in (("voice.wav", ["-c:a", "pcm_f32le"]), ("hf/voice_lola.mp3", ["-b:a", "192k"])):
     sp.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", *a, p], input=out.tobytes(), check=True)
@@ -39,7 +36,7 @@ ph = {}; enc = sp.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_
 def pic(k, n):   # picture k at frame n, with its edges
     v = V[k]; j = n - fr(v[0])
     if v[1] == "T":
-        i = max([q for q in (0, 1) if off[q] <= n / FPS + 1e-6], default=0); ts = max(0, S[i][0] + n / FPS - off[i]); im = cv2.imread(f"{DIR}/f{int(ts * SF + .5) + 1:04d}.jpg")   # the two voice pieces are neighbours in the clip, so the picture runs through
+        i = max([q for q in range(len(S)) if off[q] <= n / FPS + 1e-6], default=0); ts = max(0, S[i][0] + n / FPS - off[i]); im = cv2.imread(f"{DIR}/f{int(ts * SF + .5) + 1:04d}.jpg")   # the clip as it is
         w = 555 / v[2]; g = crop(im, np.interp(ts, *CX), 20 + w * 3 / 8, w); g = cv2.addWeighted(g, 1.5, cv2.GaussianBlur(g, (0, 0), 3), -.5, 0)
     elif isinstance(v[2], tuple):   # film clip: name, (first second, frames per second, zoom), centre
         t0, sf, z = v[2]
@@ -59,6 +56,7 @@ for n in range(N):
         g = cut(pic(k, n))
     for v in V:
         if v[-1] == "grunge": g = grunge(g, n - fr(v[0]), FPS)
+    g = grunge(g, n - fr(21), FPS)   # goes over into the drop
     g = np.ascontiguousarray(g * 255 * vg).astype(np.float32)
     t = [w for w in W if int(w["start"] * FPS + 1e-6) <= n]
     if t:
