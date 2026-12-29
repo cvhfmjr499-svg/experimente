@@ -12,6 +12,6 @@ ffmpeg -nostdin -v error -y -i voice.wav -i hf/assets/music/dark.wav -i sfx.wav 
 [m2]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo[mm];[mm][du]amultiply,volume='if(lt(t,8.8),0,0.56)':eval=frame,afade=t=out:st=$F:d=1.5,acompressor=threshold=-24dB:ratio=3:attack=10:release=120:makeup=4,volume=2dB[drop];
 [2:a]aresample=44100,aformat=channel_layouts=stereo,volume=${SFX:--4}dB,asplit=2[fx][fs];
 [calm][drop]amix=inputs=2:duration=longest:normalize=0,asplit=2[mu][ms];
-[v][mu][fx]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.62:attack=5:release=60:level=disabled[a]" \
+[v][mu][fx]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.62:attack=5:release=60:level=disabled,aresample=176400,alimiter=limit=0.68:attack=1:release=25:level=disabled,aresample=44100[a]" \
  -map "[a]" -t $D -ar 44100 mix.wav -map "[vs]" -t $D stem_voice.wav -map "[ms]" -t $D stem_music.wav -map "[fs]" -t $D stem_sfx.wav
 ffmpeg -nostdin -v error -y -i "$V" -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart "${V%.mp4}_music.mp4"
