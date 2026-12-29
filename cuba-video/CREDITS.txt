@@ -35,3 +35,4 @@ Version 9: opening with clips 995585 and 18031 instead of photos (capitol photo 
   984844 Titans of the Sea Presidential Review aboard USS George H.W. Bush (5 Oct 2025, DVIDS, public domain): Trump on the carrier, jet launch, Marine One, destroyer.
   The missile launch in it is from that naval demonstration, not from the strike on Cuba. Not used: 969811, 18031 (edit part), photo "night".
 Transitions and sounds from the user's own kit (grunge.py, sauber.py, klang/: own synthesis).
+Version 10: 4:3 (1440x1080); Trump speaks in one take without cuts; camera sound klang/s_cam.flac (own synthesis, earshot "camera/shutter").

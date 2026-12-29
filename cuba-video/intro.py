@@ -30,26 +30,26 @@ def label(t, fo, wide=1.18):
     l, u, r, d = fo.getbbox(t); im = Image.new("L", (r - l + 60, 150)); ImageDraw.Draw(im).text((30 - l, 20), t, 255, font=fo)
     im = im.resize((int(im.width * wide), im.height), Image.LANCZOS); sh = im.filter(ImageFilter.GaussianBlur(9)); return np.asarray(im, np.float32)[..., None] / 255, np.asarray(sh, np.float32)[..., None] / 255
 def stamp(g, t, fo, y):
-    m, sh = label(t, fo); h, w = m.shape[:2]; X = (1920 - w) // 2; R = g[y:y + h, X:X + w]; R[:] = R * (1 - .75 * np.roll(sh, 5, 0)) * (1 - m) + 255 * m
-RX, RY = 115, 65   # real picture around the frame, for the whips
-def crop(im, cx, cy, w):   # 16:9 window around a point
-    h = w * 9 / 16; M = np.float32([[1920 / w, 0, -(cx - w / 2) * 1920 / w + RX], [0, 1080 / h, -(cy - h / 2) * 1080 / h + RY]]); return cv2.warpAffine(im, M, (1920 + 2 * RX, 1080 + 2 * RY), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-vg = 1 - .38 * np.clip((np.hypot(*np.meshgrid(np.linspace(-1, 1, 1920), np.linspace(-1, 1, 1080))) - .55) / .85, 0, 1)[..., None]
-ph = {}; enc = sp.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "1920x1080", "-r", "24", "-i", "-", "-c:v", "libx264", "-preset", "fast", "-crf", "12", "-pix_fmt", "yuv420p", "clips/intro.mp4"], stdin=sp.PIPE)
+    m, sh = label(t, fo); h, w = m.shape[:2]; X = (BW - w) // 2; R = g[y:y + h, X:X + w]; R[:] = R * (1 - .75 * np.roll(sh, 5, 0)) * (1 - m) + 255 * m
+BW, RX, RY = 1440, 86, 65   # real picture around the frame, for the whips
+def crop(im, cx, cy, w):   # 4:3 window around a point
+    h = w * 3 / 4; M = np.float32([[BW / w, 0, -(cx - w / 2) * BW / w + RX], [0, 1080 / h, -(cy - h / 2) * 1080 / h + RY]]); return cv2.warpAffine(im, M, (BW + 2 * RX, 1080 + 2 * RY), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+vg = 1 - .38 * np.clip((np.hypot(*np.meshgrid(np.linspace(-1, 1, BW), np.linspace(-1, 1, 1080))) - .55) / .85, 0, 1)[..., None]
+ph = {}; enc = sp.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "1440x1080", "-r", "24", "-i", "-", "-c:v", "libx264", "-preset", "fast", "-crf", "12", "-pix_fmt", "yuv420p", "clips/intro.mp4"], stdin=sp.PIPE)
 def pic(k, n):   # picture k at frame n, with its edges
     v = V[k]; j = n - fr(v[0])
     if v[1] == "T":
-        s = S[v[2]][0]; ts = max(0, s + n / FPS - off[v[2]]); im = cv2.imread(f"{DIR}/f{int(ts * SF + .5) + 1:04d}.jpg"); cx = np.interp(ts, *CX); w = 740 / v[3]
-        g = crop(im, cx, 20 + 740 * 9 / 32 - (740 - w) * .10, w); g = cv2.addWeighted(g, 1.5, cv2.GaussianBlur(g, (0, 0), 3), -.5, 0)
+        i = max([q for q in (0, 1) if off[q] <= n / FPS + 1e-6], default=0); ts = max(0, S[i][0] + n / FPS - off[i]); im = cv2.imread(f"{DIR}/f{int(ts * SF + .5) + 1:04d}.jpg")   # the two voice pieces are neighbours in the clip, so the picture runs through
+        w = 555 / v[2]; g = crop(im, np.interp(ts, *CX), 20 + w * 3 / 8, w); g = cv2.addWeighted(g, 1.5, cv2.GaussianBlur(g, (0, 0), 3), -.5, 0)
     elif isinstance(v[2], tuple):   # film clip: name, (first second, frames per second, zoom), centre
         t0, sf, z = v[2]
         if k not in ph: ph[k] = np.frombuffer(sp.run(["ffmpeg", "-v", "error", "-ss", str(t0 - .25), "-i", f"{DV}/{v[1]}.mp4", "-vf", "scale=1920:1080", "-frames:v", "60", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout, np.uint8).reshape(-1, 1080, 1920, 3)
-        w = 1920 / z; g = crop(ph[k][int(np.clip((j / FPS + .25) * sf + .5, 0, len(ph[k]) - 1))], v[3] * 1920, v[4] * 1080, w)
+        w = 1440 / z; g = crop(ph[k][int(np.clip((j / FPS + .25) * sf + .5, 0, len(ph[k]) - 1))], v[3] * 1920, v[4] * 1080, w)
     else:
         if k not in ph: im = cv2.imread(f"assets/src/{v[1]}.jpg"); q = min(1, 2300 / im.shape[1]); ph[k] = cv2.resize(im, None, fx=q, fy=q, interpolation=cv2.INTER_AREA)
-        im = ph[k]; H, B = im.shape[:2]; w = min(B, H * 16 / 9) / v[2] / (1.02 + .003 * j); g = crop(im, v[3] * B, v[4] * H, w)
+        im = ph[k]; H, B = im.shape[:2]; w = min(B, H * 4 / 3) / v[2] / (1.02 + .003 * j); g = crop(im, v[3] * B, v[4] * H, w)
     return np.clip((g.astype(np.float32) / 255) ** 1.08 * 1.04, 0, 1)
-def cut(f, l=0, r=0, o=0, u=0): return f[RY - o:RY + 1080 + u, RX - l:RX + 1920 + r]
+def cut(f, l=0, r=0, o=0, u=0): return f[RY - o:RY + 1080 + u, RX - l:RX + BW + r]
 for n in range(N):
     k = max(i for i, v in enumerate(V) if fr(v[0]) <= n); g = None
     for q in (k, k + 1):   # whip: both pictures hang together like a film strip

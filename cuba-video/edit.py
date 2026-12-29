@@ -5,14 +5,14 @@ import json, subprocess as sp, sys, cv2, numpy as np
 from multiprocessing import Pool
 from sauber import streifen, belichten
 from grunge import grunge
-D = sys.argv[1]; P, DROP, FPS, SR = 60 / 140, 9.0, 24, 44100; W, H = 1920, 1080; BASS = 55.8; RX, RY = 115, 65; CW, CH = W + 2 * RX, H + 2 * RY; PRE, POST = 6, 9
-# beat after the drop, clip, first second, width of the cut-out, centre x, y, transition into the shot, glow
-E = [(0, "984844", 70.9, .66, .38, .35, "grunge", 0), (1, "984844", 551.8, 1., .5, .5, "wisch0", 0), (2, "968110", 80.0, .50, .55, .46, "grunge", 0), (3, "988279", 5.5, 1., .5, .5, "blitz", 0),
-     (4, "1008295", .6, 1., .5, .5, "flick180", 0), (5, "cnn", 17.4, .54, .478, .30, "grunge", 0), (5.5, "991789", 219.1, .54, .585, .37, "kopf", 0), (6, "984844", 239.0, .54, .62, .58, "grunge", 0),
-     (7, "984844", 10.7, 1., .5, .5, "wisch90", 0), (8, "1006234", 5.35, .50, .47, .50, "flick0", 0), (9, "984844", 345.0, .85, .5, .5, "blitz", 0), (10, "984844", 132.2, .68, .56, .42, "grunge", 0),
-     (11, "988279", 30.0, 1., .5, .5, "wisch180", 0), (12, "995585", 73.0, .50, .5, .45, "blitz", 0), (13, "991789", 214.4, .74, .6, .42, "grunge", 0), (14, "988279", 96.0, 1., .5, .5, "flick270", .6),
-     (15, "988279", 113.0, 1., .5, .5, "blitz", .6), (16, "984844", 318.5, .85, .58, .5, "grunge", 0), (17, "988279", 55.9, 1., .5, .5, "wisch0", 0), (18, "995585", 36.0, 1., .5, .5, "blitz", 0),
-     (19, "988279", 107.0, 1., .5, .5, "flick180", .6), (20, "991789", 44.6, .78, .39, .42, "grunge", 0), (21, None, 0, 0, 0, 0, "", 0)]
+D = sys.argv[1]; P, DROP, FPS, SR = 60 / 140, 9.0, 24, 44100; W, H = 1440, 1080; BASS = 55.8; RX, RY = 86, 65; CW, CH = W + 2 * RX, H + 2 * RY; PRE, POST = 6, 9
+# beat after the drop, clip, first second, size of the cut-out (1 = full height), centre x, y, transition into the shot, glow
+E = [(0, "984844", 70.9, .66, 0.42, .35, "grunge", 0), (1, "984844", 551.8, 1., 0.6, .5, "wisch0", 0), (2, "968110", 80.0, .50, 0.56, .46, "grunge", 0), (3, "988279", 5.5, 1., 0.42, .5, "blitz", 0),
+     (4, "1008295", .6, 1., 0.5, .5, "flick180", 0), (5, "cnn", 17.4, .54, 0.478, .30, "grunge", 0), (5.5, "991789", 219.1, .54, 0.575, .37, "kopf", 0), (6, "984844", 239.0, .54, 0.645, .58, "grunge", 0),
+     (7, "984844", 10.7, 1., 0.56, .5, "wisch90", 0), (8, "1006234", 5.35, .50, 0.37, .50, "flick0", 0), (9, "984844", 345.0, .85, 0.42, .5, "blitz", 0), (10, "984844", 132.2, .68, 0.56, .42, "grunge", 0),
+     (11, "988279", 30.0, 1., 0.42, .5, "wisch180", 0), (12, "995585", 73.0, .50, 0.55, .45, "blitz", 0), (13, "991789", 214.4, .74, 0.58, .42, "grunge", 0), (14, "988279", 96.0, 1., 0.42, .5, "flick270", .6),
+     (15, "988279", 113.0, 1., 0.48, .5, "blitz", .6), (16, "984844", 318.5, .85, 0.66, .5, "grunge", 0), (17, "988279", 55.9, 1., 0.4, .5, "wisch0", 0), (18, "995585", 36.0, 1., 0.42, .5, "blitz", 0),
+     (19, "988279", 107.0, 1., 0.45, .5, "flick180", .6), (20, "991789", 44.6, .78, .31, .42, "grunge", 0), (21, None, 0, 0, 0, 0, "", 0)]
 SHAKE = {0: .014, 2: .008, 5: .008, 6: .012, 10: .010, 13: .012, 16: .010, 20: .010}   # hard hits only, gone after 0.2 s
 GR = [e[0] for e in E if e[6] == "grunge"]
 fr = lambda b: int((DROP + b * P) * FPS + .5); F0, F1 = fr(0), fr(E[-1][0]); N = len(E) - 1; BEG = [fr(e[0]) for e in E]
@@ -36,7 +36,7 @@ def glow(f, st):   # soft still light around lamps, taken from the picture itsel
     g = cv2.resize(.5 * cv2.GaussianBlur(h, (0, 0), 5) + .7 * cv2.GaussianBlur(h, (0, 0), 16), (CW, CH)) * np.float32([.55, .82, 1.]) * .55 * st; x = f.astype(np.float32) / 255; return ((1 - (1 - x) * (1 - np.clip(g, 0, 1))) * 255).astype(np.uint8)
 def shot(i):   # all frames of a shot, with real picture around the frame (for the whips) and extra frames before and after
     b, c, t, w, cx, cy, _, gl = E[i]; T = remap(BEG[i + 1] - BEG[i]); out = []
-    sw, sh, sf = probe(c); cw = int(min(sw * w, sh * CW / CH)) // 2 * 2; ch = int(cw * CH / CW) // 2 * 2; x = int(np.clip(cx * sw - cw / 2, 0, sw - cw)); y = int(np.clip(cy * sh - ch / 2, 0, sh - ch)); n = int((T[-1] - T[0]) * sf) + 4
+    sw, sh, sf = probe(c); cw = int(min(sw * w * .75, sh * CW / CH)) // 2 * 2; ch = int(cw * CH / CW) // 2 * 2; x = int(np.clip(cx * sw - cw / 2, 0, sw - cw)); y = int(np.clip(cy * sh - ch / 2, 0, sh - ch)); n = int((T[-1] - T[0]) * sf) + 4
     raw = sp.run(["ffmpeg", "-v", "error", "-ss", str(t + T[0]), "-i", f"{D}/{c}.mp4", "-vf", f"crop={cw}:{ch}:{x}:{y},scale={CW}:{CH}:flags=lanczos", "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
     A = np.frombuffer(raw, np.uint8).reshape(-1, CH, CW, 3); assert len(A) == n, (c, len(A), n); dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); yy, xx = np.mgrid[0:CH, 0:CW].astype(np.float32); sg = [cv2.cvtColor(cv2.resize(q, (CW // 4, CH // 4), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY) for q in A]
     jump = max(float(cv2.absdiff(sg[k], sg[k + 1]).mean()) for k in range(n - 1)); print(f"beat {b:4} {c:8s} largest step {jump:.1f}")
@@ -81,11 +81,13 @@ if __name__ == "__main__":
         a = max(0, int((fr(b) + df) / FPS * SR) - v); n = min(len(y), L - a); fx[a:a + n] += y[:n] * db(g) * [np.cos((pan * .6 + 1) * np.pi / 4) * 1.41, np.sin((pan * .6 + 1) * np.pi / 4) * 1.41]
     def boom(b, g): n = int(.8 * SR); u = np.arange(n) / SR; a = int(fr(b) / FPS * SR); fx[a:a + n] += (np.sin(2 * np.pi * np.cumsum(BASS * (1 + 1.6 * np.exp(-u / .018))) / SR) * np.exp(-u / .26) * np.minimum(1, u / .002) * db(g))[:len(fx[a:a + n]), None]
     PAN = {"0": .4, "180": -.4, "90": 0, "270": 0}
+    CLICK = {9: -3, 12: -6, 15: 5, 18: 6}   # equally loud against the song at each place
+    PANC = (.25, -.25)   # camera sound of the year review: one click, on the flash
     def sound(b, k, g):
         if k == "grunge": put(b, "i_deep", g); put(b, "i_short", g - 1); put(b, "korn", g + 1, pre=.10)
         elif k[:5] == "wisch": put(b, "w_pass", g + 3, PAN[k[5:]], .15); put(b, "i_short", g - 2)
         elif k[:5] == "flick": put(b, "w_cape", g + 7, PAN[k[5:]], .10); put(b, "i_short", g - 2)
-        elif k == "blitz": put(b, "s_dslr", g + 8, -.3, .008, -4); put(b, "s_dslr", g + 8, .3, .008); put(b, "i_deep", g - 1)
+        elif k == "blitz": put(b, "s_cam", g + 6 + CLICK.get(b, 0), PANC[b % 2], .17, -4); put(b, "i_deep", g - 1)
         elif k == "kopf": put(b, "i_short", g - 1); put(b, "w_cape", g - 3, 0, .05)
     for e in E[:-1]: sound(e[0], e[6], 0)
     for b in SHAKE: boom(b, 0 if b in (0, 6, 13, 16) else -3)

@@ -209,12 +209,12 @@ def main():
 <html lang="en" data-resolution="landscape">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1920, height=1080" />
+    <meta name="viewport" content="width=1440, height=1080" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
       @font-face {{ font-family: "Bebas Neue"; src: url("assets/fonts/BebasNeue.ttf"); }}
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-      html, body {{ width: 1920px; height: 1080px; overflow: hidden; background: #e0001b; }}
+      html, body {{ width: 1440px; height: 1080px; overflow: hidden; background: #e0001b; }}
       .clip {{ position: absolute; inset: 0; }}
       .vwrap {{ position: absolute; inset: 0; overflow: hidden; }}
       .vwrap video {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }}
@@ -239,7 +239,7 @@ def main():
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="{END}" data-width="1920" data-height="1080" data-fps="24">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{END}" data-width="1440" data-height="1080" data-fps="24">
 {chr(10).join(els)}
       <audio id="voice" src="voice_lola.mp3" data-start="0" data-duration="{VOICE}" data-track-index="5" data-volume="1"></audio>
     </div>
