@@ -1,0 +1,508 @@
+{
+ "worte": [
+  {
+   "wort": "Cuba,",
+   "start": 0.02,
+   "elevenlabs": 0.0,
+   "sphinx": 0.0,
+   "einsatz": true
+  },
+  {
+   "wort": "2026.",
+   "start": 0.705,
+   "elevenlabs": 0.722,
+   "sphinx": 0.67,
+   "einsatz": true
+  },
+  {
+   "wort": "In",
+   "start": 2.03,
+   "elevenlabs": 1.99,
+   "sphinx": 1.99,
+   "einsatz": true
+  },
+  {
+   "wort": "January,",
+   "start": 2.21,
+   "elevenlabs": 2.208,
+   "sphinx": 2.15,
+   "einsatz": true
+  },
+  {
+   "wort": "the",
+   "start": 3.0,
+   "elevenlabs": 3.008,
+   "sphinx": 2.96,
+   "einsatz": true
+  },
+  {
+   "wort": "U.S.",
+   "start": 3.09,
+   "elevenlabs": 3.153,
+   "sphinx": 3.06,
+   "einsatz": true
+  },
+  {
+   "wort": "captured",
+   "start": 3.43,
+   "elevenlabs": 3.444,
+   "sphinx": 3.43,
+   "einsatz": false
+  },
+  {
+   "wort": "Venezuela's",
+   "start": 3.85,
+   "elevenlabs": 3.88,
+   "sphinx": 3.85,
+   "einsatz": false
+  },
+  {
+   "wort": "Maduro,",
+   "start": 4.44,
+   "elevenlabs": 4.462,
+   "sphinx": 4.44,
+   "einsatz": false
+  },
+  {
+   "wort": "Cuba's",
+   "start": 5.215,
+   "elevenlabs": 5.226,
+   "sphinx": 5.18,
+   "einsatz": true
+  },
+  {
+   "wort": "closest",
+   "start": 5.58,
+   "elevenlabs": 5.88,
+   "sphinx": 5.58,
+   "einsatz": false
+  },
+  {
+   "wort": "ally.",
+   "start": 6.13,
+   "elevenlabs": 6.353,
+   "sphinx": 6.13,
+   "einsatz": false
+  },
+  {
+   "wort": "Then",
+   "start": 6.835,
+   "elevenlabs": 6.823,
+   "sphinx": 6.83,
+   "einsatz": true
+  },
+  {
+   "wort": "came",
+   "start": 7.24,
+   "elevenlabs": 7.259,
+   "sphinx": 7.19,
+   "einsatz": true
+  },
+  {
+   "wort": "a",
+   "start": 7.43,
+   "elevenlabs": 7.477,
+   "sphinx": 7.43,
+   "einsatz": false
+  },
+  {
+   "wort": "fuel",
+   "start": 7.46,
+   "elevenlabs": 7.659,
+   "sphinx": 7.46,
+   "einsatz": false
+  },
+  {
+   "wort": "blockade.",
+   "start": 7.82,
+   "elevenlabs": 7.841,
+   "sphinx": 7.82,
+   "einsatz": false
+  },
+  {
+   "wort": "Seventy-five",
+   "start": 8.635,
+   "elevenlabs": 8.776,
+   "sphinx": 8.62,
+   "einsatz": true
+  },
+  {
+   "wort": "percent",
+   "start": 9.485,
+   "elevenlabs": 9.504,
+   "sphinx": 9.44,
+   "einsatz": true
+  },
+  {
+   "wort": "of",
+   "start": 9.91,
+   "elevenlabs": 9.94,
+   "sphinx": 9.91,
+   "einsatz": false
+  },
+  {
+   "wort": "Cuba's",
+   "start": 10.0,
+   "elevenlabs": 10.049,
+   "sphinx": 10.0,
+   "einsatz": false
+  },
+  {
+   "wort": "crude",
+   "start": 10.4,
+   "elevenlabs": 10.449,
+   "sphinx": 10.36,
+   "einsatz": true
+  },
+  {
+   "wort": "oil,",
+   "start": 10.64,
+   "elevenlabs": 10.74,
+   "sphinx": 10.64,
+   "einsatz": false
+  },
+  {
+   "wort": "gone.",
+   "start": 11.27,
+   "elevenlabs": 11.431,
+   "sphinx": 11.24,
+   "einsatz": true
+  },
+  {
+   "wort": "Nationwide",
+   "start": 11.905,
+   "elevenlabs": 11.924,
+   "sphinx": 11.88,
+   "einsatz": true
+  },
+  {
+   "wort": "blackouts.",
+   "start": 12.59,
+   "elevenlabs": 12.579,
+   "sphinx": 12.54,
+   "einsatz": true
+  },
+  {
+   "wort": "Hospitals",
+   "start": 13.425,
+   "elevenlabs": 13.436,
+   "sphinx": 13.41,
+   "einsatz": true
+  },
+  {
+   "wort": "rationing",
+   "start": 13.99,
+   "elevenlabs": 14.018,
+   "sphinx": 13.99,
+   "einsatz": false
+  },
+  {
+   "wort": "care.",
+   "start": 14.44,
+   "elevenlabs": 14.455,
+   "sphinx": 14.44,
+   "einsatz": false
+  },
+  {
+   "wort": "Then,",
+   "start": 15.09,
+   "elevenlabs": 15.13,
+   "sphinx": 15.07,
+   "einsatz": true
+  },
+  {
+   "wort": "December",
+   "start": 15.69,
+   "elevenlabs": 15.821,
+   "sphinx": 15.65,
+   "einsatz": true
+  },
+  {
+   "wort": "28th.",
+   "start": 16.04,
+   "elevenlabs": 16.075,
+   "sphinx": 16.04,
+   "einsatz": false
+  },
+  {
+   "wort": "Two",
+   "start": 16.965,
+   "elevenlabs": 17.059,
+   "sphinx": 16.91,
+   "einsatz": true
+  },
+  {
+   "wort": "a.m.",
+   "start": 17.17,
+   "elevenlabs": 17.204,
+   "sphinx": 17.17,
+   "einsatz": false
+  },
+  {
+   "wort": "F-35s",
+   "start": 18.0,
+   "elevenlabs": 18.028,
+   "sphinx": 17.99,
+   "einsatz": true
+  },
+  {
+   "wort": "hit",
+   "start": 18.83,
+   "elevenlabs": 18.864,
+   "sphinx": 18.83,
+   "einsatz": false
+  },
+  {
+   "wort": "a",
+   "start": 18.95,
+   "elevenlabs": 18.973,
+   "sphinx": 18.95,
+   "einsatz": false
+  },
+  {
+   "wort": "shipyard",
+   "start": 18.98,
+   "elevenlabs": 19.155,
+   "sphinx": 18.98,
+   "einsatz": false
+  },
+  {
+   "wort": "in",
+   "start": 19.52,
+   "elevenlabs": 19.555,
+   "sphinx": 19.52,
+   "einsatz": false
+  },
+  {
+   "wort": "Havana.",
+   "start": 19.63,
+   "elevenlabs": 19.664,
+   "sphinx": 19.63,
+   "einsatz": false
+  },
+  {
+   "wort": "Trump",
+   "start": 20.475,
+   "elevenlabs": 20.573,
+   "sphinx": 20.44,
+   "einsatz": true
+  },
+  {
+   "wort": "says",
+   "start": 20.71,
+   "elevenlabs": 20.791,
+   "sphinx": 20.71,
+   "einsatz": false
+  },
+  {
+   "wort": "it",
+   "start": 21.09,
+   "elevenlabs": 21.082,
+   "sphinx": 21.09,
+   "einsatz": false
+  },
+  {
+   "wort": "was",
+   "start": 21.19,
+   "elevenlabs": 21.228,
+   "sphinx": 21.19,
+   "einsatz": false
+  },
+  {
+   "wort": "building",
+   "start": 21.35,
+   "elevenlabs": 21.519,
+   "sphinx": 21.35,
+   "einsatz": false
+  },
+  {
+   "wort": "attack",
+   "start": 21.795,
+   "elevenlabs": 21.846,
+   "sphinx": 21.7,
+   "einsatz": true
+  },
+  {
+   "wort": "drones.",
+   "start": 22.11,
+   "elevenlabs": 22.1,
+   "sphinx": 22.06,
+   "einsatz": true
+  },
+  {
+   "wort": "Cuba",
+   "start": 22.865,
+   "elevenlabs": 22.864,
+   "sphinx": 22.81,
+   "einsatz": true
+  },
+  {
+   "wort": "denies",
+   "start": 23.21,
+   "elevenlabs": 23.264,
+   "sphinx": 23.21,
+   "einsatz": false
+  },
+  {
+   "wort": "it,",
+   "start": 23.65,
+   "elevenlabs": 23.7,
+   "sphinx": 23.65,
+   "einsatz": false
+  },
+  {
+   "wort": "and",
+   "start": 23.97,
+   "elevenlabs": 23.991,
+   "sphinx": 23.94,
+   "einsatz": true
+  },
+  {
+   "wort": "cuts",
+   "start": 24.11,
+   "elevenlabs": 24.137,
+   "sphinx": 24.08,
+   "einsatz": true
+  },
+  {
+   "wort": "all",
+   "start": 24.45,
+   "elevenlabs": 24.5,
+   "sphinx": 24.39,
+   "einsatz": true
+  },
+  {
+   "wort": "ties.",
+   "start": 24.67,
+   "elevenlabs": 24.719,
+   "sphinx": 24.67,
+   "einsatz": false
+  },
+  {
+   "wort": "Trump",
+   "start": 25.57,
+   "elevenlabs": 25.664,
+   "sphinx": 25.53,
+   "einsatz": true
+  },
+  {
+   "wort": "showed",
+   "start": 25.8,
+   "elevenlabs": 25.882,
+   "sphinx": 25.8,
+   "einsatz": false
+  },
+  {
+   "wort": "photos,",
+   "start": 26.04,
+   "elevenlabs": 26.355,
+   "sphinx": 26.04,
+   "einsatz": false
+  },
+  {
+   "wort": "but",
+   "start": 26.84,
+   "elevenlabs": 26.9,
+   "sphinx": 26.7,
+   "einsatz": false
+  },
+  {
+   "wort": "no",
+   "start": 26.93,
+   "elevenlabs": 27.082,
+   "sphinx": 26.93,
+   "einsatz": true
+  },
+  {
+   "wort": "proof",
+   "start": 27.22,
+   "elevenlabs": 27.264,
+   "sphinx": 27.14,
+   "einsatz": true
+  },
+  {
+   "wort": "of",
+   "start": 27.57,
+   "elevenlabs": 27.591,
+   "sphinx": 27.57,
+   "einsatz": false
+  },
+  {
+   "wort": "an",
+   "start": 27.68,
+   "elevenlabs": 27.7,
+   "sphinx": 27.68,
+   "einsatz": false
+  },
+  {
+   "wort": "imminent",
+   "start": 27.77,
+   "elevenlabs": 27.81,
+   "sphinx": 27.77,
+   "einsatz": false
+  },
+  {
+   "wort": "attack.",
+   "start": 28.12,
+   "elevenlabs": 28.282,
+   "sphinx": 28.12,
+   "einsatz": false
+  },
+  {
+   "wort": "And",
+   "start": 28.92,
+   "elevenlabs": 28.937,
+   "sphinx": 28.89,
+   "einsatz": true
+  },
+  {
+   "wort": "he",
+   "start": 29.02,
+   "elevenlabs": 29.119,
+   "sphinx": 29.03,
+   "einsatz": true
+  },
+  {
+   "wort": "says",
+   "start": 29.18,
+   "elevenlabs": 29.373,
+   "sphinx": 29.18,
+   "einsatz": false
+  },
+  {
+   "wort": "this",
+   "start": 29.66,
+   "elevenlabs": 29.737,
+   "sphinx": 29.58,
+   "einsatz": true
+  },
+  {
+   "wort": "is",
+   "start": 30.09,
+   "elevenlabs": 30.1,
+   "sphinx": 30.01,
+   "einsatz": true
+  },
+  {
+   "wort": "not",
+   "start": 30.22,
+   "elevenlabs": 30.428,
+   "sphinx": 30.22,
+   "einsatz": false
+  },
+  {
+   "wort": "the",
+   "start": 30.565,
+   "elevenlabs": 30.61,
+   "sphinx": 30.51,
+   "einsatz": true
+  },
+  {
+   "wort": "end.",
+   "start": 30.64,
+   "elevenlabs": 30.864,
+   "sphinx": 30.67,
+   "einsatz": true
+  }
+ ]
+}

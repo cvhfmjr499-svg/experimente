@@ -1,0 +1,19 @@
+Cuba video - sources (facts as of 29 December 2026)
+
+Photos, cropped and tinted red. Authors, dates and licences of all Wikimedia Commons files: photos.json (keys = file names in assets/src).
+CC BY / CC BY-SA files among them must be credited: night, port, maduro, canel22, and hospital, refinery, tanks as listed there.
+Shipyard photos (yard1, yard2) and drone photos (drone1-4): published by the U.S. government / Trump / Hegseth on 27-28 Dec 2026, public domain;
+  the drones are "alleged", media could not verify them. In the video: "according to Trump", "released by the U.S.".
+f35air: "F-35A Lightning II flies above the Mojave Desert", U.S. Air Force, cut out (prep_jet.py). f35: U.S. F-35A jets after the Venezuela operation, January 2026 (not the Cuba strike). trump: 3 January 2026, Venezuela operation.
+dark0: satellite picture of Cuba at night before the nationwide blackout of 4 December 2024 (CIRA/NOAA). capitol: Havana during the power cuts of January 2026.
+Trump portrait and podium photo (10 Dec 2026): whitehouse.gov. Stage photo behind the cut-outs: as in the earlier videos.
+No photo of the strike itself is shown.
+Font: Bebas Neue (OFL). Voice: ElevenLabs, Leonore, eleven_v4, take 2. Music: DARK ENLIGHTENMENT (slowed), KASHMYR (not in this repo).
+
+Facts
+- Strike 28 Dec 2026, about 2 a.m., F-35s, shipyard in Havana: cbsnews.com/news/cuba-us-military-strikes, nbcnews.com, pbs.org
+- Drones, "no evidence of an imminent attack", photos: pbs.org/newshour/world/the-latest-on-u-s-strikes-on-cuba, nbcnews.com live blog 29 Dec
+- Cuba denies it (Diaz-Canel on X): cbsnews.com. Cuba severs diplomatic ties: pbs.org, nbcnews.com
+- "is not the end": nbcnews.com live blog 28 Dec
+- Fuel blockade since January 2026, 75 percent of crude oil supplies, nationwide blackouts, hospitals rationing care: cfr.org (Global Conflict Tracker)
+- Maduro captured 3 Jan 2026, Venezuela was Cuba's closest ally: aljazeera.com (28 Dec 2026)
