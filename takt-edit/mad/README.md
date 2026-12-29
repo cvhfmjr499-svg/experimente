@@ -14,3 +14,7 @@ Testfassung mit Schnitten auf den gemessenen Trommeln, Uebergang hinter der Stan
 ## test13
 
 Testfassung ohne Text: Aufzugtueren gehen auf und am Ende zu, Startknopf, ein Kopf an vier Orten, Taxi wischt vom Tag in die Nacht, Zeichen hinter dem Laeufer, Licht geht im Flur bei jedem "mad" weiter aus.
+
+## test14
+
+Testfassung: ein Auto wischt am Anfang die erste Szene herein, sechs Schnitte mit Grunge-Uebergang (Schwarz-Weiss, steile Kurve, Korn, 6 Bilder), Aufzugtueren nur noch am Ende.
