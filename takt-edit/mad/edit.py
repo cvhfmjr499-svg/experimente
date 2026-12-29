@@ -8,7 +8,7 @@ from plan import P,fr
 HERE=os.path.dirname(os.path.abspath(__file__)); N=448; ENDE=fr(29)
 # je Szene (Startschlag): Ausschnitt Mitte x, y, Zoom, Helligkeit (Gamma), Saettigung
 A={-1:(.5,.5,1.,.95,.8),0:(.5,.42,1.,1.0,.75),2:(.5,.5,1.,1.0,.75),4:(.45,.5,1.,1.0,.75),6:(.5,.5,1.,.84,.7),8:(.5,.5,1.,1.0,.8),10:(.5,.5,1.,.95,.65),12:(.45,.5,1.,1.1,.7),
-14:(.45,.5,1.,1.0,.7),16:(.45,.5,1.,.95,.7),18:(.5,.5,1.,.85,.75),20:(.5,.5,1.,1.0,.75),22:(.45,.5,1.,.95,.75),24:(.5,.45,1.,.92,.8),26:(.49,.42,1.28,.82,.8)}
+14:(.45,.5,1.,1.0,.7),16:(.45,.5,1.,.95,.7),18:(.5,.5,1.,.85,.75),20:(.5,.5,1.,1.0,.75),22:(.5,.42,1.,.78,.72),24:(.5,.45,1.,.92,.8),26:(.49,.42,1.28,.82,.8)}
 # Uebergang an jedem Schnitt (sauber.py): Art, Laufrichtung (0 rechts, 90 hoch, 180 links, 270 runter), immer gerade, nie schraeg
 UE={-1:('n',0),0:('wisch',0),2:('licht',0),4:('wisch',180),6:('licht',0),8:('dunkel',0),10:('wisch',90),12:('licht',0),14:('flick',180),16:('dunkel',0),18:('wisch',0),20:('licht',0),22:('flick',180),24:('dunkel',0),26:('licht',0)}
 ONE={0:.22,4:.12,10:.3,14:.22,18:.2,22:.3}      # One Framers: bei den Schwenks ein heller Moment auf dem Beat, der weich abklingt
@@ -74,7 +74,7 @@ _a={}
 def zeichen(b):
     if b not in _a: a=cv2.imread(HERE+'/A2.png',0).astype(np.float32)/255; _a[b]=cv2.resize(a,(b,int(b*a.shape[0]/a.shape[1])),interpolation=cv2.INTER_AREA)
     return _a[b]
-NAME=[(10,12,.52,.80),(18,20,.26,.82)]    # rotes Zeichen auf der ersten und dritten grossen Snare, dazu am Ende auf Schwarz
+NAME=[(10,12,.5,.5),(18,20,.5,.5)]    # rotes Zeichen auf der ersten und dritten grossen Snare, dazu am Ende auf Schwarz
 def name(i,f):
     ende=f>=ENDE+3
     if ende: b,a,hell=200,f-ENDE-3,(0,1,5,14)

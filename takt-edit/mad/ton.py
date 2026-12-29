@@ -3,7 +3,7 @@ import sys; H='/tmp/claude-0/s/668671026897/scratchpad/'; sys.path.append(H+'m/v
 import numpy as np, sfx as q
 from scipy.io import wavfile
 from scipy.signal import fftconvolve
-from plan import fr
+from plan import fr,T0,DT
 SR=48000; NB=448; N=int(NB/30*SR); q.NB,q.N=NB,N; F=q.F; db=q.db
 song=q.lade('../mad.wav'); L=min(len(song),N); s=np.zeros((N,2)); s[:L]=song[:L]; t=np.arange(N)/SR*30
 E0=fr(29)
@@ -26,6 +26,10 @@ for j in kt:      # Klang: Bild, Name, Pegel, Seite, Vorlauf in ms (so lange wie
     if a=='licht': W+=[(f,'w_gust',0,0,200),(f,'i_deep',-4,0,15)]
     if a=='dunkel': W+=[(f,'w_lang',2,0,220),(f,'i_deep',-7,0,15)]
 W+=[(E0,'r_dark',-14,0,170)]
+# Kamera-Klicks: zwei kurz vor jedem Lichtblitz, auf der Modenschau eine kurze Serie. Letzte Zahl: gemessene Korrektur, damit jeder Klick gleich deutlich ist
+KK=[(-.5,'s_film',-.2)]+[x for n,j in enumerate(j for j in kt if E.UE[j][0]=='licht') for x in((j-.5,'s_dslr',(-.35,.35)[n%2]),(j-.25,'s_cam',(.35,-.35)[n%2]))]+[(22.5,'s_dslr',-.4),(22.75,'s_film',.4),(23.25,'s_cam',0),(23.5,'s_dslr',.3)]
+import json,os; KG=json.load(open('klick.json')) if os.path.exists('klick.json') else [0]*len(KK)
+W+=[((T0+DT*j)*30,n,g,p,8) for (j,n,p),g in zip(KK,KG)]
 # Platz fuer die Effekte: der Song geht kurz vor und kurz nach jedem Schnitt etwas zurueck, auf dem Schlag selbst ist er voll da
 P_=np.zeros(N)
 for j in kt: f=fr(j); P_=np.minimum(P_,np.interp(t,[f-6,f-4,f-.9,f-.4,f+2.2,f+3.5,f+8,f+12],[0,-3.5,-3.5,0,0,-2.5,-2.5,0]))
@@ -42,3 +46,10 @@ G=float(sys.argv[1]) if len(sys.argv)>1 else -10.; s=s*db(-2.2); alle=q.grenze(s
 ee=lambda x,a,b:10*np.log10((q.K(x[int(a*SR/30):int(b*SR/30)])**2).mean()+1e-12)
 print('gesamt: Effekte %.1f dB unter dem Song'%(ee(s,0,E0)-ee(alle,0,E0)))
 for j in kt: f=fr(j); print('%5.2f s %-8s'%(f/30,E.UE[j][0]),*['%s %+5.1f'%(n,ee(alle,f+a,f+b)-ee(s,f+a,f+b)) for n,a,b in(('davor',-5,-.5),('Schlag',-.3,2),('danach',3,8))])
+
+hp=lambda x:q.filt(x,'band',(2000,9000),2)
+import numpy as np
+sh,ah=hp(s),hp(alle)
+NG=[]
+for (j,n,p),g in zip(KK,KG): f=(T0+DT*j)*30; d=ee(ah,f-.3,f+2)-ee(sh,f-.3,f+2); NG.append(float(np.clip(g+3-d,-12,10))); print('Klick %5.2f s %-7s %+5.1f dB zum Song (2-9 kHz)'%(f/30,n,d))
+if 'mess' in sys.argv: json.dump(NG,open('klick.json','w'))
