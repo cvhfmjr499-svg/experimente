@@ -46,6 +46,7 @@ Mit earshot erzeugt, einzeln laut, also beim Mischen leiser ziehen.
 | `i_deep`, `i_short` | Schlag auf dem Schnitt, tief und kurz |
 | `korn` | Rauschen beim Grunge |
 | `s_dslr` | Kamera-Klick, einmal auf dem Aufblitzen, einmal auf dem Schnitt |
+| `s_cam` | anderer Kamera-Klick, 0,5 s, lautester Punkt bei 0,17 s |
 | `licht`, `t2` | Licht aus, Tür knallt zu |
 | `knopf`, `motor_k`, `taxi_k` | Startknopf, Motor, vorbeifahrendes Auto |
 | `r_dark` | leiser Anlauf vor dem Schluss |
