@@ -4,7 +4,7 @@ import html, json, math, os, re, subprocess
 
 FPS = 24
 BEAT_P, BEAT_0 = 60 / 140.0, 0.0
-VOICE = 31.4
+VOICE = 17.9
 END = 33.75
 INK = "#14000a"
 PUNCH = 1.5
@@ -14,22 +14,26 @@ FLASH = []
 W = [w["start"] for w in json.load(open("zeiten.json"))["worte"]]   # measured word starts, the only source for title times
 DROP = 18.0                                                          # beat 42 of the sound
 HUSH = 41 * 60 / 140                                                 # the silent beat before the drop: black
-STOP = 31.35                                                         # voice is over: black, the sound runs out
+B = lambda n: DROP + n * BEAT_P
 MEDIA = [   # (word index, kind, source)
     (0, "img", "night_hi.jpg"), (1, "img", "port_hi.jpg"), (3, "img", "trump_hi.jpg"), (8, "person", "maduro"),
     (12, "img", "nasa_hi.jpg"), (15, "img", "refinery_hi.jpg"), (17, "img", "tanks_hi.jpg"), (22, "img", "refinery_hi.jpg"), (24, "img", "dark0_hi.jpg"), (25, "img", "capitol_hi.jpg"),
     (26, "img", "hospital_hi.jpg"), (29, "img", "yard1_hi.jpg"), (32, "img", "night_hi.jpg"), (None, "none", "hush"),
-    (34, "img", "f35cut_hi.jpg"), (18.43, "img", "f35_hi.jpg"), (37, "img", "yard2_hi.jpg"), (39, "img", "nasa_hi.jpg"), (40, "person", "trumpoff"),
-    (45, "img", "drone2_hi.jpg"), (46, "img", "drone4_hi.jpg"), (47, "person", "canel22"), (51, "img", "embassy_hi.jpg"),
-    (54, "img", "trumppodium_hi.jpg"), (56, "img", "drone1_hi.jpg"), (58, "img", "drone3_hi.jpg"), (60, "img", "drone1_hi.jpg"),
-    (64, "person", "trumpoff"), (STOP, "none", "")]
+    # after the drop: B(n) = n-th beat after it, no voice. Beats 3, 4 and 15 of every 16 are the quiet ones: the picture holds
+    (B(0), "img", "f35cut_hi.jpg"), (B(1), "img", "f35_hi.jpg"), (B(2), "img", "yard2_hi.jpg"), (B(3), "img", "nasa_hi.jpg"),
+    (B(5), "person", "trumpoff"), (B(7), "img", "drone2_hi.jpg"), (B(8), "img", "drone4_hi.jpg"), (B(9), "img", "drone1_hi.jpg"),
+    (B(10), "person", "canel22"), (B(13), "img", "embassy_hi.jpg"),
+    (B(16), "img", "drone1_hi.jpg"), (B(17), "img", "drone3_hi.jpg"), (B(18), "img", "drone2_hi.jpg"), (B(19), "img", "drone4_hi.jpg"),
+    (B(21), "img", "f35cut_hi.jpg"), (B(22), "person", "maduro+"), (B(23), "img", "tanks_hi.jpg"), (B(24), "img", "capitol_hi.jpg"), (B(25), "person", "canel22+"),
+    (B(26), "person", "trumpoff"), (B(32), "none", "")]
 TITLES = [
     (0, "CUBA", ""), (1, "2026", ""), (3, "JANUARY", ""), (6, "CAPTURED", ""), (8, "MADURO", ""), (10, "CLOSEST ALLY", ""),
     (12, "@NONE", ""), (15, "FUEL BLOCKADE", ""), (17, "75%", "of Cuba's crude oil"), (23, "GONE", ""),
     (24, "NATIONWIDE", ""), (25, "BLACKOUTS", ""), (26, "HOSPITALS", ""), (27, "RATIONING CARE", ""), (29, "@NONE", ""), (30, "DECEMBER 28", ""), (32, "2 A.M.", ""),
-    (None, "@BLACK", ""), (34, "F-35", ""), (37, "SHIPYARD", ""), (39, "HAVANA", ""), (40, "TRUMP SAYS", ""), (45, "ATTACK DRONES", "according to Trump"),
-    (47, "CUBA", ""), (48, "DENIES IT", ""), (51, "CUTS ALL TIES", ""), (54, "TRUMP", ""), (56, "PHOTOS", "released by the U.S."), (58, "NO PROOF", "of an imminent attack"),
-    (64, "TRUMP SAYS", ""), (69, "NOT THE END", ""), (STOP, "@TYPE", ""), (STOP + 0.9, "@END", "")]
+    (None, "@BLACK", ""), (B(0), "F-35", ""), (B(2), "SHIPYARD", ""), (B(3), "HAVANA", ""), (B(5), "TRUMP SAYS", ""),
+    (B(7), "ATTACK DRONES", "according to Trump"), (B(10), "CUBA", ""), (B(11), "DENIES IT", ""), (B(13), "CUTS ALL TIES", ""),
+    (B(16), "PHOTOS", "released by the U.S."), (B(18), "NO PROOF", "of an imminent attack"), (B(21), "@NONE", ""),
+    (B(26), "TRUMP SAYS", ""), (B(29), "NOT THE END", ""), (B(32), "@TYPE", ""), (B(34), "@END", "")]
 
 
 NOSNAP = set()   # the talking clip sits exactly on its own audio (lip sync), not on the beat
@@ -50,7 +54,7 @@ def beats_in(s, e):
     out, k = [], math.ceil((s - BEAT_0) / BEAT_P - 1e-6)
     while BEAT_0 + k * BEAT_P < e - 0.05:
         t = round(math.floor((BEAT_0 + k * BEAT_P) * FPS + 0.5) / FPS, 4)
-        if t > s + 4.5 / FPS and (t >= DROP - 0.01 or k % 2 == 0):
+        if t > s + 4.5 / FPS and (k % 2 == 0 if t < DROP - 0.01 else (k - 42) % 16 not in (3, 4, 15)):
             out.append(t)
         k += 1
     return out
@@ -62,8 +66,6 @@ def word(i):
         return snap(HUSH)
     if isinstance(i, float):
         return snap(i)
-    if i == 34:
-        return DROP
     return round(max(0, math.floor(W[i] * FPS + 1e-6) - 2) / FPS, 4)
 
 
@@ -78,7 +80,7 @@ def spans(items):
     for i, (w, kind, src) in enumerate(items):
         same = (i and items[i - 1][1] == kind or w == 12) and w not in (32, 54)   # these two: beat before the word, or the title starts on the old picture
         t = word(w)
-        st.append(0.0 if i == 0 else t if w is None or w == 34 or isinstance(w, float) else snap(W[w]) if same else snap(math.floor(t / BEAT_P + 1e-6) * BEAT_P))
+        st.append(0.0 if i == 0 else t if w is None or isinstance(w, float) else snap(W[w]) if same else snap(math.floor(t / BEAT_P + 1e-6) * BEAT_P))
     return ends(st)
 
 
@@ -141,11 +143,12 @@ def main():
             for j, b in enumerate(bts):
                 tw.append(f'tl.set("#{mid}-i",{{scale:{(1.1 if kind == "left" else PUNCH) if (j % 2 == 0) else 1}{',transformOrigin:"0% 45%"' if kind == "left" else ""}}},{b});')
                 punch[b] = j % 2 == 0
-        elif kind in ("person", "center"):   # center: opener, title in front of his chest
+        elif kind in ("person", "center"):   # "+": starts cut out; center: opener, title in front of his chest
             # flips every beat: background (darker) <-> cut out on plain red (brighter, a touch closer)
+            up, src = src.endswith("+"), src.rstrip("+")
             els.append(f'      <div id="{mid}" class="clip ph" data-start="{s}" data-duration="{d}" data-track-index="0" style="z-index:1">'
                        f'<img src="assets/people/{src}_bg.jpg" alt="" /><img id="{mid}-c" class="cut" src="assets/people/{src}_cut.jpg" alt="" /></div>')
-            tw.append(f'tl.set("#{mid}-c",{{opacity:0}},{s});')
+            tw.append(f'tl.set("#{mid}-c",{{opacity:{int(up)}}},{s});')
             for j, b in enumerate(bts):
                 tw.append(f'tl.set("#{mid}-c",{{opacity:{1 if j % 2 == 0 else 0}}},{b});')
     for t in FLASH:   # one white frame: the blade snaps / the halves meet
@@ -197,7 +200,7 @@ def main():
         if n > 1:
             gap = 0.0875 * n / (n - 1) * size
             tw.append(f'tl.fromTo("#{tid}-t .ch",{{x:function(i){{return (i-{(n - 1) / 2})*{gap:.2f};}}}},{{x:0,duration:{8 / FPS:.4f},ease:"power1.out"}},{s});')
-        if s != DROP:   # on the drop picture and title hit at once, sharp from the first frame
+        if s < DROP:   # from the drop on, picture and title hit at once, sharp from the first frame
             tw.append(f'tl.set("#{tid}-t",{{filter:"blur(16px)"}},{s});')
             tw.append(f'tl.set("#{tid}-t",{{filter:"blur(6px)"}},{round(s + 1 / FPS, 4)});')
         tw.append(f'tl.set("#{tid}-t",{{filter:"blur(0px)"}},{round(s + 2 / FPS, 4)});')

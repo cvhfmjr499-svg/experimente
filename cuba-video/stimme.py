@@ -1,5 +1,5 @@
 """Voice take 2 and the sound -> hf/voice_lola.mp3 and hf/assets/music/dark.wav, both aligned to video time.
-Voice: 1.1x like the older videos, pauses in the calm part shortened, split at the silent spot before "F-thirty-fives"; that word starts exactly on the drop.
+Voice: 1.1x like the older videos, pauses in the calm part shortened, cut at the silent spot before "F-thirty-fives": no voice after the drop (user's wish).
 Sound (wav given as argument): 140 BPM, drop at 14.607 s -> 18.000 s of the video = beat 42. The calm part repeats after 16 beats, so 12 beats are played twice."""
 import json, subprocess as sp, sys, numpy as np
 SR, P, DROP, AT, SPLIT, FON = 44100, 60 / 140, 14.607, 18.0, 18.43, 18.445   # SPLIT/FON: read off the 10 ms level table
@@ -22,8 +22,7 @@ out, pos, mp, f = np.zeros(n(END), "<f4"), 0.0, [], n(0.004)
 for s, e in keep:
     c = v[n(s):n(e)].copy(); c[:f] *= np.linspace(0, 1, f); c[-f:] *= np.linspace(1, 0, f)
     out[n(pos):n(pos) + len(c)] += c; mp.append((s, e, pos)); pos += e - s
-b0 = AT - (FON - SPLIT); c = v[n(SPLIT):]; out[n(b0):n(b0) + len(c)] += c[:len(out) - n(b0)]; mp.append((SPLIT, len(v) / SR, b0))
-print(f"calm part ends {pos:.3f}, silence until {b0:.3f}, voice ends {b0 + len(v) / SR - SPLIT:.3f}; {len(runs)} pauses shortened")
+print(f"calm part ends {pos:.3f}; the voice stops there, after the drop there is only the sound; {len(runs)} pauses shortened")
 json.dump(mp, open("schnitt.json", "w"))
 def enc(y, ch, path, *a): sp.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", str(ch), "-i", "-", *a, path], input=y.astype("<f4").tobytes(), check=True)
 enc(out, 1, "voice.wav", "-c:a", "pcm_f32le"); enc(out, 1, "hf/voice_lola.mp3", "-b:a", "192k")
