@@ -2,7 +2,7 @@
 wisch   alte und neue Szene haengen wie ein Filmstreifen aneinander, die Kamera schwenkt einmal durch
 flick   dasselbe, kuerzer und schneller
 licht   warmes Licht schwillt einmal an und wieder ab
-dunkel  Bild geht weich ins Dunkel, die neue Szene kommt weich daraus hervor"""
+dunkel  harter Schnitt ins Schwarze, die neue Szene taucht mit den Lichtern zuerst auf"""
 import numpy as np,cv2
 from scipy.interpolate import PchipInterpolator as PI
 RAND=.06                                 # so viel echtes Bild gibt es neben dem Ausschnitt
@@ -29,15 +29,7 @@ def licht(i,d,st=1.):                    # dunkle Bilder bekommen mehr, helle we
     m=float((np.clip(i,0,1)**2.2).mean()); x=1+s*np.clip(1.15/max(m,.05)-1,1.9,7.5); o=belichten(i,x); H,W=i.shape[:2]
     y,xx=np.mgrid[0:H,0:W].astype(np.float32); g=np.exp(-(((xx/W-.86)/.62)**2+((y/H-.10)/.75)**2))[...,None]*np.float32([.30,.62,.95])*1.0*s
     return 1-(1-np.clip(o,0,1))*(1-g)
-AB={-6:.95,-5:.84,-4:.66,-3:.44,-2:.23,-1:.08}; AUF={0:.07,1:.22,2:.40,3:.57,4:.72,5:.84,6:.92,7:.97,8:.99}
-def dunkel(i,d):
-    if d<0: return i*AB.get(d,1.)
-    r=AUF.get(d,1.)
-    if r==1: return i
-    l=np.clip(cv2.GaussianBlur(cv2.cvtColor(i.astype(np.float32),cv2.COLOR_BGR2GRAY),(0,0),9),0,1)[...,None]; return i*(r+(1-r)*.55*l*l)      # Lichter kommen einen Hauch frueher
-
-ZU=PI([-6,-5,-4,-3,-2,-1.4,-.6,0,1,2,3,4,5],[0,0,.05,.26,.74,1,1,.62,.20,.05,.01,0,0])
-def verschluss(i,d):                     # Kameraverschluss: zwei Blenden schliessen gerade von oben und unten, zu ist er genau am Schnitt, dann geht er wieder auf
-    H,W=i.shape[:2]; y=(np.arange(H,dtype=np.float32)+.5)/H; y=np.minimum(y,1-y)*2; o=0
-    for t in np.linspace(-.25,.25,31): c=float(ZU(np.clip(d+t,-6,5)))*1.01; o=o+np.clip((y-c)/.006+.5,0,1)*(c<1)
-    return i*(o/31)[:,None,None]+.004
+SCHWARZ=[.975,.96,.94,.91,.85,.74,.58,.40,.24,.12,.05,.02]      # Anteil des Bildes, der noch schwarz ist (nach dem Beispielvideo gemessen)
+def dunkel(i,d):                         # harter Schnitt ins Schwarze, dann tauchen zuerst die Lichter auf und zuletzt die Schatten
+    if d<0 or d>=len(SCHWARZ): return i
+    l=cv2.GaussianBlur(cv2.cvtColor(np.clip(i,0,1).astype(np.float32),cv2.COLOR_BGR2GRAY),(0,0),1.5); s=float(np.quantile(l[::4,::4],SCHWARZ[int(d)])); m=np.clip((l-s*.93)/(.05+.35*s),0,1); return i*(m*m*(3-2*m))[...,None]

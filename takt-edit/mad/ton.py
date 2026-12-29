@@ -23,16 +23,17 @@ for j in kt:      # Klang: Bild, Name, Pegel, Seite, Vorlauf in ms (so lange wie
     a,w=E.UE[j][:2]; f=fr(j); p=pan[w]
     if a=='wisch': W+=[(f,'w_pass',0,p,140),(f,'i_deep',-3,0,15)]+([(f,'i_short',-2,0,15)] if j==0 else [])
     if a=='flick': W+=[(f,'w_cape',3,p,90),(f,'i_short',-4,0,15)]
+    if a=='mad': W+=[(m,'i_short',-5,0,12) for g in E.MAD if g[0]==f for m in g]      # leiser kurzer Schlag bei jedem Neustart
     if a=='kamera': W+=[(f,'i_deep',-4,0,15)]
     if a=='dunkel': W+=[(f,'w_lang',2,0,220),(f,'i_deep',-7,0,15)]
 W+=[(E0,'r_dark',-14,0,170)]
-# Kamera: jeder Klick gehoert zu einem sichtbaren Verschluss. Klick = Verschluss zu, Klack = wieder auf. Bild, Klang, Seite, Ziel in dB zum Song
-KK=[(.6,'s_dslr',0,3)]+[x for f in [fr(j) for j in kt if E.UE[j][0]=='kamera']+[fr(x) for x in E.KLICK] for x in((f-1.7,'s_dslr',-.15,5),(f+.9,'s_film',.15,0))]
+# Kamera: jeder Klick gehoert zu einem Bild, das hart aufblitzt. Bild, Klang, Seite, Ziel in dB zum Song
+KK=[x for f in [fr(j) for j in kt if E.UE[j][0]=='kamera'] for x in((f+E.SERIE[0]+.2,'s_dslr',-.25,5),(f+.4,'s_dslr',.25,3))]+[(fr(x)+.2,'s_film',0,5) for x in E.FOTO]
 import json,os; KG=json.load(open('klick.json')) if os.path.exists('klick.json') else [0]*len(KK)
 W+=[(f,n,g,p,8) for (f,n,p,z),g in zip(KK,KG)]
 # Platz fuer die Effekte: der Song geht kurz vor und kurz nach jedem Schnitt etwas zurueck, auf dem Schlag selbst ist er voll da
 P_=np.zeros(N)
-for j in kt: f=fr(j); P_=np.minimum(P_,np.interp(t,[f-6,f-4,f-.9,f-.4,f+2.2,f+3.5,f+8,f+12],[0,-3.5,-3.5,0,0,-2.5,-2.5,0]))
+for j in [j for j in kt if E.UE[j][0]!='mad']: f=fr(j); P_=np.minimum(P_,np.interp(t,[f-6,f-4,f-.9,f-.4,f+2.2,f+3.5,f+8,f+12],[0,-3.5,-3.5,0,0,-2.5,-2.5,0]))
 s=s*(10**(P_/20))[:,None]
 fx=np.zeros((N,2))
 def lege(y,t0,g,p):
