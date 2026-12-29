@@ -8,13 +8,13 @@ from plan import P,fr
 HERE=os.path.dirname(os.path.abspath(__file__)); N=448; ENDE=fr(29)
 # je Szene (Startschlag): Ausschnitt Mitte x, y, Zoom, Helligkeit (Gamma), Saettigung
 A={-1:(.5,.5,1.,.90,.8),0:(.5,.45,1.,.95,.78),2:(.45,.5,1.,.92,.8),4:(.5,.5,1.,1.12,.8),6:(.5,.4,1.,1.0,.75),8:(.40,.5,1.,1.05,.6),10:(.45,.5,1.,.92,.8),12:(.5,.5,1.,.95,.7),
-14:(.5,.45,1.,.95,.78),16:(.6,.75,1.05,1.45,.65),18:(.45,.5,1.,.88,.8),20:(.5,.5,1.,.95,.8),22:(.5,.45,1.,.80,.75),24:(.5,.5,1.,.92,.8),26:(.5,.4,1.,.95,.75)}
+14:(.55,.45,1.45,1.5,.45),16:(.6,.75,1.05,1.45,.65),18:(.45,.5,1.,.88,.8),20:(.47,.72,1.35,1.5,.34),22:(.5,.45,1.,.80,.75),24:(.5,.5,1.,.92,.8),26:(.5,.4,1.,.95,.75)}
 # Uebergang an jedem Schnitt (ref.py): Art, Laufrichtung (0 rechts, 90 hoch, 180 links, 270 runter), immer gerade, nie schraeg
 UE={-1:('n',0),0:('flacker',0),2:('reissen',90),4:('flick',180),6:('leck',0),8:('reissen',0),10:('stotter',0),12:('flick',0),14:('dunkel',270),16:('flacker',0),18:('reissen',270),20:('flick',180),22:('leck',0),24:('reissen',90),26:('flacker',0)}
 ONE={4:'hell',12:'hell',18:'hell',20:'hell',24:'hell'}      # One Framers: heller Schlag genau auf dem Beat
 SHAKE={4:.006,6:.004,8:.007,10:.005,12:.006,14:.004,16:.006,18:.007,20:.006,22:.004,24:.007,26:.007}      # jeder harte Schlag
 START={0:.006,13:.012,39:.008}
-FLARE={-1:.5,0:.5,2:.5,6:.5,10:.5,14:.5,18:.5,24:.5,26:.6}      # Lampen, Kronleuchter, Fenster
+FLARE={-1:.5,0:.5,2:.5,6:.5,10:.5,14:.3,18:.5,24:.5,26:.6}      # Lampen, Kronleuchter, Fenster
 S=[(fr(a),fr(b),c,q,q+(fr(b)-fr(a))*s/30*.98,a) for a,b,c,q,s in P]
 def welche(f): return next((k for k,s in enumerate(S) if s[0]<=f<s[1]),len(S)-1)
 _j={}
