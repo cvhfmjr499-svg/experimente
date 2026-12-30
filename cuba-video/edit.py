@@ -1,5 +1,5 @@
 """Part after the drop: fast edit from real Trump and military footage, no text, no cars.   python3 edit.py CLIP_DIR -> clips/outro.mp4, sfx.wav, duck.wav, edit.json
-Every cut on an audible hit of the song. Transitions: Grunge (grunge.py), camera flash with click, and four from tutorials the user sent (uebergaenge.py), all peaking on the beat. Sounds from klang/.
+Every cut on an audible hit of the song. Transitions: Grunge (grunge.py), camera flash with click, flick (sauber.py), jolt and negative (uebergaenge.py). Nothing that burns out to white: flacker and snap are out for good (wish of the user), all peaking on the beat. Sounds from klang/.
 Every shot: slow shutter (blur along measured motion), time remap (real speed overall). No zoom, no tilt, no glitch, no see-through layers, all transitions in balance (wish of the user), never the same twice in a row."""
 import hashlib, json, os, subprocess as sp, sys, cv2, numpy as np
 from multiprocessing import Pool
@@ -10,14 +10,14 @@ D = sys.argv[1]; P, DROP, FPS, SR = 60 / 140, 9.0, 24, 44100; W, H = 1440, 1080;
 # beat after the drop, clip, first second, size of the cut-out (1 = full height), centre x, y, transition into the shot, glow
 # The cuts follow the hits that can be heard in the song (measured on every half beat), not the counted beats: 0 1.5 2 3 4.5 5 6 6.5 8 9.5 11 12 13 14.5 15, then again from 16.
 # Grunge only on shots in which the camera itself moves (wish of the user, checked by pruefe_kamera.py); shots with a still camera get a whip or a flash.
-E = [(0, "984844", 70.9, .66, .42, .35, "grunge", 0), (1.5, "984844", 551.8, 1., .60, .5, "flick0", 0), (2, "984844", 131.45, .68, .56, .42, "snap", 0), (3, "988279", 33.6, .70, .42, .34, "flick90", 0),
+E = [(0, "984844", 70.9, .66, .42, .35, "grunge", 0), (1.5, "984844", 551.8, 1., .60, .5, "flick0", 0), (2, "984844", 131.45, .68, .56, .42, "ruck", 0), (3, "988279", 33.6, .70, .42, .34, "flick90", 0),
      (4.5, "1008295", .6, 1., .5, .5, "ruck", 0), (5, "984844", 592.3, .60, .44, .52, "grunge", 0), (6, "991789", 219.1, .54, .575, .37, "blitz", 0), (6.5, "984844", 238.9, .54, .645, .58, "ruck", 0),
-     (8, "984844", 10.6, 1., .56, .5, "flacker", 0), (9.5, "1006234", 5.35, .50, .37, .50, "invert", 0), (11, "984844", 363.0, .85, .40, .5, "flick180", 0), (12, "984844", 72.78, .64, .36, .33, "grunge", 0),
-     (13, "988279", 107.7, 1., .5, .5, "flacker", .6), (14.5, "995585", 73.0, .50, .55, .45, "ruck", 0), (15, "984844", 132.2, .68, .56, .42, "invert", 0), (16, "984844", 317.3, .86, .66, .52, "snap", 0),
-     (17.5, "988279", 98.0, 1., .42, .5, "blitz", 1.), (18, "988279", 55.9, 1., .40, .5, "flacker", .5), (19, "995585", 41.8, 1., .50, .5, "snap", 0), (20.5, "984844", 600.4, .60, .40, .42, "grunge", 0), (21, None, 0, 0, 0, 0, "", 0)]
-SHAKE = {0: .014, 5: .012, 8: .012, 12: .012, 13: .013, 16: .010, 18: .012, 20.5: .012}   # every grunge cut kicks like the first one, gone after 0.2 s
+     (8, "984844", 10.6, 1., .56, .5, "flick0", 0), (9.5, "1006234", 5.35, .50, .37, .50, "invert", 0), (11, "984844", 363.0, .85, .40, .5, "flick180", 0), (12, "984844", 72.78, .64, .36, .33, "grunge", 0),
+     (13, "988279", 107.7, 1., .5, .5, "ruck", .6), (14.5, "995585", 73.0, .50, .55, .45, "flick0", 0), (15, "984844", 132.2, .68, .56, .42, "invert", 0), (16, "984844", 317.3, .86, .66, .52, "ruck", 0),
+     (17.5, "988279", 98.0, 1., .42, .5, "blitz", 1.), (18, "988279", 55.9, 1., .40, .5, "flick180", .5), (19, "995585", 41.8, 1., .50, .5, "ruck", 0), (20.5, "984844", 600.4, .60, .40, .42, "grunge", 0), (21, None, 0, 0, 0, 0, "", 0)]
+SHAKE = {0: .014, 5: .012, 9.5: .012, 12: .012, 15: .012, 20.5: .012}   # every grunge cut and negative kicks, gone after 0.2 s
 BOOM = {0: 0, 1.5: -3, 5: 0, 6.5: -2, 8: 0, 11: -3, 13: -2, 14.5: -2, 16: 0, 18: -3, 20.5: -3}
-ONE = {3.5: 0, 7.5: 1, 10.5: 0, 12.5: 1, 20: 0}   # one framers: two frames in two tones on a hit inside a longer shot, as bright as the picture itself (no flash)
+ONE = {3.5: 0, 10.5: 0, 20: 0}   # one framers: two frames in two tones on a hit inside a longer shot, as bright as the picture itself (no flash)
 TON = (np.float32([[.30, .13, .04], [.80, .93, 1.]]), np.float32([[.07, .09, .16], [.62, .86, 1.]]))   # cold and warm: dark and light tone, BGR
 def zweiton(x, t):
     l = np.clip(x, 0, 1) @ np.float32([.114, .587, .299]); a, b = np.percentile(l[::8, ::8], (5, 95)); v = np.clip((l - a) / max(b - a, .15), 0, 1); v = (v * v * (3 - 2 * v))[..., None]; y = TON[t][0] * (1 - v) + TON[t][1] * v
