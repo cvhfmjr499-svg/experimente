@@ -1,20 +1,21 @@
 """Part after the drop: fast edit from real Trump and military footage, no text, no cars.   python3 edit.py CLIP_DIR -> clips/outro.mp4, sfx.wav, duck.wav, edit.json
-Every cut on an audible hit of the song. Transitions from the user's own kit: Grunge (grunge.py), camera flash with click, whip and flick (sauber.py), all peaking on the beat. Sounds from klang/.
+Every cut on an audible hit of the song. Transitions: Grunge (grunge.py), camera flash with click, and four from tutorials the user sent (uebergaenge.py), all peaking on the beat. Sounds from klang/.
 Every shot: slow shutter (blur along measured motion), time remap (real speed overall). No zoom, no tilt, no glitch, no see-through layers, grunge is the main transition (wish of the user), the others never twice in a row."""
-import json, subprocess as sp, sys, cv2, numpy as np
+import hashlib, json, os, subprocess as sp, sys, cv2, numpy as np
 from multiprocessing import Pool
 from sauber import streifen, belichten
 from grunge import grunge
+import uebergaenge as ue
 D = sys.argv[1]; P, DROP, FPS, SR = 60 / 140, 9.0, 24, 44100; W, H = 1440, 1080; BASS = 55.8; RX, RY = 86, 65; CW, CH = W + 2 * RX, H + 2 * RY; PRE, POST = 6, 9
 # beat after the drop, clip, first second, size of the cut-out (1 = full height), centre x, y, transition into the shot, glow
 # The cuts follow the hits that can be heard in the song (measured on every half beat), not the counted beats: 0 1.5 2 3 4.5 5 6 6.5 8 9.5 11 12 13 14.5 15, then again from 16.
 # Grunge only on shots in which the camera itself moves (wish of the user, checked by pruefe_kamera.py); shots with a still camera get a whip or a flash.
-E = [(0, "984844", 70.9, .66, .42, .35, "grunge", 0), (1.5, "984844", 551.8, 1., .60, .5, "grunge", 0), (2, "984844", 131.0, .68, .56, .42, "grunge", 0), (3, "988279", 33.6, .70, .42, .34, "wisch180", 0),
-     (4.5, "1008295", .6, 1., .5, .5, "grunge", 0), (5, "984844", 592.3, .60, .44, .52, "grunge", 0), (6, "991789", 219.1, .54, .575, .37, "blitz", 0), (6.5, "984844", 238.9, .54, .645, .58, "flick270", 0),
-     (8, "984844", 10.6, 1., .56, .5, "grunge", 0), (9.5, "1006234", 5.35, .50, .37, .50, "grunge", 0), (11, "984844", 363.0, .85, .40, .5, "flick180", 0), (12, "991789", 222.45, .70, .48, .40, "grunge", 0),
-     (13, "988279", 30.0, 1., .42, .5, "grunge", 0), (14.5, "995585", 73.0, .50, .55, .45, "grunge", 0), (15, "984844", 132.2, .68, .56, .42, "grunge", 0), (16, "984844", 317.3, .86, .66, .52, "grunge", 0),
-     (17.5, "988279", 98.0, 1., .42, .5, "blitz", .6), (18, "988279", 55.9, 1., .40, .5, "grunge", 0), (19, "995585", 41.8, 1., .50, .5, "wisch0", 0), (20.5, "984844", 600.4, .60, .40, .42, "grunge", 0), (21, None, 0, 0, 0, 0, "", 0)]
-SHAKE = {0: .014, 1.5: .011, 2: .012, 4.5: .011, 5: .012, 8: .014, 9.5: .012, 12: .012, 13: .013, 14.5: .011, 15: .012, 16: .014, 18: .012, 20.5: .012}   # every grunge cut kicks like the first one, gone after 0.2 s
+E = [(0, "984844", 70.9, .66, .42, .35, "grunge", 0), (1.5, "984844", 551.8, 1., .60, .5, "grunge", 0), (2, "984844", 131.45, .68, .56, .42, "grunge", 0), (3, "988279", 33.6, .70, .42, .34, "invert", 0),
+     (4.5, "1008295", .6, 1., .5, .5, "ruck", 0), (5, "984844", 592.3, .60, .44, .52, "grunge", 0), (6, "991789", 219.1, .54, .575, .37, "blitz", 0), (6.5, "984844", 238.9, .54, .645, .58, "ruck", 0),
+     (8, "984844", 10.6, 1., .56, .5, "flacker", 0), (9.5, "1006234", 5.35, .50, .37, .50, "snap", 0), (11, "984844", 363.0, .85, .40, .5, "ruck", 0), (12, "991789", 222.45, .70, .48, .40, "grunge", 0),
+     (13, "988279", 30.0, 1., .42, .5, "flacker", 0), (14.5, "995585", 73.0, .50, .55, .45, "ruck", 0), (15, "984844", 132.2, .68, .56, .42, "grunge", 0), (16, "984844", 317.3, .86, .66, .52, "snap", 0),
+     (17.5, "988279", 98.0, 1., .42, .5, "blitz", .6), (18, "988279", 55.9, 1., .40, .5, "grunge", 0), (19, "995585", 41.8, 1., .50, .5, "invert", 0), (20.5, "984844", 600.4, .60, .40, .42, "grunge", 0), (21, None, 0, 0, 0, 0, "", 0)]
+SHAKE = {0: .014, 1.5: .011, 2: .012, 5: .012, 8: .014, 9.5: .012, 12: .012, 13: .013, 15: .012, 16: .010, 18: .012, 20.5: .012}   # every grunge cut kicks like the first one, gone after 0.2 s
 BOOM = {0: 0, 1.5: -3, 5: 0, 6.5: -2, 8: 0, 11: -3, 13: -2, 14.5: -2, 16: 0, 18: -3, 20.5: -3}
 GR = [e[0] for e in E if e[6] == "grunge"] + [21]   # the last shot goes out with it too
 fr = lambda b: int((DROP + b * P) * FPS + .5); F0, F1 = fr(0), fr(E[-1][0]); N = len(E) - 1; BEG = [fr(e[0]) for e in E]
@@ -49,6 +50,11 @@ def shot(i):   # all frames of a shot, with real picture around the frame (for t
         for z in (np.linspace(-.5, .5, K) if K > 1 else [0.]): z = np.float32(z * L - u); o = o + cv2.remap(A[a], xx + v[..., 0] * z, yy + v[..., 1] * z, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
         out.append(np.clip(o / K, 0, 255).astype(np.uint8))
     out = grade(out, LIFT.get(b, 0)); return [glow(f, gl) for f in out] if gl else out
+def lade(i):
+    if not ZW: return shot(i)
+    e, n = E[i], BEG[i + 1] - BEG[i]; p = f"{ZW}/" + hashlib.md5(repr((e[:6], e[7], n, LIFT.get(e[0], 0))).encode()).hexdigest() + ".npy"
+    if not os.path.exists(p): np.save(p, np.stack(shot(i)))
+    return p
 def cut(f, l=0, r=0, o=0, u=0, dx=0, dy=0): x, y = RX + int(dx), RY + int(dy); return f[y - o:y + H + u, x - l:x + W + r].astype(np.float32) / 255
 def frame(f):
     i = max(k for k in range(N) if BEG[k] <= f); d = f - BEG[i]; get = lambda k, g: SH[k][int(np.clip(g - BEG[k] + PRE, 0, len(SH[k]) - 1))]; dx = dy = 0
@@ -59,15 +65,20 @@ def frame(f):
         if k < N and k > 0 and E[k][6][:5] in ("wisch", "flick"):
             j = (f - BEG[k]) * 1.25; w = int(E[k][6][5:])
             if -4.9 <= j <= 6.2 and min(abs(f - fr(b)) for b in GR) > 2: a, n = get(k - 1, f), get(k, f); mx, my = RX, RY; side = {0: ("l", "r"), 180: ("r", "l"), 90: ("u", "o"), 270: ("o", "u")}[w]; m = mx if w in (0, 180) else my; return streifen(cut(a, **{side[0]: m}), cut(n, **{side[1]: m}), w, E[k][6][:5], j)
+    x = None
+    for k in (i, i + 1):   # the four transitions from the tutorials
+        if 0 < k < N and E[k][6] in ue.VON and ue.VON[E[k][6]] <= f - BEG[k] <= ue.BIS[E[k][6]]: x = ue.bild(E[k][6], f - BEG[k], lambda q: cut(get(i, f), l=max(0, RX - abs(int(q)) - 24), r=max(0, RX - abs(int(q)) - 24), dx=q + (dx if abs(q) < 20 else 0), dy=dy)).astype(np.float32)
     k = i + 1
-    x = cut(get(i, f), dx=dx, dy=dy)   # camera: the shutter closes on the frame before the beat, the new shot flashes on the beat itself
-    if k < N and E[k][6] == "blitz" and BEG[k] - f in (1, 2): x = x * (.12, .5)[BEG[k] - f - 1]
+    if x is None: x = cut(get(i, f), dx=dx, dy=dy)   # camera: the shutter closes on the frame before the beat, the new shot flashes on the beat itself
+    if k < N and E[k][6] == "blitz" and BEG[k] - f in (1, 2): x = x * (.35, .7)[BEG[k] - f - 1]
     if E[i][6] == "blitz" and d < 5: x = belichten(x, (3.0, 2.2, 1.6, 1.3, 1.1)[d])
     j = min((f - fr(b) for b in GR), key=abs); return grunge(x, j, FPS)
 def done(f): return (np.clip(frame(f), 0, 1) * 255 + .5).astype(np.uint8).tobytes()
 def pictures():
     global SH
-    with Pool(4) as p: SH = p.map(shot, range(N), chunksize=1)
+    global ZW; ZW = os.environ.get("ZWISCHEN")   # folder for finished shots, so that only changed ones are computed again
+    with Pool(4) as p: SH = p.map(lade, range(N), chunksize=1)
+    if ZW: SH = [np.load(q, mmap_mode="r") for q in SH]
     e = sp.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", "24", "-i", "-", "-c:v", "libx264", "-preset", "fast", "-crf", "12", "-pix_fmt", "yuv420p", "clips/outro.mp4"], stdin=sp.PIPE)
     with Pool(4) as p:
         for q in p.imap(done, range(F0, F1), chunksize=4): assert len(q) == W * H * 3; e.stdin.write(q)
@@ -90,6 +101,10 @@ if __name__ == "__main__":
         elif k[:5] == "wisch": put(b, "w_pass", g + 3, PAN[k[5:]], .15); put(b, "i_short", g - 2)
         elif k[:5] == "flick": put(b, "w_cape", g + 7, PAN[k[5:]], .10); put(b, "i_short", g - 2)
         elif k == "blitz": put(b, "s_cam", g + 6 + CLICK.get(b, 0), PANC[int(b * 2) % 2], .17); put(b, "i_deep", g - 1)
+        elif k == "flacker": put(b, "korn", g + 3, .2, pre=.10); put(b, "w_cape", g + 4, -.2, .10); put(b, "i_deep", g); put(b, "i_short", g - 1)
+        elif k == "invert": put(b, "w_cape", g + 6, .25, .12); put(b, "korn", g, -.2, pre=.12); put(b, "i_deep", g); put(b, "i_short", g - 2)
+        elif k == "snap": put(b, "w_pass", g + 3, .25, .15); put(b, "i_deep", g - 1); put(b, "i_short", g - 1)
+        elif k == "ruck": put(b, "w_pass", g + 3, -.25, .15); put(b, "i_deep", g); put(b, "i_short", g - 1)
         elif k == "kopf": put(b, "i_short", g - 1); put(b, "w_cape", g - 3, 0, .05)
     for e in E[:-1]: sound(e[0], e[6], 0)
     for b, g in BOOM.items(): boom(b, g)
