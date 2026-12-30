@@ -1,6 +1,6 @@
 """Part after the drop: fast edit from real Trump and military footage, no text, no cars.   python3 edit.py CLIP_DIR -> clips/outro.mp4, sfx.wav, duck.wav, edit.json
 Every cut on an audible hit of the song. Transitions: Grunge (grunge.py), camera flash with click, and four from tutorials the user sent (uebergaenge.py), all peaking on the beat. Sounds from klang/.
-Every shot: slow shutter (blur along measured motion), time remap (real speed overall). No zoom, no tilt, no glitch, no see-through layers, grunge is the main transition (wish of the user), the others never twice in a row."""
+Every shot: slow shutter (blur along measured motion), time remap (real speed overall). No zoom, no tilt, no glitch, no see-through layers, all transitions in balance (wish of the user), never the same twice in a row."""
 import hashlib, json, os, subprocess as sp, sys, cv2, numpy as np
 from multiprocessing import Pool
 from sauber import streifen, belichten
@@ -10,13 +10,19 @@ D = sys.argv[1]; P, DROP, FPS, SR = 60 / 140, 9.0, 24, 44100; W, H = 1440, 1080;
 # beat after the drop, clip, first second, size of the cut-out (1 = full height), centre x, y, transition into the shot, glow
 # The cuts follow the hits that can be heard in the song (measured on every half beat), not the counted beats: 0 1.5 2 3 4.5 5 6 6.5 8 9.5 11 12 13 14.5 15, then again from 16.
 # Grunge only on shots in which the camera itself moves (wish of the user, checked by pruefe_kamera.py); shots with a still camera get a whip or a flash.
-E = [(0, "984844", 70.9, .66, .42, .35, "grunge", 0), (1.5, "984844", 551.8, 1., .60, .5, "grunge", 0), (2, "984844", 131.45, .68, .56, .42, "grunge", 0), (3, "988279", 33.6, .70, .42, .34, "invert", 0),
+E = [(0, "984844", 70.9, .66, .42, .35, "grunge", 0), (1.5, "984844", 551.8, 1., .60, .5, "flick0", 0), (2, "984844", 131.45, .68, .56, .42, "snap", 0), (3, "988279", 33.6, .70, .42, .34, "flick90", 0),
      (4.5, "1008295", .6, 1., .5, .5, "ruck", 0), (5, "984844", 592.3, .60, .44, .52, "grunge", 0), (6, "991789", 219.1, .54, .575, .37, "blitz", 0), (6.5, "984844", 238.9, .54, .645, .58, "ruck", 0),
-     (8, "984844", 10.6, 1., .56, .5, "flacker", 0), (9.5, "1006234", 5.35, .50, .37, .50, "snap", 0), (11, "984844", 363.0, .85, .40, .5, "ruck", 0), (12, "991789", 222.45, .70, .48, .40, "grunge", 0),
-     (13, "988279", 30.0, 1., .42, .5, "flacker", 0), (14.5, "995585", 73.0, .50, .55, .45, "ruck", 0), (15, "984844", 132.2, .68, .56, .42, "grunge", 0), (16, "984844", 317.3, .86, .66, .52, "snap", 0),
-     (17.5, "988279", 98.0, 1., .42, .5, "blitz", .6), (18, "988279", 55.9, 1., .40, .5, "grunge", 0), (19, "995585", 41.8, 1., .50, .5, "invert", 0), (20.5, "984844", 600.4, .60, .40, .42, "grunge", 0), (21, None, 0, 0, 0, 0, "", 0)]
-SHAKE = {0: .014, 1.5: .011, 2: .012, 5: .012, 8: .014, 9.5: .012, 12: .012, 13: .013, 15: .012, 16: .010, 18: .012, 20.5: .012}   # every grunge cut kicks like the first one, gone after 0.2 s
+     (8, "984844", 10.6, 1., .56, .5, "flacker", 0), (9.5, "1006234", 5.35, .50, .37, .50, "invert", 0), (11, "984844", 363.0, .85, .40, .5, "flick180", 0), (12, "991789", 222.45, .70, .48, .40, "grunge", 0),
+     (13, "988279", 30.0, 1., .42, .5, "flacker", 0), (14.5, "995585", 73.0, .50, .55, .45, "ruck", 0), (15, "984844", 132.2, .68, .56, .42, "invert", 0), (16, "984844", 317.3, .86, .66, .52, "snap", 0),
+     (17.5, "988279", 98.0, 1., .42, .5, "blitz", 1.), (18, "988279", 55.9, 1., .40, .5, "flacker", .5), (19, "995585", 41.8, 1., .50, .5, "snap", 0), (20.5, "984844", 600.4, .60, .40, .42, "grunge", 0), (21, None, 0, 0, 0, 0, "", 0)]
+SHAKE = {0: .014, 5: .012, 8: .012, 12: .012, 13: .013, 16: .010, 18: .012, 20.5: .012}   # every grunge cut kicks like the first one, gone after 0.2 s
 BOOM = {0: 0, 1.5: -3, 5: 0, 6.5: -2, 8: 0, 11: -3, 13: -2, 14.5: -2, 16: 0, 18: -3, 20.5: -3}
+ONE = {3.5: 0, 7.5: 1, 10.5: 0, 12.5: 1, 20: 0}   # one framers: two frames in two tones on a hit inside a longer shot, as bright as the picture itself (no flash)
+TON = (np.float32([[.30, .13, .04], [.80, .93, 1.]]), np.float32([[.07, .09, .16], [.62, .86, 1.]]))   # cold and warm: dark and light tone, BGR
+def zweiton(x, t):
+    l = np.clip(x, 0, 1) @ np.float32([.114, .587, .299]); a, b = np.percentile(l[::8, ::8], (5, 95)); v = np.clip((l - a) / max(b - a, .15), 0, 1); v = (v * v * (3 - 2 * v))[..., None]; y = TON[t][0] * (1 - v) + TON[t][1] * v
+    for _ in range(3): y = np.clip(y * (l.mean() / max(float((y @ np.float32([.114, .587, .299])).mean()), .02)), 0, 1)
+    return y
 GR = [e[0] for e in E if e[6] == "grunge"] + [21]   # the last shot goes out with it too
 fr = lambda b: int((DROP + b * P) * FPS + .5); F0, F1 = fr(0), fr(E[-1][0]); N = len(E) - 1; BEG = [fr(e[0]) for e in E]
 def probe(c): a = sp.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,r_frame_rate", "-of", "csv=p=0", f"{D}/{c}.mp4"], capture_output=True, text=True).stdout.strip().split(","); u, v = a[2].split("/"); return int(a[0]), int(a[1]), int(u) / int(v)
@@ -34,9 +40,10 @@ def grade(fs, lift=0.):   # one film look: deep but open shadows, creamy lights,
         n = cv2.GaussianBlur(np.random.default_rng(k).standard_normal((CH // 2, CW // 2)).astype(np.float32), (0, 0), .7); L = L + cv2.resize(n, (CW, CH)) * 1.5 * (1 - L / 130)
         out.append((np.clip(cv2.cvtColor(np.dstack([L, a, b]).astype(np.float32), cv2.COLOR_LAB2BGR), 0, 1) * 255).astype(np.uint8))
     return out
-def glow(f, st):   # soft still light around lamps, taken from the picture itself
+def glow(f, st):   # optical flare: soft light and a streak around lamps, taken from the picture itself
     h = cv2.resize(f, (CW // 6, CH // 6), interpolation=cv2.INTER_AREA).astype(np.float32) / 255; l = h.max(2); h = h * np.clip((l - .68) / .27, 0, 1)[..., None]
-    g = cv2.resize(.5 * cv2.GaussianBlur(h, (0, 0), 5) + .7 * cv2.GaussianBlur(h, (0, 0), 16), (CW, CH)) * np.float32([.55, .82, 1.]) * .55 * st; x = f.astype(np.float32) / 255; return ((1 - (1 - x) * (1 - np.clip(g, 0, 1))) * 255).astype(np.uint8)
+    k = h * np.clip((l - .90) / .10, 0, 1)[..., None]; k = cv2.GaussianBlur(cv2.blur(cv2.blur(k, (111, 1)), (61, 1)), (0, 0), sigmaX=1, sigmaY=1.1)   # flare: long level streak through the lamps
+    g = cv2.resize(.5 * cv2.GaussianBlur(h, (0, 0), 5) + .7 * cv2.GaussianBlur(h, (0, 0), 16) + 3.2 * k, (CW, CH)) * np.float32([.55, .82, 1.]) * .55 * st; x = f.astype(np.float32) / 255; return ((1 - (1 - x) * (1 - np.clip(g, 0, 1))) * 255).astype(np.uint8)
 def shot(i):   # all frames of a shot, with real picture around the frame (for the whips) and extra frames before and after
     b, c, t, w, cx, cy, _, gl = E[i]; T = remap(BEG[i + 1] - BEG[i]); out = []
     sw, sh, sf = probe(c); cw = int(min(sw * w * .75, sh * CW / CH)) // 2 * 2; ch = int(cw * CH / CW) // 2 * 2; x = int(np.clip(cx * sw - cw / 2, 0, sw - cw)); y = int(np.clip(cy * sh - ch / 2, 0, sh - ch)); n = int((T[-1] - T[0]) * sf) + 4
@@ -72,6 +79,8 @@ def frame(f):
     if x is None: x = cut(get(i, f), dx=dx, dy=dy)   # camera: the shutter closes on the frame before the beat, the new shot flashes on the beat itself
     if k < N and E[k][6] == "blitz" and BEG[k] - f in (1, 2): x = x * (.35, .7)[BEG[k] - f - 1]
     if E[i][6] == "blitz" and d < 5: x = belichten(x, (3.0, 2.2, 1.6, 1.3, 1.1)[d])
+    for b, t in ONE.items():
+        if 0 <= f - fr(b) < 2: x = zweiton(x, t)
     j = min((f - fr(b) for b in GR), key=abs); return grunge(x, j, FPS)
 def done(f): return (np.clip(frame(f), 0, 1) * 255 + .5).astype(np.uint8).tobytes()
 def pictures():
@@ -84,7 +93,7 @@ def pictures():
         for q in p.imap(done, range(F0, F1), chunksize=4): assert len(q) == W * H * 3; e.stdin.write(q)
     e.stdin.write(bytes(W * H * 3) * 4); e.stdin.close(); assert e.wait() == 0
 if __name__ == "__main__":
-    kinds = [e[6] for e in E[:-1]]; assert all(a[:5] != b[:5] or a == "grunge" for a, b in zip(kinds, kinds[1:])); cv2.setNumThreads(1)
+    kinds = [e[6] for e in E[:-1]]; assert all(a[:5] != b[:5] for a, b in zip(kinds, kinds[1:])); cv2.setNumThreads(1)
     if sys.argv[2:] != ["ton"]: pictures()   # "ton": only the sound
     # effects: the loudest point of each file sits on the frame of the cut; on hard hits a boom in the bass note of the song
     sys.path.insert(0, "."); rng = np.random.default_rng(5); L = int(19.75 * SR); fx = np.zeros((L, 2)); db = lambda g: 10 ** (g / 20)
@@ -108,6 +117,7 @@ if __name__ == "__main__":
         elif k == "kopf": put(b, "i_short", g - 1); put(b, "w_cape", g - 3, 0, .05)
     for e in E[:-1]: sound(e[0], e[6], 0)
     for b, g in BOOM.items(): boom(b, g)
+    for b in ONE: put(b, "i_short", -5)
     from intro_plan import V as VI
     for b, k in [(v[0] - 21, v[-1]) for v in VI[1:]]: sound(b, k, -5)
     put(21, "i_deep", 0); put(21, "korn", 0, pre=.10)

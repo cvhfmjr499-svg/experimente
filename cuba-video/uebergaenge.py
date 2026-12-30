@@ -38,6 +38,6 @@ def bild(art, d, holen):
         if d == -1: return schein(hell(zug(holen(-80), .09), 6.0), 160, 1.4)
         if d in (0, 1, 2): return zug(holen((46, 16, 5)[d]), (.05, .018, .004)[d])
     if art == "ruck":
-        if d < 0: g = zug(holen((12, -20, 34, -58, 80)[d + 5]), (.004, .010, .022, .11, .20)[d + 5]); return g * .6 if d == -1 else g
+        if d < 0: g = zug(holen((12, -20, 34, -58, 80)[d + 5]), (.004, .010, .022, .11, .20)[d + 5]); return g * (.6 if g.mean() < .45 else .9) if d == -1 else g   # bright shots: hardly darker, or it counts as one more flash
         return zug(holen((-82, -40, -17, -7, -3)[d]), (.17, .07, .025, .008, 0)[d])
     return zug(holen(0), 0)
