@@ -18,7 +18,7 @@ X=Z+'mad/v19/neu/'; W=[]; pan={0:.35,180:-.35,90:0,270:0}
 for k in range(1,19):
     a_,w=E.UE[k]; f=CUT[k]; p=pan[w]
     W+={'wisch':[(f,'w_pass',0,p,140),(f,'i_deep',-4,0,15)],'flick':[(f,'w_cape',2,p,90),(f,'i_short',-4,0,15)],'schlag':[(f,'i_deep',-1,0,15),(f,'i_short',-3,0,15)],'grunge':[(f,X+'korn.wav',1,0,100),(f,'i_deep',-3,0,15),(f,'i_short',-4,0,15)],
-        'ruck':[(f,'w_lang',2,0,210),(f,'i_deep',-2,0,15),(f-2,'i_short',-9,.3,10),(f-4,'i_short',-12,-.3,10)],'kamera':[(f,'i_deep',-4,0,15),(f-3.8,'s_dslr',-1,-.25,8),(f+.4,'s_dslr',-3,.25,8)]}[a_]
+        'ruck':[(f,'w_lang',2,0,210),(f,'i_deep',-2,0,15),(f-2,'i_short',-9,.3,10),(f-4,'i_short',-12,-.3,10)],'kamera':[(f,'i_deep',-4,0,15),(f-3.8,'s_cam',float(os.environ.get('CAM','3')),0,120)]}[a_]
 W+=[(ENDE,'r_dark',-12,0,170),((1.248-T0)*30,'i_deep',-3,0,15)]
 fx=np.zeros((n_,2))
 def lege(y,z,g,p):
