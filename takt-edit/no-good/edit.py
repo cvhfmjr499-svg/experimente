@@ -95,10 +95,11 @@ def name(i,f):
     m=np.zeros((H,W),np.float32); z=zeichen(b); y,x=H//2-z.shape[0]//2,W//2-b//2; m[y:y+z.shape[0],x:x+b]=z
     if a<9: Y,X=np.mgrid[0:H,0:W].astype(np.float32); m=m*sm((a+1)/9*1.25-((Y-y)/z.shape[0]*.72+(X-x)/b*.28),0,.16)      # wird von oben nach unten gezeichnet
     return SCH.zeichne(i,m,(.15,.015,.80)) if ende else SCH.zeichne(i,m)
+CREME=(.80,.89,.92)      # Schriftfarbe wie auf dem Cover, das Zeichen bleibt rot
 def text(i,f):
     t=T0+f/30
     for w,e,g,x,y in TEXT:
-        if w[0][1]-1/60<=t<e+.17: i=SCH.zeichne(i,SCH.maske(H,W,[(a,b-1/60,c) for a,b,c in w],t,g,x*W,y*H,g*.039,e))
+        if w[0][1]-1/60<=t<e+.17: i=SCH.zeichne(i,SCH.maske(H,W,[(a,b-1/60,c) for a,b,c in w],t,g,x*W,y*H,g*.039,e),CREME)
     return i
 SERIE=(-4,-3)           # Kamera: das neue Bild blitzt 2 Bilder lang auf, 2 Bilder altes Bild, dann der Schnitt auf dem Schlag
 def roh_frame(f):
