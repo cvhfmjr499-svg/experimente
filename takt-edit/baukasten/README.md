@@ -20,6 +20,7 @@ Alles, womit der Edit `takt-edit/mad/test21` gebaut ist, zum Weiterverwenden mit
 | Person in Farbe | die ersten Bilder der neuen Szene sind grau, nur die Person ist farbig (braucht eine Maske, `matte` in `mad/test22/edit.py`) | `flow.py`: `person` |
 | Ruck | das Bild wackelt immer stärker und rastet auf dem Schlag ein | `flow.py`: `ruck` |
 | Negativ | 4 Bilder schwarz-weißes Negativ, zur Seite verwischt, höchstens einmal je Edit | `flow.py`: `invert` |
+| Selbst schreibende Schrift | jeder Buchstabe wird entlang seiner Linie gezeichnet, raue rote Kanten springen 12-mal in der Sekunde, Start auf dem gesungenen Wort | `schrift.py`: `maske`, `zeichne` |
 | Kamera | neues Bild blitzt 2 Bilder hart auf (4 bis 3 vor dem Schnitt), 2 Bilder altes Bild, dann Schnitt auf dem Schlag, dazu Klick | `mad/test21/edit.py`: `foto`, `SERIE` |
 | Whip | alte und neue Szene hängen wie ein Filmstreifen aneinander, Bewegungsunschärfe, nur gerade | `mad/sauber.py`: `streifen` |
 | Flick | wie Whip, nur kürzer | `mad/sauber.py` |

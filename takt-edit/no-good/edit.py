@@ -1,0 +1,122 @@
+"""Edit "No Good", 3:2 (1620x1080, 30 Bilder/s). Schnitte auf den Trommelschlaegen (plan.py), gesungene Woerter schreiben sich selbst (schrift.py).
+python3 edit.py -l 1 2 3   -> fr/%04d.png"""
+import cv2 as _c; _c.setNumThreads(1)
+import sys,os,cv2,numpy as np
+from fx import *
+import sauber as R, flow as FLOW, schrift as SCH
+from plan import *
+# je Szene: Ausschnitt Mitte x, y, Zoom, Helligkeit (Gamma), Saettigung
+A={0:(.5,.5,1,.86,.8),1:(.5,.5,1,.82,.85),2:(.5,.5,1,1.35,.85),3:(.5,.5,1,.95,.75),4:(.45,.5,1,.9,.85),5:(.5,.5,1,1.05,.8),6:(.5,.5,1,.98,.72),7:(.5,.5,1,.88,.8),8:(.5,.5,1,.86,.8),9:(.5,.5,1,.95,.8),10:(.5,.5,1,.80,.85),11:(.5,.5,1,1.05,.8),12:(.5,.5,1,.80,.75),13:(.5,.5,1,.82,.85),14:(.5,.5,1,1.0,.75),15:(.5,.5,1,.82,.85),16:(.5,.5,1,.85,.75),17:(.5,.5,1,.82,.85),18:(.5,.5,1,.82,.85)}
+# Uebergang in die Szene hinein, Laufrichtung (0 rechts, 90 hoch, 180 links, 270 runter)
+UE={0:('n',0),1:('wisch',180),2:('grunge',0),3:('flick',0),4:('schlag',0),5:('wisch',90),6:('kamera',0),7:('ruck',0),8:('grunge',0),9:('flick',180),10:('schlag',0),11:('wisch',270),12:('kamera',0),13:('ruck',0),14:('flick',0),15:('grunge',0),16:('wisch',180),17:('kamera',0),18:('grunge',0)}
+ONE={0:.30,4:.16,10:.18}      # heller Moment auf dem Schlag, der weich abklingt
+PULS=[]
+SHAKE={1:.005,3:.005,4:.005,6:.006,8:.004,10:.006,12:.005,14:.006,17:.006,18:.005}
+START={0:.007,3:.005,9:.005}      # Bild: kleine Shakes auf den ersten Schlaegen (1,01 s und 1,25 s in der Aufnahme)
+PERSON={4:(1,1,1,1,1,.7,.45,.2),16:(1,1,1,1,.75,.5,.25)}
+FLARE={k:.45 for k in range(19)}
+S=[(CUT[k],CUT[k+1],k) for k in range(19)]
+welche=lambda f:next((k for k,s in enumerate(S) if s[0]<=f<s[1]),18)
+_j={}
+def roh(k,q):
+    L=EIN[str(k)]['L']; x=L[int(min(max(0,q),len(L)-1))]; c=Q[k][1]
+    if (c,x) not in _j:
+        if len(_j)>10: _j.pop(next(iter(_j)))
+        _j[c,x]=cv2.imread(f'{HERE}/q/{c}/{x:04d}.jpg')
+    return _j[c,x]
+FL=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+def fluss(A_,B_):
+    h,w=A_.shape[:2]; g=[cv2.cvtColor(cv2.resize(x,(w//4,h//4),interpolation=cv2.INTER_AREA),cv2.COLOR_BGR2GRAY) for x in(A_,B_)]; return cv2.resize(cv2.GaussianBlur(FL.calc(g[0],g[1],None),(0,0),1.5),(w,h))*4
+def zwischen(k,q):      # Bild an einer Kommastelle, entlang der gemessenen Bewegung. Nur ein Quellbild, damit keine Doppelkanten entstehen
+    a=int(q); t=q-a; X=roh(k,a)
+    if t<.10: return X
+    Y=roh(k,a+1)
+    if t>.90: return Y
+    h,w=X.shape[:2]; y,x=np.mgrid[0:h,0:w].astype(np.float32); m=lambda I,u,s:cv2.remap(I,x-u[...,0]*np.float32(s),y-u[...,1]*np.float32(s),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+    return m(X,fluss(X,Y),t) if t<.5 else m(Y,fluss(Y,X),1-t)
+def slow_shutter(k,q,L,gr=.026):
+    X=zwischen(k,q); a=int(q); v=fluss(roh(k,a),roh(k,a+1))*np.float32(L); h,w=X.shape[:2]; m=np.percentile(np.hypot(v[...,0],v[...,1]),97)
+    if m<3: return X
+    v=cv2.GaussianBlur(v,(0,0),4)*np.float32(min(1,w*gr/m)); y,x=np.mgrid[0:h,0:w].astype(np.float32); o=0; T=9
+    for t in np.linspace(-.5,.5,T,dtype=np.float32): o=o+cv2.remap(X,x+v[...,0]*t,y+v[...,1]*t,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT_101).astype(np.float32)
+    return np.clip(o/T,0,255).astype(np.uint8)
+def remap(t,n):         # Time Remap: am Schnitt etwas schneller, in der Mitte ruhiger, insgesamt gleich lang
+    x=np.linspace(0,1,201); v=.74+.8*np.exp(-x*n/3)+.7*np.exp(-(1-x)*n/3); c=np.cumsum(v); return float(np.interp(np.clip(t,0,1),x,(c-c[0])/(c[-1]-c[0])))
+def raender(k):
+    r=[0,0,0,0]; e=UE[k]; n_=UE.get(k+1,('n',0))
+    if e[0] in R.K: r[{0:1,180:0,90:2,270:3}[e[1]]]=R.RAND
+    if n_[0] in R.K: r[{0:0,180:1,90:3,270:2}[n_[1]]]=R.RAND
+    return r
+def bild(k,f,ext=(0,0,0,0),maske=None):
+    a,b,_=S[k]; n=b-a; v=EIN[str(k)]['v']; f_=min(max(f,a),b+6); q=n*v*remap((f_-a)/n,n) if f_<=b else n*v+(f_-b)*v; q=min(q,len(EIN[str(k)]['L'])-1.01); g=n*v*(remap((f_-a+1)/n,n)-remap((f_-a)/n,n)) if f_<b else v
+    I=slow_shutter(k,q,.9*g) if maske is None else maske(zwischen(k,q),q); h,w=I.shape[:2]; cx,cy,z=A[k][:3]; l,r,o,u=raender(k); ch=min(h/z,w*H/W/z,h/(1+o+u),w*H/W/(1+l+r)); cw=ch*W/H
+    x0=np.clip(w*cx-cw/2,l*cw,max(l*cw,w-cw-r*cw)); y0=np.clip(h*cy-ch/2,o*ch,max(o*ch,h-ch-u*ch)); l,r,o,u=ext; g=W/cw
+    M=np.float32([[g,0,-x0*g+l*W],[0,g,-y0*g+o*H]]); return np.clip(cv2.warpAffine(I,M,(W+round((l+r)*W),H+round((o+u)*H)),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE).astype(np.float32)/255,0,1)
+_p={}
+def punkte(k):          # Schwarz- und Weisspunkt je Szene fest, damit nichts pumpt
+    if k not in _p: L=np.concatenate([lum(cv2.resize(roh(k,q),(160,90),interpolation=cv2.INTER_AREA).astype(np.float32)/255).ravel() for q in np.linspace(0,len(EIN[str(k)]['L'])-1,4)]); lo,hi=np.percentile(L,[1.,99.6]); _p[k]=(min(lo,.12)*.8,max(hi,lo+.45))
+    return _p[k]
+TX=[0,.12,.35,.62,.86,1.]; TB,TR=[.98,.90,.80,.79,.85,.95],[1.01,1.04,1.07,1.04,1.01,1.]
+def farbe(i,k):         # ein warmer, dunkler Filmlook fuer alles
+    lo,hi=punkte(k); g,s=A[k][3:]; j=np.clip((i-lo)/(hi-lo),0,None); j=np.where(j>.75,.75+.25*(1-np.exp(-(j-.75)/.25)),j)**g; l=lum(j)[...,None]; j=np.clip(l+(j-l)*s,0,1); j=mix(j,skurve(j).astype(np.float32),.24); l=lum(j)
+    j=np.clip(j*np.dstack([np.interp(l,TX,q) for q in(TB,[1]*6,TR)]).astype(np.float32)*.985+np.float32([.012,.012,.013]),0,1); L=cv2.cvtColor(j.astype(np.float32),cv2.COLOR_BGR2LAB); b=L[...,2]; a=L[...,1]; L[...,2]=np.where(b<0,b*.62,b)+3.2*sm(L[...,0],15,85); L[...,1]=np.where(a<-6,-6+(a+6)*.6,a)
+    return np.clip(cv2.cvtColor(L,cv2.COLOR_LAB2BGR),0,1)
+def leuchten(i,st):     # Optical Flare: weiches, stilles Leuchten, keine Strahlen
+    b_,w_=i.shape[:2]; h=cv2.resize(i,(w_//6,b_//6),interpolation=cv2.INTER_AREA).astype(np.float32); h=h*sm(lum(h),.68,.95)[...,None]; g=.55*cv2.GaussianBlur(h,(0,0),5)+.75*cv2.GaussianBlur(h,(0,0),16); return np.clip(screen(i,np.clip(cv2.resize(g,(w_,b_),interpolation=cv2.INTER_CUBIC)*np.float32([.55,.82,1.])*.6*st,0,1)),0,1)
+_o=[]
+def matte(I,_):         # Person freistellen (MODNet)
+    if not _o: import onnxruntime as o; p=o.SessionOptions(); p.intra_op_num_threads=1; _o.append(o.InferenceSession(HERE+'/../../mad/matte/modnet.onnx',p,providers=['CPUExecutionProvider']))
+    s=_o[0]; h,w=I.shape[:2]; W_=int(round(512*w/h/32))*32; j=cv2.resize((I/255.)**.6,(W_,512))[...,::-1].astype(np.float32)*2-1; m=s.run(None,{s.get_inputs()[0].name:j.transpose(2,0,1)[None]})[0][0,0]
+    n,l,t,_=cv2.connectedComponentsWithStats((m>.3).astype(np.uint8)); g=[i for i in range(1,n) if t[i,4]>.2*t[1:,4].max()]; b=cv2.dilate(np.isin(l,g).astype(np.uint8),np.ones((9,9),np.uint8)); return cv2.cvtColor((cv2.resize(m*b,(w,h),interpolation=cv2.INTER_CUBIC).clip(0,1)*255).astype(np.uint8),cv2.COLOR_GRAY2BGR)
+def szene(k,f,ext=(0,0,0,0)):
+    i=leuchten(farbe(bild(k,f,ext),k),FLARE[k]); d=f-S[k][0]
+    if k in PERSON and d<len(PERSON[k]): i=FLOW.person(i,bild(k,f,ext,maske=matte)[...,0],PERSON[k][max(0,d)],.8)
+    return i
+def schwenk(k,f):       # k ist die neue Szene
+    art,w=UE[k]; m=R.RAND; e={0:((m,0,0,0),(0,m,0,0)),180:((0,m,0,0),(m,0,0,0)),90:((0,0,0,m),(0,0,m,0)),270:((0,0,m,0),(0,0,0,m))}[w]; return R.streifen(szene(k-1,f,e[0]),szene(k,f,e[1]),w,art,f-S[k][0])
+GX,GY=[0,.15,.251,.368,.40,.469,.52,.626,.69,1.],[0,.056,.16,.506,.673,.857,.876,.837,.825,1.]
+from scipy.interpolate import PchipInterpolator as _PI
+GK=_PI(GX,GY)(np.linspace(0,1,1025)).astype(np.float32); GD={-3:.2,-2:.5,-1:.88,0:1.,1:.72,2:.42,3:.16}; GRUNGE=[k for k in UE if UE[k][0]=='grunge']; RUCK=[k for k in UE if UE[k][0]=='ruck']
+def grunge(i,f):        # 7 Bilder um den Schnitt schwarz-weiss, steile Kurve, Korn
+    d=min((f-S[k][0] for k in GRUNGE),key=abs); s=GD.get(d,0)
+    if not s: return i
+    n=cv2.resize(np.random.default_rng(900+f).uniform(-.30,.30,(H*2//3,W*2//3)).astype(np.float32),(W,H),interpolation=cv2.INTER_LINEAR)[...,None]
+    g=GK[(np.clip(i+n*(.25+.75*np.clip(lum(i)[...,None]*3,0,1)),0,1)*1024).astype(int)]; return i*(1-s)+lum(g.astype(np.float32))[...,None]*s
+_a={}
+def zeichen(b):
+    if b not in _a: a=cv2.imread(HERE+'/A2.png',0).astype(np.float32)/255; _a[b]=cv2.resize(a,(b,int(b*a.shape[0]/a.shape[1])),interpolation=cv2.INTER_AREA)
+    return _a[b]
+NAME=(CUT[4]+4,CUT[5]-4)      # rotes Zeichen in der Pause ohne Gesang
+def name(i,f):
+    ende=f>=ENDE+3
+    if ende: b,a=200,f-ENDE-3
+    elif NAME[0]<=f<NAME[1]: b,a=165,f-NAME[0]
+    else: return i
+    m=np.zeros((H,W),np.float32); z=zeichen(b); y,x=H//2-z.shape[0]//2,W//2-b//2; m[y:y+z.shape[0],x:x+b]=z
+    if a<9: Y,X=np.mgrid[0:H,0:W].astype(np.float32); m=m*sm((a+1)/9*1.25-((Y-y)/z.shape[0]*.72+(X-x)/b*.28),0,.16)      # wird von oben nach unten gezeichnet
+    return SCH.zeichne(i,m,(.15,.015,.80)) if ende else SCH.zeichne(i,m)
+def text(i,f):
+    t=T0+f/30
+    for w,e,g,x,y in TEXT:
+        if w[0][1]-1/60<=t<e+.17: i=SCH.zeichne(i,SCH.maske(H,W,[(a,b-1/60,c) for a,b,c in w],t,g,x*W,y*H,g*.039,e))
+    return i
+SERIE=(-4,-3)           # Kamera: das neue Bild blitzt 2 Bilder lang auf, 2 Bilder altes Bild, dann der Schnitt auf dem Schlag
+def roh_frame(f):
+    for k in range(19):
+        if UE[k][0]=='kamera' and f-S[k][0] in SERIE: return szene(k,S[k][0]+f-S[k][0]-SERIE[0])*.92
+    k=welche(f); a,b,_=S[k]; d=f-a; c=f-b; e=UE[k]; n=UE.get(k+1,('n',0))
+    i=schwenk(k,f) if e[0] in R.K and d<=R.BIS else schwenk(k+1,f) if n[0] in R.K and c>=R.VON else szene(k,f)
+    if k in ONE and d<8: i=R.licht(i,d,ONE[k])
+    z=max(x for x in START if x<=f) if f<20 else None
+    if z is not None and f-z<7: d_=f-z; w=z*1.3; q=START[z]*np.exp(-d_/2.3); i=tf(i,1+2.2*q,q*28*np.sin(d_*2.3+w),q*np.cos(d_*2.6+w),q*1.3*np.sin(d_*2.9+w))
+    if k in SHAKE and d<7: w=k*1.7; q=SHAKE[k]*np.exp(-d/2.1); i=tf(i,1+2.2*SHAKE[k]*np.exp(-d/3.),q*28*np.sin(d*2.3+w),q*np.cos(d*2.6+w),q*1.3*np.sin(d*2.9+w))
+    return i
+def frame(f):
+    if f>=ENDE: return name(np.zeros((H,W,3),np.float32),f)
+    i=roh_frame(f)
+    for k in RUCK: i=FLOW.ruck(i,f-S[k][0])
+    return np.clip(name(text(grunge(np.clip(i,0,1),f),f),f),0,1)
+def render(f): return (np.clip(film(frame(f).astype(np.float32),f,grain=.026 if f<ENDE else .012,hal=.20,vig=.24),0,1)*255+.5).astype(np.uint8)
+if __name__=='__main__':
+    os.makedirs(HERE+'/fr',exist_ok=True)
+    for f in map(int,sys.argv[2:]): cv2.imwrite(f'{HERE}/fr/{f:04d}.png',render(f))
