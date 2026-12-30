@@ -1,4 +1,4 @@
-"""Edit "No Good", 3:2 (1620x1080, 30 Bilder/s). Schnitte auf den Trommelschlaegen (plan.py), gesungene Woerter schreiben sich selbst (schrift.py).
+"""Edit "No Good", 4:3 (1440x1080, 30 Bilder/s). Schnitte auf den Trommelschlaegen (plan.py), gesungene Woerter schreiben sich selbst (schrift.py).
 python3 edit.py -l 1 2 3   -> fr/%04d.png"""
 import cv2 as _c; _c.setNumThreads(1)
 import sys,os,cv2,numpy as np
@@ -6,7 +6,7 @@ from fx import *
 import sauber as R, flow as FLOW, schrift as SCH
 from plan import *
 # je Szene: Ausschnitt Mitte x, y, Zoom, Helligkeit (Gamma), Saettigung
-A={0:(.5,.5,1,.86,.8),1:(.42,.5,1,.70,.8),2:(.5,.5,1,.82,.85),3:(.5,.5,1,.95,.75),4:(.45,.5,1,.9,.85),5:(.5,.5,1,1.0,.8),6:(.44,.5,1,1.35,.75),7:(.43,.5,1,.76,.8),8:(.5,.5,1,.86,.8),9:(.5,.5,1,1.25,.75),10:(.5,.5,1,.80,.85),11:(.5,.5,1,.72,.75),12:(.45,.5,1,.80,.75),13:(.5,.5,1,.82,.85),14:(.42,.5,1,.72,.8),15:(.5,.5,1,.76,.85),16:(.5,.5,1,.70,.75),17:(.5,.5,1,.82,.85),18:(.5,.5,1,.82,.85)}
+A={0:(0.5,0.5,1,0.86,0.8),1:(0.393,0.5,1,0.7,0.8),2:(0.48,0.5,1,0.82,0.85),3:(0.5,0.5,1,0.95,0.75),4:(0.45,0.5,1,0.9,0.85),5:(0.5,0.5,1,1.0,0.8),6:(0.393,0.5,1,1.35,0.75),7:(0.393,0.5,1,0.76,0.8),8:(0.5,0.5,1,0.86,0.8),9:(0.52,0.5,1,1.25,0.75),10:(0.47,0.5,1,0.8,0.85),11:(0.46,0.5,1,0.72,0.75),12:(0.4,0.5,1,0.8,0.75),13:(0.52,0.5,1,0.82,0.85),14:(0.42,0.5,1,0.72,0.8),15:(0.5,0.5,1,0.76,0.85),16:(0.56,0.5,1,0.7,0.75),17:(0.57,0.5,1,0.82,0.85),18:(0.54,0.5,1,0.82,0.85)}
 # Uebergang in die Szene hinein, Laufrichtung (0 rechts, 90 hoch, 180 links, 270 runter)
 UE={0:('n',0),1:('wisch',180),2:('grunge',0),3:('flick',0),4:('schlag',0),5:('wisch',90),6:('kamera',0),7:('ruck',0),8:('grunge',0),9:('flick',180),10:('schlag',0),11:('wisch',270),12:('kamera',0),13:('ruck',0),14:('flick',0),15:('grunge',0),16:('wisch',180),17:('kamera',0),18:('grunge',0)}
 ONE={0:.30,4:.16,10:.18}      # heller Moment auf dem Schlag, der weich abklingt
