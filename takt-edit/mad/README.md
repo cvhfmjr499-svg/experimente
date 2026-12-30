@@ -46,3 +46,7 @@ Wie test19, im Flur ist der Mann größer im Bild und bekommt eigenes Licht: hel
 ## test21
 
 Wie test19, aber der Flur ist wieder wie in test18, ohne das große rote Zeichen.
+
+## test22
+
+Wie test21, aber gemischter: weniger Grunge (4 statt 7), dafür drei Bausteine aus `flow.py`. Am Fenster, beim Läufer und nachts auf der Straße behält am Anfang nur die Person Farbe, vor dem Pferd wackelt das Bild und rastet ein, einmal kippt das Bild ins Negativ.
