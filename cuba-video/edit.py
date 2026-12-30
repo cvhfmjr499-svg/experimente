@@ -12,8 +12,8 @@ D = sys.argv[1]; P, DROP, FPS, SR = 60 / 140, 9.0, 24, 44100; W, H = 1440, 1080;
 # Grunge only on shots in which the camera itself moves (wish of the user, checked by pruefe_kamera.py); shots with a still camera get a whip or a flash.
 E = [(0, "984844", 70.9, .66, .42, .35, "grunge", 0), (1.5, "984844", 551.8, 1., .60, .5, "flick0", 0), (2, "984844", 131.45, .68, .56, .42, "snap", 0), (3, "988279", 33.6, .70, .42, .34, "flick90", 0),
      (4.5, "1008295", .6, 1., .5, .5, "ruck", 0), (5, "984844", 592.3, .60, .44, .52, "grunge", 0), (6, "991789", 219.1, .54, .575, .37, "blitz", 0), (6.5, "984844", 238.9, .54, .645, .58, "ruck", 0),
-     (8, "984844", 10.6, 1., .56, .5, "flacker", 0), (9.5, "1006234", 5.35, .50, .37, .50, "invert", 0), (11, "984844", 363.0, .85, .40, .5, "flick180", 0), (12, "991789", 222.45, .70, .48, .40, "grunge", 0),
-     (13, "988279", 30.0, 1., .42, .5, "flacker", 0), (14.5, "995585", 73.0, .50, .55, .45, "ruck", 0), (15, "984844", 132.2, .68, .56, .42, "invert", 0), (16, "984844", 317.3, .86, .66, .52, "snap", 0),
+     (8, "984844", 10.6, 1., .56, .5, "flacker", 0), (9.5, "1006234", 5.35, .50, .37, .50, "invert", 0), (11, "984844", 363.0, .85, .40, .5, "flick180", 0), (12, "984844", 72.78, .64, .36, .33, "grunge", 0),
+     (13, "988279", 107.7, 1., .5, .5, "flacker", .6), (14.5, "995585", 73.0, .50, .55, .45, "ruck", 0), (15, "984844", 132.2, .68, .56, .42, "invert", 0), (16, "984844", 317.3, .86, .66, .52, "snap", 0),
      (17.5, "988279", 98.0, 1., .42, .5, "blitz", 1.), (18, "988279", 55.9, 1., .40, .5, "flacker", .5), (19, "995585", 41.8, 1., .50, .5, "snap", 0), (20.5, "984844", 600.4, .60, .40, .42, "grunge", 0), (21, None, 0, 0, 0, 0, "", 0)]
 SHAKE = {0: .014, 5: .012, 8: .012, 12: .012, 13: .013, 16: .010, 18: .012, 20.5: .012}   # every grunge cut kicks like the first one, gone after 0.2 s
 BOOM = {0: 0, 1.5: -3, 5: 0, 6.5: -2, 8: 0, 11: -3, 13: -2, 14.5: -2, 16: 0, 18: -3, 20.5: -3}
@@ -29,7 +29,7 @@ def probe(c): a = sp.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-
 def remap(n):   # seconds of source shown at each output frame, before and after the shot it runs on at real speed
     x = np.arange(n + 1); v = .72 + .75 * np.exp(-x[:-1] / 2.2) + .75 * np.exp(-(n - 1 - x[:-1]) / 2.2); v *= min(1, n / v.sum()) if v.sum() > n else 1; s = np.r_[0, np.cumsum(v)]
     return np.r_[np.arange(-PRE, 0), s[:-1], s[-1] + np.arange(POST)] / FPS
-LIFT = {0: .55, 2: .2, 3: .3, 5: .45, 15: .2, 16: .15, 20.5: .45}   # opens the shadows where the face is backlit
+LIFT = {0: .55, 12: .55, 2: .2, 3: .3, 5: .45, 15: .2, 16: .15, 20.5: .45}   # opens the shadows where the face is backlit
 def grade(fs, lift=0.):   # one film look: deep but open shadows, creamy lights, less blue and turquoise, fine grain
     g = cv2.cvtColor(fs[len(fs) // 2], cv2.COLOR_BGR2GRAY); lo, hi = np.percentile(g, (2, 99)); lo = min(lo, 90); gain = min(2.6, 236 / max(hi - lo, 1)); x = np.arange(256, dtype=np.float32); v = np.clip((x - lo) * gain / 255, 0, 1)
     m = float(np.median(np.clip((g - lo) * gain / 255, 0, 1))); v = v ** np.clip(np.interp(m, (.08, .35, .75), (.82, .98, 1.3)), .8, 1.3); v = v + .5 * v * (1 - v) * (2 * v - 1); v = v + lift * v * (1 - v) ** 3 * 2.2 + lift * .10 * np.clip(x / 40, 0, 1) * (1 - v) ** 4; lut = np.clip(v * 255, 0, 255).astype(np.uint8); out = []; sm = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))

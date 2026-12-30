@@ -1,5 +1,6 @@
 """Cuba video (~20 s): same grammar and look as clavicular-aura/build.py, only the timeline differs.
 Music: DARK ENLIGHTENMENT (slowed), 140 BPM, see stimme.py; drop = \"F-35s\" at 9.000 s. Calm part: picture changes every second beat, after the drop every beat."""
+import hashlib
 import html, json, math, os, re, subprocess
 
 FPS = 24
@@ -74,7 +75,8 @@ def spans(items):
 
 def fit_clip(name, dur):
     """Footage exactly as long as its slot; short shots are slowed with interpolated frames (no freezing)."""
-    src, out = f"clips/{name}.mp4", f"{name}_{int(round(dur * 1000))}.mp4"
+    src = f"clips/{name}.mp4"; tag = hashlib.md5(open(src, "rb").read()).hexdigest()[:6]   # a changed clip gets a new name, never an old copy
+    out = f"{name}_{int(round(dur * 1000))}_{tag}.mp4"
     path = f"hf/assets/clips/{out}"
     if not os.path.exists(path):
         n = int(subprocess.check_output(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0",
