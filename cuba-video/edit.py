@@ -8,12 +8,13 @@ from grunge import grunge
 D = sys.argv[1]; P, DROP, FPS, SR = 60 / 140, 9.0, 24, 44100; W, H = 1440, 1080; BASS = 55.8; RX, RY = 86, 65; CW, CH = W + 2 * RX, H + 2 * RY; PRE, POST = 6, 9
 # beat after the drop, clip, first second, size of the cut-out (1 = full height), centre x, y, transition into the shot, glow
 # The cuts follow the hits that can be heard in the song (measured on every half beat), not the counted beats: 0 1.5 2 3 4.5 5 6 6.5 8 9.5 11 12 13 14.5 15, then again from 16.
-E = [(0, "984844", 70.9, .66, .42, .35, "grunge", 0), (1.5, "984844", 551.8, 1., .60, .5, "grunge", 0), (2, "968110", 80.0, .50, .56, .46, "grunge", 0), (3, "988279", 5.5, 1., .42, .5, "wisch180", 0),
-     (4.5, "1008295", .6, 1., .5, .5, "grunge", 0), (5, "cnn", 17.4, .54, .478, .30, "grunge", 0), (6, "991789", 219.1, .54, .575, .37, "blitz", 0), (6.5, "984844", 238.9, .54, .645, .58, "grunge", 0),
-     (8, "984844", 10.6, 1., .56, .5, "grunge", 0), (9.5, "1006234", 5.35, .50, .37, .50, "flick0", 0), (11, "984844", 345.0, .85, .42, .5, "grunge", 0), (12, "984844", 132.2, .68, .56, .42, "grunge", 0),
-     (13, "988279", 30.0, 1., .42, .5, "flick90", 0), (14.5, "995585", 73.0, .50, .55, .45, "grunge", 0), (15, "991789", 214.4, .74, .58, .42, "grunge", 0), (16, "984844", 318.5, .85, .66, .5, "grunge", 0),
-     (17.5, "988279", 96.0, 1., .42, .5, "blitz", .6), (18, "988279", 55.9, 1., .40, .5, "grunge", 0), (19, "995585", 36.0, 1., .42, .5, "wisch0", 0), (20.5, "991789", 44.6, .78, .31, .42, "grunge", 0), (21, None, 0, 0, 0, 0, "", 0)]
-SHAKE = {0: .014, 1.5: .011, 2: .010, 4.5: .011, 5: .012, 6.5: .013, 8: .014, 11: .011, 12: .012, 14.5: .011, 15: .012, 16: .014, 18: .012, 20.5: .012}   # every grunge cut kicks like the first one, gone after 0.2 s
+# Grunge only on shots in which the camera itself moves (wish of the user, checked by pruefe_kamera.py); shots with a still camera get a whip or a flash.
+E = [(0, "984844", 70.9, .66, .42, .35, "grunge", 0), (1.5, "984844", 551.8, 1., .60, .5, "grunge", 0), (2, "984844", 131.0, .68, .56, .42, "grunge", 0), (3, "988279", 33.6, .70, .42, .34, "wisch180", 0),
+     (4.5, "1008295", .6, 1., .5, .5, "grunge", 0), (5, "984844", 592.3, .60, .44, .52, "grunge", 0), (6, "991789", 219.1, .54, .575, .37, "blitz", 0), (6.5, "984844", 238.9, .54, .645, .58, "flick270", 0),
+     (8, "984844", 10.6, 1., .56, .5, "grunge", 0), (9.5, "1006234", 5.35, .50, .37, .50, "grunge", 0), (11, "984844", 363.0, .85, .40, .5, "flick180", 0), (12, "991789", 222.45, .70, .48, .40, "grunge", 0),
+     (13, "988279", 30.0, 1., .42, .5, "grunge", 0), (14.5, "995585", 73.0, .50, .55, .45, "grunge", 0), (15, "984844", 132.2, .68, .56, .42, "grunge", 0), (16, "984844", 317.3, .86, .66, .52, "grunge", 0),
+     (17.5, "988279", 98.0, 1., .42, .5, "blitz", .6), (18, "988279", 55.9, 1., .40, .5, "grunge", 0), (19, "995585", 41.8, 1., .50, .5, "wisch0", 0), (20.5, "984844", 600.4, .60, .40, .42, "grunge", 0), (21, None, 0, 0, 0, 0, "", 0)]
+SHAKE = {0: .014, 1.5: .011, 2: .012, 4.5: .011, 5: .012, 8: .014, 9.5: .012, 12: .012, 13: .013, 14.5: .011, 15: .012, 16: .014, 18: .012, 20.5: .012}   # every grunge cut kicks like the first one, gone after 0.2 s
 BOOM = {0: 0, 1.5: -3, 5: 0, 6.5: -2, 8: 0, 11: -3, 13: -2, 14.5: -2, 16: 0, 18: -3, 20.5: -3}
 GR = [e[0] for e in E if e[6] == "grunge"] + [21]   # the last shot goes out with it too
 fr = lambda b: int((DROP + b * P) * FPS + .5); F0, F1 = fr(0), fr(E[-1][0]); N = len(E) - 1; BEG = [fr(e[0]) for e in E]
@@ -21,7 +22,7 @@ def probe(c): a = sp.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-
 def remap(n):   # seconds of source shown at each output frame, before and after the shot it runs on at real speed
     x = np.arange(n + 1); v = .72 + .75 * np.exp(-x[:-1] / 2.2) + .75 * np.exp(-(n - 1 - x[:-1]) / 2.2); v *= min(1, n / v.sum()) if v.sum() > n else 1; s = np.r_[0, np.cumsum(v)]
     return np.r_[np.arange(-PRE, 0), s[:-1], s[-1] + np.arange(POST)] / FPS
-LIFT = {0: .55, 2: .15, 12: .2, 16: .15}   # opens the shadows where the face is backlit
+LIFT = {0: .55, 2: .2, 3: .3, 5: .45, 15: .2, 16: .15, 20.5: .45}   # opens the shadows where the face is backlit
 def grade(fs, lift=0.):   # one film look: deep but open shadows, creamy lights, less blue and turquoise, fine grain
     g = cv2.cvtColor(fs[len(fs) // 2], cv2.COLOR_BGR2GRAY); lo, hi = np.percentile(g, (2, 99)); lo = min(lo, 90); gain = min(2.6, 236 / max(hi - lo, 1)); x = np.arange(256, dtype=np.float32); v = np.clip((x - lo) * gain / 255, 0, 1)
     m = float(np.median(np.clip((g - lo) * gain / 255, 0, 1))); v = v ** np.clip(np.interp(m, (.08, .35, .75), (.82, .98, 1.3)), .8, 1.3); v = v + .5 * v * (1 - v) * (2 * v - 1); v = v + lift * v * (1 - v) ** 3 * 2.2 + lift * .10 * np.clip(x / 40, 0, 1) * (1 - v) ** 4; lut = np.clip(v * 255, 0, 255).astype(np.uint8); out = []; sm = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
@@ -44,7 +45,7 @@ def shot(i):   # all frames of a shot, with real picture around the frame (for t
     for k, s in enumerate(T):
         q = (s - T[0]) * sf; a = min(int(q), n - 2); u = q - a; v = cv2.resize(cv2.GaussianBlur(dis.calc(sg[a], sg[a + 1], None), (0, 0), 3), (CW, CH)) * 4; m = float(np.percentile(np.hypot(v[..., 0], v[..., 1])[::8, ::8], 97))
         if m < .4 or c == "1006234": out.append(A[int(q + .5)]); continue   # the flying jet keeps its own blur, else its tail doubles
-        L = min(1.4 * sf / FPS, CW * (.008 if b in (0, 12) else .035) / m); o = 0; K = 1 if m * L < 2 else 9   # slow shutter: open for longer than one frame
+        L = min(1.4 * sf / FPS, CW * (.008 if b in (0, 2, 5, 12, 15, 20.5) else .035) / m); o = 0; K = 1 if m * L < 2 else 9   # slow shutter: open for longer than one frame
         for z in (np.linspace(-.5, .5, K) if K > 1 else [0.]): z = np.float32(z * L - u); o = o + cv2.remap(A[a], xx + v[..., 0] * z, yy + v[..., 1] * z, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
         out.append(np.clip(o / K, 0, 255).astype(np.uint8))
     out = grade(out, LIFT.get(b, 0)); return [glow(f, gl) for f in out] if gl else out

@@ -38,3 +38,4 @@ Transitions and sounds from the user's own kit (grunge.py, sauber.py, klang/: ow
 Version 10: 4:3 (1440x1080); Trump speaks in one take without cuts; camera sound klang/s_cam.flac (own synthesis, earshot "camera/shutter").
 Version 11: cuts after the drop follow the hits measured in the song (pruefe_schlaege.py); opening again with the photos "port" and "night", see photos.json.
 Version 12: the opening is the CNN clip in one uncut piece (0 to 9 s), no pause shortened, no other pictures; the photos and clips of the earlier openings are no longer used there.
+Version 14: other moments of the same DVIDS clips (984844, 988279, 991789, 995585); 968110 and the CNN close-up are no longer used after the drop.
