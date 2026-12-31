@@ -7,9 +7,9 @@ import sauber as R, flow as FLOW, schrift as SCH
 from plan import *
 # je Szene: Ausschnitt Mitte x, y, Zoom, Helligkeit (Gamma), Saettigung
 A={0:(.5,.1,1,.95,.8),1:(.5,.75,1,1.05,.75),2:(.47,.5,1,1.25,.7),3:(.5,.25,1,1.12,.8),4:(.45,.5,1,1.22,.8),5:(.5,.4,1,1.0,.68),6:(.5,.4,1,1.08,.75),7:(.5,.4,1,.95,.8),8:(.5,.05,1,1.25,.75),9:(.5,.45,1,1.35,.8),10:(.5,.25,1,1.12,.8),11:(.5,.4,1,.9,.8),
-12:(.5,.4,1,1.0,.74),13:(.5,.2,1,1.1,.75),14:(.62,.62,1.25,1.2,.75),15:(.5,.6,1,1.2,.8),16:(.5,.4,1,1.2,.8),17:(.5,.25,1,1.3,.8),18:(.5,.5,1,.95,.75),19:(.47,.5,1,1.25,.7),20:(.5,.5,1,.95,.75),21:(.5,.4,1,1.0,.72)}
+12:(.5,.4,1,1.0,.74),13:(.47,.5,1,1.25,.7),14:(.62,.62,1.25,1.2,.75),15:(.5,.6,1,1.2,.8),16:(.5,.4,1,1.2,.8),17:(.5,.25,1,1.3,.8),18:(.5,.5,1,.95,.75),19:(.47,.5,1,1.25,.7),20:(.5,.5,1,.95,.75),21:(.5,.4,1,1.0,.72)}
 # Uebergang in die Szene hinein, Laufrichtung (0 rechts, 90 hoch, 180 links, 270 runter)
-UE={0:('n',0),1:('flick',0),2:('schlag',0),3:('wisch',180),4:('kamera',0),5:('grunge',0),6:('wisch',90),7:('ruck',0),8:('flick',180),9:('kamera',0),10:('wisch',270),11:('schlag',0),12:('grunge',0),13:('flick',90),14:('dunkel',0),15:('wisch',180),16:('ruck',0),17:('schlag',0),18:('grunge',0),19:('flick',0),20:('schlag',0),21:('kamera',0)}
+UE={0:('n',0),1:('flick',0),2:('schlag',0),3:('wisch',180),4:('grunge',0),5:('kamera',0),6:('wisch',90),7:('ruck',0),8:('flick',180),9:('schlag',0),10:('wisch',270),11:('schlag',0),12:('kamera',0),13:('flick',90),14:('dunkel',0),15:('wisch',180),16:('ruck',0),17:('schlag',0),18:('grunge',0),19:('flick',0),20:('schlag',0),21:('kamera',0)}
 ONE={0:.30,5:.16,9:.12,12:.18}      # heller Moment auf dem Schlag, der weich abklingt
 PULS=[]
 SHAKE={2:.004,4:.006,5:.006,7:.005,9:.006,11:.004,12:.006,16:.006,17:.005,18:.005,20:.004,21:.006}
@@ -87,7 +87,7 @@ _a={}
 def zeichen(b):
     if b not in _a: a=cv2.imread(HERE+'/A2.png',0).astype(np.float32)/255; _a[b]=cv2.resize(a,(b,int(b*a.shape[0]/a.shape[1])),interpolation=cv2.INTER_AREA)
     return _a[b]
-NAME=(CUT[14]+6,CUT[15]-4)      # rotes Zeichen in der Pause ohne Gesang
+NAME=(BEAT[14]+2,CUT[15]-4)      # rotes Zeichen in der Pause ohne Gesang
 def name(i,f):
     ende=f>=ENDE+8
     if ende: b,a=267,f-ENDE-8
@@ -102,17 +102,19 @@ def text(i,f):
     for w,e,g,x,y in TEXT:
         if w[0][1]-1/60<=t<e+.17: i=SCH.zeichne(i,SCH.maske(H,W,[(a,b-1/60,c) for a,b,c in w],t,g,x*W,y*H,g*.039,e),CREME)
     return i
-SERIE=(-4,-3)           # Kamera: das neue Bild blitzt 2 Bilder lang auf, 2 Bilder altes Bild, dann der Schnitt auf dem Schlag
+SERIE=(-6,-5)           # Kamera: das neue Bild blitzt 2 Bilder lang auf, genau eine Achtel vor dem Schlag, dann der Schnitt auf dem Schlag
 def roh_frame(f):
     for k in range(K_):
         if UE[k][0]=='kamera' and f-S[k][0] in SERIE: return szene(k,S[k][0]+f-S[k][0]-SERIE[0])*.92
     k=welche(f); a,b,_=S[k]; d=f-a; c=f-b; e=UE[k]; n=UE.get(k+1,('n',0))
     i=schwenk(k,f) if e[0] in R.K and d<=R.BIS else schwenk(k+1,f) if n[0] in R.K and c>=R.VON else szene(k,f)
     if e[0]=='dunkel' and 0<=d<len(R.SCHWARZ): i=R.dunkel(i,d)
-    if k in ONE and d<8: i=R.licht(i,d,ONE[k])
+    db=f-BEAT[k]
+    if k in ONE and 0<=db<8: i=R.licht(i,db,ONE[k])
     z=max(x for x in START if x<=f) if f<20 else None
     if z is not None and f-z<7: d_=f-z; w=z*1.3; q=START[z]*np.exp(-d_/2.3); i=tf(i,1+2.2*q,q*28*np.sin(d_*2.3+w),q*np.cos(d_*2.6+w),q*1.3*np.sin(d_*2.9+w))
-    if k in SHAKE and d<7: w=k*1.7; q=SHAKE[k]*np.exp(-d/2.1); i=tf(i,1+2.2*SHAKE[k]*np.exp(-d/3.),q*28*np.sin(d*2.3+w),q*np.cos(d*2.6+w),q*1.3*np.sin(d*2.9+w))
+    ST=[(db,SHAKE[k],k)] if k in SHAKE and 0<=db<7 else []; ST+=[(f-fr(t),v,t) for t,v in KICK.items() if 0<=f-fr(t)<6]
+    for d,v,w in ST: w=w*1.7; q=v*np.exp(-d/2.1); i=tf(i,1+2.2*v*np.exp(-d/3.),q*28*np.sin(d*2.3+w),q*np.cos(d*2.6+w),q*1.3*np.sin(d*2.9+w))
     return i
 def frame(f):
     if f>=ENDE: return name(np.zeros((H,W,3),np.float32),f)

@@ -1,4 +1,4 @@
-import subprocess as sp,numpy as np,sys; sys.path.insert(0,'e')
+import subprocess as sp,numpy as np,sys; sys.path.insert(0,'.')
 from plan import *
 V=sys.argv[1]; p=sp.run(['ffmpeg','-v','error','-i',V,'-vf','scale=216:144','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout; x=np.frombuffer(p,np.uint8).reshape(-1,144,216,3).astype(np.float32)/255
 print('Bilder',len(x),'soll',N); l=(x**2.2)@np.float32([.2126,.7152,.0722]); d=np.abs(np.diff(x[:ENDE],axis=0)).mean((1,2,3))*255

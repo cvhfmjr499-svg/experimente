@@ -11,25 +11,23 @@ def klang(f,vor):
     y=q.lade(f if '/' in f else Z+f'm/v9/sfx/{f}.wav'); y=y/np.abs(y).max(); e=np.convolve(np.abs(y).max(1),np.ones(480)/480,'same'); k=int(np.argmax(e)); v=int(vor/1000*SR); y=y[max(0,k-v):].copy(); w=min(v,k); y[:w]*=np.linspace(0,1,w)[:,None]**1.5 if w else 1; return y,w
 def bumm(ton=55.,l=.26):
     u=np.arange(int(.8*SR))/SR; f=ton*(1+1.6*np.exp(-u/.018)); y=np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-u/l)*np.minimum(1,u/.002); return y[:,None]*np.ones(2)
-X=Z+'mad/v19/neu/'; W=[]; pan={0:.35,180:-.35,90:0,270:0}
+X=Z+'mad/v19/neu/'; pan={0:.35,180:-.35,90:0,270:0}
+# Zeiten = gemessene Schlaege des Songs, nicht auf Bilder gerundet. Whoosh = Anlauf in den Schlag hinein, Klick auf der Achtel davor.
+def spur(liste):
+    o=np.zeros((n_,2))
+    for z,f,g,p,vor in liste:
+        y,w=klang(f,vor); y=y*db(g)*np.array([np.cos((p*.6+1)*np.pi/4),np.sin((p*.6+1)*np.pi/4)])*1.3; i=int(round(z*SR))-w; o_=max(0,-i); i=max(0,i); l=min(len(y)-o_,n_-i); o[i:i+l]+=y[o_:o_+l]
+    return o
+ACHTEL={5:3.687,12:8.652,21:15.283}      # der Schlag, auf dem der Kamera-Klick sitzt
+s=s*db(-2.2); e=lambda x,a,b:10*np.log10((q.K(x[int(max(0,a)*SR):int(b*SR)])**2).mean()+1e-12); fx=np.zeros((n_,2)); T_=[]
+AB=float(os.environ.get('AB','-1.5'))
 for k in range(1,K_):
-    a_,w=E.UE[k]; f=CUT[k]; p=pan[w]
-    W+={'wisch':[(f,'w_pass',0,p,140),(f,'i_deep',-4,0,15)],'flick':[(f,'w_cape',2,p,90),(f,'i_short',-4,0,15)],'schlag':[(f,'i_deep',-1,0,15),(f,'i_short',-3,0,15)],'grunge':[(f,X+'korn.wav',1,0,100),(f,'i_deep',-3,0,15),(f,'i_short',-4,0,15)],
-        'dunkel':[(f,'i_deep',-1,0,15),(f,'w_cape',-3,0,90)],'ruck':[(f,'w_lang',2,0,210),(f,'i_deep',-2,0,15),(f-2,'i_short',-9,.3,10),(f-4,'i_short',-12,-.3,10)],'kamera':[(f,'i_deep',-4,0,15),(f-3.8,'s_cam',2-(6 if k==4 else 0),0,120)]}[a_]
-W+=[(ENDE,'i_deep',-5,0,15)]
-fx=np.zeros((n_,2))
-def lege(y,z,g,p):
-    y=y*db(g)*np.array([np.cos((p*.6+1)*np.pi/4),np.sin((p*.6+1)*np.pi/4)])*1.3; i=int(round(z*SR)); o=max(0,-i); i=max(0,i); l=min(len(y)-o,n_-i)
-    if l>0: fx[i:i+l]+=y[o:o+l]
-for k in (5,7,9,12,14,16,18,21): lege(bumm(),(Q[k][0]-T0)-.008,-4,0)
-for f,n,g,p,v in W:
-    y,w=klang(n,v); y=y[:w+int(.02*SR)] if n=='r_dark' else y; lege(y,f/30-w/SR,g,p)
-stift=np.zeros((n_,2))
-# Platz fuer die Effekte: der Song geht kurz vor und nach jedem Schnitt etwas zurueck, auf dem Schlag ist er voll da
-P=np.zeros(n_)
-for f in CUT[1:K_]: P=np.minimum(P,np.interp(t,[f-6,f-4,f-.9,f-.4,f+2.2,f+3.5,f+7,f+11],[0,-2,-2,0,0,-1.5,-1.5,0]))
-s=s*db(P)[:,None]*db(-2.2); G=float(os.environ.get('G','-12')); alle=q.grenze(s,fx*db(G)+stift*db(float(os.environ.get('ST','-13'))),4.); m=(s+alle)*db(float(os.environ.get('LAUT','2.2')))
-m,g=q.limiter(m,.80); m*=np.interp(t,[0,NB-18,NB-2],[1,1,0])[:,None]; wavfile.write('mix.wav',SR,(m*32767).astype(np.int16)); print('Limiter max %.1f dB'%(-20*np.log10(g.min())))
-e=lambda x,a,b:10*np.log10((q.K(x[int(max(0,a)*SR/30):int(b*SR/30)])**2).mean()+1e-12)
-print('Effekte %.1f dB unter dem Song'%(e(s,0,ENDE)-e(alle,0,ENDE)))
-for k in range(1,K_): f=CUT[k]; print('%5.2f %-7s'%(f/30,E.UE[k][0]),*['%+5.1f'%(e(alle,f+a,f+b)-e(s,f+a,f+b)) for a,b in((-5,-.5),(-.3,2),(3,8))],end=' | ' if k%3 else '\n')
+    a_,w=E.UE[k]; z=Q[k][0]-T0; p=pan[w]
+    L={'wisch':[(z-.03,'w_pass',0,p,140),(z,'i_deep',-8,0,8)],'flick':[(z-.02,'w_cape',1,p,90),(z,'i_short',-6,0,8)],'schlag':[(z,'i_deep',-3,0,8),(z,'i_short',-6,0,8)],'grunge':[(z,X+'korn.wav',0,0,60),(z,'i_deep',-6,0,8)],
+       'dunkel':[(z-.02,'w_cape',0,0,110),(z,'i_deep',-5,0,8)],'ruck':[(z-.02,'w_lang',1,0,170),(z,'i_deep',-6,0,8)],'kamera':[(ACHTEL.get(k,0)-T0,'s_cam',0,0,8),(z,'i_deep',-6,0,8)]}[a_]
+    y=spur(L); F=[(-.20,-.02,-8),(-.01,.07,-13),(.08,.28,-12)]      # hoechstens so laut gegen den Song: Anlauf, Schlag, Ausklang
+    g=min(m_+AB+e(s,z+a,z+b)-e(y,z+a,z+b) for a,b,m_ in F); y*=db(g); fx+=y; T_.append((z+T0,a_,*[round(e(y,z+a,z+b)-e(s,z+a,z+b)) for a,b,_ in F]))
+y=spur([(ENDE/30,'i_deep',0,0,8)]); fx+=y*db(-12+e(s,ENDE/30-.01,ENDE/30+.1)-e(y,ENDE/30-.01,ENDE/30+.1))
+m=(s+fx)*db(float(os.environ.get('LAUT','2.4'))); m,g=q.limiter(m,.80); m*=np.interp(t,[0,NB-18,NB-2],[1,1,0])[:,None]; wavfile.write('mix.wav',SR,(m*32767).astype(np.int16)); wavfile.write('fx.wav',SR,(fx*32767).astype(np.int16))
+print('Limiter %.1f dB'%(-20*np.log10(g.min())),'| Effekte %.1f dB unter dem Song'%(e(s,0,ENDE/30)-e(fx,0,ENDE/30)))
+for x in T_: print('%6.2f %-7s Anlauf %4d  Schlag %4d  danach %4d'%x)
