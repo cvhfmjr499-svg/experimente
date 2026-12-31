@@ -17,10 +17,5 @@ def zeile(w,ende,g,x,y,frueh=0):
     r=[]
     for a,z in w: d=min(.22,max(.10,.045*len(a))); b=max(frueh,z+.02-d); r.append((a,b,z+.02-b if z+.02-b>.05 else .06))
     return r,ende,g,x,y
-WORTE=[([('go',4.76),('home',5.00)],6.10,125,.63,.745),
-([('sleeping',8.44)],10.05,125,.615,.74),([('alone',8.98)],10.05,125,.615,.85),
-([('come',10.42),('with',10.70),('me',11.00)],12.36,125,.5,.82),
-([('worried',14.43),('tonight',15.02)],16.30,125,.5,.82),
-([('on',17.02),('the',17.22)],18.42,125,.49,.785),([('phone',17.42)],18.42,125,.49,.89),
-([("I'm",18.86),('alright',19.18)],19.83,125,.5,.82,18.80)]
+WORTE=json.load(open(HERE+'/worte.json'))      # Zeilen: [[Wort, Einsatz], ...], wischt weg ab, Groesse, Mitte x, y (der Songtext liegt nicht im Repo)
 TEXT=[zeile(*z) for z in WORTE]
