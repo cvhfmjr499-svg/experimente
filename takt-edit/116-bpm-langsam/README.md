@@ -8,3 +8,4 @@ Ruhiger Edit in 3:2 (2160x1440, 30 Bilder/s, 21,3 s) mit nur 10 Szenen. Alle 2,0
 - `ton.py`: Effekte rund 19 dB unter dem Song, Ausklang mit Nachhall, bevor der Sound von vorne anfängt.
 
 Clips, Klänge und Sound liegen absichtlich nicht hier.
+- `cover.py`: Cover in 9:16 und 3:2 (`TITEL` = Schriftzug, `MODNET` = Pfad zum Freistell-Modell). Ein Straßenschild im Hintergrund wird mit der Wand aufgefüllt.
