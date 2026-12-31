@@ -15,7 +15,7 @@ HERE=os.path.dirname(os.path.abspath(__file__)); _e=HERE+'/einzig.json'; EIN=jso
 # Der Stift faengt frueher an: Jedes Wort steht fertig da, wenn es gesungen wird
 def zeile(w,ende,g,x,y,frueh=0):
     r=[]
-    for a,z in w: d=min(.22,max(.10,.045*len(a))); b=max(frueh,z+.02-d); r.append((a,b,z+.02-b if z+.02-b>.05 else .06))
+    for n,(a,z) in enumerate(w): d=.12 if n==0 else min(.22,max(.10,.045*len(a))); b=max(frueh,z+.02-d); r.append((a,b,z+.02-b if z+.02-b>.05 else .06))
     return r,ende,g,x,y
 WORTE=json.load(open(HERE+'/worte.json'))      # Zeilen: [[Wort, Einsatz], ...], wischt weg ab, Groesse, Mitte x, y (der Songtext liegt nicht im Repo)
 TEXT=[zeile(*z) for z in WORTE]

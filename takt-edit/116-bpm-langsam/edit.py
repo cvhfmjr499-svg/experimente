@@ -101,6 +101,7 @@ def text(i,f):
     for w,e,g,x,y in TEXT:
         if w[0][1]-1/60<=t<e+.17: i=SCH.zeichne(i,SCH.maske(H,W,[(a,b-1/60,c) for a,b,c in w],t,g,x*W,y*H,g*.039,e),CREME)
     return i
+UNTEN=(1-.42*sm(np.arange(H,dtype=np.float32)/H,.74,.94))[:,None,None].astype(np.float32)      # unten immer etwas dunkler, damit der Text auch auf Schnee und hellen Waenden lesbar ist
 SERIE=(-8,-7)           # Kamera: das neue Bild blitzt 2 Bilder lang auf, genau eine Achtel vor dem Schlag, dann der Schnitt auf dem Schlag
 def roh_frame(f):
     for k in range(K_):
@@ -118,7 +119,7 @@ def roh_frame(f):
     return i
 def frame(f):
     if f>=ENDE: return name(np.zeros((H,W,3),np.float32),f)
-    i=roh_frame(f)
+    i=roh_frame(f)*UNTEN
     for k in RUCK: i=FLOW.ruck(i,f-S[k][0])
     return np.clip(name(text(grunge(np.clip(i,0,1),f),f),f),0,1)
 def scharf(i,k): g=1.35 if Q[k][1]==5 else .8; return np.clip(i+g*(i-cv2.GaussianBlur(i,(0,0),1.3 if Q[k][1]!=5 else 2.2)),0,1)
