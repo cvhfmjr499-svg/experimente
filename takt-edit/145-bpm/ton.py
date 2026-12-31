@@ -20,7 +20,7 @@ def spur(liste):
     return o
 ACHTEL={5:3.687,12:8.652,21:15.283}      # der Schlag, auf dem der Kamera-Klick sitzt
 s=s*db(-2.2); e=lambda x,a,b:10*np.log10((q.K(x[int(max(0,a)*SR):int(b*SR)])**2).mean()+1e-12); fx=np.zeros((n_,2)); T_=[]
-AB=float(os.environ.get('AB','-1.5'))
+AB=float(os.environ.get('AB','-4'))
 for k in range(1,K_):
     a_,w=E.UE[k]; z=Q[k][0]-T0; p=pan[w]
     L={'wisch':[(z-.03,'w_pass',0,p,140),(z,'i_deep',-8,0,8)],'flick':[(z-.02,'w_cape',1,p,90),(z,'i_short',-6,0,8)],'schlag':[(z,'i_deep',-3,0,8),(z,'i_short',-6,0,8)],'grunge':[(z,X+'korn.wav',0,0,60),(z,'i_deep',-6,0,8)],
