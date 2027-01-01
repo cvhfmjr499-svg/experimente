@@ -24,13 +24,15 @@ def spur(liste):
     return o
 ACHTEL=E.KLICK      # der Schlag, auf dem der Kamera-Klick sitzt
 s=s*db(-2.2); e=lambda x,a,b:10*np.log10((q.K(x[int(max(0,a)*SR):int(b*SR)])**2).mean()+1e-12); fx=np.zeros((n_,2)); T_=[]
-AB=float(os.environ.get('AB','-1'))
+KL=float(os.environ.get('KL','-8.5')); AB=float(os.environ.get('AB','-5'))
 for k in range(1,K_):
     a_,w=E.UE[k]; z=Q[k][0]-T0; p=pan[w]
     L={'wisch':[(z-.03,'w_pass',0,p,140),(z,'i_deep',-8,0,8)],'flick':[(z-.02,'w_cape',1,p,90),(z,'i_short',-6,0,8)],'schlag':[(z,'i_deep',-3,0,8),(z,'i_short',-6,0,8)],'grunge':[(z,X+'korn.wav',0,0,60),(z,'i_deep',-6,0,8)],
        'drop':[(z,'i_deep',0,0,8),(z,'i_short',-6,0,8)],'dunkel':[(z-.02,'w_cape',0,0,110),(z,'i_deep',-5,0,8)],'ruck':[(z-.02,'w_lang',1,0,170),(z,'i_deep',-6,0,8)],'kamera':[(ACHTEL.get(k,0)-T0,'s_cam',0,0,8),(z,'i_deep',-6,0,8)]}[a_]
-    y=spur(L); F=[(-.20,-.02,-8),(-.01,.07,-13),(.08,.28,-12)]      # hoechstens so laut gegen den Song: Anlauf, Schlag, Ausklang
-    g=min(m_+AB+e(s,z+a,z+b)-e(y,z+a,z+b) for a,b,m_ in F); y*=db(g); fx+=y; T_.append((z+T0,a_,*[round(e(y,z+a,z+b)-e(s,z+a,z+b)) for a,b,_ in F]))
+    c=[x for x in L if x[1]=='s_cam']; y=spur([x for x in L if x[1]!='s_cam']); F=[(-.20,-.02,-8),(-.01,.07,-13),(.08,.28,-12)]      # hoechstens so laut gegen den Song: Anlauf, Schlag, Ausklang
+    g=min(m_+AB+e(s,z+a,z+b)-e(y,z+a,z+b) for a,b,m_ in F); y*=db(g); fx+=y
+    if c: z_=c[0][0]; y_=spur(c); fx+=y_*db(KL+e(s,z_-.01,z_+.07)-e(y_,z_-.01,z_+.07))      # Klick einzeln begrenzen, er liegt in einer leisen Luecke
+    T_.append((z+T0,a_,*[round(e(y,z+a,z+b)-e(s,z+a,z+b)) for a,b,_ in F]))
 m=(s+fx)*db(float(os.environ.get('LAUT','0.2'))); m,g=q.limiter(m,.80); m*=np.interp(t,[0,NB-18,NB-2],[1,1,0])[:,None]; wavfile.write('mix.wav',SR,(m*32767).astype(np.int16)); wavfile.write('fx.wav',SR,(fx*32767).astype(np.int16))
 print('LUFS-Mix',round(e(m,0,16)-.7,1)); print('Limiter %.1f dB'%(-20*np.log10(g.min())),'| Effekte %.1f dB unter dem Song'%(e(s,0,ENDE/30)-e(fx,0,ENDE/30)))
 for x in T_: print('%6.2f %-7s Anlauf %4d  Schlag %4d  danach %4d'%x)
