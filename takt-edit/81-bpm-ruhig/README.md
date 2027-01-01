@@ -5,6 +5,6 @@ Alle 1,48 s wechseln sich Kick und Snare ab, auf jedem Schlag kommt eine neue Sz
 - `plan.py`: gemessene Schläge und Bildbereiche der Clips
 - `einzig.py`: sucht die echten Quellbilder und lässt doppelte aus
 - `edit.py`: Farblook, Übergänge, rotes Zeichen über dem Wasser und am Ende auf Schwarz (`MODNET` = Pfad zum Freistell-Modell)
-- `ton.py`: Sound mit Ausklang, Effekte rund 22 dB darunter, Kamera-Klick einzeln begrenzt (`SFX` = Ordner mit den Geräuschen)
+- `ton.py`: Sound mit Ausklang, Effekte rund 26 dB darunter, Kamera-Klick einzeln begrenzt (`SFX` = Ordner mit den Geräuschen)
 
 Kein Text, weil der Sound rein instrumental ist. Der Kamera-Klick sitzt auf dem kleinen Kick vor dem Schlag. Die übrigen Bausteine (`fx.py`, `flow.py`, `sauber.py`, `schrift.py`) liegen in den anderen Ordnern von `takt-edit`. Clips und Sound sind nicht im Repo.
