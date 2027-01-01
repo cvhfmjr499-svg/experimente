@@ -41,7 +41,7 @@ def slow_shutter(k,q,L,gr=.026):
     for t in np.linspace(-.5,.5,T,dtype=np.float32): o=o+cv2.remap(X,x+v[...,0]*t,y+v[...,1]*t,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT_101).astype(np.float32)
     return np.clip(o/T,0,255).astype(np.uint8)
 def remap(t,n):         # Time Remap: am Schnitt etwas schneller, in der Mitte ruhiger, insgesamt gleich lang
-    x=np.linspace(0,1,201); v=.80+1.5*np.exp(-x*n/4.5)+1.3*np.exp(-(1-x)*n/4.5); c=np.cumsum(v); return float(np.interp(np.clip(t,0,1),x,(c-c[0])/(c[-1]-c[0])))
+    x=np.linspace(0,1,201); v=.94+.40*np.exp(-x*n/4.5)+.34*np.exp(-(1-x)*n/4.5); c=np.cumsum(v); return float(np.interp(np.clip(t,0,1),x,(c-c[0])/(c[-1]-c[0])))
 HALT={7:.94,16:.93}
 def raender(k):
     r=[0,0,0,0]; e=UE[k]; n_=UE.get(k+1,('n',0))
