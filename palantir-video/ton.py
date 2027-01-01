@@ -20,6 +20,7 @@ for q in E[1:] + [(ENDE, "", 0, 0, 0, 0, "ende")]:
     ziel = -9.5 if q[0] >= DROP else -11; g = ziel - 20 * np.log10(hoer(z, b - .1, b + .2) / hoer(song, b - .1, b + .2)); fx += z * db(g)
     R.append((q[0], k, round(20 * np.log10(hoer(z * db(g), b - .16, b - .02) / hoer(song, b - .16, b - .02)), 1)))
 for b in ONE: z = np.zeros((L, 2)); put(z, fr(b), "i_short", 0); fx += z * db(-12 - 20 * np.log10(hoer(z, fr(b) - .05, fr(b) + .2) / hoer(song, fr(b) - .05, fr(b) + .2)))
+for w, b in [w for z in TEXT for w in z]: z = np.zeros((L, 2)); put(z, int(b * FPS) / FPS, "knopf", 0); fx += z * db(-15 - 20 * np.log10(hoer(z, b - .03, b + .08) / hoer(song, b - .03, b + .08)))   # quiet key click under every word
 du = np.zeros(L)   # the song steps back a little around each cut, never on the hit itself
 for q in E: 
     if q[0] >= DROP: f = t * FPS; c = fr(q[0]) * FPS; du = np.minimum(du, np.interp(f, [c - 4, c - 3, c - .8, c - .3, c + 2, c + 3, c + 4, c + 5], [0, -2.5, -2.5, 0, 0, -1.5, -1.5, 0]))

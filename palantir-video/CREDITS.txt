@@ -9,4 +9,4 @@ Footage: films that Palantir Technologies shows on its own website palantir.com 
   https://videos.ctfassets.net/xrfr7uokpv1b/7ETHEM9vAQTfzSXfDZOnNI/b9fbdecd4ad076c457880c86b3155b56/Defense_Page_Video__1___1_.mp4
 The overlay lines and icons of the defence film are cropped out or removed. People: Alex Karp (CEO) and guests at Palantir events.
 Sound: TikTok sound supplied by the user ("Superior firepower, superior defenses, superior performance. Never send an organic to do a machine's work."); the voice is from the sound, not from Palantir.
-Words on screen: read off the spectrogram (plan.py). Font: JetBrains Mono (OFL), Inter (OFL). Transitions and effect sounds: ../cuba-video (own synthesis).
+Words on screen: read off the spectrogram (plan.py). Font: Chakra Petch (OFL, schrift/), Inter (OFL). The Palantir sign in the opening is drawn from the outline on palantir.com (trademark of Palantir Technologies). Transitions and effect sounds: ../cuba-video (own synthesis).
