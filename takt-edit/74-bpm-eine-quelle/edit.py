@@ -6,7 +6,7 @@ from fx import *
 import sauber as R, flow as FLOW, schrift as SCH
 from plan import *
 # je Szene: Ausschnitt Mitte x, y, Zoom, Helligkeit (Gamma), Saettigung
-A={k:(.5,.3,1,.85,.85) for k in range(10)}; A.update({1:(.5,.3,1,.66,.85),3:(.5,0,1,.78,.85),4:(.5,.5,1,.85,.85),5:(.8,.5,1,.85,.85),7:(.3,0,1,.9,.8),9:(.3,.3,1,.8,.85)})
+A={k:(.5,.3,1,.92,.96) for k in range(10)}; A.update({1:(.5,.3,1,.70,.95),3:(.5,0,1,.72,.92),6:(.5,.3,1,.85,.95),4:(.5,.5,1,.92,.96),5:(.57,.5,1,.9,.96),7:(.3,0,1,1.,.96),9:(.3,.3,1,.76,.95)})
 # Uebergang in die Szene hinein, Laufrichtung (0 rechts, 90 hoch, 180 links, 270 runter)
 UE={0:('n',0),1:('schlag',0),2:('wisch',0),3:('schlag',0),4:('flick',180),5:('schlag',0),6:('drop',0),7:('wisch',90),8:('kamera',0),9:('wisch',0)}
 ONE={0:.2,6:.14}
@@ -14,7 +14,7 @@ PULS=[]
 SHAKE={3:.004,5:.004,6:.005}
 START={0:.005}
 PERSON={}
-FLARE={k:.45 for k in range(K_)}
+FLARE={k:.22 for k in range(K_)}
 S=[(CUT[k],CUT[k+1],k) for k in range(K_)]
 welche=lambda f:next((k for k,s in enumerate(S) if s[0]<=f<s[1]),K_-1)
 _j={}
@@ -22,7 +22,7 @@ def roh(k,q):
     L=EIN[str(k)]['L']; x=L[int(min(max(0,q),len(L)-1))]; c=k
     if (c,x) not in _j:
         if len(_j)>10: _j.pop(next(iter(_j)))
-        _j[c,x]=cv2.imread(f'{HERE}/q/{Q[c][1]}/{x:04d}.jpg')
+        _j[c,x]=cv2.imread(f'{HERE}/q2/{Q[c][1]}/{x:04d}.jpg')
     return _j[c,x]
 FL=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
 def fluss(A_,B_):
@@ -50,19 +50,18 @@ def raender(k):
     return r
 def bild(k,f,ext=(0,0,0,0),maske=None):
     a,b,_=S[k]; n=b-a; v=EIN[str(k)]['v']; f_=min(max(f,a),b+6); q=n*v*remap((f_-a)/n,n) if f_<=b else n*v+(f_-b)*v; q=min(q,len(EIN[str(k)]['L'])-1.01); g=n*v*(remap((f_-a+1)/n,n)-remap((f_-a)/n,n)) if f_<b else v
-    rand=max(np.exp(-max(0,f_-a)/2.5),np.exp(-max(0,b-1-f_)/2.5)); I=slow_shutter(k,q,.75*g*rand) if maske is None else maske(zwischen(k,q),q); h,w=I.shape[:2]; cx,cy,z=A[k][:3]; l,r,o,u=raender(k); ch=min(h/z,w*H/W/z,h/(1+o+u),w*H/W/(1+l+r)); ch/=1+(1/HALT.get(k,1)-1)*min(1,q/max(1,len(EIN[str(k)]['L'])-1)); cw=ch*W/H      # HALT: faehrt die Kamera im Clip zurueck, bleibt die Person trotzdem gleich gross
+    rand=max(np.exp(-max(0,f_-a)/2.5),np.exp(-max(0,b-1-f_)/2.5)); I=slow_shutter(k,q,.45*g*rand) if maske is None else maske(zwischen(k,q),q); h,w=I.shape[:2]; cx,cy,z=A[k][:3]; l,r,o,u=raender(k); ch=min(h/z,w*H/W/z,h/(1+o+u),w*H/W/(1+l+r)); ch/=1+(1/HALT.get(k,1)-1)*min(1,q/max(1,len(EIN[str(k)]['L'])-1)); cw=ch*W/H      # HALT: faehrt die Kamera im Clip zurueck, bleibt die Person trotzdem gleich gross
     x0=np.clip(w*cx-cw/2,l*cw,max(l*cw,w-cw-r*cw)); y0=np.clip(h*cy-ch/2,o*ch,max(o*ch,h-ch-u*ch)); l,r,o,u=ext; g=W/cw
     M=np.float32([[g,0,-x0*g+l*W],[0,g,-y0*g+o*H]]); return np.clip(cv2.warpAffine(I,M,(W+round((l+r)*W),H+round((o+u)*H)),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE).astype(np.float32)/255,0,1)
 _p={}
 def punkte(k):          # Schwarz- und Weisspunkt je Szene fest, damit nichts pumpt
     if k not in _p: L=np.concatenate([lum(cv2.resize(roh(k,q),(160,90),interpolation=cv2.INTER_AREA).astype(np.float32)/255).ravel() for q in np.linspace(0,len(EIN[str(k)]['L'])-1,4)]); lo,hi=np.percentile(L,[1.,99.6]); _p[k]=(min(lo,.12)*.8,max(hi,lo+.45))
     return _p[k]
-TX=[0,.12,.35,.62,.86,1.]; TB,TR=[.98,.92,.86,.86,.90,.97],[1.01,1.04,1.07,1.04,1.01,1.]
-def farbe(i,k):         # ein warmer, dunkler Filmlook fuer alles
-    lo,hi=punkte(k); g,s=A[k][3:]; j=np.clip((i-lo)/(hi-lo),0,None); j=np.where(j>.75,.75+.25*(1-np.exp(-(j-.75)/.25)),j)**g; l=lum(j)[...,None]; j=np.clip(l+(j-l)*s,0,1); j=mix(j,skurve(j).astype(np.float32),.24); l=lum(j)
-    j=np.clip(j*np.dstack([np.interp(l,TX,q) for q in(TB,[1]*6,TR)]).astype(np.float32)*.985+np.float32([.012,.012,.013]),0,1); L=cv2.cvtColor(j.astype(np.float32),cv2.COLOR_BGR2LAB); b=L[...,2]; a=L[...,1]; L[...,2]=np.where(b<0,b*.62,b)+1.0*sm(L[...,0],15,85); L[...,1]=np.where(a<-6,-6+(a+6)*.6,a)
-    if k<0: u=sm(-b,1,7); L[...,1]*=1-.8*u; L[...,2]*=1-.7*u          # violetter Lichtstreifen neben dem Fenster
-    return np.clip(cv2.cvtColor(L,cv2.COLOR_LAB2BGR),0,1)
+TX=[0,.12,.35,.62,.86,1.]; TB,TR=[1.,.98,.95,.95,.96,.99],[1.,1.01,1.02,1.01,1.,1.]
+def farbe(i,k):         # klarer, warmer Look: Haut bleibt natuerlich, Lichter behalten Zeichnung, dunkle Gesichter werden sanft aufgehellt
+    lo,hi=punkte(k); g,s=A[k][3:]; j=np.clip((i-lo*.7)/(max(hi,.86)-lo*.7),0,None); l=lum(j); h_,w_=l.shape; b=cv2.resize(cv2.GaussianBlur(cv2.resize(l,(w_//8,h_//8),interpolation=cv2.INTER_AREA),(0,0),9),(w_,h_))
+    j=j*np.clip((.34/(b+.06))**.34,.92,1.4)[...,None]; j=np.where(j>.72,.72+.28*(1-np.exp(-(j-.72)/.28)),j)**g; l=lum(j)[...,None]; j=np.clip(l+(j-l)*s*(.35+.65*sm(l,.02,.14)),0,1); j=mix(j,skurve(j).astype(np.float32),.20); l=lum(j)
+    return np.clip(j*np.dstack([np.interp(l,TX,q) for q in(TB,[1]*6,TR)]).astype(np.float32),0,1)
 def leuchten(i,st):     # Optical Flare: weiches, stilles Leuchten, keine Strahlen
     b_,w_=i.shape[:2]; h=cv2.resize(i,(w_//6,b_//6),interpolation=cv2.INTER_AREA).astype(np.float32); h=h*sm(lum(h),.68,.95)[...,None]; g=.55*cv2.GaussianBlur(h,(0,0),6.7)+.75*cv2.GaussianBlur(h,(0,0),21); return np.clip(screen(i,np.clip(cv2.resize(g,(w_,b_),interpolation=cv2.INTER_CUBIC)*np.float32([.55,.82,1.])*.6*st,0,1)),0,1)
 _o=[]
@@ -125,8 +124,8 @@ def frame(f):
     i=roh_frame(f)*UNTEN*float(np.interp(f,[fr(16.0),ENDE-1],[1,.0]))**1.0
     for k in RUCK: i=FLOW.ruck(i,f-S[k][0])
     return np.clip(name(text(grunge(np.clip(i,0,1),f),f),f),0,1)
-def scharf(i,k): return np.clip(i+.5*(i-cv2.GaussianBlur(i,(0,0),1.3)),0,1)
-def render(f): return (np.clip(film(frame(f).astype(np.float32),f,grain=.020 if f<ENDE else .010,hal=.20,vig=.32),0,1)*255+.5).astype(np.uint8)
+def scharf(i,k): u=i-cv2.GaussianBlur(i,(0,0),1.4); return np.clip(i+np.clip(.55*u,-.05,.05)+.10*(i-cv2.GaussianBlur(i,(0,0),14)),0,1)
+def render(f): return (np.clip(film(frame(f).astype(np.float32),f,grain=.006,hal=.05,vig=.20),0,1)*255+.5).astype(np.uint8)
 if __name__=='__main__':
     os.makedirs(HERE+'/fr',exist_ok=True)
     for f in map(int,sys.argv[2:]): cv2.imwrite(f'{HERE}/fr/{f:04d}.png',render(f))
