@@ -6,13 +6,13 @@ from fx import *
 import sauber as R, flow as FLOW, schrift as SCH
 from plan import *
 # je Szene: Ausschnitt Mitte x, y, Zoom, Helligkeit (Gamma), Saettigung
-A={k:(.5,.3,1,.85,.85) for k in range(18)}; A.update({0:(.45,.3,1,.9,.85),7:(.6,.4,1,.7,.85),8:(.5,.5,1,.85,.85),10:(.35,.5,1,.85,.85),14:(.45,.5,1,.85,.85),17:(.3,.3,1,.8,.85),2:(.5,.3,1,.95,.6),4:(.6,0,1,.9,.85),6:(.5,0,1,.9,.85),9:(.3,0,1,.9,.8),16:(.5,.3,1,.8,.85)})
+A={k:(.5,.3,1,.85,.85) for k in range(10)}; A.update({1:(.5,.3,1,.66,.85),3:(.5,0,1,.78,.85),4:(.5,.5,1,.85,.85),5:(.8,.5,1,.85,.85),7:(.3,0,1,.9,.8),9:(.3,.3,1,.8,.85)})
 # Uebergang in die Szene hinein, Laufrichtung (0 rechts, 90 hoch, 180 links, 270 runter)
-UE={0:('n',0),1:('wisch',0),2:('kamera',0),3:('flick',180),4:('grunge',0),5:('wisch',90),6:('schlag',0),7:('flick',0),8:('drop',0),9:('wisch',180),10:('schlag',0),11:('wisch',0),12:('kamera',0),13:('flick',180),14:('grunge',0),15:('kamera',0),16:('schlag',0),17:('wisch',90)}
-ONE={0:.25,6:.08,8:.14,12:.14}
+UE={0:('n',0),1:('schlag',0),2:('wisch',0),3:('schlag',0),4:('flick',180),5:('schlag',0),6:('drop',0),7:('wisch',90),8:('kamera',0),9:('wisch',0)}
+ONE={0:.2,6:.14}
 PULS=[]
-SHAKE={2:.004,4:.004,6:.004,8:.006,10:.004,12:.006,14:.004,15:.004}
-START={0:.007}
+SHAKE={3:.004,5:.004,6:.005}
+START={0:.005}
 PERSON={}
 FLARE={k:.45 for k in range(K_)}
 S=[(CUT[k],CUT[k+1],k) for k in range(K_)]
@@ -42,7 +42,7 @@ def slow_shutter(k,q,L,gr=.026):
     return np.clip(o/T,0,255).astype(np.uint8)
 def remap(t,n):         # Time Remap: am Schnitt etwas schneller, in der Mitte ruhiger, insgesamt gleich lang
     x=np.linspace(0,1,201); v=.94+.40*np.exp(-x*n/4.5)+.34*np.exp(-(1-x)*n/4.5); c=np.cumsum(v); return float(np.interp(np.clip(t,0,1),x,(c-c[0])/(c[-1]-c[0])))
-HALT={7:.94,16:.93}
+HALT={}
 def raender(k):
     r=[0,0,0,0]; e=UE[k]; n_=UE.get(k+1,('n',0))
     if e[0] in R.K: r[{0:1,180:0,90:2,270:3}[e[1]]]=R.RAND
@@ -80,7 +80,7 @@ GX,GY=[0,.15,.251,.368,.40,.469,.52,.626,.69,1.],[0,.056,.16,.506,.673,.857,.876
 from scipy.interpolate import PchipInterpolator as _PI
 GK=_PI(GX,GY)(np.linspace(0,1,1025)).astype(np.float32); GD={-3:.2,-2:.5,-1:.88,0:1.,1:.72,2:.42,3:.16}; GRUNGE=[k for k in UE if UE[k][0]=='grunge']; RUCK=[k for k in UE if UE[k][0]=='ruck']
 def grunge(i,f):        # 7 Bilder um den Schnitt schwarz-weiss, steile Kurve, Korn
-    d=min((f-S[k][0] for k in GRUNGE),key=abs); s=GD.get(d,0)
+    d=min((f-S[k][0] for k in GRUNGE),key=abs,default=-99); s=GD.get(d,0)
     if not s: return i
     n=cv2.resize(np.random.default_rng(900+f).uniform(-.30,.30,(540,810)).astype(np.float32),(W,H),interpolation=cv2.INTER_LINEAR)[...,None]
     g=GK[(np.clip(i+n*(.25+.75*np.clip(lum(i)[...,None]*3,0,1)),0,1)*1024).astype(int)]; return i*(1-s)+lum(g.astype(np.float32))[...,None]*s
@@ -88,7 +88,7 @@ _a={}
 def zeichen(b):
     if b not in _a: a=cv2.imread(HERE+'/A2.png',0).astype(np.float32)/255; _a[b]=cv2.resize(a,(b,int(b*a.shape[0]/a.shape[1])),interpolation=cv2.INTER_AREA)
     return _a[b]
-NAME=(fr(9.0),CUT[11]-5)      # rotes Zeichen in der Gesangspause
+NAME=(fr(8.97),fr(9.93))      # rotes Zeichen nur in der Gesangspause
 def name(i,f):
     ende=f>=ENDE+8
     if ende: b,a=200,f-ENDE-8
@@ -104,7 +104,7 @@ def text(i,f):
         if w[0][1]-1/60<=t<e+.17: i=SCH.zeichne(i,SCH.maske(H,W,[(a,b-1/60,c) for a,b,c in w],t,g,x*W,y*H,g*.039,e),CREME)
     return i
 UNTEN=(1-.42*sm(np.arange(H,dtype=np.float32)/H,.74,.94))[:,None,None].astype(np.float32)      # unten etwas dunkler, damit der Text ueberall lesbar ist
-KLICK={2:1.985,12:10.125,15:13.38}      # Kamera: das neue Bild blitzt 2 Bilder lang auf, eine Achtel vor dem Schlag, dann der Schnitt auf dem Schlag
+KLICK={8:13.38}      # Kamera: das neue Bild blitzt 2 Bilder lang auf, eine Achtel vor dem Schlag, dann der Schnitt auf dem Schlag
 SERIE={k:(fr(z),fr(z)+1) for k,z in KLICK.items()}
 def roh_frame(f):
     for k in range(K_):
