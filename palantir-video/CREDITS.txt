@@ -1,0 +1,12 @@
+Palantir edit - sources (1 January 2027). The footage, the sound and the finished video are not in this repo.
+
+Footage: films that Palantir Technologies shows on its own website palantir.com (c) Palantir Technologies, cropped, graded, shortened:
+  https://videos.ctfassets.net/xrfr7uokpv1b/2YORs4d36fPyzUhdRkYuYg/633cf14a93c7dfd6d1317b33c83723c4/output.mp4
+  https://videos.ctfassets.net/xrfr7uokpv1b/3M9hWiPs3AigMQ9EzroEgL/019f7d7df3806b2243d9bc9d0cffb48b/AIPCON12_LED_RING_v005-2.mov
+  https://videos.ctfassets.net/xrfr7uokpv1b/57Nxf3p8sQeBj4DgAJ1o9r/b5f0eccc56c72933e109642a520e3356/home__1_.mp4
+  https://videos.ctfassets.net/xrfr7uokpv1b/5OJvtlnDHu6qyM4jXKegbw/17b888db139a9ce97f9a57d1b2e6eb58/Mainstage_Hero_Video_01.mp4
+  https://videos.ctfassets.net/xrfr7uokpv1b/6u64BmrNCinUrd07DCl3w4/4844ae342b136cd8bbc2db437b5706a7/output.mp4
+  https://videos.ctfassets.net/xrfr7uokpv1b/7ETHEM9vAQTfzSXfDZOnNI/b9fbdecd4ad076c457880c86b3155b56/Defense_Page_Video__1___1_.mp4
+The overlay lines and icons of the defence film are cropped out or removed. People: Alex Karp (CEO) and guests at Palantir events.
+Sound: TikTok sound supplied by the user ("Superior firepower, superior defenses, superior performance. Never send an organic to do a machine's work."); the voice is from the sound, not from Palantir.
+Words on screen: read off the spectrogram (plan.py). Font: JetBrains Mono (OFL), Inter (OFL). Transitions and effect sounds: ../cuba-video (own synthesis).
