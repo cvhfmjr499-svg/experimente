@@ -1,4 +1,4 @@
-"""Sound: song with a louder opening (the voice), effects of ../cuba-video/klang on every cut, each one levelled against the song in its own moment.   python3 ton.py SOUND.wav VIDEO.mp4 OUT.mp4"""
+"""Sound: song with a louder opening (the voice), quiet effects of ../cuba-video/klang on the few transitions, none on plain cuts and none on the words, each one levelled against the song in its own moment.   python3 ton.py SOUND.wav VIDEO.mp4 OUT.mp4"""
 import json, os, re, subprocess as sp, sys, numpy as np
 from scipy.signal import butter, sosfiltfilt
 from plan import *
@@ -13,17 +13,15 @@ def boom(z, b, g): n = int(.7 * SR); u = np.arange(n) / SR; a = int(b * SR); q =
 KIT = {"ende": [("i_deep", 0, 0, .015), ("i_short", -1, 0, .015)], "grunge": [("i_deep", 0, 0, .015), ("i_short", -1, 0, .015), ("korn", 1, 0, .10)], "ruck": [("w_pass", 3, -.25, .15), ("i_deep", 0, 0, .015), ("i_short", -1, 0, .015)], "invert": [("w_cape", 6, .25, .12), ("korn", 0, -.2, .12), ("i_deep", 0, 0, .015), ("i_short", -2, 0, .015)],
        "flick": [("w_cape", 7, .4, .10), ("i_short", -2, 0, .015)], "blitz": [("s_cam", 8, .25, .17), ("i_deep", -1, 0, .015)]}
 ho = butter(2, 150, "hp", fs=SR, output="sos"); hoer = lambda y, a, b: float(np.sqrt((sosfiltfilt(ho, y[max(0, int(a * SR)):int(b * SR)].mean(1)) ** 2).mean()) + 1e-9); fx = np.zeros((L, 2)); R = []
-for q in E[1:] + [(ENDE, "", 0, 0, 0, 0, "ende")]:
+for q in [q for q in E if q[6]] + [(ENDE, "", 0, 0, 0, 0, "ende")]:
     b = fr(q[0]); k = "flick" if q[6][:5] == "flick" else q[6]; z = np.zeros((L, 2))
     for n, g, p, pre in KIT[k]: put(z, b, n, g, -p if q[6] == "flick180" else p, pre)
     if q[0] >= DROP and k != "flick": boom(z, b, -3)
-    ziel = -9.5 if q[0] >= DROP else -11; g = ziel - 20 * np.log10(hoer(z, b - .1, b + .2) / hoer(song, b - .1, b + .2)); fx += z * db(g)
+    ziel = -12; g = ziel - 20 * np.log10(hoer(z, b - .1, b + .2) / hoer(song, b - .1, b + .2)); fx += z * db(g)
     R.append((q[0], k, round(20 * np.log10(hoer(z * db(g), b - .16, b - .02) / hoer(song, b - .16, b - .02)), 1)))
-for b in ONE: z = np.zeros((L, 2)); put(z, fr(b), "i_short", 0); fx += z * db(-12 - 20 * np.log10(hoer(z, fr(b) - .05, fr(b) + .2) / hoer(song, fr(b) - .05, fr(b) + .2)))
-for w, b in [w for z in TEXT for w in z]: z = np.zeros((L, 2)); put(z, int(b * FPS) / FPS, "knopf", 0); fx += z * db(-15 - 20 * np.log10(hoer(z, b - .03, b + .08) / hoer(song, b - .03, b + .08)))   # quiet key click under every word
 du = np.zeros(L)   # the song steps back a little around each cut, never on the hit itself
 for q in E: 
-    if q[0] >= DROP: f = t * FPS; c = fr(q[0]) * FPS; du = np.minimum(du, np.interp(f, [c - 4, c - 3, c - .8, c - .3, c + 2, c + 3, c + 4, c + 5], [0, -2.5, -2.5, 0, 0, -1.5, -1.5, 0]))
+    if q[6]: f = t * FPS; c = fr(q[0]) * FPS; du = np.minimum(du, np.interp(f, [c - 4, c - 3, c - .8, c - .3, c + 2, c + 3, c + 4, c + 5], [0, -2.5, -2.5, 0, 0, -1.5, -1.5, 0]))
 mix = song * db(du)[:, None] + fx
 def raus(y, name): sp.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_f32le", name], input=y.astype("<f4").tobytes(), check=True)
 raus(mix * .5, OUT + ".mix.wav"); raus(fx * .5, OUT + ".fx.wav"); raus(song * .5, OUT + ".song.wav")

@@ -1,10 +1,10 @@
 """Palantir edit, 4:3, 24 fps, no zoom, no see-through layers, no burning out to white.   python3 edit.py SOURCE_DIR SOUND.wav OUT.mp4 CACHE_DIR [ton]
-Opening: one shot per spoken phrase, the Palantir sign and in front of it the spoken words as robot writing in the middle. After the drop: every cut on a hit measured in the sound. Transitions and sounds are the ones of ../cuba-video."""
+Opening: one shot per spoken phrase, the Palantir sign and in front of it the spoken words as robot writing in the middle. After the drop: every cut on the beat, mostly plain cuts, a soft transition every fourth beat."""
 import glob, hashlib, os, subprocess as sp, sys, cv2, numpy as np
 from multiprocessing import Pool
 K = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../cuba-video"); sys.path.insert(1, K)
 from PIL import Image, ImageDraw, ImageFont
-from sauber import streifen, belichten
+from sauber import streifen
 from grunge import grunge
 import uebergaenge as ue
 from plan import *
@@ -31,7 +31,7 @@ def shot(i):
     st = [float(cv2.absdiff(sg[k], sg[k + 1]).mean()) for k in range(n - 1)]; print(f"{b:7} {c:5s}{t:7} source {t + T[0]:.2f}-{t + T[-1]:.2f}  largest step {max(st):.1f} (median {np.median(st):.1f})", "FOREIGN SCENE?" if max(st) > 14 and max(st) > 4 * np.median(st) else "", flush=True)
     for s in T:
         q = (s - T[0]) * sf; a = min(int(q), n - 2); u = q - a; v = cv2.resize(cv2.GaussianBlur(dis.calc(sg[a], sg[a + 1], None), (0, 0), 3), (CW, CH)) * 4; m = float(np.percentile(np.hypot(v[..., 0], v[..., 1])[::8, ::8], 97))
-        if m < .4 or c == "main": out.append(A[int(q + .5)]); continue
+        if m < .4 or c == "main" or (c, t) in HAND: out.append(A[int(q + .5)]); continue
         L = min((1.0 if b >= DROP else .5) * sf / FPS * spd, CW * (.008 if tr == "grunge" else .022) / m); o = 0; kk = 1 if m * L < 2 else 9   # slow shutter
         for z in (np.linspace(-.5, .5, kk) if kk > 1 else [0.]): z = np.float32(z * L - u); o = o + cv2.remap(A[a], xx + v[..., 0] * z, yy + v[..., 1] * z, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
         out.append(np.clip(o / kk, 0, 255).astype(np.uint8))
@@ -41,11 +41,6 @@ def lade(i):
     p = f"{ZW}/" + hashlib.md5(repr((E[i], BEG[i + 1] - BEG[i], LIFT.get(f"{E[i][1]}{E[i][2]}", 0), CODE)).encode()).hexdigest() + ".npy"
     if not os.path.exists(p): np.save(p, np.stack(shot(i)))
     return p
-TON = np.float32([[.30, .13, .04], [.80, .93, 1.]])
-def zweiton(x):
-    l = np.clip(x, 0, 1) @ np.float32([.114, .587, .299]); a, b = np.percentile(l[::8, ::8], (5, 95)); v = np.clip((l - a) / max(b - a, .15), 0, 1); v = (v * v * (3 - 2 * v))[..., None]; y = TON[0] * (1 - v) + TON[1] * v
-    for _ in range(3): y = np.clip(y * (l.mean() / max(float((y @ np.float32([.114, .587, .299])).mean()), .02)), 0, 1)
-    return y
 ft = ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), "schrift/ChakraPetch-Bold.ttf"), 84); ABST, LEER = 7, 34
 def zeile(f):   # robot writing in the middle: each word is deciphered during the 3 frames before it is spoken and is complete on its first sound; a block cursor waits behind it
     for z, e in zip(TEXT, TEXTENDE):
@@ -64,13 +59,13 @@ def zeile(f):   # robot writing in the middle: each word is deciphered during th
                 x += br(w) + LEER
             if f // 5 % 2 == 0 and ende: d.rectangle([ende + 8, H / 2 - 28, ende + 38, H / 2 + 30], fill=255)
             return np.asarray(im, np.float32)[..., None] / 255
-def zeichen(f, h=720, g=12):   # the Palantir sign (outline from palantir.com) as a dot matrix in the red of the handle, half a turn on every low hit
-    s = 2 * h / 494; m = Image.new("L", (int(401 * s), int(494 * s))); d = ImageDraw.Draw(m); p = lambda *q: [v * s for v in q]
+def zeichen(h=400):   # the original Palantir sign (outline from palantir.com), flat and still, its middle exactly in the middle of the picture
+    s = 4 * h / 494; m = Image.new("L", (round(401 * s), round(494 * s))); d = ImageDraw.Draw(m); p = lambda *q: [v * s for v in q]
     d.ellipse(p(8.5, .7, 392.3, 373.7), fill=255); d.ellipse(p(67.8, 58.4, 333.1, 316.3), fill=0); d.polygon([tuple(p(*q)) for q in ((371.9, 357.3), (400.4, 410.4), (200.4, 493.2), (.4, 410.4), (28.9, 357.3), (200.4, 429.3))], fill=255)
-    u = 0.
-    for t in DREHEN: q = np.clip((f - fr(t)) / 11, 0, 1); u += 1 - (1 - q) ** 3
-    w = max(4, int(401 * h / 494 * abs(np.cos(np.pi * u)))); m = np.asarray(m.resize((w, h), Image.LANCZOS), np.float32) / 255; L = np.zeros((H, W), np.float32); y = int(H / 2 - h * 187.2 / 494); L[y:y + h, (W - w) // 2:(W - w) // 2 + w] = m
-    q = np.kron(cv2.resize(L, (W // g, H // g), interpolation=cv2.INTER_AREA), np.ones((g, g), np.float32)); yy, xx = np.mgrid[0:H, 0:W]; r = np.hypot(yy % g + .5 - g / 2, xx % g + .5 - g / 2); return (np.clip(g * .46 * np.sqrt(q) - r + .5, 0, 1) * (q > .12))[..., None]
+    w = round(401 * h / 494 / 2) * 2; m = np.asarray(m.resize((w, h), Image.LANCZOS), np.float32) / 255; L = np.zeros((H, W, 1), np.float32); L[(H - h) // 2:(H + h) // 2, (W - w) // 2:(W + w) // 2, 0] = m; return L
+ZEICHEN = zeichen()
+def weich(x, d): return x + .55 * (grunge(x, d, FPS) - x)   # grunge at about half strength
+def ruck(d, holen): return ue.zug(holen((10, -16, -44, -20, -8, -3)[d + 2]), (.02, .05, .05, .02, .006, 0)[d + 2])   # soft: small push to the side, no dark frame
 def cut(f, l=0, r=0, o=0, u=0, dx=0, dy=0): x, y = RX + int(dx), RY + int(dy); return f[y - o:y + H + u, x - l:x + W + r].astype(np.float32) / 255
 def frame(f):
     i = max(k for k in range(N) if BEG[k] <= f); d = f - BEG[i]; get = lambda k, g: SH[k][int(np.clip(g - BEG[k] + PRE, 0, len(SH[k]) - 1))]; dx = dy = 0
@@ -83,19 +78,15 @@ def frame(f):
             if -4.9 <= j <= 6.2 and min(abs(f - g) for g in GR) > 2: a, n = get(k - 1, f), get(k, f); mx, my = RX, RY; side = {0: ("l", "r"), 180: ("r", "l"), 90: ("u", "o"), 270: ("o", "u")}[w]; m = mx if w in (0, 180) else my; return streifen(cut(a, **{side[0]: m}), cut(n, **{side[1]: m}), w, "flick", j)
     x = None
     for k in (i, i + 1):
-        if 0 < k < N and E[k][6] in ue.VON and ue.VON[E[k][6]] <= f - BEG[k] <= ue.BIS[E[k][6]]: x = ue.bild(E[k][6], f - BEG[k], lambda q: cut(get(i, f), l=max(0, RX - abs(int(q)) - 24), r=max(0, RX - abs(int(q)) - 24), dx=q + (dx if abs(q) < 20 else 0), dy=dy)).astype(np.float32)
+        if 0 < k < N and E[k][6] == "ruck" and -2 <= f - BEG[k] <= 3: x = ruck(f - BEG[k], lambda q: cut(get(i, f), l=max(0, RX - abs(int(q)) - 24), r=max(0, RX - abs(int(q)) - 24), dx=q + (dx if abs(q) < 20 else 0), dy=dy)).astype(np.float32)
     if x is None: x = cut(get(i, f), dx=dx, dy=dy)
-    k = i + 1
-    if k < N and E[k][6] == "blitz" and BEG[k] - f in (1, 2): x = x * (.35, .7)[BEG[k] - f - 1]
-    if E[i][6] == "blitz" and d < 5: x = belichten(x, (2.4, 1.9, 1.5, 1.25, 1.1)[d])
-    if any(0 <= f - fr(b) < 2 for b in ONE): x = zweiton(x)
-    return grunge(x, min((f - g for g in GR), key=abs), FPS)
+    return weich(x, min((f - g for g in GR), key=abs))
 def done(f):
     if f >= F1: return ENDBILD
     x = frame(f)
     if f < fr(DROP):   # picture darker, sign in front of it, writing in front of the sign
-        D = zeichen(f); x = x * .62 * (1 - D) + np.float32([42, 0, 211]) / 255 * D; t = zeile(f)
-        if t is not None: s = cv2.GaussianBlur(cv2.dilate(t[..., 0], np.ones((9, 9))), (0, 0), 7)[..., None] * .8; x = x * (1 - s); x = x * (1 - t) + np.float32([225, 240, 245]) / 255 * t
+        x = x * .55 * (1 - ZEICHEN) + ZEICHEN; t = zeile(f)
+        if t is not None: s = cv2.GaussianBlur(cv2.dilate(t[..., 0], np.ones((15, 15))), (0, 0), 5)[..., None] * .93; x = x * (1 - s); x = x * (1 - t) + np.float32([225, 240, 245]) / 255 * t
     return (np.clip(x, 0, 1) * 255 + .5).astype(np.uint8).tobytes()
 def ende():   # small handle on black, same font, size and place as in ../cuba-video
     im = Image.new("RGB", (W, H)); ImageDraw.Draw(im).text((W / 2, H / 2), "ck", font=ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-SemiBold.otf", 44), fill="#d3002a", anchor="mm"); return np.asarray(im)[..., ::-1].tobytes()
@@ -107,4 +98,4 @@ def pictures():
         for q in p.imap(done, range(FE), chunksize=4): assert len(q) == W * H * 3; e.stdin.write(q)
     e.stdin.close(); assert e.wait() == 0
 if __name__ == "__main__":
-    kinds = [e[6][:5] for e in E]; assert all(a != b for a, b in zip(kinds, kinds[1:])); cv2.setNumThreads(1); pictures(); print(FE, "frames", N, "shots", {k: kinds.count(k) for k in set(kinds)})
+    kinds = [e[6][:5] for e in E]; assert all(a != b or not a for a, b in zip(kinds, kinds[1:])); cv2.setNumThreads(1); pictures(); print(FE, "frames", N, "shots", {k: kinds.count(k) for k in set(kinds)})
