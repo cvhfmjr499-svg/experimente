@@ -6,6 +6,13 @@ SND, VID, OUT = sys.argv[1:4]; KL = os.path.join(os.path.dirname(os.path.abspath
 lies = lambda f: np.frombuffer(sp.run(["ffmpeg", "-v", "error", "-i", f, "-ar", str(SR), "-ac", "2", "-f", "f32le", "-"], capture_output=True, check=True).stdout, "<f4").reshape(-1, 2).astype(float)
 song = np.zeros((L, 2)); s = lies(SND)[:L]; song[:len(s)] = s; t = np.arange(L) / SR
 song *= (db(6.5) * (t < 8.9) + (t >= 8.9) * np.interp(t, [8.9, 9.03], [db(6.5), 1]))[:, None] * np.interp(t, [0, .03, 24.1, LAENGE - .05], [0, 1, 1, 0])[:, None]
+JINGLE = 23.55   # from about 23.62 s the upload holds the TikTok end jingle, not the song: cut before it, the last bass note rings out instead (its own partials, fitted to the last 0.16 s)
+k = int(JINGLE * SR); m = int(.16 * SR); u = np.arange(-m, L - k) / SR
+def klang(y):
+    F = np.abs(np.fft.rfft(y[:, 0] * np.hanning(m), SR * 2)); f = np.arange(len(F)) / 2; F[(f < 25) | (f > 220)] = 0; fs = []
+    for _ in range(4): q = f[int(F.argmax())]; fs.append(q); F[abs(f - q) < 18] = 0
+    A = np.concatenate([g(2 * np.pi * q * u)[:, None] for q in fs for g in (np.sin, np.cos)], 1); c = np.linalg.lstsq(A[:m], y, rcond=None)[0]; return A @ c * np.exp(-np.maximum(u, 0) / .16)[:, None]
+n = klang(song[k - m:k]); w = np.clip((u + .05) / .05, 0, 1)[:, None]; song[k - m:] = song[k - m:] * (1 - w) + n * w
 def put(z, b, name, g, pan=0., pre=.015):   # loudest point of the effect exactly on the cut
     y = lies(f"{KL}/{name}.flac"); y = y / np.abs(y).max(); k = int(np.argmax(np.convolve(np.abs(y).max(1), np.ones(441) / 441, "same"))); v = min(int(pre * SR), k); y = y[k - v:].copy(); y[:v] *= np.linspace(0, 1, v)[:, None] ** 1.5
     a = max(0, int(b * SR) - v); n = min(len(y), L - a); z[a:a + n] += y[:n] * db(g) * [np.cos((pan * .6 + 1) * np.pi / 4) * 1.41, np.sin((pan * .6 + 1) * np.pi / 4) * 1.41]
