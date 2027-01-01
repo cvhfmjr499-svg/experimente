@@ -1,5 +1,6 @@
 """Plan of the Palantir edit: every time is measured in the sound (seconds), see pruefen.py."""
-P, DROP, ENDE, LAENGE = .712, 9.06, 23.258, 24.6   # one beat, drop, last hit, end
+P, DROP, ENDE, LAENGE = .712, 9.06, 22.25, 24.25   # one beat, drop, picture black, end
+DUNKEL, NAME, STILL = 21.5, ENDE + .27, 23.17   # the last picture goes dark together with the song from here; the name appears; the song has faded out by itself (at 23.23 s the TikTok outro of the upload begins with a low hit: never use anything after it)
 Q = {"def": "7ETHEM", "home": "57Nxf", "con": "2YORs", "fc": "6u64B", "ring": "3M9h", "main": "5OJv"}   # files from palantir.com, see CREDITS.txt
 # start, clip, first second, size of the cut-out (1 = full height), centre x, y, transition into the shot, glow, speed
 VORN = [(0, 'def', 23.68, 0.7, 0.6, 0.36, '', 0, 0.55), (2.0, 'def', 9.3, 0.7, 0.56, 0.36, '', 0, 0.8), (3.5, 'def', 16.25, 0.7, 0.53, 0.36, '', 0, 0.65), (5.2, 'home', 2.13, 1.0, 0.42, 0.5, '', 0, 0.55),
@@ -10,7 +11,7 @@ B = [(0, 'def', 25.5, 0.7, 0.58, 0.36, 'grunge', 0, 0.8), (1, 'con', 20.05, 0.86
      (7, 'home', 21.6, 1.0, 0.6, 0.5, '', 0, 1), (7.5, 'fc', 39.62, 1.0, 0.42, 0.5, '', 0, 0.7), (8, 'con', 32.85, 0.86, 0.62, 0.43, 'flick0', 0, 0.9), (9, 'con', 62.05, 0.6, 0.6, 0.5, '', 0, 0.5),
      (10, 'def', 7.1, 0.7, 0.62, 0.36, '', 0, 0.9), (11, 'fc', 16.3, 1.0, 0.45, 0.5, '', 0, 0.7), (11.5, 'def', 11.1, 0.7, 0.56, 0.36, '', 0, 1), (12, 'con', 17.2, 0.86, 0.52, 0.43, 'ruck', 0, 1),
      (13, 'con', 81.05, 1.0, 0.38, 0.5, '', 0.8, 1), (14, 'fc', 30.35, 0.84, 0.5, 0.42, '', 0, 0.8), (15, 'fc', 49.42, 1.0, 0.46, 0.5, '', 0, 0.6), (15.5, 'con', 123.88, 1.0, 0.55, 0.5, '', 0, 0.7),
-     (16, 'ring', 4.2, 1.0, 0.55, 0.5, 'flick180', 0, 1), (17, 'con', 39.66, 1.0, 0.5, 0.5, '', 0, 0.8), (18, 'def', 12.9, 0.59, 0.5, 0.425, '', 0, 1), (19, 'con', 138.0, 0.8, 0.5, 0.5, '', 0, 1)]
+     (16, 'ring', 4.2, 1.0, 0.55, 0.5, 'flick180', 0, 1), (17, 'con', 138.0, 0.8, 0.5, 0.5, '', 0, 1)]
 auf = lambda b: round(DROP + b * P, 3)
 E = VORN + [(auf(b[0]),) + b[1:] for b in B]
 VOR = {"flick": 2, "ruck": 2, "invert": 1}   # frames by which these transitions start earlier, so that the new picture is clear ON the beat

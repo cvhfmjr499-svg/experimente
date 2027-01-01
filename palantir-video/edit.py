@@ -9,7 +9,7 @@ from grunge import grunge
 import uebergaenge as ue
 from plan import *
 SRC, SND, OUT, ZW = sys.argv[1:5]; FPS, SR, W, H = 24, 44100, 1440, 1080; RX, RY = 86, 65; CW, CH = W + 2 * RX, H + 2 * RY; PRE, POST = 6, 9
-fr = lambda t: int(t * FPS + .5); N = len(E); BEG = [fr(e[0]) - VOR.get(e[6].rstrip('0189'), 0) for e in E] + [fr(ENDE)]; F1, FE = fr(ENDE), fr(LAENGE); GR = [fr(e[0]) for e in E if e[6] == "grunge"] + [F1]
+fr = lambda t: int(t * FPS + .5); N = len(E); BEG = [fr(e[0]) - VOR.get(e[6].rstrip('0189'), 0) for e in E] + [fr(ENDE)]; F1, FE = fr(ENDE), fr(LAENGE); GR = [fr(e[0]) for e in E if e[6] == "grunge"]
 pfad = lambda c: glob.glob(f"{SRC}/{Q[c]}*")[0]
 def probe(c): a = sp.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,r_frame_rate", "-of", "csv=p=0", pfad(c)], capture_output=True, text=True).stdout.strip().strip(",").split(","); u, v = a[2].split("/"); return int(a[0]), int(a[1]), int(u) / int(v)
 def remap(n, sp_):   # time remap: a little faster at both cuts, calm in between
@@ -82,16 +82,20 @@ def frame(f):
     if x is None: x = cut(get(i, f), dx=dx, dy=dy)
     return weich(x, min((f - g for g in GR), key=abs))
 def done(f):
-    if f >= F1: return ENDBILD
-    x = frame(f)
+    if f >= F1: return ende(f)
+    x = frame(f) * float(np.interp(f, [fr(DUNKEL), F1 - 1], [1, 0]))
     if f < fr(DROP):   # picture darker, sign in front of it, writing in front of the sign
         x = x * .55 * (1 - ZEICHEN) + ZEICHEN; t = zeile(f)
         if t is not None: s = cv2.GaussianBlur(cv2.dilate(t[..., 0], np.ones((15, 15))), (0, 0), 5)[..., None] * .93; x = x * (1 - s); x = x * (1 - t) + np.float32([225, 240, 245]) / 255 * t
     return (np.clip(x, 0, 1) * 255 + .5).astype(np.uint8).tobytes()
-def ende():   # small handle on black, same font, size and place as in ../cuba-video
-    im = Image.new("RGB", (W, H)); ImageDraw.Draw(im).text((W / 2, H / 2), "ck", font=ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-SemiBold.otf", 44), fill="#d3002a", anchor="mm"); return np.asarray(im)[..., ::-1].tobytes()
+def ende(f):   # end card like in ../takt-edit of the same author (other branch): black, then the name in red, drawn from top to bottom in 7 frames, exactly in the middle
+    a = f - fr(NAME)
+    if a < 0: return bytes(W * H * 3)
+    im = Image.new("L", (W, H)); d = ImageDraw.Draw(im); t = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-SemiBold.otf", 165); l, o, r, u = d.textbbox((0, 0), "ck", font=t); x, y = (W - r - l) / 2, (H - u - o) / 2; d.text((x, y), "ck", font=t, fill=255); m = np.asarray(im, np.float32)[..., None] / 255
+    if a < 7: Y, X = np.mgrid[0:H, 0:W].astype(np.float32); q = np.clip(((a + 1) / 7 * 1.25 - ((Y - y - o) / (u - o) * .72 + (X - x - l) / (r - l) * .28)) / .16, 0, 1); m = m * (q * q * (3 - 2 * q))[..., None]
+    return (m * np.float32([38, 4, 204]) + .5).astype(np.uint8).tobytes()
 def pictures():
-    global SH, ENDBILD; ENDBILD = ende(); os.makedirs(ZW, exist_ok=True)
+    global SH; os.makedirs(ZW, exist_ok=True)
     with Pool(4) as p: SH = [np.load(q, mmap_mode="r") for q in p.map(lade, range(N), chunksize=1)]
     e = sp.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", "24", "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-preset", "medium", "-crf", "15", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", OUT], stdin=sp.PIPE)
     with Pool(4) as p:
