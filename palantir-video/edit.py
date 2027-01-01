@@ -91,7 +91,7 @@ def done(f):
 def ende(f):   # end card like in ../takt-edit of the same author (other branch): black, then the name in red, drawn from top to bottom in 7 frames, exactly in the middle
     a = f - fr(NAME)
     if a < 0: return bytes(W * H * 3)
-    im = Image.new("L", (W, H)); d = ImageDraw.Draw(im); t = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-SemiBold.otf", 165); l, o, r, u = d.textbbox((0, 0), "ck", font=t); x, y = (W - r - l) / 2, (H - u - o) / 2; d.text((x, y), "ck", font=t, fill=255); m = np.asarray(im, np.float32)[..., None] / 255
+    im = Image.new("L", (W, H)); d = ImageDraw.Draw(im); t = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-SemiBold.otf", 44); l, o, r, u = d.textbbox((0, 0), "ck", font=t); x, y = (W - r - l) / 2, (H - u - o) / 2; d.text((x, y), "ck", font=t, fill=255); m = np.asarray(im, np.float32)[..., None] / 255
     if a < 7: Y, X = np.mgrid[0:H, 0:W].astype(np.float32); q = np.clip(((a + 1) / 7 * 1.25 - ((Y - y - o) / (u - o) * .72 + (X - x - l) / (r - l) * .28)) / .16, 0, 1); m = m * (q * q * (3 - 2 * q))[..., None]
     return (m * np.float32([38, 4, 204]) + .5).astype(np.uint8).tobytes()
 def pictures():
