@@ -50,3 +50,7 @@ Wie test19, aber der Flur ist wieder wie in test18, ohne das große rote Zeichen
 ## test22
 
 Wie test21, aber gemischter: weniger Grunge (4 statt 7), dafür drei Bausteine aus `flow.py`. Am Fenster, beim Läufer und nachts auf der Straße behält am Anfang nur die Person Farbe, vor dem Pferd wackelt das Bild und rastet ein, einmal kippt das Bild ins Negativ.
+
+## test23
+
+Auf jedem gesungenen „mad“ hängt der laufende Clip kurz fest, statt neu zu starten (`stottern` in `edit.py`). Die Szenen beginnen dafür schon auf dem harten Schlag davor. Nicht genannte Dateien wie in `test22`.

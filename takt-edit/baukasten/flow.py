@@ -25,3 +25,5 @@ def invert(b, d):            # Negativ als ein Block (-2..1), zaehlt nur als ein
     H, W = b.shape[:2]; l = 1 - grau(b); lo, hi = np.percentile(l[::8, ::8], (4, 96)); l = np.clip((l - lo) / max(hi - lo, .2), 0, 1); l = np.clip(l + 1.2 * l * (1 - l) * (2 * l - 1), 0, 1) * .6
     n = cv2.resize(np.random.default_rng(70 + d).normal(0, 1, (H // 2, W // 2)).astype(np.float32), (W, H)); x = np.repeat(np.clip(l + n * .14 * (.35 + .65 * l), 0, 1)[..., None], 3, 2)
     return zug(np.roll(x, int((.30 if d else -.22) * W), 1), .2) if d in (-1, 0) else x
+def stottern(d, hier, vor, tempo):      # Haenger: d = Bilder seit der Silbe. Der laufende Clip springt zurueck (hier), vor, wieder zurueck (je 2 Bilder) und laeuft weiter. Liefert die Stelle im Clip
+    return (hier, hier, vor, vor, hier, hier)[d] if d < 6 else hier + (d - 5) * tempo

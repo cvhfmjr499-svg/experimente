@@ -19,6 +19,7 @@ Alles, womit der Edit `takt-edit/mad/test21` gebaut ist, zum Weiterverwenden mit
 | Grunge | 7 Bilder um den Schnitt schwarz-weiß, steile Kurve, Korn | `grunge.py` |
 | Person in Farbe | die ersten Bilder der neuen Szene sind grau, nur die Person ist farbig (braucht eine Maske, `matte` in `mad/test22/edit.py`) | `flow.py`: `person` |
 | Ruck | das Bild wackelt immer stärker und rastet auf dem Schlag ein | `flow.py`: `ruck` |
+| Stottern | der Clip läuft schon, hängt auf einer Silbe kurz fest (zurück, vor, zurück, je 2 Bilder) und läuft weiter. `vor` 4 bis 9 Bilder nach `hier`, bei hellen Bildern weniger | `flow.py`: `stottern` |
 | Negativ | 4 Bilder schwarz-weißes Negativ, zur Seite verwischt, höchstens einmal je Edit | `flow.py`: `invert` |
 | Selbst schreibende Schrift | jeder Buchstabe wird entlang seiner Linie gezeichnet, raue rote Kanten springen 12-mal in der Sekunde, Start auf dem gesungenen Wort | `schrift.py`: `maske`, `zeichne` |
 | Kamera | neues Bild blitzt 2 Bilder hart auf (4 bis 3 vor dem Schnitt), 2 Bilder altes Bild, dann Schnitt auf dem Schlag, dazu Klick | `mad/test21/edit.py`: `foto`, `SERIE` |
