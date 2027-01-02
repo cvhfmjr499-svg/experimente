@@ -323,6 +323,9 @@ for a in opt:
     if a.startswith('b='): q=[float(v) for v in a[2:].split(',')]; sc.render.use_border=sc.render.use_crop_to_border=True; sc.render.border_min_x,sc.render.border_max_x,sc.render.border_min_y,sc.render.border_max_y=q
 sc.render.image_settings.file_format='OPEN_EXR'; sc.render.image_settings.color_depth='16'; sc.view_settings.view_transform='Standard'; sc.render.filepath=out
 if 'threads2' in opt: sc.render.threads_mode='FIXED'; sc.render.threads=2
+
+if 'vb' in OPT: c.volume_biased=True; c.volume_step_rate=float(OPT['vb']); c.volume_max_steps=64
+if 'vbo' in OPT: c.volume_bounces=int(OPT['vbo'])
 import time; sc.render.use_persistent_data=True; os.makedirs(out,exist_ok=True); L_=[int(a[2:]) for a in opt if a.startswith('f=')] or range(I0,I1)
 for i in L_:
     p=f'{out}/{i:04d}.exr'

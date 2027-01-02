@@ -22,6 +22,7 @@ Video (4 Sekunden, Sekunde 5 bis 9 der Vorlage), ohne Sonne und ohne Schlagschat
 - `solve_v.py` rechnet Kamera, Cessna und Jet aus gemessenen Bildpunkten, `himmel.py` misst den Himmelsverlauf
 - `scene_v.py 0-30 67 20 vid/final` rendert die Bilder 0 bis 29, dann 30-60, 60-90, 90-120 (setzt nach Abbruch fort)
 - `ton.py` mischt den Ton, `post_v.py` macht den Filmlook, `video.sh` baut die MP4
+- Schnell: `scene_v.py 18-70 45 10 vid/schnell vb=1 vbo=1` (Staub vereinfacht), danach `fertig.py`: Filmlook für alle Bilder, fehlende Zwischenbilder werden berechnet
 - `pose_v.json` und `himmel.json` gehören in den Ordner `work/`
 
 Alles aus diesem Ordner starten.
