@@ -15,6 +15,8 @@ Version 2 (fotorealistischer):
 - `prep2.py` misst die Belichtung am fotografierten Himmel
 - `scene2.py` und `post2.py` wie oben, mit Himmelsfoto, Bodenrelief, Staub auf dem Lack und Filmkurve
 
+Version 3 (aktuell): `scene3.py` und `post3.py` mit tief stehender Abendsonne, echten Oberflächen an Felgen, Innenraum und Jet, und Staub im Gegenlicht. Aufruf wie bei Version 2.
+
 Alles aus diesem Ordner starten.
 
 ## Quellen
