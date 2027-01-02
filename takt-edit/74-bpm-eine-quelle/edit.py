@@ -27,15 +27,21 @@ def roh(k,q):
 FL=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
 def fluss(A_,B_):
     h,w=A_.shape[:2]; g=[cv2.cvtColor(cv2.resize(x,(w//4,h//4),interpolation=cv2.INTER_AREA),cv2.COLOR_BGR2GRAY) for x in(A_,B_)]; return cv2.resize(cv2.GaussianBlur(FL.calc(g[0],g[1],None),(0,0),1.5),(w,h))*4
-def zwischen(k,q):      # Bild an einer Kommastelle, entlang der gemessenen Bewegung. Nur ein Quellbild, damit keine Doppelkanten entstehen
+_r=[]; _z={}
+def zwischen(k,q):      # Bild an einer Kommastelle, mit RIFE berechnet: Person und schneller Hintergrund bleiben getrennt
     a=int(q); t=q-a; X=roh(k,a)
-    if t<.10: return X
+    if t<.06: return X
     Y=roh(k,a+1)
-    if t>.90: return Y
-    h,w=X.shape[:2]; y,x=np.mgrid[0:h,0:w].astype(np.float32); m=lambda I,u,s:cv2.remap(I,x-u[...,0]*np.float32(s),y-u[...,1]*np.float32(s),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
-    return m(X,fluss(X,Y),t) if t<.5 else m(Y,fluss(Y,X),1-t)
+    if t>.94: return Y
+    if (k,q) in _z: return _z[k,q]
+    if not _r: import onnxruntime as o; p=o.SessionOptions(); p.intra_op_num_threads=1; _r.append(o.InferenceSession(HERE+'/rife49.onnx',p,providers=['CPUExecutionProvider']))
+    h,w=X.shape[:2]; h_,w_=-(-h//64)*64,-(-w//64)*64; f=lambda x:np.pad(x[...,::-1].astype(np.float32)/255,((0,h_-h),(0,w_-w),(0,0)),mode='edge').transpose(2,0,1)[None]
+    r=_r[0].run(None,{'img0':f(X),'img1':f(Y),'timestep':np.array([t],np.float32)})[0][0].transpose(1,2,0)[:h,:w,::-1]; _z.clear(); _z[k,q]=(r.clip(0,1)*255+.5).astype(np.uint8); return _z[k,q]
+OHNE=set()      # hier faehrt der Hintergrund schnell und ist schon von selbst verwischt
 def slow_shutter(k,q,L,gr=.026):
-    X=zwischen(k,q); a=int(q); v=fluss(roh(k,a),roh(k,a+1))*np.float32(L); h,w=X.shape[:2]; m=np.percentile(np.hypot(v[...,0],v[...,1]),97)
+    X=zwischen(k,q); a=int(q)
+    if k in OHNE: return X
+    v=fluss(roh(k,a),roh(k,a+1))*np.float32(L); h,w=X.shape[:2]; m=np.percentile(np.hypot(v[...,0],v[...,1]),97)
     if m<3: return X
     v=cv2.GaussianBlur(v,(0,0),4)*np.float32(min(1,w*gr/m)); y,x=np.mgrid[0:h,0:w].astype(np.float32); o=0; T=9
     for t in np.linspace(-.5,.5,T,dtype=np.float32): o=o+cv2.remap(X,x+v[...,0]*t,y+v[...,1]*t,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT_101).astype(np.float32)
@@ -124,7 +130,8 @@ def frame(f):
     i=roh_frame(f)*UNTEN*float(np.interp(f,[fr(16.0),ENDE-1],[1,.0]))**1.0
     for k in RUCK: i=FLOW.ruck(i,f-S[k][0])
     return np.clip(name(text(grunge(np.clip(i,0,1),f),f),f),0,1)
-def scharf(i,k): u=i-cv2.GaussianBlur(i,(0,0),1.4); return np.clip(i+np.clip(.55*u,-.05,.05)+.10*(i-cv2.GaussianBlur(i,(0,0),14)),0,1)
+WEICH={}      # je Szene weniger Schaerfe, z. B. {9:.25} bei Wellen oder Gittern, sonst flimmert es
+def scharf(i,k): w=WEICH.get(k,1); u=i-cv2.GaussianBlur(i,(0,0),1.4); return np.clip(i+np.clip(.55*w*u,-.05,.05)+.10*w*(i-cv2.GaussianBlur(i,(0,0),14)),0,1)
 def render(f): return (np.clip(film(frame(f).astype(np.float32),f,grain=.006,hal=.05,vig=.20),0,1)*255+.5).astype(np.uint8)
 if __name__=='__main__':
     os.makedirs(HERE+'/fr',exist_ok=True)
