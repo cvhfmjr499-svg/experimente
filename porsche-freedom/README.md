@@ -17,6 +17,13 @@ Version 2 (fotorealistischer):
 
 Version 3 (aktuell): `scene3.py` und `post3.py` mit tief stehender Abendsonne, echten Oberflächen an Felgen, Innenraum und Jet, und Staub im Gegenlicht. Aufruf wie bei Version 2.
 
+Video (4 Sekunden, Sekunde 5 bis 9 der Vorlage), ohne Sonne und ohne Schlagschatten wie im Original:
+
+- `solve_v.py` rechnet Kamera, Cessna und Jet aus gemessenen Bildpunkten, `himmel.py` misst den Himmelsverlauf
+- `scene_v.py 0-30 67 20 vid/final` rendert die Bilder 0 bis 29, dann 30-60, 60-90, 90-120 (setzt nach Abbruch fort)
+- `ton.py` mischt den Ton, `post_v.py` macht den Filmlook, `video.sh` baut die MP4
+- `pose_v.json` und `himmel.json` gehören in den Ordner `work/`
+
 Alles aus diesem Ordner starten.
 
 ## Quellen
