@@ -64,7 +64,7 @@ def paint():
     f=n.m('MULTIPLY',tex.outputs[0],n.m('LESS_THAN',x.outputs[1],-.6))
     fl=n('ShaderNodeTexNoise',{'Vector':p,'Scale':900.}).outputs[0]
     b=n('ShaderNodeBsdfPrincipled',{'Base Color':n.mix(f,(.0065,.0085,.012,1),(.62,.012,.014,1)),'Metallic':n.m('MULTIPLY',.35,n.m('SUBTRACT',1.,f)),'Roughness':n.mix(f,(.33,)*3+(1,),(.5,)*3+(1,)),
-      'Coat Weight':.3,'Coat Roughness':.12,'Emission Color':(.75,.01,.012,1),'Emission Strength':n.m('MULTIPLY',f,.11)})
+      'Coat Weight':.3,'Coat Roughness':.12,'Emission Color':(.75,.01,.012,1),'Emission Strength':n.m('MULTIPLY',f,.19)})
     outm(n,b.outputs[0]); return m
 def glass(name,tint,alpha):
     m,n=newmat(name); t=n('ShaderNodeBsdfTransparent',{0:(*tint,1)}); g=n('ShaderNodeBsdfGlossy',{'Color':(.9,.9,.9,1),'Roughness':.03})
@@ -104,7 +104,7 @@ for loc,sca in (((-.17,.36,.98),(.13,.12,.14)),((-.22,.36,.66),(.14,.23,.25))):
     for p in o.data.polygons: p.use_smooth=True
 for y in (-.66,.66):
     l=link(bpy.data.objects.new('sw',bpy.data.lights.new('sw','SPOT'))); l.location=(2.3,y*1.0,.52); d=l.data
-    d.energy=2100; d.color=(1,.84,.24); d.spot_size=math.radians(58); d.spot_blend=.8; d.shadow_soft_size=.03
+    d.energy=2100; d.color=(1,.88,.28); d.spot_size=math.radians(58); d.spot_blend=.8; d.shadow_soft_size=.03
     l.rotation_euler=Vector((1,-y*.05,-.40)).to_track_quat('-Z','Y').to_euler()
 rl=link(bpy.data.objects.new('rl',bpy.data.lights.new('rl','AREA'))); rl.data.shape='RECTANGLE'; rl.data.size=1.3; rl.data.size_y=.05; rl.data.energy=.5; rl.data.color=(1,.05,.03); rl.location=(-2.32,0,.75); rl.rotation_euler=(0,math.radians(75),0); rl.visible_camera=False
 
@@ -123,19 +123,23 @@ for o in ces:
                 src=L[0].from_socket; n=N(t); h=n('ShaderNodeSeparateColor',{0:src},mode='HSV'); 
                 sat=n.m('MULTIPLY',h.outputs[1],3.,clamp=True)   # blau -> fast schwarz
                 oz=n('ShaderNodeSeparateXYZ',{0:n('ShaderNodeTexCoord',object=CES).outputs['Object']}).outputs[2]; hi=n.mix(n.m('GREATER_THAN',oz,1.62),(.012,.013,.018,1),(.34,.34,.37,1))
+                pxyz=n('ShaderNodeSeparateXYZ',{0:n('ShaderNodeTexCoord',object=CES).outputs['Object']}); px_,pz_=pxyz.outputs[0],pxyz.outputs[2]
+                mk=n.m('MULTIPLY',n.m('MULTIPLY',n.m('GREATER_THAN',px_,-1.08),n.m('LESS_THAN',px_,-.25)),n.m('MULTIPLY',n.m('GREATER_THAN',pz_,.88),n.m('LESS_THAN',pz_,1.25)))
+                src=n.mix(mk,src,(.252,.250,.246,1)); sat=n.m('MULTIPLY',sat,n.m('SUBTRACT',1.,mk))
                 t.links.new(n.mix(n.m('POWER',sat,1.5),n.mix(1.,src,(1.35,1.35,1.4,1),'MULTIPLY'),hi),b.inputs['Base Color'])
     if o.name.startswith('Object_30'):
         c=Vector((0,0,0)); bb=[Vector(v) for v in o.bound_box]; c=sum(bb,Vector())/8; o.data.transform(Matrix.Translation(-c)); o.location=c
         o.rotation_mode='XYZ'
     for f in (-10,10): o.rotation_euler=(.4+f/fps*38,0,0); o.keyframe_insert('rotation_euler',frame=100+f)
+st=[o for o in ces if o.name.startswith('Object_112')][0]; s2=link(st.copy()); s2.data=st.data.copy(); s2.data.transform(Matrix.Scale(-1,4,(0,1,0))); s2.data.flip_normals(); s2.parent=CES
 x,y,z,ya,pi,ba=pose['plane'][shot]; CES.location=(x,y,z); CES.rotation_euler=(ba,-pi,ya)
 def ball(par,loc,r,color,st,light=0):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=r,location=loc); o=bpy.context.object; o.parent=par; o.data.materials.append(emis('l',color,st))
     if light:
         l=link(bpy.data.objects.new('pl',bpy.data.lights.new('pl','POINT'))); l.data.energy=light; l.data.color=color; l.data.shadow_soft_size=.08; l.location=Vector(loc)+Vector((0,-.12,-.1)); l.parent=par
-ball(CES,(1.05,-5.52,2.13),.035,(1,1,1),700. if shot!='E' else 60.,260 if shot!='E' else 15)
-bpy.ops.mesh.primitive_cylinder_add(radius=.014,depth=.95,rotation=(0,math.pi/2,0),location=(.75,-5.52,2.11)); bpy.context.object.parent=CES; bpy.context.object.data.materials.append(emis('ts',(1,1,1),12. if shot!='E' else 2.))
-ball(CES,(-3.95,0,2.72),.035,(1,.05,.04),60.,4); ball(CES,(-4.2,0,1.35),.022,(1,1,1),40.)
+ball(CES,(1.05,-5.52,2.13),.035,(1,1,1),700. if shot!='E' else 60.,70 if shot!='E' else 15)
+bpy.ops.mesh.primitive_cylinder_add(radius=.014,depth=.5,rotation=(0,math.pi/2,0),location=(.97,-5.52,2.11)); bpy.context.object.parent=CES; bpy.context.object.data.materials.append(emis('ts',(1,1,1),12. if shot!='E' else 2.))
+ball(CES,(-3.95,0,2.72),.035,(1,.05,.04),60.,4); ball(CES,(-3.66,0,1.32),.022,(1,1,1),40.)
 
 # ---------- Jet
 JET=empty('JET'); js=6.85; off=Matrix.Translation((0,0,-.15))
@@ -184,6 +188,9 @@ yy=n.m('ADD',n('ShaderNodeSeparateXYZ',{0:P}).outputs[1],n.m('MULTIPLY',noise(.0
 for y0,wd,st in ((-3.1,.20,.42),(-4.8,.22,.42),(-9.2,.30,.5),(-11.2,.30,.45),(-17.5,.35,.45),(5.5,.3,.4),(7.4,.3,.4)):
     q=n.m('DIVIDE',n.m('ABSOLUTE',n.m('SUBTRACT',yy,y0+1.75)),wd); pat=n.m('MULTIPLY',pat,n.m('SUBTRACT',1.,n.m('MULTIPLY',n.m('EXPONENT',n.m('MULTIPLY',n.m('POWER',q,2.),-1.)),st)))
 base=n.mix(1.,n.mix(1.,c,(1.30,1.0,.90,1),'MULTIPLY'),pat,'MULTIPLY'); base=n.mix(1.,base,(.76,.73,.69,1),'MULTIPLY')
+wp=n('ShaderNodeSeparateXYZ',{0:n('ShaderNodeNewGeometry').outputs[0]})
+fx=n('ShaderNodeMapRange',{0:n.m('ABSOLUTE',wp.outputs[0]),1:2.5,2:1.5},interpolation_type='SMOOTHSTEP').outputs[0]; fy=n('ShaderNodeMapRange',{0:n.m('ABSOLUTE',wp.outputs[1]),1:2.0,2:.95},interpolation_type='SMOOTHSTEP').outputs[0]
+base=n.mix(n.m('MULTIPLY',n.m('MULTIPLY',fx,fy),.92),base,(.002,.002,.002,1))
 h=n.m('ADD',bw(img('mud_cracked_dry_riverbed_002','Displacement',.33)),n.m('MULTIPLY',noise(.8,5.),1.2))
 bp=n('ShaderNodeBump',{'Strength':.28,'Distance':.04,'Height':h})
 b=n('ShaderNodeBsdfPrincipled',{'Base Color':base,'Roughness':.82,'Specular IOR Level':.35,'Normal':bp.outputs[0]})
@@ -218,22 +225,23 @@ back=n.mix(az,(.050,.062,.088,1),r.outputs[0]); lp=n('ShaderNodeLightPath').outp
 bg=n('ShaderNodeBackground',{0:n.mix(lp,back,r.outputs[0]),1:1.}); o=n('ShaderNodeOutputWorld',{0:bg.outputs[0]})
 
 # ---------- Staub
-def dust(name,x0,x1,y0,y1,z1,dens,fn,step):
+def dust(name,x0,x1,y0,y1,z1,dens,fn,step,glow=(.03,4.)):
     bpy.ops.mesh.primitive_cube_add(size=1,location=((x0+x1)/2,(y0+y1)/2,z1/2-.02)); o=bpy.context.object; o.scale=(x1-x0,y1-y0,z1)
     m,n=newmat(name); gp=n('ShaderNodeNewGeometry').outputs[0]; s=n('ShaderNodeSeparateXYZ',{0:gp}); D=fn(n,gp,*s.outputs)
-    v=n('ShaderNodeVolumePrincipled',{'Color':(.80,.69,.58,1),'Density':n.m('MULTIPLY',D,dens),'Anisotropy':.25}); outm(n,vol=v.outputs[0]); o.data.materials.append(m)
+    v=n('ShaderNodeVolumePrincipled',{'Color':(.93,.82,.70,1),'Density':n.m('MULTIPLY',D,dens),'Anisotropy':.4}); kz=n('ShaderNodeMapRange',{0:s.outputs[2],1:.1,2:glow[1],3:.015,4:glow[0]}).outputs[0]
+    em=n('ShaderNodeEmission',{0:(1,.80,.60,1),1:n.m('MULTIPLY',n.m('MULTIPLY',D,dens),kz)}); outm(n,vol=n('ShaderNodeAddShader',{0:v.outputs[0],1:em.outputs[0]}).outputs[0]); o.data.materials.append(m)
     o.visible_shadow=False; return o
 def nz(n,gp,sc_,off,det=3.,st=(1,1,1)):
     mp=n('ShaderNodeMapping',{'Vector':gp,'Location':(off+T*9,T*.4,-T*.5),'Scale':st}); return n('ShaderNodeTexNoise',{'Vector':mp.outputs[0],'Scale':sc_,'Detail':det,'Roughness':.5,'Distortion':.3}).outputs[0]
 def trail(n,gp,x,y,z):
     back=n.m('SUBTRACT',-1.55,x)            # Abstand hinter dem Hinterrad
-    nn=nz(n,gp,.55,3.,4.,(.55,1,1)); hgt=n.m('MULTIPLY_ADD',n.m('POWER',n.m('MAXIMUM',back,.0),.52),.78,.14); hgt=n.m('MINIMUM',n.m('MULTIPLY',hgt,n.m('MULTIPLY_ADD',nn,1.7,.18)),n.m('MULTIPLY_ADD',nn,1.0,1.25))
-    vz=n.m('SUBTRACT',1.,n.m('DIVIDE',z,hgt)); vz=n.m('SMOOTH_MIN',n.m('MULTIPLY',n.m('MAXIMUM',vz,0.),1.6),1.,.3)
-    wid=n.m('MULTIPLY_ADD',n.m('MAXIMUM',back,0.),.085,1.0); vy=n.m('SUBTRACT',1.,n.m('POWER',n.m('ABSOLUTE',n.m('DIVIDE',y,wid)),3.)); vy=n.m('MAXIMUM',vy,0.)
+    nn=nz(n,gp,.55,3.,4.,(.55,1,1)); hgt=n.m('MULTIPLY_ADD',n.m('POWER',n.m('MAXIMUM',back,.0),.52),.78,.14); hgt=n.m('MINIMUM',n.m('MULTIPLY',hgt,n.m('MULTIPLY_ADD',nn,1.7,.18)),n.m('MULTIPLY_ADD',nn,2.6,.45))
+    vz=n.m('SUBTRACT',1.,n.m('DIVIDE',z,hgt)); vz=n.m('SMOOTH_MIN',n.m('MULTIPLY',n.m('MAXIMUM',vz,0.),1.05),1.,.3)
+    wid=n.m('MULTIPLY_ADD',n.m('MAXIMUM',back,0.),.085,1.0); vy=n.m('SUBTRACT',1.,n.m('POWER',n.m('ABSOLUTE',n.m('DIVIDE',y,wid)),2.)); vy=n.m('MAXIMUM',vy,0.)
     st=n.m('MULTIPLY',n.m('MAXIMUM',back,0.),.55,clamp=True); thin=n.m('DIVIDE',1.,n.m('MULTIPLY_ADD',n.m('MAXIMUM',back,0.),.05,1.))
-    return n.m('MULTIPLY',n.m('MULTIPLY',n.m('MULTIPLY',vz,vy),n.m('MULTIPLY',st,thin)),n.m('MULTIPLY_ADD',nn,1.6,.1))
+    return n.m('MAXIMUM',0.,n.m('MULTIPLY',n.m('MULTIPLY',n.m('MULTIPLY',vz,vy),n.m('MULTIPLY',st,thin)),n.m('MULTIPLY_ADD',n.m('POWER',nn,2.),4.2,-.15)))
 if 'nodust' not in opt:
-    dust('spur',-70,-1.5,-7,7,9,1.5,trail,.3)
+    dust('spur',-70,-1.5,-7,7,9,.95,trail,.3,(.24,1.9))
     if shot in 'BDF':
         y0,h0,x1={'B':(40,4.2,-7.),'D':(36,6.6,17.),'F':(36,5.6,13.)}[shot]
         def wolke(n,gp,x,y,z):
@@ -254,7 +262,7 @@ for a in bpy.data.actions:
                     for k in fc.keyframe_points: k.interpolation='LINEAR'
 for o in wheels+[x for x in ces if x.name.startswith('Object_30')]: o.cycles.motion_steps=5
 sc.render.engine='CYCLES'; c=sc.cycles; c.samples=spp; c.use_adaptive_sampling=True; c.adaptive_threshold=.015; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'
-c.max_bounces=6; c.diffuse_bounces=2; c.glossy_bounces=3; c.transparent_max_bounces=16; c.volume_bounces=1; c.sample_clamp_indirect=3; c.caustics_reflective=False
+c.max_bounces=6; c.diffuse_bounces=2; c.glossy_bounces=3; c.transparent_max_bounces=16; c.volume_bounces=3; c.sample_clamp_indirect=3; c.caustics_reflective=False
 sc.render.use_motion_blur=True; sc.render.motion_blur_shutter=.5; sc.render.fps=fps; sc.frame_set(100)
 sc.render.resolution_x=1080; sc.render.resolution_y=1920; sc.render.resolution_percentage=pct
 for a in opt:
