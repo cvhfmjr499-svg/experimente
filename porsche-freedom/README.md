@@ -8,11 +8,19 @@
 - `scene.py <Shot A-F> <Prozent> <Samples> <ausgabe.exr>` baut und rendert ein Bild
 - `post.py <ein.exr> <aus.png>` Lichtschein, Tonwerte, feines Korn
 
+
+Version 2 (fotorealistischer):
+
+- `berge.py` lädt echte Höhendaten der Black Rock Desert
+- `prep2.py` misst die Belichtung am fotografierten Himmel
+- `scene2.py` und `post2.py` wie oben, mit Himmelsfoto, Bodenrelief, Staub auf dem Lack und Filmkurve
+
 Alles aus diesem Ordner starten.
 
 ## Quellen
 - Porsche 911 GT3 RS (992): supercarmodels, Sketchfab, CC BY
 - Cessna 172SP: NLM-Group, Sketchfab, CC BY
 - F22 Raptor: NLM-Group, Sketchfab, CC BY
-- Bodentexturen: Poly Haven, CC0
+- Bodentexturen und Himmel (Syferfontein 0d Clear): Poly Haven, CC0
+- Höhendaten: Terrain Tiles auf AWS (Mapzen, USGS 3DEP)
 - Schrift: Yuji Boku, SIL OFL
